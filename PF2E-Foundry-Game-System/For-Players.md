@@ -7,7 +7,7 @@ This section will contain information for Players
 
 ## Macro's
 
-Consumable Tracking - Bolts
+Consumable Tracking - Bolts\
 `let updates = [];
 let consumed = "";
 // Use Bolts
