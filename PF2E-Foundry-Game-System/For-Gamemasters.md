@@ -6,7 +6,6 @@ This section will contain information for Gamemasters
 
 ## Macros
 This Macro allows the GM to secretly roll perception for the selected tokens
->>>
 ```
 for (let token of canvas.tokens.controlled) {
   const actor = token.actor;
@@ -14,4 +13,3 @@ for (let token of canvas.tokens.controlled) {
   roll.toMessage({flavor: `Privately rolled ${actor.name} Perception:`}, {rollMode: 'gmroll'});
 }
 ```
->>>
