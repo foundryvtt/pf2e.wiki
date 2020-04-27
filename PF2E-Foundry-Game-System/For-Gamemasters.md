@@ -1,5 +1,7 @@
 This section will contain information for Gamemasters
 
+**Table of Contents**
+
 [[_TOC_]]
 
 ## Macros
