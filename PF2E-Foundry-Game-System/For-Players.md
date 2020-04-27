@@ -6,3 +6,28 @@ This section will contain information for Players
 
 
 ## Macro's
+
+Consumable Tracking - Bolts
+`let updates = [];
+let consumed = "";
+// Use Bolts
+let item = actor.items.find(i=> i.name==="Bolts");
+
+if (item.data.data.quantity.value < 1) {
+
+  ui.notifications.warn(`${game.user.name} not enough ${name} remaining`);
+} else {
+
+  updates.push({"_id": item._id, "data.quantity.value": item.data.data.quantity.value - 1});
+consumed += `${item.data.data.quantity.value - 1} arrows left<br>`;
+}
+
+if (updates.length > 0) {
+  actor.updateManyEmbeddedEntities("OwnedItem", updates);
+}
+ChatMessage.create({
+  user: game.user._id,
+speaker: { actor: actor, alias: actor.name },
+  content: consumed,
+  type: CONST.CHAT_MESSAGE_TYPES.OTHER
+});`
