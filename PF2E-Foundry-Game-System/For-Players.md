@@ -7,7 +7,9 @@ This section will contain information for Players
 
 ## Macro's
 
-Consumable Tracking - Bolts\
+<details>
+  <summary> Consumable Tracking - Bolts </summary>
+
 `let updates = [];
 let consumed = "";
 // Use Bolts
@@ -31,3 +33,4 @@ speaker: { actor: actor, alias: actor.name },
   content: consumed,
   type: CONST.CHAT_MESSAGE_TYPES.OTHER
 });`
+</details>
