@@ -1,1 +1,0 @@
-This section will highlight recommended workarounds for bugs that have not yet been fixed. 
