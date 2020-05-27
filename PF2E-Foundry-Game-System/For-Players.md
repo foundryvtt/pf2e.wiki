@@ -10,6 +10,7 @@ This section will contain information for Players
 <details>
   <summary> Consumable Tracking - Bolts </summary>
 
+```js
 let updates = [];
 let consumed = "";
 // Use Bolts
@@ -33,6 +34,7 @@ speaker: { actor: actor, alias: actor.name },
   content: consumed,
   type: CONST.CHAT_MESSAGE_TYPES.OTHER
 });
+```
 </details>
 
 
