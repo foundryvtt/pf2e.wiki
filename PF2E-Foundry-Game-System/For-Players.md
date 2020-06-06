@@ -37,7 +37,7 @@ speaker: { actor: actor, alias: actor.name },
 ```
 </details>
 
-<details>
+<details id="untrained-improvisation">
   <summary>Untrained Improvisation</summary>
 
 ```js
@@ -56,7 +56,7 @@ const untrained = Object.values(actor.data.data.skills).filter((skill) => skill.
 ```
 </details>
 
-<details>
+<details id="toggle-rage">
   <summary>Toggle Rage</summary>
 
 ```js
