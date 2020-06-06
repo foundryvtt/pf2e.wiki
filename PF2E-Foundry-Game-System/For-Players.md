@@ -37,8 +37,9 @@ speaker: { actor: actor, alias: actor.name },
 ```
 </details>
 
+<details>
+  <summary>Untrained Improvisation</summary>
 
-**Untrained Improvisation**
 ```js
 const level = actor.data.data.details.level.value;
 const modifier = level < 7 ? Math.floor(level / 2) : level;
@@ -53,9 +54,11 @@ const untrained = Object.values(actor.data.data.skills).filter((skill) => skill.
   }
 })();
 ```
+</details>
 
 <details>
   <summary>Toggle Rage</summary>
+
 ```js
 if (actor) {
   if ((actor.data.data.customModifiers['ac'] || []).some(modifier => modifier.name === 'Rage')) {
