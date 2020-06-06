@@ -45,7 +45,7 @@ const level = actor.data.data.details.level.value;
 const modifier = level < 7 ? Math.floor(level / 2) : level;
 const untrained = Object.values(actor.data.data.skills).filter((skill) => skill.rank === 0) ?? [];
 
-(async function applyModifiers() {
+(async () => {
   for (const skill of untrained) {
     await actor.removeCustomModifier(skill.name, 'Untrained Improvisation');
     if (modifier > 0) {
@@ -60,25 +60,27 @@ const untrained = Object.values(actor.data.data.skills).filter((skill) => skill.
   <summary>Toggle Rage</summary>
 
 ```js
-if (actor) {
-  if ((actor.data.data.customModifiers['ac'] || []).some(modifier => modifier.name === 'Rage')) {
-    await actor.removeCustomModifier('ac', 'Rage')
-    if (token.data.effects.includes("systems/pf2e/icons/conditions-2/status_rage.png")) {
-      token.toggleEffect("systems/pf2e/icons/conditions-2/status_rage.png")
+(async () => {
+  if (actor) {
+    if ((actor.data.data.customModifiers['ac'] || []).some(modifier => modifier.name === 'Rage')) {
+      await actor.removeCustomModifier('ac', 'Rage')
+      if (token.data.effects.includes("systems/pf2e/icons/conditions-2/status_rage.png")) {
+        token.toggleEffect("systems/pf2e/icons/conditions-2/status_rage.png")
+      }
+      ui.notifications.warn("Do not forget to remove any left-over temporary hit points if they have be granted by your Rage.");
+    } else {
+      const tmpHP = (actor.data.data.details.level.value + actor.data.data.abilities.con.mod);
+      if (actor.data.data.attributes.hp.temp < tmpHP) {
+        await actor.update({'data.attributes.hp.temp': tmpHP});
+      }
+      await actor.addCustomModifier('ac', 'Rage', -1, 'untyped');
+      if (!token.data.effects.includes("systems/pf2e/icons/conditions-2/status_rage.png")) {
+        token.toggleEffect("systems/pf2e/icons/conditions-2/status_rage.png")
+      }
     }
-    ui.notifications.warn("Do not forget to remove any left-over temporary hit points if they have be granted by your Rage.");
   } else {
-    const tmpHP = (actor.data.data.details.level.value + actor.data.data.abilities.con.mod);
-    if (actor.data.data.attributes.hp.temp < tmpHP) {
-      await actor.update({'data.attributes.hp.temp': tmpHP});
-    }
-    await actor.addCustomModifier('ac', 'Rage', -1, 'untyped');
-    if (!token.data.effects.includes("systems/pf2e/icons/conditions-2/status_rage.png")) {
-      token.toggleEffect("systems/pf2e/icons/conditions-2/status_rage.png")
-    }
+    ui.notifications.warn("You must have an actor selected or assigned.");
   }
-} else {
-  ui.notifications.warn("You must have an actor selected or assigned.");
-}
+})();
 ```
 </details>
