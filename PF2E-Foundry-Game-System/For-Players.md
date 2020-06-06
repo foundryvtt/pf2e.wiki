@@ -54,7 +54,8 @@ const untrained = Object.values(actor.data.data.skills).filter((skill) => skill.
 })();
 ```
 
-**Toggle Rage**
+<details>
+  <summary>Toggle Rage</summary>
 ```js
 if (actor) {
   if ((actor.data.data.customModifiers['ac'] || []).some(modifier => modifier.name === 'Rage')) {
@@ -77,3 +78,4 @@ if (actor) {
   ui.notifications.warn("You must have an actor selected or assigned.");
 }
 ```
+</details>
