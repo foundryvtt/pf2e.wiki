@@ -5,7 +5,7 @@ This section will contain information for Players
 ## The Character Sheet
 
 
-## Macro's
+## Macros
 
 <details>
   <summary> Consumable Tracking - Bolts </summary>
