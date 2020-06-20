@@ -49,13 +49,14 @@ speaker: { actor: actor, alias: actor.name },
 ```
 </details>
 
-You need to remove Weapon Specialization first, or you will get both modifiers applied.
-
 <details id="greater-weapon-specialization">
   <summary>Greater Weapon Specialization</summary>
 
 ```js
 (async () => {
+  await actor.removeCustomModifier('expert-damage', 'Weapon Specialization');
+  await actor.removeCustomModifier('master-damage', 'Weapon Specialization');
+  await actor.removeCustomModifier('legendary-damage', 'Weapon Specialization');
   await actor.addCustomModifier('expert-damage', 'Greater Weapon Specialization', 4, 'untyped');
   await actor.addCustomModifier('master-damage', 'Greater Weapon Specialization', 6, 'untyped');
   await actor.addCustomModifier('legendary-damage', 'Greater Weapon Specialization', 8, 'untyped');
