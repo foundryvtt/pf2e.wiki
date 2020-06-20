@@ -45,7 +45,8 @@ speaker: { actor: actor, alias: actor.name },
   await actor.addCustomModifier('expert-damage', 'Weapon Specialization', 2, 'untyped');
   await actor.addCustomModifier('master-damage', 'Weapon Specialization', 3, 'untyped');
   await actor.addCustomModifier('legendary-damage', 'Weapon Specialization', 4, 'untyped');
-})();```
+})();
+```
 </details>
 
 You need to remove Weapon Specialization first, or you will get both modifiers applied.
@@ -58,7 +59,8 @@ You need to remove Weapon Specialization first, or you will get both modifiers a
   await actor.addCustomModifier('expert-damage', 'Greater Weapon Specialization', 4, 'untyped');
   await actor.addCustomModifier('master-damage', 'Greater Weapon Specialization', 6, 'untyped');
   await actor.addCustomModifier('legendary-damage', 'Greater Weapon Specialization', 8, 'untyped');
-})();```
+})();
+```
 </details>
 
 <details id="toggle-rage">
