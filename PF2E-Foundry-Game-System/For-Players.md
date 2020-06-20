@@ -37,23 +37,28 @@ speaker: { actor: actor, alias: actor.name },
 ```
 </details>
 
-<details id="untrained-improvisation">
-  <summary>Untrained Improvisation</summary>
+<details id="weapon-specialization">
+  <summary>Weapon Specialization</summary>
 
 ```js
-const level = actor.data.data.details.level.value;
-const modifier = level < 7 ? Math.floor(level / 2) : level;
-const untrained = Object.values(actor.data.data.skills).filter((skill) => skill.rank === 0) ?? [];
-
 (async () => {
-  for (const skill of untrained) {
-    await actor.removeCustomModifier(skill.name, 'Untrained Improvisation');
-    if (modifier > 0) {
-      await actor.addCustomModifier(skill.name, 'Untrained Improvisation', modifier, 'proficiency');
-    }
-  }
-})();
-```
+  await actor.addCustomModifier('expert-damage', 'Weapon Specialization', 2, 'untyped');
+  await actor.addCustomModifier('master-damage', 'Weapon Specialization', 3, 'untyped');
+  await actor.addCustomModifier('legendary-damage', 'Weapon Specialization', 4, 'untyped');
+})();```
+</details>
+
+<details id="greater-weapon-specialization">
+  <summary>Greater Weapon Specialization</summary>
+
+You need to remove Weapon Specialization first, or you will get both modifiers applied.
+
+```js
+(async () => {
+  await actor.addCustomModifier('expert-damage', 'Greater Weapon Specialization', 4, 'untyped');
+  await actor.addCustomModifier('master-damage', 'Greater Weapon Specialization', 6, 'untyped');
+  await actor.addCustomModifier('legendary-damage', 'Greater Weapon Specialization', 8, 'untyped');
+})();```
 </details>
 
 <details id="toggle-rage">
