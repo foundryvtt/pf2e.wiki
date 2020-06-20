@@ -48,10 +48,10 @@ speaker: { actor: actor, alias: actor.name },
 })();```
 </details>
 
+You need to remove Weapon Specialization first, or you will get both modifiers applied.
+
 <details id="greater-weapon-specialization">
   <summary>Greater Weapon Specialization</summary>
-
-You need to remove Weapon Specialization first, or you will get both modifiers applied.
 
 ```js
 (async () => {
