@@ -37,7 +37,7 @@ The Macro below will allow you to roll the attack of the "fist" strike listed on
 
 **Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll attack for.
 
-``` 
+``` js
 let weapon = 'Fist';
 
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.attack(event); 
@@ -47,7 +47,7 @@ The Macro below will allow you to roll the **2nd MAP** attack of the "fist" stri
 
 **Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll attack for.
 
- ```  
+ ```  js
 let weapon = 'Fist';
 
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.variants[1]?.roll(event);
@@ -57,7 +57,7 @@ The Macro below will allow you to roll the **3rd MAP** attack of the "fist" stri
 
 **Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll attack for.
 
- ```  
+ ```  js
 let weapon = 'Fist';
 
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.variants[2]?.roll(event);
@@ -74,7 +74,7 @@ The Macro below will allow you to roll the damage of the "fist" strike listed on
 
 **Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll damage for.
 
-```
+``` js
 let weapon = 'Fist';
 
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.damage(event);
@@ -85,10 +85,77 @@ Strike with Weapon (Critical)
 The Macro below will allow you to roll the damage of the "fist" strike listed on The Character Sheet.
 
 **Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll critical for.
-```
+``` js
 let weapon = 'Fist';
 
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event);
+```
+</details>
+<details id="toggle-inspire-courage">
+  <summary>Toggle Inspire Courage</summary>
+
+This Macro will allow you to Toggle "Inspire Courage" on your selected character. This macro will do three things.
+
+1. Add a attack bonus of 1 to to weapon attacks rolls made from the Experimental strike section.
+2. Add a damage bonus of 1 to to weapon damage rolls made from the Experimental strike section.
+3. Add an icon to indicate that the selected token has the effects of Inspire Courage.
+
+
+Finally, when pressed again while under the effects of "Inspire Courage" will remove the attack and damage bonus.
+
+``` js
+(async () => {
+  let messageContent = '';
+  if (actor) {
+    if ((actor.data.data.customModifiers['attack'] || []).some(modifier => modifier.name === 'Inspire Courage')) {
+
+      await actor.removeCustomModifier('attack', 'Inspire Courage');
+      await actor.removeCustomModifier('damage', 'Inspire Courage');
+
+      if (token.data.effects.includes("systems/pf2e/icons/conditions-2/status_hero.png")) {
+
+        await token.toggleEffect("systems/pf2e/icons/conditions-2/status_hero.png")
+
+      }
+
+      messageContent = 'Is no longer Inspired.'
+
+    } else
+
+    {
+      await actor.addCustomModifier('attack', 'Inspire Courage', 1, 'status');
+      await actor.addCustomModifier('damage', 'Inspire Courage', 1, 'status');
+
+      if (!token.data.effects.includes("systems/pf2e/icons/conditions-2/status_hero.png")) {
+
+        await token.toggleEffect("systems/pf2e/icons/conditions-2/status_hero.png")
+
+      }
+
+      messageContent = 'Is Inspired!'
+
+    };
+    // create the message 
+
+    if (messageContent !== '') {
+
+      let chatData = {
+
+        user: game.user._id,
+
+        speaker: ChatMessage.getSpeaker(),
+
+        content: messageContent,
+
+      };
+
+      await ChatMessage.create(chatData, {});
+
+    }
+  } else {
+    ui.notifications.warn("You must have an actor selected.");
+  }
+})();
 ```
 </details>
 
