@@ -28,6 +28,70 @@ Creating a New Macro             |  Pasting in the code block
 
 ### Actions/Abilities (Such as Rage, Raise Shield etc)
 
+<details id="roll-attack">
+  <summary>Roll Weapon Attack</summary>
+
+Strike with Weapon (Attack)
+
+The Macro below will allow you to roll the attack of the "fist" strike listed on The Character Sheet.
+
+**Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll attack for.
+
+``` 
+let weapon = 'Fist';
+
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.attack(event); 
+```
+
+The Macro below will allow you to roll the **2nd MAP** attack of the "fist" strike listed on The Character Sheet.
+
+**Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll attack for.
+
+ ```  
+let weapon = 'Fist';
+
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.variants[1]?.roll(event);
+```
+
+The Macro below will allow you to roll the **3rd MAP** attack of the "fist" strike listed on The Character Sheet.
+
+**Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll attack for.
+
+ ```  
+let weapon = 'Fist';
+
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.variants[2]?.roll(event);
+```
+</details>
+
+<details id="roll-damage">
+  <summary>Roll weapon Damage</summary>
+
+
+Strike with Weapon (Damage)
+
+The Macro below will allow you to roll the damage of the "fist" strike listed on The Character Sheet.
+
+**Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll damage for.
+
+```
+let weapon = 'Fist';
+
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.damage(event);
+```
+
+Strike with Weapon (Critical)
+
+The Macro below will allow you to roll the damage of the "fist" strike listed on The Character Sheet.
+
+**Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll critical for.
+```
+let weapon = 'Fist';
+
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event);
+```
+</details>
+
 <details id="toggle-rage">
   <summary>Toggle Rage</summary>
 
@@ -42,7 +106,8 @@ Finally, when pressed again while Raging it will remove the armor class reductio
 
 **Note** This will remove all temp hp from the selected character, regardless of source. IE if you have temp hp from rage and from another spell toggling Rage "off" will remove ALL temp hp. To remove this functionality just delete the line between the comments in the script below.
 
-```js
+
+``` js
 (async () => {
 if (actor) {
   if ((actor.data.data.customModifiers['ac'] || []).some(modifier => modifier.name === 'Rage')) {
@@ -68,9 +133,7 @@ if (actor) {
 } else {
   ui.notifications.warn("You must have an actor selected.");
 }
-})();
-```
-</details>
+})(); ```
 </details>
 
 <details id="weapon-specialization">
@@ -109,6 +172,11 @@ This will update weapon specialization damage bonus values on your selected char
   <summary>Rolling Skills from hotbar</summary>
 
 These will allow you to roll a skill of the selected character from your hotbar.
+
+Perception
+
+```actor.data.data.attributes.perception.roll(event);```
+
 
 Acrobatics
 
