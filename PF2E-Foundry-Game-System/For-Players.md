@@ -91,6 +91,57 @@ let weapon = 'Fist';
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event);
 ```
 </details>
+
+<details id="toggle-raise-shield">
+  <summary>Toggle Raise Shield</summary>
+
+This Macro will allow you to emulate the "Raise Shield" action on your selected character, adding the AC of your shield to your characters current AC. This macro will do three things.
+
+1. Look for an item type of 'shield' and find its shield ac value.
+2. Add shield icon to selected characters token.
+
+When pressed again while selected character has "raise shield" will remove the icon and ac bonus from the character sheet.
+
+```js
+// 'Raise Shield' macro that will raised a shield the character has equipped
+let messageContent = ''
+if (!actor) {
+  ui.notifications.warn("You must have an actor selected.");
+  return
+}
+
+(async () => {
+    const shield = actor.data.items.filter(item => item.type === 'armor')
+        .filter(armor => armor.data.armorType.value === 'shield')
+        .find( shield => shield.data.equipped.value);
+    if (shield) {
+        if (token.data.effects.includes("systems/pf2e/icons/conditions-2/status_acup.png"))
+{
+        actor.removeCustomModifier('ac', 'Raised Shield')
+        token.toggleEffect("systems/pf2e/icons/conditions-2/status_acup.png")
+                messageContent = 'Lowers their shield'
+        }else
+        {
+        actor.addCustomModifier('ac', 'Raised Shield', Number(shield.data.armor.value), 'circumstance');
+        token.toggleEffect("systems/pf2e/icons/conditions-2/status_acup.png")
+                messageContent = 'Raises their shield'
+        };  
+     
+        
+    }
+})();
+// create the message
+if (messageContent !== '') {
+  let chatData = {
+    user: game.user._id,
+    speaker: ChatMessage.getSpeaker(),
+    content: messageContent,
+  };
+  ChatMessage.create(chatData, {});
+}
+```
+</details>
+
 <details id="toggle-inspire-courage">
   <summary>Toggle Inspire Courage</summary>
 
