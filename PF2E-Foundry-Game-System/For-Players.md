@@ -36,7 +36,8 @@ This Macro will allow you to Toggle "Rage" on your selected character. This macr
 4. Add an icon to the token to indicate that it is raging.
 
 Finally, when pressed again while Raging it will remove the armor class reduction, damage and temp hp. 
-**Note** This will remove all temp hp from the selected character, regardless of source. IE if you have temp hp from rage and from another spell, toggling Rage "off" will remove ALL temp hp. To remove this functionality just delete the line between the comments in the script below.
+
+**Note** This will remove all temp hp from the selected character, regardless of source. IE if you have temp hp from rage and from another spell toggling Rage "off" will remove ALL temp hp. To remove this functionality just delete the line between the comments in the script below.
 
 ```js
 (async () => {
