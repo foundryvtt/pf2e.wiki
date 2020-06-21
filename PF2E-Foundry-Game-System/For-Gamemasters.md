@@ -19,7 +19,7 @@ for (let token of canvas.tokens.controlled) {
 Below you will find a number of Modules contributed by the community to help provide more resources to a Game Master running PF2E. This can include skill references, GM screens or maps.
 
 <details id="Skill-Screen">
-  <summary>Skill Screen</summary>
+  <summary>Skill References</summary>
 
 The below module will add a journal entry to your PF2E games that detail skills and references to them.
 
