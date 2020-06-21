@@ -18,10 +18,13 @@ Please keep in mind that these are community made and any issues with them shoul
 
 If you are new to macros/scripts and don't know how to add them, no worries! Its really easy. 
 
-To begin using any of the macros below just click on a blank space on your hotbar and you'll see a pop-up appear with your new blank macro! just simply change the "type" to "Script" from the dropdown menu alongside it and paste the code blocks listed below on this page for the macro you wish to add. Click "save macro" and you're done!
+To begin using any of the macros below just click on a blank space on your hotbar and you'll see a pop-up appear with your new blank macro! Just simply change the "type" to "Script" from the dropdown menu alongside it and paste the code blocks listed below on this page for the macro you wish to add. Click "save macro" and you're done!
+
+Creating a New Macro             |  Pasting in the code block
+:-------------------------:|:-------------------------:
+![image](uploads/a8e44c7f361852e1bcc038cbfbbd9784/image.png) | ![image](uploads/7412b716b642a03c580eeea59e6ecb0a/image.png)
 
 ---
-
 
 ### Actions/Abilities (Such as Rage, Raise Shield etc)
 
