@@ -123,7 +123,7 @@ Diplomacy
 
 ```actor.data.data.skills.dip.roll(event);```
 
-Intelligence
+Intimidate
 
 ```actor.data.data.skills.int.roll(event);```
 
