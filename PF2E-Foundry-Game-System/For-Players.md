@@ -1,14 +1,179 @@
 This section will contain information for Players
 
+PF2E is a complex beast with a plethora of abilities, feats, and special powers which all have varying effects on the world. Thanks to the amazing efforts of the Pathfinder 2e dev community many of these have been automated and The Character Sheet does most of the heavy lifting for you.
+
+Below you'll find a detailed guide on the character sheet, how to create a character, create custom content and a section dedicated to community created macros that help bring additional functionality to your games. 
+
 [[_TOC_]]
 
 ## The Character Sheet
 
+To be completed soon! WIP!
 
-## Macros
+## Community Macros
+
+Below you'll find Macros built by the community to automate, improve, or support many of the mechanics found in the PF2E Game System.
+
+Please keep in mind that these are community made and any issues with them should not be reported to the PF2E Developers. 
+
+If you are new to macros/scripts and don't know how to add them, no worries! Its really easy. 
+
+To begin using any of the macros below just click on a blank space on your hotbar and you'll see a pop-up appear with your new blank macro! just simply change the "type" to "Script" from the dropdown menu alongside it and paste the code blocks listed below on this page for the macro you wish to add. Click "save macro" and you're done!
+
+---
+
+
+### Actions/Abilities (Such as Rage, Raise Shield etc)
+
+<details id="toggle-rage">
+  <summary>Toggle Rage</summary>
+
+This Macro will allow you to Toggle "Rage" on your selected character. This macro will do four things.
+
+1. Add Temp HP to your character based on your level and con mod as per the rage action.
+2. reduce the the characters armor class by 1.
+3. Adds 2 damage to weapon attacks made from the experimental strike section.
+4. Add an icon to the token to indicate that it is raging.
+
+Finally, when pressed again while Raging it will remove the armor class reduction, damage and temp hp.
+
+```js
+(async () => {
+if (actor) {
+  if ((actor.data.data.customModifiers['ac'] || []).some(modifier => modifier.name === 'Rage')) {
+    await actor.removeCustomModifier('ac', 'Rage')
+    await actor.removeCustomModifier('damage', 'Rage')
+    await actor.update({'data.attributes.hp.temp': 0});
+    if (token.data.effects.includes("systems/pf2e/icons/features/classes/rage.jpg")) {
+      token.toggleEffect("systems/pf2e/icons/features/classes/rage.jpg")
+    }
+  } else {
+    const tmpHP = (actor.data.data.details.level.value + actor.data.data.abilities.con.mod);
+    if (actor.data.data.attributes.hp.temp < tmpHP) {
+      await actor.update({'data.attributes.hp.temp': tmpHP});
+    }
+    await actor.addCustomModifier('ac', 'Rage', -1, 'untyped');
+    await actor.addCustomModifier('damage', 'Rage', 2, 'status');
+    if (!token.data.effects.includes("systems/pf2e/icons/features/classes/rage.jpg")) {
+      token.toggleEffect("systems/pf2e/icons/features/classes/rage.jpg")
+    }
+  }
+} else {
+  ui.notifications.warn("You must have an actor selected.");
+}
+})();
+```
+</details>
+</details>
+
+<details id="weapon-specialization">
+  <summary>Weapon Specialization</summary>
+
+This will add Weapon Specialization damage bonuses to your selected character based on whether they are an expert, master or legendary in the weapon proficiency
+
+```js
+(async () => {
+  await actor.addCustomModifier('expert-damage', 'Weapon Specialization', 2, 'untyped');
+  await actor.addCustomModifier('master-damage', 'Weapon Specialization', 3, 'untyped');
+  await actor.addCustomModifier('legendary-damage', 'Weapon Specialization', 4, 'untyped');
+})();
+```
+</details>
+
+<details id="Greater-weapon-specialization">
+  <summary>Greater Weapon Specialization</summary>
+
+This will update weapon specialization damage bonus values on your selected character to Greater Weapon Specialization damage bonus values.
+
+```js
+(async () => {
+  await actor.removeCustomModifier('expert-damage', 'Weapon Specialization');
+  await actor.removeCustomModifier('master-damage', 'Weapon Specialization');
+  await actor.removeCustomModifier('legendary-damage', 'Weapon Specialization');
+  await actor.addCustomModifier('expert-damage', 'Greater Weapon Specialization', 4, 'untyped');
+  await actor.addCustomModifier('master-damage', 'Greater Weapon Specialization', 6, 'untyped');
+  await actor.addCustomModifier('legendary-damage', 'Greater Weapon Specialization', 8, 'untyped');
+})();
+```
+</details>
+
+### Skills
+<details>
+  <summary>Rolling Skills from hotbar</summary>
+
+These will allow you to roll a skill of the selected character from your hotbar.
+
+Acrobatics
+
+```actor.data.data.skills.acr.roll(event);```
+
+Arcana
+
+```actor.data.data.skills.arc.roll(event);```
+
+Craft
+
+```actor.data.data.skills.cra.roll(event);```
+
+Deception
+
+```actor.data.data.skills.dec.roll(event);```
+
+Diplomacy
+
+```actor.data.data.skills.dip.roll(event);```
+
+Intelligence
+
+```actor.data.data.skills.int.roll(event);```
+
+Medicine
+
+```actor.data.data.skills.med.roll(event);```
+
+Nature
+
+```actor.data.data.skills.nat.roll(event);```
+
+Occultism
+
+```actor.data.data.skills.occ.roll(event);```
+
+Performance
+
+```actor.data.data.skills.per.roll(event);```
+
+Religion
+
+```actor.data.data.skills.rel.roll(event);```
+
+Society
+
+```actor.data.data.skills.soc.roll(event);```
+
+Stealth
+
+```actor.data.data.skills.ste.roll(event);```
+
+Survival
+
+```actor.data.data.skills.sur.roll(event);```
+
+Thievery
+
+```actor.data.data.skills.thi.roll(event);```
+
+
+</details>
+
+### Other automations
+
 
 <details>
   <summary> Consumable Tracking - Bolts </summary>
+
+This Macro is pretty self explanatory. It will look for the consumble in the selected characters inventory called "Bolts" and removed a usage of it by one. Useful for quickly removing bolts everytime they are fired.
+
 
 ```js
 let updates = [];
@@ -37,58 +202,5 @@ speaker: { actor: actor, alias: actor.name },
 ```
 </details>
 
-<details id="weapon-specialization">
-  <summary>Weapon Specialization</summary>
 
-```js
-(async () => {
-  await actor.addCustomModifier('expert-damage', 'Weapon Specialization', 2, 'untyped');
-  await actor.addCustomModifier('master-damage', 'Weapon Specialization', 3, 'untyped');
-  await actor.addCustomModifier('legendary-damage', 'Weapon Specialization', 4, 'untyped');
-})();
-```
-</details>
 
-<details id="greater-weapon-specialization">
-  <summary>Greater Weapon Specialization</summary>
-
-```js
-(async () => {
-  await actor.removeCustomModifier('expert-damage', 'Weapon Specialization');
-  await actor.removeCustomModifier('master-damage', 'Weapon Specialization');
-  await actor.removeCustomModifier('legendary-damage', 'Weapon Specialization');
-  await actor.addCustomModifier('expert-damage', 'Greater Weapon Specialization', 4, 'untyped');
-  await actor.addCustomModifier('master-damage', 'Greater Weapon Specialization', 6, 'untyped');
-  await actor.addCustomModifier('legendary-damage', 'Greater Weapon Specialization', 8, 'untyped');
-})();
-```
-</details>
-
-<details id="toggle-rage">
-  <summary>Toggle Rage</summary>
-
-```js
-(async () => {
-  if (actor) {
-    if ((actor.data.data.customModifiers['ac'] || []).some(modifier => modifier.name === 'Rage')) {
-      await actor.removeCustomModifier('ac', 'Rage')
-      if (token.data.effects.includes("systems/pf2e/icons/conditions-2/status_rage.png")) {
-        token.toggleEffect("systems/pf2e/icons/conditions-2/status_rage.png")
-      }
-      ui.notifications.warn("Do not forget to remove any left-over temporary hit points if they have be granted by your Rage.");
-    } else {
-      const tmpHP = (actor.data.data.details.level.value + actor.data.data.abilities.con.mod);
-      if (actor.data.data.attributes.hp.temp < tmpHP) {
-        await actor.update({'data.attributes.hp.temp': tmpHP});
-      }
-      await actor.addCustomModifier('ac', 'Rage', -1, 'untyped');
-      if (!token.data.effects.includes("systems/pf2e/icons/conditions-2/status_rage.png")) {
-        token.toggleEffect("systems/pf2e/icons/conditions-2/status_rage.png")
-      }
-    }
-  } else {
-    ui.notifications.warn("You must have an actor selected or assigned.");
-  }
-})();
-```
-</details>
