@@ -35,7 +35,8 @@ This Macro will allow you to Toggle "Rage" on your selected character. This macr
 3. Adds 2 damage to weapon attacks made from the experimental strike section.
 4. Add an icon to the token to indicate that it is raging.
 
-Finally, when pressed again while Raging it will remove the armor class reduction, damage and temp hp.
+Finally, when pressed again while Raging it will remove the armor class reduction, damage and temp hp. 
+**Note** This will remove all temp hp from the selected character, regardless of source. IE if you have temp hp from rage and from another spell, toggling Rage "off" will remove ALL temp hp. To remove this functionality just delete the line between the comments in the script below.
 
 ```js
 (async () => {
@@ -43,7 +44,9 @@ if (actor) {
   if ((actor.data.data.customModifiers['ac'] || []).some(modifier => modifier.name === 'Rage')) {
     await actor.removeCustomModifier('ac', 'Rage')
     await actor.removeCustomModifier('damage', 'Rage')
+/// Remove the line below if you do not wish for your character to lose all temp hp when toggled "off".
     await actor.update({'data.attributes.hp.temp': 0});
+/// Remove the line above if you do not wish for your character to lose all temp hp when toggled "off".
     if (token.data.effects.includes("systems/pf2e/icons/features/classes/rage.jpg")) {
       token.toggleEffect("systems/pf2e/icons/features/classes/rage.jpg")
     }
