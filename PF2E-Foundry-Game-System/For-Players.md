@@ -251,10 +251,13 @@ if (actor) {
 } else {
   ui.notifications.warn("You must have an actor selected.");
 }
-})(); ```
+})(); 
+```
 </details>
 
+
 ### Skills
+
 <details>
   <summary>Rolling Skills from hotbar</summary>
 
