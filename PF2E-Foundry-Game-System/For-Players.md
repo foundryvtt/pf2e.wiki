@@ -369,10 +369,15 @@ This Macro is pretty self explanatory. It will look for the consumble in the sel
 
 
 ```js
+if (!actor) {
+  ui.notifications.warn("You must select yourself.");
+  return
+}
+console.log(actor)
 let updates = [];
 let consumed = "";
 // Use Bolts
-let item = actor.items.find(i=> i.name==="Bolts");
+let item = actor.items.find(i=> i.name==="Arrows");
 
 if (item.data.data.quantity.value < 1) {
 
@@ -384,7 +389,7 @@ consumed += `${item.data.data.quantity.value - 1} arrows left<br>`;
 }
 
 if (updates.length > 0) {
-  actor.updateManyEmbeddedEntities("OwnedItem", updates);
+  actor.updateEmbeddedEntity("OwnedItem", updates);
 }
 ChatMessage.create({
   user: game.user._id,
