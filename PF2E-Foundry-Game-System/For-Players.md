@@ -254,37 +254,6 @@ if (actor) {
 })(); ```
 </details>
 
-<details id="weapon-specialization">
-  <summary>Weapon Specialization</summary>
-
-This will add Weapon Specialization damage bonuses to your selected character based on whether they are an expert, master or legendary in the weapon proficiency
-
-```js
-(async () => {
-  await actor.addCustomModifier('expert-damage', 'Weapon Specialization', 2, 'untyped');
-  await actor.addCustomModifier('master-damage', 'Weapon Specialization', 3, 'untyped');
-  await actor.addCustomModifier('legendary-damage', 'Weapon Specialization', 4, 'untyped');
-})();
-```
-</details>
-
-<details id="Greater-weapon-specialization">
-  <summary>Greater Weapon Specialization</summary>
-
-This will update weapon specialization damage bonus values on your selected character to Greater Weapon Specialization damage bonus values.
-
-```js
-(async () => {
-  await actor.removeCustomModifier('expert-damage', 'Weapon Specialization');
-  await actor.removeCustomModifier('master-damage', 'Weapon Specialization');
-  await actor.removeCustomModifier('legendary-damage', 'Weapon Specialization');
-  await actor.addCustomModifier('expert-damage', 'Greater Weapon Specialization', 4, 'untyped');
-  await actor.addCustomModifier('master-damage', 'Greater Weapon Specialization', 6, 'untyped');
-  await actor.addCustomModifier('legendary-damage', 'Greater Weapon Specialization', 8, 'untyped');
-})();
-```
-</details>
-
 ### Skills
 <details>
   <summary>Rolling Skills from hotbar</summary>
@@ -449,5 +418,6 @@ new Dialog({
 }).render(true);
 ```
 </details>
+
 
 
