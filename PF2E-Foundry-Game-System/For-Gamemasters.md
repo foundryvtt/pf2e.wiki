@@ -12,6 +12,7 @@ This section will contain information for Gamemasters
 This macro will allow you to add a Hero Point to selected Tokens.
 
 ``` js
+
 // Add Hero Points to selected tokens, if possible. 
 
 // by JackRandom 
@@ -64,7 +65,8 @@ ChatMessage.create({user: game.user._id, content : `Hero Point(s) given to ${Hna
 
 } 
 ```
-<\details>
+
+</details>
 
 <details id="Skill-Rolls-GM">
  <summary>Roll Perception Secretly for Targets</summary>
@@ -78,6 +80,7 @@ for (let token of canvas.tokens.controlled) {
   roll.toMessage({flavor: `Privately rolled ${actor.name} Perception:`}, {rollMode: 'gmroll'});
 }
 ```
+
 </details>
 
 <details id="Skill-Rolls-GM">
