@@ -6,6 +6,66 @@ This section will contain information for Gamemasters
 
 ## Macros
 
+<details id="add-hero-points">
+ <summary>Add Hero Point to selected Tokens</summary>
+
+This macro will allow you to add a Hero Point to selected Tokens.
+
+``` js
+// Add Hero Points to selected tokens, if possible. 
+
+// by JackRandom 
+
+ 
+
+let selectedtokens = canvas.tokens.controlled; 
+
+if (selectedtokens.length < 1) { 
+
+  ui.notifications.warn("You must select at least 1 token."); 
+
+  return; 
+
+} 
+
+ 
+
+let Hnames = []; 
+
+ 
+
+for (let t of selectedtokens) { 
+
+let hprank = t.actor.data.data.attributes.heroPoints.rank; 
+
+let hpmax = t.actor.data.data.attributes.heroPoints.max; 
+
+if ((hprank < hpmax) && (t.actor.data.type = "character")) { 
+
+let HeroP = hprank + 1; 
+
+t.actor.update({'data.attributes.heroPoints.rank': HeroP}); 
+
+Hnames.push(t.actor.data.name); 
+
+} 
+
+} 
+
+ 
+
+if (Hnames.length < 1) { 
+
+ui.notifications.warn("No slected tokens eligible to receive hero points. (Max points or not characters.)"); 
+
+} else { 
+
+ChatMessage.create({user: game.user._id, content : `Hero Point(s) given to ${Hnames.join(", ")}.`}, {}); 
+
+} 
+```
+<\details>
+
 <details id="Skill-Rolls-GM">
  <summary>Roll Perception Secretly for Targets</summary>
 
