@@ -65,10 +65,10 @@ let weapon = 'Fist';
 </details>
 
 <details id="roll-damage">
-  <summary>Roll weapon Damage</summary>
+  <summary>Roll Weapon Damage </summary>
 
-
-Strike with Weapon (Damage)
+---
+**Strike with Weapon (Damage)**
 
 The Macro below will allow you to roll the damage of the "fist" strike listed on The Character Sheet.
 
@@ -76,20 +76,66 @@ The Macro below will allow you to roll the damage of the "fist" strike listed on
 
 ``` js
 let weapon = 'Fist';
-
-(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.damage(event);
+let bonusdice = '';
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.damage(event, [bonusdice]);
 ```
-
-Strike with Weapon (Critical)
+---
+**Strike with Weapon (Critical)**
 
 The Macro below will allow you to roll the damage of the "fist" strike listed on The Character Sheet.
 
 **Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll critical for.
 ``` js
 let weapon = 'Fist';
-
-(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event);
+let bonusdice = '';
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event, [bonusdice]);
 ```
+</details>
+
+
+<details id="bonus-dice">
+  <summary>Set up bonus dice such as Sneak Attack </summary>
+
+**WARNING**
+
+This is not a standalone macro and requires that you update "bonusdice" shown in the previous damage macros in this wiki  OR with experience simply change the parameter within the events call to the name set by the macro below.
+
+The plan is to have this incorperated within Character sheets later on so it is more user friendly but I will leave the basic template here so others may benefit from it. It should be self-explantory enough to be able to modify for any other needs.
+
+**Sneak Attack**
+
+To add 2d6 worth of Sneak Attack damage to your dice rolls you have to first run the macro below. 
+
+``` js
+actor.addDamageDice({
+    selector: 'damage',
+    name: 'Sneak Attack',
+    diceNumber: 2,
+    dieSize: 'd6',
+    category: 'precision',
+    options: {
+      any: ['agile', 'finesse', 'ranged'],
+      all: ['sneak-attack']
+    }
+});
+```
+
+To then invoke sneak attack in addition to your normal weapon damage rolls you must now include the name given to it in your damage macro. An example is shown below.
+
+``` js
+let weapon = 'Fist';
+let bonusdice = 'sneak-attack';
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event, [bonusdice]);
+```
+
+Finally, if you need to remove the sneak-attack damage dice from the character sheet you just need to run the macro below
+
+```js
+actor.removeDamageDice('damage', 'sneak-attack');
+```
+
+</details>
+
 </details>
 
 <details id="toggle-raise-shield">
