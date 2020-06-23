@@ -8,7 +8,9 @@ This section will contain information for Gamemasters
 
 <details id="Skill-Rolls-GM">
  <summary>Roll Perception Secretly for Targets</summary>
-This Macro allows the GM to secretly roll perception for the selected tokens
+
+This Macro allows the GM to roll a selected kill from the selected token (NPC/PC)
+
 ```javascript
 for (let token of canvas.tokens.controlled) {
   const actor = token.actor;
@@ -17,8 +19,6 @@ for (let token of canvas.tokens.controlled) {
 }
 ```
 </details>
-
-This Macro allows the GM to roll a selected kill from the selected token (NPC/PC)
 
 <details id="Skill-Rolls-GM">
  <summary>Skill rolling</summary>
