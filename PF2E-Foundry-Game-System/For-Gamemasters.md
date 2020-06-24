@@ -1,4 +1,5 @@
-This section will contain information for Gamemasters
+This section will contain information for Gamemasters. Here you should find start up guides to help you get settled in as a GM running PF2E on Foundry. We'll go through setup, world creation, what tools you have available to you as a GM, how to create a PC/NPC, and tips to help you run your games!
+
 
 **Table of Contents**
 
