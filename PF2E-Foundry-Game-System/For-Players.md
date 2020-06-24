@@ -92,52 +92,6 @@ let bonusdice = '';
 ```
 </details>
 
-
-<details id="bonus-dice">
-  <summary>Set up bonus dice such as Sneak Attack </summary>
-
-**WARNING**
-
-This is not a standalone macro and requires that you update "bonusdice" shown in the previous damage macros in this wiki  OR with experience simply change the parameter within the events call to the name set by the macro below.
-
-The plan is to have this incorperated within Character sheets later on so it is more user friendly but I will leave the basic template here so others may benefit from it. It should be self-explantory enough to be able to modify for any other needs.
-
-**Sneak Attack**
-
-To add 2d6 worth of Sneak Attack damage to your dice rolls you have to first run the macro below. 
-
-``` js
-actor.addDamageDice({
-    selector: 'damage',
-    name: 'Sneak Attack',
-    diceNumber: 2,
-    dieSize: 'd6',
-    category: 'precision',
-    options: {
-      any: ['agile', 'finesse', 'ranged'],
-      all: ['sneak-attack']
-    }
-});
-```
-
-To then invoke sneak attack in addition to your normal weapon damage rolls you must now include the name given to it in your damage macro. An example is shown below.
-
-``` js
-let weapon = 'Fist';
-let bonusdice = 'sneak-attack';
-(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event, [bonusdice]);
-```
-
-Finally, if you need to remove the sneak-attack damage dice from the character sheet you just need to run the macro below
-
-```js
-actor.removeDamageDice('damage', 'sneak-attack');
-```
-
-</details>
-
-</details>
-
 <details id="toggle-raise-shield">
   <summary>Toggle Raise Shield</summary>
 
@@ -301,6 +255,79 @@ if (actor) {
 ```
 </details>
 
+### Passive/Situational Bonuses (Such as Sneak attack)
+
+<details id="bonus-dice">
+  <summary>Set up bonus dice such as Sneak Attack </summary>
+
+**WARNING**
+
+This is not a standalone macro and requires that you update "bonusdice" shown in the previous damage macros in this wiki  OR with experience simply change the parameter within the events call to the name set by the macro below.
+
+The plan is to have this incorperated within Character sheets later on so it is more user friendly but I will leave the basic template here so others may benefit from it. It should be self-explantory enough to be able to modify for any other needs.
+
+**Sneak Attack**
+
+To add 2d6 worth of Sneak Attack damage to your dice rolls you have to first run the macro below. 
+
+``` js
+actor.addDamageDice({
+    selector: 'damage',
+    name: 'Sneak Attack',
+    diceNumber: 2,
+    dieSize: 'd6',
+    category: 'precision',
+    options: {
+      any: ['agile', 'finesse', 'ranged'],
+      all: ['sneak-attack']
+    }
+});
+```
+
+To then invoke sneak attack in addition to your normal weapon damage rolls you must now include the name given to it in your damage macro. An example is shown below.
+
+``` js
+let weapon = 'Fist';
+let bonusdice = 'sneak-attack';
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event, [bonusdice]);
+```
+
+Finally, if you need to remove the sneak-attack damage dice from the character sheet you just need to run the macro below
+
+```js
+actor.removeDamageDice('damage', 'sneak-attack');
+```
+
+</details>
+
+<details id="weapon-specialization">
+  <summary>Set up Weapon Specialization</summary>
+
+This will add Weapon Specialization damage bonuses to your selected character based on whether they are an expert, master or legendary in the weapon proficiency
+
+```javascript
+(async () => {
+  await actor.addCustomModifier('expert-damage', 'Weapon Specialization', 2, 'untyped');
+  await actor.addCustomModifier('master-damage', 'Weapon Specialization', 3, 'untyped');
+  await actor.addCustomModifier('legendary-damage', 'Weapon Specialization', 4, 'untyped');
+})();
+```
+
+This will update weapon specialization to the next level of greater weapon specialization. 
+
+Damage bonus values on your selected character will be updated to the Greater Weapon Specialization damage bonus values.
+
+```javascript
+(async () => {
+  await actor.removeCustomModifier('expert-damage', 'Weapon Specialization');
+  await actor.removeCustomModifier('master-damage', 'Weapon Specialization');
+  await actor.removeCustomModifier('legendary-damage', 'Weapon Specialization');
+  await actor.addCustomModifier('expert-damage', 'Greater Weapon Specialization', 4, 'untyped');
+  await actor.addCustomModifier('master-damage', 'Greater Weapon Specialization', 6, 'untyped');
+  await actor.addCustomModifier('legendary-damage', 'Greater Weapon Specialization', 8, 'untyped');
+})();
+```
+</details>
 
 ### Skills
 
