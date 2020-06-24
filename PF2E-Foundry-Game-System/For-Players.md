@@ -303,6 +303,8 @@ actor.removeDamageDice('damage', 'sneak-attack');
 <details id="weapon-specialization">
   <summary>Set up Weapon Specialization</summary>
 
+**Weapon Specialization**
+
 This will add Weapon Specialization damage bonuses to your selected character based on whether they are an expert, master or legendary in the weapon proficiency
 
 ```javascript
@@ -312,6 +314,9 @@ This will add Weapon Specialization damage bonuses to your selected character ba
   await actor.addCustomModifier('legendary-damage', 'Weapon Specialization', 4, 'untyped');
 })();
 ```
+---
+
+**Greater Weapon Specialization**
 
 This will update weapon specialization to the next level of greater weapon specialization. 
 
