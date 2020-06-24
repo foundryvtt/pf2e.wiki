@@ -8,19 +8,19 @@ This section will contain information for Gamemasters. Here you should find star
 ## Getting Started
 
 <details id="Install-World">
- <summary>How to install the PF2E Ruleset</summary>
+ <summary>How to install the PF2E Rule-set</summary>
 
 ### Installing the PF2E Game System
 ---
 Welcome! If you're new to Foundry and you're interested in setting up a game for Pathfinder 2nd Edition (PF2E) than it can be a bit confusing at first.
 
-This section will guide you through the steps on how to setup your world and get you acquainted with the various options that the PF2E ruleset has to offer to help you run a game.
+This section will guide you through the steps on how to setup your world and get you acquainted with the various options that the PF2E rule-set has to offer to help you run a game.
 
 Its fairly simply to install a rule-set for foundry from the setup screen. Just click Game Systems from the options listed at the top of the window in front of you. From here you should see an empty frame below with two buttons labelled "Install System" & "Update all". 
 
-Click "Install system" and you'll see a new window pop-up with various rulesets developed by the awesome community for you to add to your Foundry! In our case we'll want to either search for it by typing Pathfinder 2e into the search bar at the top of this new window or scrolling for it alphabetically.
+Click "Install system" and you'll see a new window pop-up with various rule-sets developed by the awesome community for you to add to your Foundry! In our case we'll want to either search for it by typing Pathfinder 2e into the search bar at the top of this new window or scrolling for it alphabetically.
 
-After you've located "Pathfinder 2e" in the list just click the button labelled "install" alongside it and you'll begin downloading the ruleset.
+After you've located "Pathfinder 2e" in the list just click the button labelled "install" alongside it and you'll begin downloading the rule-set.
 
 ![image](uploads/f9185ab4879272bc343930280abf7c0a/image.png)
 
@@ -32,7 +32,7 @@ To keep up to date with when there is a new update I would recommend that you ke
 ---
 Next step is setting up your world with the PF2E Game System! What are "worlds" you ask? "worlds" are Foundry terminology that is sort of synomous to game tables. Each world usually represents a group, adventure or campaign you're running. 
 
-To start just moosy on over to the "Game Worlds" tab from your Foundry Setup screen. Again, if you've created no worlds you can expect to see a blank frame below with the only option "Create World" or "Install World". Just give this a click and a new window will pop-up with various options to customise the landing page of your New World. The most important one we'll focus on is the "Game System" option, click the box alongside it and select Pathfinder 2e from the dropdown. Give your World a title in the box above "Your World Name" and just click "Create World". Maybe something like "PF2E Foundry".
+To start just moosy on over to the "Game Worlds" tab from your Foundry Setup screen. Again, if you've created no worlds you can expect to see a blank frame below with the only option "Create World" or "Install World". Just give this a click and a new window will pop-up with various options to customise the landing page of your New World. The most important one we'll focus on is the "Game System" option, click the box alongside it and select Pathfinder 2e from the drop-down. Give your World a title in the box above "Your World Name" and just click "Create World". Maybe something like "PF2E Foundry".
 
 
 | Setting up your world | Example |
@@ -41,7 +41,7 @@ To start just moosy on over to the "Game Worlds" tab from your Foundry Setup scr
 
 Congratulations! You've created your first world. Now we have to launch it. You should see it listed in the Game Worlds window now, just click "Launch World" and you'll be sent to the landing page of your new world. Here you'll see any special text, effects or markdowns you've put in the block to the right, as well as any background images you may of setup in the windows above. You'll also be able to set-up session times as well and select who to log-in as. An example of a Society Game landing page below. 
 
-To login to your new world and start tinkering with your new world click the dropdown besides "select player" found on the top-left most window and select "Game Master." Afterwards click "Join Game Session". Behold! You have logged into your new PF2E world and can begin moulding it to your nefarious designs!
+To login to your new world and start tinkering with your new world click the drop-down besides "select player" found on the top-left most window and select "Game Master." Afterwards click "Join Game Session". Behold! You have logged into your new PF2E world and can begin molding it to your nefarious designs!
 
 ![image](uploads/5d7f5ffbd385c0c7f8ea9c7e62fee91d/image.png)
 
@@ -52,7 +52,7 @@ To login to your new world and start tinkering with your new world click the dro
 
 ## Community Contributed Macros
 
-In this section you'll find a number of community contributed "Macros" which help speed up your games by reducing the amount of steps it takes to adjust something, grant something or adjucate something. This can range from giving players XP, Hero points or rolling skills from the comfort of your hotbar! Keep in mind that these are community contributed and should not be reported as "issues" to the developers or Gitlab.
+In this section you'll find a number of community contributed "Macros" which help speed up your games by reducing the amount of steps it takes to adjust something, grant something or adjudicate something. This can range from giving players XP, Hero points or rolling skills from the comfort of your hot-bar! Keep in mind that these are community contributed and should not be reported as "issues" to the developers or Gitlab.
 
 If you need help with any of these than I suggest joining us on discord and sending a message in the PF2E channel. Usually someone there can help out.
 
