@@ -7,7 +7,7 @@ This section will contain information for Gamemasters
 ## Getting Started
 
 <details id="Install-World">
- <summary>How to the install PF2E Ruleset</summary>
+ <summary>How to install the PF2E Ruleset</summary>
 
 ### Installing the PF2E Game System
 ---
