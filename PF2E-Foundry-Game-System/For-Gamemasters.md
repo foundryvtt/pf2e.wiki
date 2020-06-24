@@ -9,7 +9,7 @@ This section will contain information for Gamemasters
 <details id="Install-World">
  <summary>How to the install PF2E Ruleset</summary>
 
-### Installing PF2E Game System
+### Installing the PF2E Game System
 ---
 Welcome! If you're new to Foundry and you're interested in setting up a game for Pathfinder 2nd Edition (PF2E) than it can be a bit confusing at first.
 
