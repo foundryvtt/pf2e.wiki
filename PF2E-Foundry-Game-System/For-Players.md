@@ -131,9 +131,9 @@ if (!actor) {
                 messageContent = 'Raises their shield'
         };  
      
-else {
-  ui.notifications.warn("You must have a shield equipped.");
-}
+
+ } else ui.notifications.warn("You must have a shield equipped.");
+
 })();
 // create the message
 if (messageContent !== '') {
