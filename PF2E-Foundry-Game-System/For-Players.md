@@ -100,6 +100,10 @@ This Macro will allow you to emulate the "Raise Shield" action on your selected 
 1. Look for an item type of 'shield' and find its shield ac value.
 2. Add shield icon to selected characters token.
 
+**note**
+
+You must have a shield type item equipped or this Macro will not function as intended.
+
 When pressed again while selected character has "raise shield" will remove the icon and ac bonus from the character sheet.
 
 ```js
