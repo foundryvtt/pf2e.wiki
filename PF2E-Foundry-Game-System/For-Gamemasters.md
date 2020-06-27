@@ -141,7 +141,7 @@ This macro will allow you to roll skill rolls for the selected target from your 
 ```
 let mustRoll;
 
-let options = [
+const options = [
   {group: "Perception"},
   {name: "Perception", rollType: "attributes", item: "perception"},
   {group: "Saves"},
@@ -208,7 +208,7 @@ dialog.render(true);
 
 function globalRoll(option, dc) {
   let targets = canvas.tokens.controlled;
-  let output = `<h2>${option.name}${dc !== undefined ? " (DC " + dc + ")" : ""}</h2>`;
+  let output = `<h2>${option.name}${dc !== undefined ? " (DD " + dc + ")" : ""}</h2>`;
 
   for (let target of targets) {
     let isPC = target.actor.data.type === "character";
@@ -338,6 +338,7 @@ function testOutput (name, isPC, rank, mod, dc) {
     </div>`
   return output;
 }
+
 ```
 </details>
 
