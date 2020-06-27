@@ -134,7 +134,7 @@ for (let token of canvas.tokens.controlled) {
 </details>
 
 <details id="Skill-Rolls-GM">
- <summary>Skill rolling</summary>
+ <summary>Roll Skills/saves for selected targets</summary>
 
 This macro will allow you to roll skill rolls for the selected target from your hotbar. Whether they are a PC or NPC.
 
