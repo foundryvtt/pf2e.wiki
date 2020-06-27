@@ -814,9 +814,9 @@ new Dialog({
 </details>
 
 <details id="Craft-Item">
-  <summary> Craft Item Macro </summary>
+  <summary> Craft Item </summary>
 
-This macro will allow you to roll the relevant craft checks required for crafting an item as per the craftin item rules.
+This macro will allow you to roll the relevant craft checks required for crafting an item as per the craft in the PF2E Craft item rules.
 
 
 ``` js
@@ -1779,11 +1779,11 @@ let incomeValue = (taskLevel, charName, skillRank, skillMod, days) => {
       }
       
       if (roll + crit + skillMod >= DC+10) {
-          toChat(`${message} It's a critical success ! ${charName} manages to earn ${gp}gp per day, for a final salary of ${gp*days}gp!`);
+          toChat(`${message} It's a critical success ! ${charName} manages to earn ${gp}gp per day, for a final salary of ${(gp*days).toFixed(2)}gp!`);
       } else if (roll+crit + skillMod >= DC) {
-          toChat(`${message} It's a success ! ${charName} manages to earn ${gp}gp per day, for a final salary of ${gp*days}gp!`);
+          toChat(`${message} It's a success ! ${charName} manages to earn ${gp}gp per day, for a final salary of ${(gp*days).toFixed(2)}gp!`);
       } else if (roll+crit + skillMod < DC) {
-          toChat(`${message} It's failure... ${charName} only manages to earn ${gp}gp per day, for a final salary of ${gp*days}gp...`);
+          toChat(`${message} It's failure... ${charName} only manages to earn ${gp}gp per day, for a final salary of ${(gp*days).toFixed(2)}gp...`);
       }
 
     } else {
