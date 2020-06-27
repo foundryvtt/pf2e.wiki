@@ -414,6 +414,27 @@ Thievery
 
 </details>
 
+<details id="Pathfinder-Agent-Dedication">
+  <summary>Pathfinder Agent Dedication</summary>
+
+This macro will add the Pathfinder Agent Dedication skill to your character sheet. 
+
+``` js
+const level = actor.data.data.details.level.value; 
+const skills = Object.values(actor.data.data.skills); 
+(async () => { 
+  for (const skill of skills) { 
+    await actor.removeCustomModifier(skill.name, 'Pathfinder Agent Dedication');
+    if (skill.rank === 0) {
+      await actor.addCustomModifier(skill.name, 'Pathfinder Agent Dedication', level, 'proficiency'); 
+    }
+  } 
+})();
+```
+
+</details>
+
+
 ### Other automations
 
 
