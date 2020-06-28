@@ -1794,116 +1794,120 @@ let incomeValue = (taskLevel, charName, skillRank, skillMod, days) => {
 
 
 let applyChanges = false;
-new Dialog({
-  title: `Earn Income`,
-  content: `
-    <div>Select a skill and a number of days in order to calculate your income. Remember you need to be at least Trained in a skill to Earn Income!
-    </br></br> If Custom Task Level stays empty, the task level will be automatically calculated using your character level.<div>
-    <hr/>
-    <form>
-      <div class="form-group">
-        <label>Skill :</label>
-        <select name="skill-used" id="skill-used">
-          <option value="crafting">Crafting</option>
-          <option value="performance">Performance</option>
-          <option value="lore-trained">Lore (T)</option>
-          <option value="lore-expert">Lore (E)</option>
-          <option value="lore-master">Lore (M)</option>
-          <option value="lore-legendary">Lore (L)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Number of days :</label>
-        <input id="days" name="days" type="number"/>
-      </div>
-      <div class="form-group">
-        <label>Custom Task level :</label>
-        <input id="tsk-lvl" name="tsk-lvl" type="number"/>
-      </div>
-      <div class="form-group">
-        <label>Pathfinder Society ?</label>
-        <input id="pfs" name="pfs" type="checkbox" value="pfs"/>
-      </div>
-    </form>
-    `,
-  buttons: {
-    yes: {
-      icon: "<i class='fas fa-check'></i>",
-      label: `Earn Income`,
-      callback: () => applyChanges = true
-    },
-    no: {
-      icon: "<i class='fas fa-times'></i>",
-      label: `Cancel`
-    },
-  },
-  default: "yes",
-  close: html => {
-    if (applyChanges) {
-      for ( let token of canvas.tokens.controlled ) {
-        var {cra} = actor.data.data.skills;
-        var {prf} = actor.data.data.skills;
-        var charLevel = actor.data.data.details.level.value;
-        var charName = actor.data.name;
-        var skillRank = 0, skillMod = 0, taskLevel = 0;
-        let skillUsed = html.find('[name="skill-used"]')[0].value || "none";
-        let days = parseInt(html.find('[name="days"]')[0].value) || 0;
-        let pfs = html.find('[name="pfs"]')[0].checked;
-        let customTaskLevel = parseInt(html.find('[name="tsk-lvl"]')[0].value)
-        
-        if (customTaskLevel) {
-          taskLevel = customTaskLevel;
-        } else {
-          if (pfs) {
-          if (charLevel >= 2) {
-            taskLevel = charLevel - 2;
-          } else taskLevel = 0;
-        } else taskLevel = charLevel;
+if (actor) {
+  if(actor.data.type === 'character') {
+    new Dialog({
+      title: `Earn Income`,
+      content: `
+        <div>Select a skill and a number of days in order to calculate your income. Remember you need to be at least Trained in a skill to Earn Income!
+        </br></br> If Custom Task Level stays empty, the task level will be automatically calculated using your character level.<div>
+        <hr/>
+        <form>
+          <div class="form-group">
+            <label>Skill :</label>
+            <select name="skill-used" id="skill-used">
+              <option value="crafting">Crafting</option>
+              <option value="performance">Performance</option>
+              <option value="lore-trained">Lore (T)</option>
+              <option value="lore-expert">Lore (E)</option>
+              <option value="lore-master">Lore (M)</option>
+              <option value="lore-legendary">Lore (L)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Number of days :</label>
+            <input id="days" name="days" type="number"/>
+          </div>
+          <div class="form-group">
+            <label>Custom Task level :</label>
+            <input id="tsk-lvl" name="tsk-lvl" type="number"/>
+          </div>
+          <div class="form-group">
+            <label>Pathfinder Society ?</label>
+            <input id="pfs" name="pfs" type="checkbox" value="pfs"/>
+          </div>
+        </form>
+        `,
+      buttons: {
+        yes: {
+          icon: "<i class='fas fa-check'></i>",
+          label: `Earn Income`,
+          callback: () => applyChanges = true
+        },
+        no: {
+          icon: "<i class='fas fa-times'></i>",
+          label: `Cancel`
+        },
+      },
+      default: "yes",
+      close: html => {
+        if (applyChanges) {
+          for ( let token of canvas.tokens.controlled ) {
+            var {cra} = actor.data.data.skills;
+            var {prf} = actor.data.data.skills;
+            var charLevel = actor.data.data.details.level.value;
+            var charName = actor.data.name;
+            var skillRank = 0, skillMod = 0, taskLevel = 0;
+            let skillUsed = html.find('[name="skill-used"]')[0].value || "none";
+            let days = parseInt(html.find('[name="days"]')[0].value) || 0;
+            let pfs = html.find('[name="pfs"]')[0].checked;
+            let customTaskLevel = parseInt(html.find('[name="tsk-lvl"]')[0].value)
+            
+            if (customTaskLevel) {
+              taskLevel = customTaskLevel;
+            } else {
+              if (pfs) {
+              if (charLevel >= 2) {
+                taskLevel = charLevel - 2;
+              } else taskLevel = 0;
+            } else taskLevel = charLevel;
+            }
+
+            switch (skillUsed) {
+              case "crafting":
+                skillRank = cra.rank;
+                skillMod = cra.totalModifier;
+                break;
+              case "performance":
+                skillRank = prf.rank;
+                skillMod = prf.totalModifier;
+                break;
+              case "lore-trained":
+                skillRank = 1;
+                skillMod = actor.data.data.abilities.int.mod + charLevel + 2;
+                break;
+              case "lore-expert":
+                skillRank = 2;
+                skillMod = actor.data.data.abilities.int.mod + charLevel + 4;
+                break;
+              case "lore-master":
+                skillRank = 3;
+                skillMod = actor.data.data.abilities.int.mod + charLevel + 6;
+                break;
+              case "lore-legendary":
+                skillRank = 4;
+                skillMod = actor.data.data.abilities.int.mod + charLevel + 8;
+                break;
+              default:
+                skillRank = 0;
+                skillMod = 0;
+                break;Z
+            }
+
+            if (days) {
+              if (skillRank) {
+              incomeValue(taskLevel, charName, skillRank, skillMod, days);
+              } else ui.notifications.warn("This character isn't trained in this skill !");
+            } else ui.notifications.warn("You must work at least a day !");
+
+
+            return;
+          }
         }
-
-        switch (skillUsed) {
-          case "crafting":
-            skillRank = cra.rank;
-            skillMod = cra.totalModifier;
-            break;
-          case "performance":
-            skillRank = prf.rank;
-            skillMod = prf.totalModifier;
-            break;
-          case "lore-trained":
-            skillRank = 1;
-            skillMod = actor.data.data.abilities.int.mod + charLevel + 2;
-            break;
-          case "lore-expert":
-            skillRank = 2;
-            skillMod = actor.data.data.abilities.int.mod + charLevel + 4;
-            break;
-          case "lore-master":
-            skillRank = 3;
-            skillMod = actor.data.data.abilities.int.mod + charLevel + 6;
-            break;
-          case "lore-legendary":
-            skillRank = 4;
-            skillMod = actor.data.data.abilities.int.mod + charLevel + 8;
-            break;
-          default:
-            skillRank = 0;
-            skillMod = 0;
-            break;Z
-        }
-
-        if (days) {
-          if (skillRank) {
-          incomeValue(taskLevel, charName, skillRank, skillMod, days);
-          } else ui.notifications.warn("This character isn't trained in this skill !");
-        } else ui.notifications.warn("You must work at least a day !");
-
-
-        return;
       }
-    }
-  }
-}).render(true);
+    }).render(true);
+  } else if (actor.data.type !== 'character') ui.notifications.warn("You must select a playable character !");
+} else ;
 ```
 
 </details>
