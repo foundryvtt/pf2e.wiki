@@ -1341,80 +1341,32 @@ let toChat = (content, rollString) => {
 
 const handleCrits = (roll) => roll === 1 ? -10 : (roll === 20 ? 10 : 0);
 
+let getDC = (level) => { // Création de DC en fonction du niveau
+  let arrayDC = [14, 15, 16, 18, 19, 20, 22, 23, 24, 26, 27, 28, 30, 31, 32, 34, 35, 36, 38, 39, 40, 42, 44, 46, 48, 50]
+    var DC = arrayDC[level];
+  return DC;
+}
 
-let incomeValue = (taskLevel, charName, skillRank, skillMod, days) => {
-    var DC = 0, gp = 0;
+let valueIncome = (skillRank, taskLevel) => {
+  let arrayIncome = [
+    [0.01,0.02,0.04,0.08,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.5,2,2.5,3,4,6,8,8],
+    [0.05,0.2,0.3,0.5,0.7,0.9,1.5,2,2.5,3,4,5,6,7,8,10,13,15,20,30,40,50],
+    [0.05,0.2,0.3,0.5,0.8,1,2,2.5,3,4,5,6,8,10,15,20,25,30,45,60,75,90],
+    [0.05,0.2,0.3,0.5,0.8,1,2,2.5,3,4,6,8,10,15,20,28,36,45,70,100,150,175],
+    [0.05,0.2,0.3,0.5,0.8,1,2,2.5,3,4,6,8,10,15,20,28,40,55,90,130,200,300],
+  ]
+  var GP = arrayIncome[skillRank][taskLevel];
+
+  return GP;
+}
+
+
+let earnIncome = (taskLevel, charName, skillRank, skillMod, days) => {
+    var DC = getDC(taskLevel), gp = 0;
     var critFailure = false;
 
     var roll = new Roll(`d20`).roll().total;
     var crit = handleCrits(roll);
-
-    // Creationg of the DC based on the taskLevel
-    switch (taskLevel) {
-      case 1:
-        DC = 15;
-        break;
-      case 2:
-        DC = 16;
-        break;
-      case 3:
-        DC = 18;
-        break;
-      case 4:
-        DC = 19;
-        break;
-      case 5:
-        DC =20;
-        break;
-      case 6:
-        DC = 22;
-        break;
-      case 7:
-        DC = 23;
-        break;
-      case 8:
-        DC = 24;
-        break;
-      case 9:
-        DC = 26;
-        break;
-      case 10:
-        DC= 27;
-        break;
-      case 11:
-        DC = 28;
-        break;
-      case 12:
-        DC = 30;
-        break;
-      case 13:
-        DC = 31;
-        break;
-      case 14:
-        DC = 32;
-        break;
-      case 15:
-        DC = 34;
-        break;
-      case 16:
-        DC = 35;
-        break;
-      case 17:
-        DC = 36;
-        break;
-      case 18:
-        DC = 38;
-        break;
-      case 19:
-        DC = 39;
-        break;
-      case 20:
-        DC = 40;
-        break;
-      default:
-        DC = 14;
-        break;
-    }
 
     let message = `Starts a task of level ${taskLevel} during ${days} day(s)... [[${roll}+${skillMod}]] ! </br> </br>`;
 
@@ -1431,352 +1383,7 @@ let incomeValue = (taskLevel, charName, skillRank, skillMod, days) => {
 
     // Calculate the amount of GP based on proficiency and the new "taskLevel"
     if (!critFailure) {
-      if (skillRank === 4) {
-        switch (taskLevel) {
-          case 1:
-            gp = 0.2;
-            break;
-          case 2:
-            gp = 0.3;
-            break;
-          case 3:
-            gp = 0.5;
-            break;
-          case 4:
-            gp = 0.8;
-            break;
-          case 5:
-            gp = 1;
-            break;
-          case 6:
-            gp = 2;
-            break;
-          case 7:
-            gp = 2.5;
-            break;
-          case 8:
-            gp = 3;
-            break;
-          case 9:
-            gp = 4;
-            break;
-          case 10:
-            gp= 6;
-            break;
-          case 11:
-            gp = 8;
-            break;
-          case 12:
-            gp = 10;
-            break;
-          case 13:
-            gp = 15;
-            break;
-          case 14:
-            gp = 20;
-            break;
-          case 15:
-            gp = 28;
-            break;
-          case 16:
-            gp = 40;
-            break;
-          case 17:
-            gp = 55;
-            break;
-          case 18:
-            gp = 90;
-            break;
-          case 19:
-            gp = 130;
-            break;
-          case 20:
-            gp = 200;
-            break;
-          case 21:
-            gp = 300;
-            break;
-          default:
-            gp = 0.05;
-            break;
-        }
-      } else if (skillRank === 3) {
-          switch (taskLevel) {
-            case 1:
-              gp = 0.2;
-              break;
-            case 2:
-              gp = 0.3;
-              break;
-            case 3:
-              gp = 0.5;
-              break;
-            case 4:
-              gp = 0.8;
-              break;
-            case 5:
-              gp = 1;
-              break;
-            case 6:
-              gp = 2;
-              break;
-            case 7:
-              gp = 2.5;
-              break;
-            case 8:
-              gp = 3;
-              break;
-            case 9:
-              gp = 4;
-              break;
-            case 10:
-              gp= 6;
-              break;
-            case 11:
-              gp = 8;
-              break;
-            case 12:
-              gp = 10;
-              break;
-            case 13:
-              gp = 15;
-              break;
-            case 14:
-              gp = 20;
-              break;
-            case 15:
-              gp = 28;
-              break;
-            case 16:
-              gp = 36;
-              break;
-            case 17:
-              gp = 45;
-              break;
-            case 18:
-              gp = 70;
-              break;
-            case 19:
-              gp = 100;
-              break;
-            case 20:
-              gp = 150;
-              break;
-            case 21:
-              gp = 175;
-              break;
-            default:
-              gp = 0.05;
-              break;
-          }
-      } else if (skillRank === 2) {
-          switch (taskLevel) {
-            case 1:
-              gp = 0.2;
-              break;
-            case 2:
-              gp = 0.3;
-              break;
-            case 3:
-              gp = 0.5;
-              break;
-            case 4:
-              gp = 0.8;
-              break;
-            case 5:
-              gp = 1;
-              break;
-            case 6:
-              gp = 2;
-              break;
-            case 7:
-              gp = 2.5;
-              break;
-            case 8:
-              gp = 3;
-              break;
-            case 9:
-              gp = 4;
-              break;
-            case 10:
-              gp= 5;
-              break;
-            case 11:
-              gp = 6;
-              break;
-            case 12:
-              gp = 8;
-              break;
-            case 13:
-              gp = 10;
-              break;
-            case 14:
-              gp = 15;
-              break;
-            case 15:
-              gp = 20;
-              break;
-            case 16:
-              gp = 25;
-              break;
-            case 17:
-              gp = 30;
-              break;
-            case 18:
-              gp = 45;
-              break;
-            case 19:
-              gp = 60;
-              break;
-            case 20:
-              gp = 75;
-              break;
-            case 21:
-              gp = 90;
-              break;
-            default:
-              gp = 0.05;
-              break;
-          }
-      } else if (skillRank === 1){
-         switch (taskLevel) {
-            case 1:
-              gp = 0.2;
-              break;
-            case 2:
-              gp = 0.3;
-              break;
-            case 3:
-              gp = 0.5;
-              break;
-            case 4:
-              gp = 0.7;
-              break;
-            case 5:
-              gp = 0.9;
-              break;
-            case 6:
-              gp = 1.5;
-              break;
-            case 7:
-              gp = 2;
-              break;
-            case 8:
-              gp = 2.5;
-              break;
-            case 9:
-              gp = 3;
-              break;
-            case 10:
-              gp= 4;
-              break;
-            case 11:
-              gp = 5;
-              break;
-            case 12:
-              gp = 6;
-              break;
-            case 13:
-              gp = 7;
-              break;
-            case 14:
-              gp = 8;
-              break;
-            case 15:
-              gp = 10;
-              break;
-            case 16:
-              gp = 13;
-              break;
-            case 17:
-              gp = 15;
-              break;
-            case 18:
-              gp = 20;
-              break;
-            case 19:
-              gp = 30;
-              break;
-            case 20:
-              gp = 40;
-              break;
-            case 21:
-              gp = 50;
-              break;
-            default:
-              gp = 0.05;
-              break;
-           }            
-      } else if (skillRank === 0){
-         switch (taskLevel) {
-            case 1:
-              gp = 0.02;
-              break;
-            case 2:
-              gp = 0.04;
-              break;
-            case 3:
-              gp = 0.08;
-              break;
-            case 4:
-              gp = 0.1;
-              break;
-            case 5:
-              gp = 0.2;
-              break;
-            case 6:
-              gp = 0.3;
-              break;
-            case 7:
-              gp = 0.4;
-              break;
-            case 8:
-              gp = 0.5;
-              break;
-            case 9:
-              gp = 0.6;
-              break;
-            case 10:
-              gp= 0.7;
-              break;
-            case 11:
-              gp = 0.8;
-              break;
-            case 12:
-              gp = 0.9;
-              break;
-            case 13:
-              gp = 1;
-              break;
-            case 14:
-              gp = 1.5;
-              break;
-            case 15:
-              gp = 2;
-              break;
-            case 16:
-              gp = 2.5;
-              break;
-            case 17:
-              gp = 3;
-              break;
-            case 18:
-              gp = 4;
-              break;
-            case 19:
-              gp = 6;
-              break;
-            case 20:
-              gp = 8;
-              break;
-            case 21:
-              gp = 8;
-              break;
-            default:
-              gp = 0.01;
-              break;
-          }
-      }
+      gp = valueIncome(skillRank, taskLevel);
       
       if (roll + crit + skillMod >= DC+10) {
           toChat(`${message} It's a critical success ! ${charName} manages to earn ${gp}gp per day, for a final salary of ${(gp*days).toFixed(2)}gp!`);
@@ -1826,6 +1433,10 @@ if (actor) {
             <label>Pathfinder Society ?</label>
             <input id="pfs" name="pfs" type="checkbox" value="pfs"/>
           </div>
+          <div class="form-group">
+            <label>PFS Experienced Smuggler ?</label>
+            <input id="pfs-smug" name="pfs-smug" type="checkbox" value="pfs-smug"/>
+          </div>
         </form>
         `,
       buttons: {
@@ -1851,16 +1462,17 @@ if (actor) {
             let skillUsed = html.find('[name="skill-used"]')[0].value || "none";
             let days = parseInt(html.find('[name="days"]')[0].value) || 0;
             let pfs = html.find('[name="pfs"]')[0].checked;
+            let pfsSmuggler = html.find('[name="pfs-smug"]')[0].checked;;
             let customTaskLevel = parseInt(html.find('[name="tsk-lvl"]')[0].value)
             
             if (customTaskLevel) {
               taskLevel = customTaskLevel;
             } else {
-              if (pfs) {
-              if (charLevel >= 2) {
-                taskLevel = charLevel - 2;
-              } else taskLevel = 0;
-            } else taskLevel = charLevel;
+              if (pfsSmuggler) {
+                taskLevel = charLevel - 1;
+              } else if (pfs) {
+                taskLevel = Math.max(charLevel - 2, 0);
+              } else taskLevel = charLevel;
             }
 
             switch (skillUsed) {
@@ -1896,7 +1508,7 @@ if (actor) {
 
             if (days) {
               if (skillRank) {
-              incomeValue(taskLevel, charName, skillRank, skillMod, days);
+              earnIncome(taskLevel, charName, skillRank, skillMod, days);
               } else ui.notifications.warn("This character isn't trained in this skill !");
             } else ui.notifications.warn("You must work at least a day !");
 
