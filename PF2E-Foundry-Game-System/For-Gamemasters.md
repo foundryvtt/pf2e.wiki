@@ -340,6 +340,50 @@ function testOutput (name, isPC, rank, mod, dc) {
 }
 
 ```
+
+</details>
+
+<details id="Inspire-Courage-group-GM">
+ <summary>Inspire courage group toggling for the GM</summary>
+
+The macro below will allow the GM to toggle the Inspire Courage ability on selected tokens as a group.
+
+
+
+```js
+game.user.targets.forEach(t => {
+  (async () => {
+    if (t.actor) {
+      if (t.actor.data.type === 'character') {
+        if ((t.actor.data.data.customModifiers['attack'] || []).some(modifier => modifier.name === 'Inspire Courage')) {
+
+          await t.actor.removeCustomModifier('attack', 'Inspire Courage');
+          await t.actor.removeCustomModifier('damage', 'Inspire Courage');
+          await t.actor.removeCustomModifier('will', 'Inspire Courage');
+
+          if (t.data.effects.includes("systems/pf2e/icons/spells/travelers-transit.jpg")) {
+            await t.toggleEffect("systems/pf2e/icons/spells/travelers-transit.jpg");
+          }
+
+          ui.notifications.warn(`${t.actor.data.name} stops being inspired (Courage).`);
+
+        } else {
+          await t.actor.addCustomModifier('attack', 'Inspire Courage', 1, 'status');
+          await t.actor.addCustomModifier('damage', 'Inspire Courage', 1, 'status');
+          await t.actor.addCustomModifier('will', 'Inspire Courage', 1, 'status', { all: ['fear'] });
+
+          if (!t.data.effects.includes("systems/pf2e/icons/spells/travelers-transit.jpg")) {
+            await t.toggleEffect("systems/pf2e/icons/spells/travelers-transit.jpg");
+          }
+
+          ui.notifications.warn(`${t.actor.data.name} is now inspired (Courage).`);
+
+        }
+      } else ui.notifications.warn(`No PC selected !`);
+    } else ;
+  })();
+});
+```
 </details>
 
 ## Community Contributed Modules for Game Masters
