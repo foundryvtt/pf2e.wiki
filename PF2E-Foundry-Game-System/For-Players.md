@@ -1317,6 +1317,10 @@ new Dialog({
 <details id="Earn-Income">
   <summary> Earn Income </summary>
 
+This macro will help automate the process for using the "Earn Income" action. An image of what to expect has been supplied below.
+
+
+<p align="center"> ![image](uploads/4c9ead298efe9de8bc9a278440828a23/image.png) </p>
 
 ```js
 
