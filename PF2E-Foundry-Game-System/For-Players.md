@@ -660,7 +660,7 @@ Diplomacy
 
 Intimidate
 
-```actor.data.data.skills.int.roll(event);```
+```actor.data.data.skills.itm.roll(event);```
 
 Medicine
 
@@ -676,7 +676,7 @@ Occultism
 
 Performance
 
-```actor.data.data.skills.per.roll(event);```
+```actor.data.data.skills.prf.roll(event);```
 
 Religion
 
