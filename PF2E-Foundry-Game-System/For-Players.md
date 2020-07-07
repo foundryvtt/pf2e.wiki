@@ -626,6 +626,42 @@ Damage bonus values on your selected character will be updated to the Greater We
 ```
 </details>
 
+<details id="Power-Attack-Setup">
+  <summary>Set up Power Attack</summary>
+
+This macro will apply Power Attack setup on the weapon specified on the first line. For example, A 1d4 dagger would become 2d4 dagger. (taking into account user level and dice number count on the weapon).
+
+```js
+weaponName = 'Dagger'
+async function applyPowerAttack() {
+    const powerDiceInc = [1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3];
+    const actorDicePool = powerDiceInc[actor.data.data.details.level.value];
+    const weapon = actor.data.items.filter(item => item.type === 'weapon').filter(weapon => weapon.name === weaponName)
+    const weaponDamType = weapon[0].data.damage.damagetype;
+    const weaponDice = weapon[0].data.damage.die;
+    const actorHasPowerAttack = actor.data.items.find(({
+        name
+    }) => name === "Power Attack") != undefined;
+    await actor.removeDamageDice('damage', 'Power Attack');
+    if (actorHasPowerAttack) {
+        await actor.addDamageDice({
+            selector: 'damage',
+            name: 'Power Attack',
+            diceNumber: actorDicePool,
+            dieSize: weaponDice,
+            category: weaponDamType,
+            options: {
+                all: ['powerAttack']
+            }
+        });
+    }
+
+}
+
+await applyPowerAttack()
+```
+</details>
+
 ### Skills
 
 <details>
