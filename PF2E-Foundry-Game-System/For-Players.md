@@ -1349,7 +1349,6 @@ new Dialog({
 
 </details>
 
-
 <details id="Earn-Income">
   <summary> Earn Income </summary>
 
@@ -1560,6 +1559,25 @@ if (actor) {
     }).render(true);
   } else if (actor.data.type !== 'character') ui.notifications.warn("You must select a playable character !");
 } else ;
+```
+
+</details>
+
+
+
+<details id="Add-Basic-Actions">
+  <summary>Add Basic Actions to Player Character Sheet</summary>
+
+```js
+if (actor) {
+  const whitelist = ['Aid', 'Crawl', 'Delay', 'Drop Prone', 'Escape', 'Interact', 'Leap', 'Ready', 'Release', 'Seek', 'Sense Motive', 'Stand', 'Step', 'Stride', 'Strike', 'Take Cover'];
+  game.packs.filter(p => p.metadata.entity === 'Item' && p.collection.includes('action')).forEach(async (p) => {
+    const content = await p.getContent();
+    content.filter(action => whitelist.includes(action.name)).forEach(action => {
+      actor.createOwnedItem(action.data);
+    });
+  });
+}
 ```
 
 </details>
