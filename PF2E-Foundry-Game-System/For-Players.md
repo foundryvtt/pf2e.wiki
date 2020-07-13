@@ -1573,9 +1573,9 @@ if (actor) {
   const whitelist = ['Aid', 'Crawl', 'Delay', 'Drop Prone', 'Escape', 'Interact', 'Leap', 'Ready', 'Release', 'Seek', 'Sense Motive', 'Stand', 'Step', 'Stride', 'Strike', 'Take Cover'];
   game.packs.filter(p => p.metadata.entity === 'Item' && p.collection.includes('action')).forEach(async (p) => {
     const content = await p.getContent();
-    content.filter(action => whitelist.includes(action.name)).forEach(action => {
-      actor.createOwnedItem(action.data);
-    });
+    for (const action of content.filter(a => whitelist.includes(a.name))) {
+      await actor.createOwnedItem(action.data);
+    }
   });
 }
 ```
