@@ -591,41 +591,6 @@ actor.removeDamageDice('damage', 'sneak-attack');
 ```
 
 </details>
-
-<details id="weapon-specialization">
-  <summary>Set up Weapon Specialization</summary>
-
-**Weapon Specialization**
-
-This will add Weapon Specialization damage bonuses to your selected character based on whether they are an expert, master or legendary in the weapon proficiency
-
-```javascript
-(async () => {
-  await actor.addCustomModifier('expert-damage', 'Weapon Specialization', 2, 'untyped');
-  await actor.addCustomModifier('master-damage', 'Weapon Specialization', 3, 'untyped');
-  await actor.addCustomModifier('legendary-damage', 'Weapon Specialization', 4, 'untyped');
-})();
-```
----
-
-**Greater Weapon Specialization**
-
-This will update weapon specialization to the next level of greater weapon specialization. 
-
-Damage bonus values on your selected character will be updated to the Greater Weapon Specialization damage bonus values.
-
-```javascript
-(async () => {
-  await actor.removeCustomModifier('expert-damage', 'Weapon Specialization');
-  await actor.removeCustomModifier('master-damage', 'Weapon Specialization');
-  await actor.removeCustomModifier('legendary-damage', 'Weapon Specialization');
-  await actor.addCustomModifier('expert-damage', 'Greater Weapon Specialization', 4, 'untyped');
-  await actor.addCustomModifier('master-damage', 'Greater Weapon Specialization', 6, 'untyped');
-  await actor.addCustomModifier('legendary-damage', 'Greater Weapon Specialization', 8, 'untyped');
-})();
-```
-</details>
-
 <details id="Power-Attack-Setup">
   <summary>Set up Power Attack</summary>
 
