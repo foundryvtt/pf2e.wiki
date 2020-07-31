@@ -737,11 +737,13 @@ if (!actor) {
   ui.notifications.warn("You must select yourself.");
   return
 }
-console.log(actor)
+
 let updates = [];
 let consumed = "";
 // Use Bolts
 let item = actor.items.find(i=> i.name==="Arrows");
+
+if(item === null) return
 
 if (item.data.data.quantity.value < 1) {
 
@@ -761,56 +763,6 @@ speaker: { actor: actor, alias: actor.name },
   content: consumed,
   type: CONST.CHAT_MESSAGE_TYPES.OTHER
 });
-```
-</details>
-
-<details>
-  <summary> Distribute XP </summary>
-
-The macro below will distribute XP to all selected tokens. The XP given will be based on the value entered in the dialog pop-up box when executed.
-
-```js
-let dialogContent =
-  `<form>
-    <p>XP Value: <input type="number" id="xp" style="width: 80px" value="0" /></p>
-  </form>
-      `;
-let award = false;
-new Dialog({
-  title: "Award XP",
-  content: dialogContent,
-  buttons: {
-    yes: {
-      icon: "<i class='fas fa-check'></i>",
-      label: "Award XP",
-      callback: () => award = true
-    },
-    no: {
-      icon: "<i class='fas fa-times'></i>",
-      label: "Cancel",
-    }
-  },
-  default: "yes",
-  close: html => {
-    if (award) {
-      let xp = html.find("#xp")[0].value;
-
-      let actors = canvas.tokens.controlled.map(t => t.actor).filter(a => a.data.type === "character");
-      for (let actor of actors) {
-        let value = Number(xp);
-        let curxp = Number(actor.data.data.details.xp.value);
-        actor.update({ 'data.details.xp.value': curxp + value });
-      }
-      let chatData = {
-        user: game.user._id,
-        speaker: ChatMessage.getSpeaker(),
-        content: `${actors.map(a => a.name).join(', ')} have been awarded ${xp} XP.`
-
-      }; ChatMessage.create(chatData, {});
-    }
-  }
-
-}).render(true);
 ```
 </details>
 
