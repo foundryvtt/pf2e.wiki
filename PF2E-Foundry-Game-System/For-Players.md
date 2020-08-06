@@ -581,13 +581,13 @@ To then invoke sneak attack in addition to your normal weapon damage rolls you m
 ``` js
 let weapon = 'Fist';
 let bonusdice = 'sneak-attack';
-(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event, [bonusdice]);
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.damage(event, [bonusdice]);
 ```
 
 Finally, if you need to remove the sneak-attack damage dice from the character sheet you just need to run the macro below
 
 ```js
-actor.removeDamageDice('damage', 'sneak-attack');
+actor.removeDamageDice('damage', 'Sneak Attack');
 ```
 
 </details>
