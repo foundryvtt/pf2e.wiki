@@ -1213,3 +1213,20 @@ if (actor) {
 ```
 
 </details>
+
+<details id="weapon-specialization">
+  <summary>Remove obsolete Weapon Specialization</summary>
+
+Before version 1.9.2, Weapon Specialization and Greater Weapon Specialization were not automated by the system and were provided by a macro on this page. The following macro will remove leftover modifiers from actors that used either Weapon Specialization macro prior to its automation.
+
+```javascript
+(async () => {
+  await actor.removeCustomModifier('expert-damage', 'Weapon Specialization');
+  await actor.removeCustomModifier('master-damage', 'Weapon Specialization');
+  await actor.removeCustomModifier('legendary-damage', 'Weapon Specialization');
+  await actor.removeCustomModifier('expert-damage', 'Greater Weapon Specialization');
+  await actor.removeCustomModifier('master-damage', 'Greater Weapon Specialization');
+  await actor.removeCustomModifier('legendary-damage', 'Greater Weapon Specialization');
+})();
+```
+</details>
