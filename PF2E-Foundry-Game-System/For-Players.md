@@ -39,8 +39,9 @@ The Macro below will allow you to roll the attack of the "fist" strike listed on
 
 ``` js
 let weapon = 'Fist';
-
-(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.attack(event); 
+(async () => {
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.attack(event);
+ })();
 ```
 
 The Macro below will allow you to roll the **2nd MAP** attack of the "fist" strike listed on The Character Sheet.
@@ -49,8 +50,9 @@ The Macro below will allow you to roll the **2nd MAP** attack of the "fist" stri
 
  ```  js
 let weapon = 'Fist';
-
+(async () => {
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.variants[1]?.roll(event);
+ })();
 ```
 
 The Macro below will allow you to roll the **3rd MAP** attack of the "fist" strike listed on The Character Sheet.
@@ -59,8 +61,9 @@ The Macro below will allow you to roll the **3rd MAP** attack of the "fist" stri
 
  ```  js
 let weapon = 'Fist';
-
+(async () => {
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.variants[2]?.roll(event);
+ })();
 ```
 </details>
 
@@ -76,8 +79,7 @@ The Macro below will allow you to roll the damage of the "fist" strike listed on
 
 ``` js
 let weapon = 'Fist';
-let bonusdice = '';
-(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.damage(event, [bonusdice]);
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.damage(event);
 ```
 ---
 **Strike with Weapon (Critical)**
@@ -87,9 +89,48 @@ The Macro below will allow you to roll the damage of the "fist" strike listed on
 **Note** To edit this to work with other weapons on your sheet, you simply need to change the name 'Fist' to the exact name of the weapon you wish to roll critical for.
 ``` js
 let weapon = 'Fist';
-let bonusdice = '';
-(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event, [bonusdice]);
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event);
 ```
+</details>
+<details id="Adding-Bonus-Dice">
+  <summary>Adding Bonus Dice</summary>
+**Adding Bonus Dice**
+
+The Macro below will show you the basic framework on how to add bonus dice to your actor (character) and then to include it in your damage rolls. We will use precise strike from the Swashbuckler as an example of this.
+
+To do this is as a simple 4 step process.
+
+1. First you need to determine the size of the dice you're attempting to add to your damage. Below is a small script which should be easy enough to understand. diceNumber is the size of your dice, die size is d6 etc and so forth.
+2. Run the script in a macro in your game with the desired token/actor selected with which you wish to apply this too.
+3. Create a damage macro referring to the weapon's damage you wish to roll and select the Precise Strike dice that was previously added to your character.
+4. You can now roll this macro with the custom dice from your hotbar.
+
+Below are the example scripts to help get you started with adding custom bonus dice and how to roll them.
+
+
+
+**Example script to add Precise Strike bonus dice too character.**
+
+``` js
+actor.addDamageDice({
+    selector: 'damage',
+    name: 'Precise Strike',
+    diceNumber: 1,
+    dieSize: 'd6',
+    category: 'precision',
+    options: {
+      all: ['Precise Strike']
+    }
+});
+```
+
+**Example Critical Damage macro using Precise Strike as a bonus dice.**
+
+```js
+let weapon = 'Fist';
+(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event, [`Precise Strike`]);
+```
+
 </details>
 
 ### Hotbarring Skills
