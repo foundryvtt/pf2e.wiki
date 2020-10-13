@@ -11,9 +11,11 @@ Below you'll find a detailed guide on the character sheet, how to create a chara
 ### How to set up a character in PF2E
 ---
 
+A short tutorial video showing how to setup the Iconic wizard, Ezren.
+
 <div align="center">
 
-[![](http://img.youtube.com/vi/reji55Tyh3o/0.jpg)](http://www.youtube.com/watch?v=reji55Tyh3o "Pf2e character setup")
+[![](/uploads/8a248d92f1dc6059943decd8c3b4a2ec/image.png)](http://www.youtube.com/watch?v=reji55Tyh3o "Pf2e character setup")
 
 </div>
 
