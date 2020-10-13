@@ -7,6 +7,8 @@ This section will contain information for Gamemasters. Here you should find star
 
 ## Getting Started
 
+
+
 <details id="Install-World">
  <summary>How to install the PF2E Rule-set</summary>
 
