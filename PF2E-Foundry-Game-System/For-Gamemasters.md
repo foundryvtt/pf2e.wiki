@@ -133,212 +133,131 @@ for (let token of canvas.tokens.controlled) {
 
 </details>
 
-<details id="Skill-Rolls-GM">
- <summary>Roll Skills/saves for selected targets</summary>
+<details id="Rest-Macro">
+ <summary>Rest Macro (Restores spell slots, resolve bonuses and updates Doom Status)  </summary>
 
-This macro will allow you to roll skill rolls for the selected target from your hotbar. Whether they are a PC or NPC.
+Simple macro that restores HP based on level, recoevrs spell slots, Resolve bonus and updates Doom Status.
 
-```
-let mustRoll;
+let toChat = (content) => {
+    let chatData = {
+        user: game.user.id,
+        content,
+        speaker: ChatMessage.getSpeaker(),
+    };
+    ChatMessage.create(chatData, {});
+};
 
-const options = [
-  {group: "Perception"},
-  {name: "Perception", rollType: "attributes", item: "perception"},
-  {group: "Saves"},
-  {name: "Fortitude", rollType: "saves", item: "fortitude"},
-  {name: "Reflex", rollType: "saves", item: "reflex"},
-  {name: "Will", rollType: "saves", item: "will"},
-  {group: "Skills"},
-  {name: "Acrobatics", rollType: "skills", item: "Acrobatics", ability: "dex"},
-  {name: "Arcana", rollType: "skills", item: "Arcana", ability: "int"},
-  {name: "Athletics", rollType: "skills", item: "Athletics", ability: "str"},
-  {name: "Crafting", rollType: "skills", item: "Crafting", ability: "int"},
-  {name: "Deception", rollType: "skills", item: "Deception", ability: "cha"},
-  {name: "Diplomacy", rollType: "skills", item: "Diplomacy", ability: "cha"},
-  {name: "Intimidation", rollType: "skills", item: "Intimidation", abr: "itm", ability: "cha"},
-  {name: "Medicine", rollType: "skills", item: "Medecine", ability: "wis"},
-  {name: "Nature", rollType: "skills", item: "Nature", ability: "wis"},
-  {name: "Occultism", rollType: "skills", item: "Occultism", ability: "int"},
-  {name: "Performance", rollType: "skills", item: "Performance", abr: "prf", ability: "cha"},
-  {name: "Religion", rollType: "skills", item: "Religion", ability: "wis"},
-  {name: "Society", rollType: "skills", item: "Society", ability: "int"},
-  {name: "Stealth", rollType: "skills", item: "Stealth", ability: "dex"},
-  {name: "Survival", rollType: "skills", item: "Survival", ability: "wis"},
-  {name: "Thievery", rollType: "skills", item: "Thievery", ability: "dex"},
-];
+//this function feels like it shouldn't be necessary, but I don't see a cleaner way to do it.
+let getSlotLevel = (spellcastingEntry,level) => {
+     switch (level) {
+        case 1:
+            return spellcastingEntry.data.slots.slot1;
+        case 2:
+            return spellcastingEntry.data.slots.slot2;
+        case 3:
+            return spellcastingEntry.data.slots.slot3;
+        case 4:
+            return spellcastingEntry.data.slots.slot4;
+        case 5:
+            return spellcastingEntry.data.slots.slot5;
+        case 6:
+            return spellcastingEntry.data.slots.slot6;
+        case 7:
+            return spellcastingEntry.data.slots.slot7;
+        case 8:
+            return spellcastingEntry.data.slots.slot8;
+        case 9:
+            return spellcastingEntry.data.slots.slot9;
+        case 10:
+            return spellcastingEntry.data.slots.slot10;
+        default:
+            return undefined;
+    } 
+};
 
-let content = `<div class="form-group"><p><label>What to roll : </label><select id="selectTest">`;
-for (let i = 0 ; i < options.length ; i++) {
-  if (options[i].group !== undefined)
-    content += `<optgroup label='${options[i].group}'/>`;
-  else
-    content += `<option value='${i}'>${options[i].name}</option>`;
-}
-content += `</select></p>`;
-content += `<p><label>DC (optional) : </label><input id="dcTest" type="number" style="width: 80px" /></p>`
-content += `</div>`;
-
-let dialog = new Dialog({
-  title: "Multi-token check",
-  content: content,
+let applyChanges = false;
+new Dialog({
+  title: `Rest`,
+  content: `
+    <div>Rest for the night?</div>
+    `,
   buttons: {
-    roll: {
+    yes: {
       icon: "<i class='fas fa-check'></i>",
-      label: "Roll the die!",
-      callback: () => mustRoll = true,
+      label: `Rest`,
+      callback: () => applyChanges = true
     },
-    cancel: {
+    no: {
       icon: "<i class='fas fa-times'></i>",
-      label: "Cancel",
-      callback: () => mustRoll = false,
+      label: `Cancel`
     },
   },
-  default: "roll",
+  default: "yes",
   close: html => {
-    if (mustRoll) {
-      let choice = options[html.find('#selectTest')[0].value];
-      let dc = Number(html.find('#dcTest')[0].value);
-      if (isNaN(dc) || dc == 0) dc = undefined;
-      globalRoll(choice, dc);
-    }
-  }
-});
-
-dialog.render(true);
-
-function globalRoll(option, dc) {
-  let targets = canvas.tokens.controlled;
-  let output = `<h2>${option.name}${dc !== undefined ? " (DD " + dc + ")" : ""}</h2>`;
-
-  for (let target of targets) {
-    let isPC = target.actor.data.type === "character";
-    let {mod, rank} = getModAndRank(target, isPC, option);
-    output += testOutput (target.name, isPC, rank, mod, dc);
-  }
-
-  let chatData = {
-    user: game.user._id,
-    content: output,
-    whisper: [game.user._id],
-  };
-  ChatMessage.create(chatData, {});
-}
-
-function getModAndRank (target, isPC, option) {
-  let mod;
-  let rank;
-  if (option.rollType === "skills") {
-    // SPECIAL CASE : SKILLS ARE DIFFERENT FOR PCs and NPCs
-    if (isPC) {
-      // SKILL FOR PC
-      let abrev = (option.abr === undefined) ? option.item.substring(0,3).toLowerCase() : option.abr;
-      mod = target.actor.data.data[option.rollType][abrev].value;
-      rank = target.actor.data.data[option.rollType][abrev].rank;
-    } else {
-      // SKILL FOR NPC
-      let level = target.actor.data.data.details.level.value;
-      let itemSkill = target.actor.data.items.find(item => item.name === option.item);
-      if (itemSkill !== undefined) {
-        mod = itemSkill.data.mod.value;
-        if (level >= 17)
-          rank = 4;
-        else if (level >= 9)
-          rank = 3;
-        else if (level >= 5)
-          rank = 2;
-        else
-          rank = 1;
-      } else {
-        mod = target.actor.data.data.abilities[option.ability].mod;
-        rank = 0;
+    if (applyChanges) {
+        for ( let token of canvas.tokens.controlled ) {
+            console.log(token);
+            const {name} = token;
+            var currentSlot=0;
+            var stop = false;
+            const {sp, hp} = token.actor.data.data.attributes;
+            const {abilities} = token.actor.data.data;
+            const {level, keyability} = token.actor.data.data.details;
+            var frBonus = 1;
+            const FastRecovery = token.actor.data.items.find(({name}) => name === "Fast Recovery");
+            if (FastRecovery) { frBonus = 2 }
+            var dmBonus = level.value;
+            var dmDoom = 1;
+            const hpRestored = (Math.max(abilities.con.mod,1)*dmBonus)*frBonus;
+            const spellcastingEntries = token.actor.data.items.filter(i => i.type === "spellcastingEntry" && i.name !== "Scrolls");
+            
+            
+            for(const entry of spellcastingEntries)
+            {
+                console.log(entry);
+                switch (entry.data.prepared.value) {
+                    case 'prepared':
+                        for(let slotLevel = 1; slotLevel <= 10;slotLevel++)
+                            {
+                                currentSlot = 0;
+                                stop = false;
+                                while (stop == false)
+                                {
+                                    if (typeof getSlotLevel(entry,slotLevel).prepared[currentSlot] === 'undefined' )
+                                    {
+                                       stop = true;
+                                    }
+                                    else
+                                    {
+                                        getSlotLevel(entry,slotLevel).prepared[currentSlot].expended = false;
+                                        currentSlot++;
+                                    }
+                                }
+                            }
+                        break;
+                    case 'spontaneous':
+                        for(let slotLevel = 1; slotLevel <= 10;slotLevel++)
+                        {
+                            getSlotLevel(entry,slotLevel).value = getSlotLevel(entry,slotLevel).max;
+                        }
+                        break;
+                    case '': //focus spells
+                        entry.data.focus.points = entry.data.focus.pool;
+                        break;
+                }
+            }
+            //token.actor.update({'':0});
+            toChat(`${name} goes to bed. ${hpRestored} HP restored. All spell slots recovered. Resolve points refreshed. Doomed Status updated.`);
+            token.actor.update({
+                'data.attributes.hp.value': Math.clamped(0, hp.value+hpRestored, hp.max),
+                'data.attributes.sp.value': sp.max,
+                'data.attributes.resolve.value': abilities[keyability.value].mod,
+                'data.attributes.doomed.value': Math.max(token.actor.data.data.attributes.doomed.value - dmDoom, 0)
+            });
+        }
       }
     }
-  } else {
-    // PERCEPTION / SAVES FOR PCs and NPCs
-    mod = target.actor.data.data[option.rollType][option.item].value;
-    if (isPC) {
-      rank = target.actor.data.data[option.rollType][option.item].rank;
-    } else if (option.item === "perception") {
-      let level = target.actor.data.data.details.level.value;
-      if (level >= 13)
-        rank = 4;
-      else if (level >= 7)
-        rank = 3;
-      else
-        rank = 2;
-    }
-  }
-  return {mod, rank};
-}
-
-function rankToText (rank) {
-  switch (rank) {
-    case 4: return "Legendary";
-    case 3: return "Master";
-    case 2: return "Expert";
-    case 1: return "Trained";
-    case 0: return "Untrained";
-  }
-}
-
-function rollResult (resRoll, dc, resd20) {
-  let res;
-  if (resRoll >= dc + 10)
-    res = 3;
-  else if (resRoll >= dc)
-    res = 2;
-  else if (resRoll > dc - 10)
-    res = 1;
-  else
-    res = 0;
-  if (resd20 == 20) {
-    res++;
-    if (res > 3) res = 3;
-  } else if (resd20 == 1) {
-    res--;
-    if (res < 0) res = 0;
-  }
-  switch (res) {
-    case 3: return {res: "Critical success", color: "lime"};
-    case 2: return {res: "Success", color: "palegreen"};
-    case 1: return {res: "Failure", color: "khaki"};
-    case 0: return {res: "Critical failure", color: "darkkhaki"};
-  }
-}
-
-
-function testOutput (name, isPC, rank, mod, dc) {
-  let rankDescription = "";
-  if (rank !== undefined) {
-    rankDescription = " (" + rankToText(rank);
-    if (!isPC) rankDescription += "?";
-    rankDescription += ")";
-  }
-
-  let roll = new Roll('1d20').roll();
-  let resd20 = roll._result;
-  let resRoll = Number(resd20) + mod;
-
-  let style=`border: 1px solid darkgrey;
-             padding: 2px;
-             margin: 0 0 4px 0;
-             display: flex;
-             justify-content: space-between;`;
-  let resDescription = "";
-  if (dc !== undefined) {
-    let res = rollResult(resRoll, dc, resd20);
-    resDescription = res.res;
-    style += `background-color: ${res.color};`;
-  }
-
-  let output = `<h4 style="margin-bottom: 2px">${name}${rankDescription}</h4>`;
-  output += `<div style="${style}">
-      <span>1d20 + ${mod} = <strong>${resRoll}</strong></span>
-      <span>${resDescription}</span>
-    </div>`
-  return output;
-}
-
+}).render(true);
 ```
 
 </details>
