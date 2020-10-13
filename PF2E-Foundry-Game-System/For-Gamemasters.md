@@ -308,7 +308,8 @@ game.user.targets.forEach(t => {
 </details>
 
 <details id="Counter-act">
- <summary>Counter-act</summary>
+ <summary>Counteract</summary>
+
 ```js
 /// creating counterspell levels
 (async () => {
