@@ -50,9 +50,9 @@ The Macro below will allow you to roll the attack of the "fist" strike listed on
 
 ``` js
 let weapon = 'Fist';
-(async () => {
+
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.attack(event);
- })();
+
 ```
 
 The Macro below will allow you to roll the **2nd MAP** attack of the "fist" strike listed on The Character Sheet.
@@ -61,9 +61,9 @@ The Macro below will allow you to roll the **2nd MAP** attack of the "fist" stri
 
  ```  js
 let weapon = 'Fist';
-(async () => {
+
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.variants[1]?.roll(event);
- })();
+
 ```
 
 The Macro below will allow you to roll the **3rd MAP** attack of the "fist" strike listed on The Character Sheet.
@@ -72,9 +72,9 @@ The Macro below will allow you to roll the **3rd MAP** attack of the "fist" stri
 
  ```  js
 let weapon = 'Fist';
-(async () => {
+
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.variants[2]?.roll(event);
- })();
+
 ```
 </details>
 
@@ -252,13 +252,13 @@ This Macro is pretty self explanatory. It will look for the consumble in the sel
 ```js
 if (!actor) {
   ui.notifications.warn("You must select yourself.");
-  return
 }
 
 let updates = [];
 let consumed = "";
 // Use Bolts
-let item = actor.items.find(i=> i.name==="Arrows");
+(async () => {
+let item = actor.items.find(i=> i.name==="Bolts");
 
 if(item === null) return
 
@@ -280,6 +280,7 @@ speaker: { actor: actor, alias: actor.name },
   content: consumed,
   type: CONST.CHAT_MESSAGE_TYPES.OTHER
 });
+ })();
 ```
 </details>
 
@@ -290,6 +291,7 @@ This macro will allow you to roll the relevant craft checks required for craftin
 
 
 ``` js
+(async () => {
 let toChat = (content, rollString) => {
     let chatData = {
         user: game.user.id,
@@ -779,6 +781,7 @@ new Dialog({
     }
   }
 }).render(true);
+ })();
 ```
 
 </details>
@@ -792,7 +795,7 @@ This macro will help automate the process for using the "Earn Income" action. An
 <p align="center"> ![image](uploads/4c9ead298efe9de8bc9a278440828a23/image.png) </p>
 
 ```js
-
+(async () => {
 let toChat = (content, rollString) => {
     let chatData = {
         user: game.user.id,
@@ -993,6 +996,7 @@ if (actor) {
     }).render(true);
   } else if (actor.data.type !== 'character') ui.notifications.warn("You must select a playable character !");
 } else ;
+ })()
 ```
 
 </details>
@@ -1021,7 +1025,7 @@ if (actor) {
 
 Before version 1.9.2, Weapon Specialization and Greater Weapon Specialization were not automated by the system and were provided by a macro on this page. The following macro will remove leftover modifiers from actors that used either Weapon Specialization macro prior to its automation.
 
-```javascript
+```js
 (async () => {
   await actor.removeCustomModifier('expert-damage', 'Weapon Specialization');
   await actor.removeCustomModifier('master-damage', 'Weapon Specialization');
