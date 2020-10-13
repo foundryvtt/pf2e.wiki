@@ -8,7 +8,14 @@ Below you'll find a detailed guide on the character sheet, how to create a chara
 
 ## The Character Sheet
 
-To be completed soon! WIP!
+### How to set up a character in PF2E
+---
+
+<div align="center">
+
+[![](http://img.youtube.com/vi/reji55Tyh3o/0.jpg)](http://www.youtube.com/watch?v=reji55Tyh3o "PF2E Quick-Start Tutorial")
+
+</div>
 
 ## Community Macros
 
