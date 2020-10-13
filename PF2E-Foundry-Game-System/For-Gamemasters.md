@@ -121,7 +121,7 @@ ChatMessage.create({user: game.user._id, content : `Hero Point(s) given to ${Hna
 <details id="Skill-Rolls-GM">
  <summary>Roll Perception Secretly for Targets</summary>
 
-This Macro allows the GM to roll a selected kill from the selected token (NPC/PC)
+This Macro allows the GM to roll a selected skill from the selected token (NPC/PC)
 
 ```javascript
 for (let token of canvas.tokens.controlled) {
@@ -383,6 +383,71 @@ game.user.targets.forEach(t => {
     } else ;
   })();
 });
+```
+</details>
+
+<details id="Predicates-for-custom-macros">
+ <summary>Predicates for custom macros (TBC)</summary>
+
+```js
+all
+
+str-based
+dex-based
+con-based
+int-based
+wis-based
+cha-based
+
+attack
+attack-roll
+str-attack
+dex-attack
+con-attack
+int-attack
+wis-attack
+cha-attack
+
+damage
+
+saving-throw
+fortitude
+reflex
+will
+
+initiative
+perception
+class (still subject to change)
+
+ac
+
+hp
+hp-per-level
+
+speed
+land-speed
+burrow-speed
+climb-speed
+fly-speed
+swim-speed
+
+skill-check
+acrobatics
+arcana
+athletics
+crafting
+deception
+diplomacy
+intimidation
+medicine
+nature
+occultism
+performance
+religion
+society
+stealth
+survival
+thievery
 ```
 </details>
 
