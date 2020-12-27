@@ -84,16 +84,19 @@ PF2E.RuleElement.DexterityModifierCap
         "value": 5
     }
     example use: bracers of armor
+```
 
 PF2E.RuleElement.TempHP
+```
     example rule:
         {
             "key": "PF2E.RuleElement.TempHP",
             "value": 15
         }
     example use: "Aeon Stone (Pink Rhomboid)"
-
+```
 PF2E.RuleElement.DamageDice
+```
     Example rule:
         {
             "key": "PF2E.RuleElement.DamageDice",
