@@ -28,9 +28,9 @@ A correctly created rule element will do the work of several lines of macro.  On
 Lets look at an example, inspire courage:
 ```
 {"key":"PF2E.RuleElement.FlatModifier","label":"Inspire Courage","selector":"attack","type":"status","value":1}
-```
+
 {"key":"PF2E.RuleElement.FlatModifier","label":"Inspire Courage","selector":"damage","type":"status","value":1}
-```
+
 {"key":"PF2E.RuleElement.FlatModifier","label":"Inspire Courage (vs fear)","predicate":{"all":["fear"]},"selector":"will","type":"status","value":1}
 ```
 They might be tricky to get the hang of.  These once set up, will save you lines and lines of code.
