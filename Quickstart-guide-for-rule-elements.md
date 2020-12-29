@@ -163,7 +163,19 @@ PF2E.RuleElement.Sense
     }
   example use: spell effect bloodhoud mask
 ```
+
+PF2E.RuleElement.TokenEffectIcon"
+
+This will apply an effects icon to the token it is applied to
+```
+{"key":"PF2E.RuleElement.TokenEffectIcon"}
+```
+
+
 PF2E.RuleElement.MageArmor
+
 PF2E.RuleElement.TokenImage
+
 PF2E.RuleElement.TokenSize
+
 PF2E.RuleElement.FixedProficiency
