@@ -2,7 +2,7 @@ This section will contain information for Players
 
 PF2E is a complex beast with a plethora of abilities, feats, and special powers which all have varying effects on the world. Thanks to the amazing efforts of the Pathfinder 2e dev community many of these have been automated and The Character Sheet does most of the heavy lifting for you.
 
-Below you'll find a detailed guide on the character sheet, how to create a character, create custom content and a section dedicated to community created macros that help bring additional functionality to your games. 
+Below you'll find a detailed guide on the character sheet, how to create a character, create custom content, and a section dedicated to community created macros that help bring additional functionality to your games. 
 
 [[_TOC_]]
 
@@ -11,7 +11,7 @@ Below you'll find a detailed guide on the character sheet, how to create a chara
 ### How to set up a character in PF2E
 ---
 
-A short tutorial video showing how to setup the Iconic wizard, Ezren.
+A short tutorial video showing how to set up the Iconic wizard, Ezren.
 
 <div align="center">
 
@@ -21,13 +21,26 @@ A short tutorial video showing how to setup the Iconic wizard, Ezren.
 
 
 
+## Character Creation FAQ
+
+<details id="custom-proficiency">
+  <summary>Q: How do I change proficiency for certain weapons? (bombs)</summary>
+
+A: First, go to the skills tab on the character sheet (the hand) and scroll down to the martial proficiencies. Add a new one and give it an appropriate name, like Alchemist Weapons, then set the proficiency of the new type.
+
+Then go to the equipment tab (the box) and edit the weapon (square and pencil icon). In the details tab set the topmost drop-down menu to the newly created proficiency.
+
+In some cases, you can omit the first step and edit the proficiency from advanced to martial, or from martial to simple.
+
+</details>
+
 ## Community Macros
 
 Below you'll find Macros built by the community to automate, improve, or support many of the mechanics found in the PF2E Game System.
 
 Please keep in mind that these are community made and any issues with them should not be reported to the PF2E Developers. 
 
-If you are new to macros/scripts and don't know how to add them, no worries! Its really easy. 
+If you are new to macros/scripts and don't know how to add them, no worries! It's really easy. 
 
 To begin using any of the macros below just click on a blank space on your hotbar and you'll see a pop-up appear with your new blank macro! Just simply change the "type" to "Script" from the dropdown menu alongside it and paste the code blocks listed below on this page for the macro you wish to add. Click "save macro" and you're done!
 
@@ -111,7 +124,7 @@ The Macro below will show you the basic framework on how to add bonus dice to yo
 
 To do this is as a simple 4 step process.
 
-1. First you need to determine the size of the dice you're attempting to add to your damage. Below is a small script which should be easy enough to understand. diceNumber is the size of your dice, die size is d6 etc and so forth.
+1. First you need to determine the size of the dice you're attempting to add to your damage. Below is a small script that should be easy enough to understand. diceNumber is the size of your dice, die size is d6, etc, and so forth.
 2. Run the script in a macro in your game with the desired token/actor selected with which you wish to apply this too.
 3. Create a damage macro referring to the weapon's damage you wish to roll and select the Precise Strike dice that was previously added to your character.
 4. You can now roll this macro with the custom dice from your hotbar.
@@ -120,7 +133,7 @@ Below are the example scripts to help get you started with adding custom bonus d
 
 
 
-**Example script to add Precise Strike bonus dice too character.**
+**Example script to add Precise Strike bonus dice to a character.**
 
 ``` js
 actor.addDamageDice({
@@ -135,7 +148,7 @@ actor.addDamageDice({
 });
 ```
 
-**Example Critical Damage macro using Precise Strike as a bonus dice.**
+**Example Critical Damage macro using Precise Strike as bonus dice.**
 
 ```js
 let weapon = 'Fist';
@@ -146,13 +159,13 @@ let weapon = 'Fist';
 
 ### Adding Custom Modifiers
 
-There are a number of methods to add modifiers/Penalties as well as conditional modifiers/Penalties to the PC whether it be through the UI, Macros or scripting it through the Rule Elements. Below we briefly lay out the framework for adding and removing them via Macros & via the Rule Elements UI.
+There are a number of methods to add modifiers/Penalties as well as conditional modifiers/Penalties to the PC whether it be through the UI, Macros, or scripting it through the Rule Elements. Below we briefly lay out the framework for adding and removing them via Macros & via the Rule Elements UI.
 
 <details id="custom-mods-via-script">
   <summary>Adding Custom Modifiers (using scripts (Old method))</summary>
 
 
-To add extra rules that can be toggled on when using the optional "Shift" command roll you will need to add custom modifiers via scripts. Similar in how Bonus dice are added. The below example will add "Keen Eyes" to your character sheet as an optional bonus the bonuses menu.
+To add extra rules that can be toggled on when using the optional "Shift" command roll you will need to add custom modifiers via scripts. Similar to how Bonus dice are added. The below example will add "Keen Eyes" to your character sheet as an optional bonus in the bonuses menu.
 
 
 ```js
@@ -165,7 +178,7 @@ Another example of conditional modifiers is the short script below for Backstabb
 actor.addCustomModifier('damage', 'Backstabber', 1, 'untyped', { all: ['backstabber', 'target:flatFooted'] });
 ```
 
-Unlike adding custom modifiers to skills however, you can't use the UI to remove bonuses to attack/damage rolls and will have to use a script so use these with caution. Below is an example of removing the backstabber custom modifier.
+Unlike adding custom modifiers to skills, however, you can't use the UI to remove bonuses to attack/damage rolls and will have to use a script so use these with caution. Below is an example of removing the backstabber custom modifier.
 
 ```js
 actor.removeCustomModifier('damage', 'Backstabber')
@@ -178,15 +191,15 @@ actor.removeCustomModifier('damage', 'Backstabber')
 <details id="custom-mods-via-rules">
   <summary>Adding Custom Modifiers (using Rule Elements)</summary>
 
-Rules Element is a method of adding modular penalties / bonuses to your character through the use of custom rules assigned to items or objects in your game.
+Rules Element is a method of adding modular penalties/bonuses to your character through the use of custom rules assigned to items or objects in your game.
 
-To enable rule elements browse to your "Configure Settings" on the settings top denoted by cogwheels in the top right hand corner.
+To enable rule elements browse to your "Configure Settings" on the settings tab denoted by cogwheels in the top right-hand corner.
 
 Tick the "Advanced Rule Element UI" and Save Changes.
 
 You show now see a new tab on almost every object/item/feat/spell etc in PF2E called "Rule". While this item is on your PC it will add its relevant bonuses in much the same way adding custom modifiers via script does.
 
-**WARNING** These are still experimental and can break your character sheet. Its suggested you don't mess with these unless you know what you are doing (Or make backups of PCs).
+**WARNING** These are still experimental and can break your character sheet. It's suggested you don't mess with these unless you know what you are doing (Or make backups of PCs).
 
 
 Below is an example of adding the "Backstabber" trait via a rule element to your PC.
@@ -308,7 +321,7 @@ const skills = Object.values(actor.data.data.skills);
 <details>
   <summary> Consumable Tracking - Bolts </summary>
 
-This Macro is pretty self explanatory. It will look for the consumble in the selected characters inventory called "Bolts" and removed a usage of it by one. Useful for quickly removing bolts everytime they are fired.
+This Macro is pretty self explanatory. It will look for a consumable in the selected character's inventory called "Bolts" and use and remove one of them. Useful for quickly removing bolts every time they are fired.
 
 
 ```js
@@ -851,7 +864,7 @@ new Dialog({
 <details id="Earn-Income">
   <summary> Earn Income </summary>
 
-This macro will help automate the process for using the "Earn Income" action. An image of what to expect has been supplied below.
+This macro will help automate the process of using the "Earn Income" action. An image of what to expect has been supplied below.
 
 
 <p align="center"> ![image](uploads/4c9ead298efe9de8bc9a278440828a23/image.png) </p>
