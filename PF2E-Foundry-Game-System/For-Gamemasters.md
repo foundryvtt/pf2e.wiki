@@ -51,6 +51,29 @@ To login to your new world and start tinkering with your new world click the dro
 
 </details>
 
+## Troubleshooting and GM FAQ
+
+
+<details id="Modules">
+ <summary>A word of advice about modules</summary>
+
+Foundry is developed specifically to be easy to modify, it even includes a search for modules and makes them really easy and convenient to install. But, sadly, not all modules that do interesting things are made for the pf2e system. Most of the time that is no big issue, but in rare cases modules made for another system can break your game world.
+
+So stay safe and make sure new modules are compatible with pf2e first.
+
+</details>
+
+<details id="System-reinstall">
+ <summary>Icons missing, compendiums empty, weird code instead of headlines</summary>
+
+Often when an error occurs in a lot of places at once it's some issue with the installation of the PF2e system. Reinstalling the system is easy, quick, and won't break your game (but backups are always your friend - so make one of the pf2e folder).
+
+To reinstall the system go to the setup page and uninstall Pathfinder 2e. Then go to the User Data Path found in the Configuration using a file explorer (Default: "C:\Users\<username>\AppData\Local\FoundryVTT" - replace <username> ). in the Data\systems folder in there delete the pf2e folder.
+
+You now have a clean state. Reinstall the Pathfinder 2e system using foundry and the problem should be resolved. 
+
+</details>
+
 
 ## Community Contributed Macros
 
