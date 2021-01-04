@@ -133,6 +133,24 @@ PF2E.RuleElement.DamageDice
         }
     example use: Feat power attack
 ```
+```
+   Example Rule: Fire Poi added damage
+      {
+        "key": "PF2E.RuleElement.DamageDice",
+        "selector": "{item|_id}-damage",
+        "diceNumber": 1,
+        "dieSize": "d4",
+        "damageType": "fire",
+        "predicate": {
+          "all": [
+            "on-fire"
+          ]
+        },
+        "label": "Ignited"
+      }
+```
+in this second example: Notice how the selector references the Items damage. The Rule Element only works on the Fire Poi itself this way
+
 PF2E.RuleElement.ToggleProperty
 ```
     example rule:
