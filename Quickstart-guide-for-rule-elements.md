@@ -1,3 +1,7 @@
+[[_TOC_]]
+
+## Introduction
+
 A short guide to using rule elements:
 
 Note:- This document refers to items, items are feats/ class features, spell effects, weapons basically anything that can be added to a character
@@ -24,6 +28,10 @@ How do they work
 4. Open up the spell effect you chose and look at Rules Tab notice text in the boxes, that is a rule element
 
 A correctly created rule element will do the work of several lines of macro.  Once you get the hang of them it allows for easy automation.
+
+## Rule Elements
+
+### Flat Modifier
 
 Let's look at an example, inspire courage:
 ```
@@ -75,6 +83,7 @@ It's possible to add level-scaling with the value of a modifier!
 
 There are several more rule types with examples littered throughout the compendium, without being exhaustive:
 
+### Dexterity Modifier Cap
 
 PF2E.RuleElement.DexterityModifierCap
 ```
@@ -86,6 +95,10 @@ PF2E.RuleElement.DexterityModifierCap
     example use: bracers of armor
 ```
 
+### Temp HP
+
+Something to note about Temp HP: they can't be applied using a toggle mechanic. This rule element is at it's most powerful on Effect items.
+
 PF2E.RuleElement.TempHP
 ```
     example rule:
@@ -95,6 +108,9 @@ PF2E.RuleElement.TempHP
         }
     example use: "Aeon Stone (Pink Rhomboid)"
 ```
+
+### Damage Dice
+
 PF2E.RuleElement.DamageDice
 ```
     Example rule:
@@ -149,7 +165,9 @@ PF2E.RuleElement.DamageDice
         "label": "Ignited"
       }
 ```
-in this second example: Notice how the selector references the Items damage. The Rule Element only works on the Fire Poi itself this way
+in this second example: Notice how the selector references the Items damage. The Rule Element only works on the Fire Poi itself this way, but must be placed on the Pire Poi. The 'on-fire' predicate would be a Toggle Property, which brings us to the next rule element:
+
+### Toggle Property
 
 PF2E.RuleElement.ToggleProperty
 ```
@@ -161,6 +179,8 @@ PF2E.RuleElement.ToggleProperty
     example use: Power attack feat
 ```
 
+### Base Speed
+
 PF2E.RuleElement.BaseSpeed
 ```
     example rule:
@@ -171,6 +191,9 @@ PF2E.RuleElement.BaseSpeed
     }
     example use: Effect: Barding of the Zephyr
 ```
+
+### Sense
+
 PF2E.RuleElement.Sense
 ```
   example rule:
@@ -182,12 +205,16 @@ PF2E.RuleElement.Sense
   example use: spell effect bloodhound mask
 ```
 
+### Token Effect Icon
+
 PF2E.RuleElement.TokenEffectIcon
 
 This will apply an effects icon to the token it is applied to
 ```
 {"key":"PF2E.RuleElement.TokenEffectIcon"}
 ```
+
+### Token Image
 
 PF2E.RuleElement.TokenImage
 ```
@@ -198,6 +225,8 @@ PF2E.RuleElement.TokenImage
 ```
 This rule element will change the token of an actor to the boar token that is included in the system. It is useful for Wild Shape or can be customized to set expressions on PCs per effect item.
 
+### Token Size
+
 PF2E.RuleElement.TokenSize
 ```
 {
@@ -206,6 +235,8 @@ PF2E.RuleElement.TokenSize
 }
 ```
 This rule element can be used on a 2nd level enlarge spell effect to resize the token. Deleting the latest TokenSize effect from the token will reset the size to the original token size again.
+
+### Fixed Proficiency
 
 PF2E.RuleElement.FixedProficiency
 ```
@@ -216,6 +247,8 @@ PF2E.RuleElement.FixedProficiency
 }
 ```
 This rule element can be used well for Animal Form, as the name suggests it sets the proficiency to the given value. It appears in the game as a modifier to the skill that makes up for the difference.
+
+### Set Property
 
 PF2E.RuleElement.SetProperty
 
@@ -238,6 +271,8 @@ Rage has a lot of different mechanics depending on the instinct and some feats, 
 2. on -> added: technically optional but mostly useless without it
 3. on -> removed: optional, will disable the "retain" field if present
 4. retain: optional, will restore the old value when an item with this rule elements is deleted from the character. 
+
+### Strike
 
 PF2E.RuleElement.Strike
 ```
@@ -266,11 +301,12 @@ This rule element is a bit trickier in that there are a lot of necessary fields.
 
 If necessary an "ability": "int" could be used for a strike that scales its to-hit with intelligence, also works with other 3 character ability shorthand. (like the "Spiritual Weapon" Spell of a witch could)
 
+## List of valid selectors
+
 <details id="Selector-List">
  <summary>List of valid selectors</summary>
 
 
-### List of valid selectors
 ---
 all
 
