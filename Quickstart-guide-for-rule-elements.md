@@ -81,6 +81,35 @@ Flat modifiers are just the tip of the iceberg.  Here some more examples of slig
 ```
 It's possible to add level-scaling with the value of a modifier!
 
+Even Though the Flat Modifier is one of the most "Basic" Rule elements, it sees one of the widest ranges of application. This RUle element uses Brackets that do not depend on the players level but on the carrier items level instead (In this case the Spell Effect for Heroism)
+```
+{
+  "key":"PF2E.RuleElement.FlatModifier",
+  "label":"Heroism",
+  "selector":"saving-throw",
+  "type":"status",
+  "value":{
+    "brackets":[
+      {
+        "end":5,
+        "start":3,
+        "value":1
+      },
+      {
+        "end":8,
+        "start":6,
+        "value":2
+      },
+      {
+        "start":9,
+        "value":3
+      }
+    ],
+    "field":"item|data.level.value"
+  }
+}
+```
+
 There are several more rule types with examples littered throughout the compendium, without being exhaustive:
 
 ### Dexterity Modifier Cap
