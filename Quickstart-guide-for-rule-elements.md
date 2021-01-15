@@ -374,6 +374,16 @@ This rule element is a bit trickier in that there are a lot of necessary fields.
 
 If necessary an "ability": "int" could be used for a strike that scales its to-hit with intelligence, also works with other 3 character ability shorthand. (like the "Spiritual Weapon" Spell of a witch could)
 
+### Note
+```
+{
+  "key":"PF2E.RuleElement.Note",
+  "selector":"reflex",
+  "text":"<p class='compact-text'><strong>{item|name}</strong> When you roll a success on a Reflex save, you get a critical success instead.</p>"
+}
+```
+The Note Rule Element adds additional text to the chat output of a roll. The Example (taken from the Alchemist's Evasion Feat) adds a reminder to all reflex saves about the feat. 
+
 ## List of valid selectors
 
 <details id="Selector-List">
