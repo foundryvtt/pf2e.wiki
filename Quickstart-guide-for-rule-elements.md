@@ -137,6 +137,15 @@ PF2E.RuleElement.TempHP
         }
     example use: "Aeon Stone (Pink Rhomboid)"
 ```
+```
+    example rule:
+        {
+            "key": "PF2E.RuleElement.TempHP",
+            "value": "@details.level.value + @abilities.con.mod"
+        }
+    example use: "Rage"
+```
+In the second example, the actors Level and con modifier are used to calculate the tempHP of the effect when the player gains the Effect.
 
 ### Damage Dice
 
@@ -179,6 +188,23 @@ PF2E.RuleElement.DamageDice
     example use: Feat power attack
 ```
 ```
+   Example Rule: Shattering Strike (Weapon Improviser)
+      {
+        "critical": true
+        "key": "PF2E.RuleElement.DamageDice",
+        "selector": "damage",
+        "diceNumber": 3,
+        "dieSize": "d6",
+        "damageType": "piercing",
+        "predicate": {
+          "all": [
+            "improvised"
+          ]
+        },
+        "label": "Shattering Strike"
+      }
+```
+```
    Example Rule: Fire Poi added damage
       {
         "key": "PF2E.RuleElement.DamageDice",
@@ -194,7 +220,7 @@ PF2E.RuleElement.DamageDice
         "label": "Ignited"
       }
 ```
-in this second example: Notice how the selector references the Items damage. The Rule Element only works on the Fire Poi itself this way, but must be placed on the Pire Poi. The 'on-fire' predicate would be a Toggle Property, which brings us to the next rule element:
+in this third example: Notice how the selector references the Items damage. The Rule Element only works on the Fire Poi itself this way, but must be placed on the Pire Poi. The 'on-fire' predicate would be a Toggle Property, which brings us to the next rule element:
 
 ### Toggle Property
 
@@ -233,6 +259,17 @@ PF2E.RuleElement.Sense
     }
   example use: spell effect bloodhound mask
 ```
+```
+  example rule:
+    {
+      "acuity":"imprecise",
+      "key":"PF2E.RuleElement.Sense",
+      "label":"PF2E.SensesScent",
+      "range":30,
+      "selector":"scent"
+    }
+  this example can be used for Sensate Gnome or similar
+```
 
 ### Token Effect Icon
 
@@ -261,6 +298,13 @@ PF2E.RuleElement.TokenSize
 {
   "key":"PF2E.RuleElement.TokenSize",
   "value":2
+}
+```
+or:
+```
+{
+  "key":"PF2E.RuleElement.TokenSize",
+  "value":"large"
 }
 ```
 This rule element can be used on a 2nd level enlarge spell effect to resize the token. Deleting the latest TokenSize effect from the token will reset the size to the original token size again.
