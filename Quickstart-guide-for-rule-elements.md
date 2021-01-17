@@ -29,17 +29,17 @@ How do they work
 
 A correctly created rule element will do the work of several lines of macro.  Once you get the hang of them it allows for easy automation.
 
-## Rule Elements
+### My First Rule Element
 
-### Flat Modifier
-
-Let's look at an example, inspire courage:
+The first Rule Element for this guide is the Item Bonus of the Armbands of Athleticism
 ```
-{"key":"PF2E.RuleElement.FlatModifier","label":"Inspire Courage","selector":"attack","type":"status","value":1}
-
-{"key":"PF2E.RuleElement.FlatModifier","label":"Inspire Courage","selector":"damage","type":"status","value":1}
-
-{"key":"PF2E.RuleElement.FlatModifier","label":"Inspire Courage (vs fear)","predicate":{"all":["fear"]},"selector":"will","type":"status","value":1}
+{
+    "key":"PF2E.RuleElement.FlatModifier",
+    "label":"Armbands of Athleticism",
+    "selector":"athletics",
+    "type":"item",
+    "value":2
+}
 ```
 They might be tricky to get the hang of.  These once set up, will save you lines and lines of code.
 
@@ -48,40 +48,326 @@ Let's break these down:
     - If this is not correct your rule with do nothing!
 2. Label: Name your rule. For flat modifiers text will show up when you look at the modifiers of a given roll
     - To see this in action apply the rule effect then look at the ac modifiers, you should see "Inspire courage"
-3. Predicate:  If you want your bonus to only apply at certain times, only vs. fear, you use a predicate, which comes in three modes:
-    - ALL : if everything in the list is present for a roll the modifier is applied
-    - ANY : if at least one in the list is present the modifier is applied
-    - NOT : if at least one item in the list is present the modifier is not applied
-    - an incorrect predicate will make your rule act unexpectedly, these are case sensitive.
-4. Selector: Specifies, or selects, what to apply your modifier to.
-    - There will be a list at the bottom of the document.
+3. Selector: Specifies, or selects, what to apply your modifier to.
+    - There is a list at the bottom of the document.
     - An incorrect selector will make your rule do nothing
     - Add the _id/ of an item to the selector to target a specific item or item type
-5. Type: This is the modifier type,
+4. Type: This is the modifier type,
     - With this set appropriately the modifier will be taken into account for bonus stacking rules
-6. Value: the value can be minus if you are applying a penalty
+5. Value: the value can be minus if you are applying a penalty
 
-Flat modifiers are just the tip of the iceberg.  Here some more examples of slightly more complicated rules:
+
+A slightly more advanced case appears in inspire courage, only one of these contains the new element, so this guide will keep the other two "minified"
 ```
+{"key":"PF2E.RuleElement.FlatModifier","label":"Inspire Courage","selector":"attack","type":"status","value":1}
+
+{"key":"PF2E.RuleElement.FlatModifier","label":"Inspire Courage","selector":"damage","type":"status","value":1}
+
 {
-  "key": "PF2E.RuleElement.FlatModifier",
-  "selector": "damage",
-  "label": "Rage",
-  "predicate": {
-    "not": ["agile", "rage"]
-  },
-  "value": {
-    "brackets": [
-      { "end": 6, "value": 2 },
-      { "start": 7, "end": 14, "value": 6 },
-      { "start": 15, "value": 12 }
-    ]
-  }
+    "key":"PF2E.RuleElement.FlatModifier",
+    "label":"Inspire Courage (vs fear)",
+    "predicate":{
+        "all":[
+            "fear"
+        ]
+    },
+    "selector":"will",
+    "type":"status",
+    "value":1
 }
 ```
-It's possible to add level-scaling with the value of a modifier!
+6. Predicate:  If you want your bonus to apply only at certain times, like only vs. fear, you can use a predicate, which comes in three modes:
+    - "all": if everything in the list is present for a roll the modifier is applied
+    - "any": if at least one in the list is present the modifier is applied
+    - "not": if at least one item in the list is present the modifier is not applied
+    - an incorrect predicate will make your rule act unexpectedly, these are case sensitive.
+    - predicates currently enjoy automation from the spell save button and weapon attacks/damage by querying all their traits. They can also be set in Macros.
 
-Even Though the Flat Modifier is one of the most "Basic" Rule elements, it sees one of the widest ranges of application. This RUle element uses Brackets that do not depend on the players level but on the carrier items level instead (In this case the Spell Effect for Heroism)
+## Basic Rule Elements
+
+This and the following section will present basic variations of all Rule Elements, most of these can be enhanced with the advanced Rule Element controls later in this guide.
+
+### Flat Modifier
+
+In the introduction Flat Modifiers got a lot of spotlights already, but they are good to introduce one more of the major automation features, brackets:
+
+PF2E.RuleElement.FlatModifier
+```
+{
+    "key": "PF2E.RuleElement.FlatModifier",
+    "selector": "damage",
+    "label": "Rage",
+    "predicate": {
+        "not": [
+            "agile", 
+            "rage"
+        ]
+    },
+    "value": {
+        "brackets": [
+            { 
+                "end": 6, 
+                "value": 2 
+            },
+            { 
+                "start": 7,
+                "end": 14,
+                "value": 6
+            },
+            { 
+                "start": 15, 
+                "value": 12 
+            }
+        ]
+    }
+}
+```
+Brackets, by default, use the Level of the player or monster the Rule is attached to. This Modifier adds the Barbarian Rage Damage the way a Fury Instinct Barbarian does.
+
+It is possible to query different values, as is explained in the advanced controls sections.
+
+### Toggle Property
+
+A Toggle Property adds a checkbox to the Character's action sheet. The path in the property follows the schema "flags.pf2e.rollOptions.<selector>.<name>" where <selector> corresponds to the selector of another Rule Element that gets activated or deactivated with the toggle and <name> is a unique name for the toggle that is used in the predicate of the other Rule Element.
+
+PF2E.RuleElement.ToggleProperty
+```
+{
+    "key": "PF2E.RuleElement.ToggleProperty",
+    "property": "flags.pf2e.rollOptions.damage-roll.power-attack"
+}
+```
+A toggle Property may also have a label to change the text beside the checkbox from the item's name to a more fitting one. For Power Attack, the label is the name of the feat and doesn't need to be changed.
+
+### Damage Dice
+
+A Damage Dice Rule element adds additional Dice to damage or critical damage rolls. The example adds 3d6 piercing damage to a critical strike with an improvised weapon.
+
+PF2E.RuleElement.DamageDice
+```
+{
+    "critical": true
+    "key": "PF2E.RuleElement.DamageDice",
+    "selector": "damage",
+    "diceNumber": 3,
+    "dieSize": "d6",
+    "damageType": "piercing",
+    "predicate": {
+        "all": [
+            "improvised"
+        ]
+    },
+    "label": "Shattering Strike"
+}
+```
+dieSize and damageType can be omitted to add additional damage dice of the type and size that the weapon already has to the damage.
+
+The diceNumber or dieSize properties can be set in a value brackets object, examples for such use are in the advanced section. Targeting a very specific weapon with this rule is also explained in the advanced section.
+
+### Base Speed
+
+To add a base speed value, maybe with a Fly Spell Effect or with a feat granting a climbing speed a Base Speed Rule can be used.
+
+PF2E.RuleElement.BaseSpeed
+```
+    {
+        "key": "PF2E.RuleElement.BaseSpeed",
+        "selector": "fly",
+        "value": 30
+    }
+```
+The selector for the Base Speed Element differs from the list of selectors at the end of this file by omitting the "-speed" part.
+
+### Fixed Proficiency
+
+This Rule Element can be used well for Animal Form and similar spells, as the name suggests it sets the proficiency to the given value. It appears in the game as a modifier to the skill that makes up for the difference.
+
+PF2E.RuleElement.FixedProficiency
+```
+{
+    "key":"PF2E.RuleElement.FixedProficiency",
+    "selector":"athletics",
+    "value":9
+}
+```
+The Fixed Proficiency Rule supports a label and a name if the label is not unique.
+
+### Strike
+
+This rule element is a bit trickier in that there are a lot of necessary fields. The easiest way to create your own custom strike would be to start from a finished strike like the monk's Tiger Claw strike here.
+
+PF2E.RuleElement.Strike
+```
+{
+    "key": "PF2E.RuleElement.Strike",
+    "category": "unarmed",
+    "damage": {
+        "base": {
+            "damageType": "slashing",
+            "dice": 1,
+            "die": "d8"
+        }
+    },
+    "group": "brawling",
+    "label": "Tiger Claw",
+    "range": "melee",
+    "traits": [
+        "agile",
+        "finesse",
+        "unarmed",
+        "nonlethal"
+    ]
+}
+```
+If necessary an "ability": "int"-entry could be used for a strike that scales its to-hit with intelligence, as the "Spiritual Weapon" Spell could. This works with the other 3 character ability shorthands too. The advanced section will cover how to use a custom weapon proficiency with a strike. To add a Flat part to the damage like an ability modifier, add an additional Flat Modifier Element.
+
+### Note
+
+The Note Rule Element adds additional text to the chat output of a roll. The Example (taken from the Alchemist's Evasion Feat) adds a reminder to all reflex saves about the feat.
+
+PF2E.RuleElement.Note
+```
+{
+    "key":"PF2E.RuleElement.Note",
+    "selector":"reflex",
+    "text":"<p class='compact-text'><strong>{item|name}</strong> When you roll a success on a Reflex save, you get a critical success instead.</p>"
+}
+```
+
+### Dexterity Modifier Cap
+
+Some spells and items, while not armor, do impose a cap on the dexterity modifier. For those, a Dexterity Modifier Cap can be set per Rule Element.
+
+PF2E.RuleElement.DexterityModifierCap
+```
+    {
+        "key": "PF2E.RuleElement.DexterityModifierCap",
+        "value": 5
+    }
+```
+
+### Sense
+
+A Rule ELement for Feats, Spells, and Items that grant additional senses or increase the acuity of existing ones. The Examples are the bloodhound mask and the Sensate Gnomes scent.
+
+PF2E.RuleElement.Sense
+```
+{
+    "key": "PF2E.RuleElement.Sense",
+    "label": "PF2E.SensesDarkvision",
+    "selector": "darkvision"
+}
+```
+```
+{
+    "acuity":"imprecise",
+    "key":"PF2E.RuleElement.Sense",
+    "label":"PF2E.SensesScent",
+    "range":30,
+    "selector":"scent"
+}
+```
+For these Rules, the Label is queried from the language database.
+
+## Effect Rule Elements
+
+While these Rule Elements can be used anywhere, just like the rest, they are usually used for temporary Effects and for technical reasons work better when used on an Effect item than with a Toggle Property.
+
+### Temp HP
+
+Just as the name implies this Rule element adds Temporary HP to a character the moment it is added. Many Temp HP Effects derive their value from player stats, the Rage Element is a prime example of how this can be done with the system. The first example is from the Aeon Stone (Pink Rhomboid).
+
+PF2E.RuleElement.TempHP
+```
+{
+    "key": "PF2E.RuleElement.TempHP",
+    "value": 15
+}
+```
+```
+{
+    "key": "PF2E.RuleElement.TempHP",
+    "value": "@details.level.value + @abilities.con.mod"
+}
+```
+
+### Set Property
+
+This works as a toggle property or with a toggle property to toggle it off/on. It does, however, not add the checkbox to the Actions tab.
+
+PF2E.RuleElement.SetProperty
+```
+{
+  "key": "PF2E.RuleElement.SetProperty",
+  "property": "flags.pf2e.rollOptions.all.rage",
+  "on": {
+    "added": true,
+    "removed": false
+  },
+  "retain": true
+}
+```
+Rage has a lot of different mechanics depending on the instinct and some feats, some of these need to be on an Effect item, like the temp HP and token size or even image changes. to avoid clutter it's easier to use predicated rules on feats and features and set them active with a rage effect using the setProperty rule element. Some breakdown:
+
+1. property: this works the same way as in the toggle property "flags.pf2e.rollOptions.<selector>.name"
+2. on -> added: technically optional but mostly useless without it
+3. on -> removed: optional, will disable the "retain" field if present
+4. retain: optional, will restore the old value when an item with this rule element is deleted from the character. 
+
+### Token Effect Icon
+
+This will apply an effect icon to the token it is applied to.
+
+PF2E.RuleElement.TokenEffectIcon
+```
+{
+    "key":"PF2E.RuleElement.TokenEffectIcon"
+}
+```
+By Default the Effect Icon is the Icon of the Item/feat/Effect that carries the Rule element, to change that an additional field can be used.
+```
+{
+    "key":"PF2E.RuleElement.TokenEffectIcon",
+    "value":"systems/pf2e/icons/spells/all-is-one-one-is-all.jpg"
+}
+```
+
+### Token Image
+
+This rule element will change the token of an actor to the boar token that is included in the system. It is useful for Wild Shape or can be customized to set expressions on PCs per effect item.
+
+PF2E.RuleElement.TokenImage
+```
+{
+  "key":"PF2E.RuleElement.TokenImage",
+  "value":"systems/pf2e/icons/bestiary-1/boar.webp"
+}
+```
+
+### Token Size
+
+This rule element can be used on a 2nd level enlarge spell effect to resize the token. Deleting the latest TokenSize effect from the token will reset the size to the original token size again.
+
+PF2E.RuleElement.TokenSize
+```
+{
+  "key":"PF2E.RuleElement.TokenSize",
+  "value":2
+}
+```
+or:
+```
+{
+  "key":"PF2E.RuleElement.TokenSize",
+  "value":"large"
+}
+```
+
+## Advanced Rule Element Controls
+
+### Bracket using Item Attribute
+
+This Rule Element uses brackets that do not depend on the players level but on the carrier items level instead (In this case the Spell Effect for Heroism)
 ```
 {
   "key":"PF2E.RuleElement.FlatModifier",
@@ -110,279 +396,204 @@ Even Though the Flat Modifier is one of the most "Basic" Rule elements, it sees 
 }
 ```
 
-There are several more rule types with examples littered throughout the compendium, without being exhaustive:
+### Character stats in value formula
 
-### Dexterity Modifier Cap
-
-PF2E.RuleElement.DexterityModifierCap
+in a value, the @ notation can be used to query anything under the actor.data path.
 ```
-    example rule:
-    {
-        "key": "PF2E.RuleElement.DexterityModifierCap",
-        "value": 5
-    }
-    example use: bracers of armor
+{
+    "key": "PF2E.RuleElement.TempHP",
+    "value": "@details.level.value + @abilities.con.mod"
+}
 ```
 
-### Temp HP
+### Bracketed Properties
 
-Something to note about Temp HP: they can't be applied using a toggle mechanic. This rule element is at it's most powerful on Effect items.
-
-PF2E.RuleElement.TempHP
+"value":"brackets" can be used to edit properties that are not the value property by declaring the properties in an object under "value". This example acts as a diceNumber Property on the lowest level of the Rule ELement.
 ```
-    example rule:
-        {
-            "key": "PF2E.RuleElement.TempHP",
-            "value": 15
-        }
-    example use: "Aeon Stone (Pink Rhomboid)"
-```
-```
-    example rule:
-        {
-            "key": "PF2E.RuleElement.TempHP",
-            "value": "@details.level.value + @abilities.con.mod"
-        }
-    example use: "Rage"
-```
-In the second example, the actors Level and con modifier are used to calculate the tempHP of the effect when the player gains the Effect.
-
-### Damage Dice
-
-PF2E.RuleElement.DamageDice
-```
-    Example rule:
-        {
-            "key": "PF2E.RuleElement.DamageDice",
-            "predicate": {
-                "all": [
-                    "melee",
-                    "power-attack"
-                ]
+{
+    "key": "PF2E.RuleElement.DamageDice",
+    "predicate": {
+        "all": [
+            "melee",
+            "power-attack"
+        ]
+    },
+    "selector": "damage",
+    "value": {
+        "brackets": [
+            {
+                "end": 9,
+                "value": {
+                    "diceNumber": 1
+                }
             },
-            "selector": "damage",
-            "value": {
-                "brackets": [
-                    {
-                        "end": 9,
-                        "value": {
-                            "diceNumber": 1
-                        }
-                    },
-                    {
-                        "end": 17,
-                        "start": 10,
-                        "value": {
-                            "diceNumber": 2
-                        }
-                    },
-                    {
-                        "start": 18,
-                        "value": {
-                            "diceNumber": 3
-                        }
-                    }
-                ]
+            {
+                "end": 17,
+                "start": 10,
+                "value": {
+                    "diceNumber": 2
+                }
+            },
+            {
+                "start": 18,
+                "value": {
+                    "diceNumber": 3
+                }
             }
-        }
-    example use: Feat power attack
+        ]
+    }
+}
 ```
+
+### Advanced Selectors
+
+To edit rolls derived from an item (only strikes and damage right now) you can prepend the selector with either a "slugified" version of the name (only small letters and "-") or the ID of the item. If you place the rule on the item you can use "{item|_id}" as part of the selector, this will be translated to the items ID without the hassle to look it up and is portable between items.
 ```
-   Example Rule: Shattering Strike (Weapon Improviser)
-      {
-        "critical": true
-        "key": "PF2E.RuleElement.DamageDice",
-        "selector": "damage",
-        "diceNumber": 3,
-        "dieSize": "d6",
-        "damageType": "piercing",
-        "predicate": {
-          "all": [
-            "improvised"
-          ]
-        },
-        "label": "Shattering Strike"
-      }
-```
-```
-   Example Rule: Fire Poi added damage
-      {
-        "key": "PF2E.RuleElement.DamageDice",
-        "selector": "{item|_id}-damage",
-        "diceNumber": 1,
-        "dieSize": "d4",
-        "damageType": "fire",
-        "predicate": {
-          "all": [
+{
+    "key": "PF2E.RuleElement.DamageDice",
+    "selector": "{item|_id}-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "fire",
+    "predicate": {
+        "all": [
             "on-fire"
-          ]
-        },
-        "label": "Ignited"
-      }
+        ]
+    },
+    "label": "Ignited"
+}
 ```
-in this third example: Notice how the selector references the Items damage. The Rule Element only works on the Fire Poi itself this way, but must be placed on the Pire Poi. The 'on-fire' predicate would be a Toggle Property, which brings us to the next rule element:
-
-### Toggle Property
-
-PF2E.RuleElement.ToggleProperty
+Another way to prepend the selector is to use the "slugified" name of the weapon group like this:
 ```
-    example rule:
-    {
-        "key": "PF2E.RuleElement.ToggleProperty",
-        "property": "flags.pf2e.rollOptions.damage-roll.power-attack"
+{
+    "key": "PF2E.RuleElement.FlatModifier",
+    "selector": "brawling-weapon-group-damage",
+    "value": 1,
+    "label": "Ignited"
+}
+```
+
+### custom weapon category
+As promised earlier in this guide here is a set of rule elements to create a proper Spiritual weapon attack. To get a custom martial proficiency create the proficiency first and then set a test weapon to the proficiency. After this, it is possible to browse to the new weapon and check its category to find the ID of the proficiency. This process is likely to become easier in the future.
+```
+{
+    "key":"PF2E.RuleElement.Strike",
+    "category":"XU2ucQfB5Ojpdn2m",
+    "damage":{
+        "base":{
+            "damageType":"force",
+            "dice":1,
+            "die":"d8"
+        }
+    },
+    "group":"club",
+    "label":"Spiritual Weapon",
+    "range":"melee",
+    "ability":"int"
+}
+```
+this one needs to be on the effect to add the spellcasting modifier, set to int in this example.
+```
+{
+    "key":"PF2E.RuleElement.FlatModifier",
+    "label":"Intelligence",
+    "selector":"spiritual-weapon-damage",
+    "type":"status",
+    "value":"@abilities.int.mod - @abilities.str.mod"
+}
+```
+and the last one to accommodate heightening:
+```
+{
+    "key":"PF2E.RuleElement.DamageDice",
+    "label":"Heightening",
+    "selector": "spiritual-weapon-damage",
+    "value": {
+        "brackets": [
+            {
+                "end": 5,
+                "start": 4,
+                "value": {
+                    "diceNumber": 1
+                }
+            },
+            {
+                "end": 7,
+                "start": 6,
+                "value": {
+                    "diceNumber": 2
+                }
+            },
+            {
+                "end": 9,
+                "start": 8,
+                "value": {
+                    "diceNumber": 3
+                }
+            },
+            {
+                "start": 10,
+                "value": {
+                    "diceNumber": 4
+                }
+            }
+        ],
+        "field":"item|data.level.value"
     }
-    example use: Power attack feat
+}
 ```
 
-### Base Speed
+### Rule Elements and Macros
 
-PF2E.RuleElement.BaseSpeed
+Macros can fill many purposes in conjunction with Rule Elements. three of these uses are included in this guide:
+
+1. Adding an Effect Item (that usually will have rule elements on it) directly from the compendium or the Item Directory (this Macro can be used to add any other items as well once you get the hang of it)
 ```
-    example rule:
-    {
-        "key": "PF2E.RuleElement.BaseSpeed",
-        "selector": "fly",
-        "value": 30
+const ITEM_UUID = 'Compendium.pf2e.spell-effects.Jemq5UknGdMO7b73'; // Spell Effect: Shield
+
+(async () => {
+  const item = await fromUuid(ITEM_UUID);
+  for (const token of canvas.tokens.controlled) {
+    let existing = token.actor.items.filter(i => i.type === item.type).find(e => e.name === item.name);
+    if (existing) {
+      await token.actor.deleteOwnedItem(existing._id);
+    } else {
+      await token.actor.createOwnedItem(item);
     }
-    example use: Effect: Barding of the Zephyr
+  }
+})();
 ```
 
-### Sense
-
-PF2E.RuleElement.Sense
+2. toggling a toggle (not really a high value for a macro, but some people like the keyboard)
 ```
-  example rule:
-    {
-        "key": "PF2E.RuleElement.Sense",
-        "label": "PF2E.SensesDarkvision",
-        "selector": "darkvision"
-    }
-  example use: spell effect bloodhound mask
+actor.toggleRollOption('all', 'target:flatFooted');
 ```
+To not toggle but fix the state of the toggle this line can be used:
 ```
-  example rule:
-    {
-      "acuity":"imprecise",
-      "key":"PF2E.RuleElement.Sense",
-      "label":"PF2E.SensesScent",
-      "range":30,
-      "selector":"scent"
-    }
-  this example can be used for Sensate Gnome or similar
+actor.setRollOption('all', 'target:flatFooted', true);
 ```
 
-### Token Effect Icon
-
-PF2E.RuleElement.TokenEffectIcon
-
-This will apply an effects icon to the token it is applied to
-```
-{"key":"PF2E.RuleElement.TokenEffectIcon"}
-```
-
-### Token Image
-
-PF2E.RuleElement.TokenImage
+3. Activate a Predicate using a Rule element. As written this macro and Effect will only work if the Effect is on a weapon called "Greataxe", because the Macro is rather restricted.
 ```
 {
-  "key":"PF2E.RuleElement.TokenImage",
-  "value":"systems/pf2e/icons/bestiary-1/boar.webp"
+"key":"PF2E.RuleElement.FlatModifier",
+"label":"Sweep",
+"selector":"{item|_id}-attack",
+"type":"circumstance",
+"value":1,
+"predicate":{"all":["Sweep"]}
 }
 ```
-This rule element will change the token of an actor to the boar token that is included in the system. It is useful for Wild Shape or can be customized to set expressions on PCs per effect item.
-
-### Token Size
-
-PF2E.RuleElement.TokenSize
 ```
-{
-  "key":"PF2E.RuleElement.TokenSize",
-  "value":2
-}
+let options = actor.getRollOptions(['attack']);
+options.push('Sweep');
+const strikeItem = () => ((actor.data.data.actions ?? [])
+  .filter((action) => action.type === "strike")
+  .find((strike) => strike.name === "Greataxe")
+);
+strikeItem().variants[1]?.roll(event, options);
 ```
-or:
-```
-{
-  "key":"PF2E.RuleElement.TokenSize",
-  "value":"large"
-}
-```
-This rule element can be used on a 2nd level enlarge spell effect to resize the token. Deleting the latest TokenSize effect from the token will reset the size to the original token size again.
 
-### Fixed Proficiency
-
-PF2E.RuleElement.FixedProficiency
-```
-{
-  "key":"PF2E.RuleElement.FixedProficiency",
-  "selector":"athletics",
-  "value":9
-}
-```
-This rule element can be used well for Animal Form, as the name suggests it sets the proficiency to the given value. It appears in the game as a modifier to the skill that makes up for the difference.
-
-### Set Property
-
-PF2E.RuleElement.SetProperty
-
-```
-{
-  "key": "PF2E.RuleElement.SetProperty",
-  "property": "flags.pf2e.rollOptions.all.rage",
-  "on": {
-    "added": true,
-    "removed": false
-  },
-  "retain": true
-}
-```
-This works as a toggle property or with a toggle property to toggle it off/on.
-
-Rage has a lot of different mechanics depending on the instinct and some feats, some of these need to be on an effect item, like the temp HP and token size or even image changes. to avoid clutter it's easier to use predicated rules on feats and features and set them active with a rage effect using the setProperty rule element. Some breakdown:
-
-1. property: this works the same way as in the toggleProperty "flags.pf2e.rollOptions.<selector>.name"
-2. on -> added: technically optional but mostly useless without it
-3. on -> removed: optional, will disable the "retain" field if present
-4. retain: optional, will restore the old value when an item with this rule elements is deleted from the character. 
-
-### Strike
-
-PF2E.RuleElement.Strike
-```
-{
-  "key": "PF2E.RuleElement.Strike",
-  "category": "unarmed",
-  "damage": {
-    "base": {
-      "damageType": "slashing",
-      "dice": 1,
-      "die": "d8"
-    }
-  },
-  "group": "brawling",
-  "label": "Tiger Claw",
-  "range": "melee",
-  "traits": [
-    "agile",
-    "finesse",
-    "unarmed",
-    "nonlethal"
-  ]
-}
-```
-This rule element is a bit trickier in that there are a lot of necessary fields. The easiest way to create your own custom strike would be to start from a finished strike like the monks Tiger Claw strike here.
-
-If necessary an "ability": "int" could be used for a strike that scales its to-hit with intelligence, also works with other 3 character ability shorthand. (like the "Spiritual Weapon" Spell of a witch could)
-
-### Note
-```
-{
-  "key":"PF2E.RuleElement.Note",
-  "selector":"reflex",
-  "text":"<p class='compact-text'><strong>{item|name}</strong> When you roll a success on a Reflex save, you get a critical success instead.</p>"
-}
-```
-The Note Rule Element adds additional text to the chat output of a roll. The Example (taken from the Alchemist's Evasion Feat) adds a reminder to all reflex saves about the feat. 
 
 ## List of valid selectors
 
