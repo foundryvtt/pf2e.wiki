@@ -408,7 +408,7 @@ in a value, the @ notation can be used to query anything under the actor.data pa
 
 ### Bracketed Properties
 
-"value":"brackets" can be used to edit properties that are not the value property by declaring the properties in an object under "value". This example acts as a diceNumber Property on the lowest level of the Rule ELement.
+"value":{"brackets":[]} can be used to edit properties that are not the value property by declaring the properties in an object under "value". This example acts as a diceNumber Property on the lowest level of the Rule ELement.
 ```
 {
     "key": "PF2E.RuleElement.DamageDice",
@@ -442,6 +442,21 @@ in a value, the @ notation can be used to query anything under the actor.data pa
             }
         ]
     }
+}
+```
+
+### Damage Dice override
+
+It is possible to override damage dice properties by using an override field. In this case the Rule element will model the effect of a critical fatal d12 strike against a creature that is immune to critical damage, by increasing the number of dice by one undeclared (weapon) die and the range of the die to d12, regardless of the base damage die size.
+```
+{
+  "key": "PF2E.RuleElement.DamageDice",
+  "selector": "{item|_id}-damage",
+  "critical": true,
+  "diceNumber": 1,
+  "override": {
+    "dieSize": "d12"
+  }
 }
 ```
 
@@ -592,6 +607,46 @@ const strikeItem = () => ((actor.data.data.actions ?? [])
   .find((strike) => strike.name === "Greataxe")
 );
 strikeItem().variants[1]?.roll(event, options);
+```
+
+4. adding a condition and an effect with a single macro, using the giant rage as an example.
+```
+const ITEM_UUID = 'Compendium.pf2e.spell-effects.z3uyCMBddrPK5umr'; // Effect: Rage
+let conditionType = PF2eConditionManager.getCondition('Clumsy'); // condition clumsy
+
+(async () => {
+// Clumsy first, the Spell effect follows clumsy
+  let conditionName = conditionType.name;
+  let conditionValue = (token.actor.data.items.find((x) => x.name === conditionType.name)) ? 0 : 1; // set the value of a valued condition here
+  if (conditionValue) await PF2eConditionManager.addConditionToToken(conditionType, token); 
+  await PF2eConditionManager.updateConditionValue(token.actor.data.items.find((x) => x.name === conditionType.name)._id, token, conditionValue); // only for conditions with a value
+
+// make the effect follow the condition
+  const item = await fromUuid(ITEM_UUID);
+  for (const token of canvas.tokens.controlled) {
+    let existing = token.actor.items.filter(i => i.type === item.type).find(e => e.name === item.name);
+    if (conditionValue) {
+      if (!existing) {
+        await token.actor.createOwnedItem(item);
+      }
+    } else {
+      if (existing) {
+        await token.actor.deleteOwnedItem(existing._id);
+      }
+    }
+  }
+// update token
+  function updateHUD(type) {
+    let updates = [];
+    let item = token.actor.items.find(i => i.name === conditionType.name);
+    updates.push({
+      "_id": item._id,
+      "data.sources.hud": true
+    });
+    token.actor.updateEmbeddedEntity("OwnedItem", updates);
+  }
+  await updateHUD(conditionType)
+})();
 ```
 
 
