@@ -290,18 +290,6 @@ PF2E.RuleElement.Striking
 }
 ```
 
-### Effect Target
-
-The effect target rule element will add a dropdown to the effect sheet, so you can make a selection - for example for a weapon. You can then use that for creating a dynamic selector to target an effect to a single weapon.
-
-PF2E.RuleElement.EffectTarget
-```json
-{
-    "key": "PF2E.RuleElement.EffectTarget",
-    "scope": "weapon"
-}
-```
-
 ### Multiple Attack Penalty
 
 The Multiple Attack Penalty rule element can change the MAP Progression of specific strikes, or the character as a whole. The two sample Rule Elements implement a flurry ranger, put them on an Effect item and they'll make you hit very often
@@ -446,6 +434,18 @@ or:
 {
     "key":"PF2E.RuleElement.TokenSize",
     "value":"large"
+}
+```
+
+### Effect Target
+
+The effect target rule element will add a dropdown to the effect sheet, so you can make a selection - for example for a weapon. You can then use that for creating a dynamic selector to target an effect to a single weapon.
+
+PF2E.RuleElement.EffectTarget
+```json
+{
+    "key": "PF2E.RuleElement.EffectTarget",
+    "scope": "weapon"
 }
 ```
 
