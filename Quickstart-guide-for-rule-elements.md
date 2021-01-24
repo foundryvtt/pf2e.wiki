@@ -168,6 +168,8 @@ The diceNumber or dieSize properties can be set in a value brackets object, exam
 
 To add a base speed value, maybe with a Fly Spell Effect or with a feat granting a climbing speed a Base Speed Rule can be used.
 
+The speed rule elements were built for the familiars, with the intention of refactoring the PCs to use the same data structure for speed. That refactoring has not (yet?) happened.
+
 PF2E.RuleElement.BaseSpeed
 ```json
 {
