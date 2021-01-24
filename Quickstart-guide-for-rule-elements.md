@@ -146,7 +146,7 @@ A Damage Dice Rule element adds additional Dice to damage or critical damage rol
 PF2E.RuleElement.DamageDice
 ```json
 {
-    "critical": true
+    "critical": true,
     "key": "PF2E.RuleElement.DamageDice",
     "selector": "damage",
     "diceNumber": 3,
