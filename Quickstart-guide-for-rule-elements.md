@@ -664,7 +664,8 @@ const ITEM_UUID = 'Compendium.pf2e.spell-effects.Jemq5UknGdMO7b73'; // Spell Eff
     if (existing) {
       await token.actor.deleteOwnedItem(existing._id);
     } else {
-      await token.actor.createOwnedItem(item);
+      let owneditemdata = await token.actor.createOwnedItem(item);
+      owneditemdata.data.start.value=game.time.worldTime;
     }
   }
 })();
@@ -718,7 +719,8 @@ let conditionType = PF2eConditionManager.getCondition('Clumsy'); // condition cl
     let existing = token.actor.items.filter(i => i.type === item.type).find(e => e.name === item.name);
     if (conditionValue) {
       if (!existing) {
-        await token.actor.createOwnedItem(item);
+        let owneditemdata = await token.actor.createOwnedItem(item);
+        owneditemdata.data.start.value=game.time.worldTime;
       }
     } else {
       if (existing) {
