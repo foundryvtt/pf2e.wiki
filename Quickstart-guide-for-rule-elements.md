@@ -654,6 +654,10 @@ and the last one to accommodate heightening:
 Macros can fill many purposes in conjunction with Rule Elements. three of these uses are included in this guide:
 
 1. Adding an Effect Item (that usually will have rule elements on it) directly from the compendium or the Item Directory (this Macro can be used to add any other items as well once you get the hang of it)
+
+To find the ITEM_UUID of the Effect, jsut drag it into an items description, you'll get something like this: @Compendium[pf2e.equipment-srd.Kf4eJEXnFPuAsseP]{Chain Mail}
+
+To add this Item then to your Inventory (or delete it if you have it) set the ITEM_UUID to 'Compendium.pf2e.equipment-srd.Kf4eJEXnFPuAsseP'
 ```js
 const ITEM_UUID = 'Compendium.pf2e.spell-effects.Jemq5UknGdMO7b73'; // Spell Effect: Shield
 
@@ -665,7 +669,7 @@ const ITEM_UUID = 'Compendium.pf2e.spell-effects.Jemq5UknGdMO7b73'; // Spell Eff
       await token.actor.deleteOwnedItem(existing._id);
     } else {
       let owneditemdata = await token.actor.createOwnedItem(item);
-      owneditemdata.data.start.value=game.time.worldTime;
+      owneditemdata.data.start?.value = game.time.worldTime;
     }
   }
 })();
