@@ -730,11 +730,6 @@ let conditionType = PF2eConditionManager.getCondition('Clumsy'); // condition cl
     if (conditionValue) {
       if (!existing) {
         let owneditemdata = await token.actor.createOwnedItem(item);
-        owneditemdata.data.start.value=game.time.worldTime;
-      }
-    } else {
-      if (existing) {
-        await token.actor.deleteOwnedItem(existing._id);
         if (item.type === "effect") {
           owneditemdata.data.start.value = game.time.worldTime;
           if (game.combat?.data?.active && game.combat?.turns?.length > game.combat?.turn) {
@@ -742,6 +737,10 @@ let conditionType = PF2eConditionManager.getCondition('Clumsy'); // condition cl
               item.data.start.initiative = initiative;
           }
         }
+      }
+    } else {
+      if (existing) {
+        await token.actor.deleteOwnedItem(existing._id);
       }
     }
   }
