@@ -11,35 +11,35 @@ You need to install some software first, which will let you download the Pathfin
 * [Node.js](https://nodejs.org/en/download/current/)
 * [Git](https://git-scm.com/download/win)
 
-The next step is to use these bits of software to create your own local version. Start up "git cmd" - if you're on Windows, it should start up in your local user folder, which is fine. Type in the following text into the command line, and press enter `git clone https://gitlab.com/hooking/foundry-vtt---pathfinder-2e.git pf2e-dev` 
-This tells git to go and find the Pathfinder 2e system, and put a copy of it into a folder called 'pf2e-dev'. 
+The next step is to use these bits of software to create your own local version. Start up "git cmd" - if you're on Windows, it should start up in your local user folder, which is fine. Type in the following text into the command line, and press enter `git clone https://gitlab.com/hooking/foundry-vtt---pathfinder-2e.git master` 
+This tells git to go and find the Pathfinder 2e system, and put a copy of it into a folder called 'master'. 
 
-You next need to navigate into the newly created folder by typing `cd pf2e-dev` into git cmd. Once you're in there, type `npm ci`. This tells the computer to install node package manager, which will be used for the actual editing steps.
+You next need to navigate into the newly created folder by typing `cd master` into git cmd. Once you're in there, type `npm ci`. This tells the computer to install node package manager, which will be used for the actual editing steps.
 
 Then, using Windows Explorer, go to the same folder. Find and open `foundryconfig.example.json`. You need to replace `PATH_TO_DATA_FOLDER/FoundryVTT` with the place that your local version of Foundry is installed. For most people on Windows, that'll be something like `C:/Users/YourUserName/AppData/Local/FoundryVTT`. Update the text document, save it, and rename it to be `foundryconfig.json`. This will tell make your local version of Foundry use the Pathfinder 2 you've downloaded, rather than the normal one. You can open Foundry, and find out where local files are saved by looking at the User Data Path entry in the Configuration tab. 
 
 Tip: if you start getting weird error messages later on, a good first step is to repeat `npm ci`, as it often works to fix things.
 
 ## Using Git to Edit Foundry
-Hurrah, you now have a local version of the Pathfinder 2 system that you can edit! Open up git cmd again, and navigate into the pf2e-dev folder.
+Hurrah, you now have a local version of the Pathfinder 2 system that you can edit! Open up git cmd again, and navigate into the master folder.
 
 The Pathfinder 2 system is updated a lot. You need to make sure that your local copy is up-to-date with the 'master' version on the gitlab website. You do this by typing `git pull`, which means 'go get the new version from the website'. You almost can't do this step too often!
 
-Once you're up-to-date, you need to get the the files set up properly. Do that by typing `npm run build` into the git cmd program (make sure you're in the pf2e-dev folder).  This process can take a little while.
+Once you're up-to-date, you need to get the the files set up properly. Do that by typing `npm run build` into the git cmd program (make sure you're in the master folder).  This process can take a little while.
 
 ## Work in Foundry
 Now you can open up Foundry! You'll know if the previous steps have worked if you check the version number of the Pathfinder 2 system - it should be something like 1.11.13, while the normal versions will be 1.11.13.12345.
 
 Go find the compendium you want to edit, and unlock it. There's a bug in Foundry that stops you editing items in compendia directly, so import the entries.  Make whatever changes you want, and then make sure all the items are in a folder. Right click on the folder, and chose 'Export to Compendium'. Select the correct compendium, and Foundry will put your edited files into the compendium.
 
-To save your changes properly, you need to use git cmd. Get back to the pf2e-dev folder, and type in `npm run extractPacks spell-effects.db C:\Users\YourUserName\AppData\Local\FoundryVTT\Config\options.json`.  
+To save your changes properly, you need to use git cmd. Get back to the master folder, and type in `npm run extractPacks spell-effects.db C:\Users\YourUserName\AppData\Local\FoundryVTT\Config\options.json`.  
 
 "spell-effects.db" should be replaced by the compendium you exported to within Foundry; if the compendium has more than one word in its name, they'll be separate with - instead of spaces. If you've edited more than one compendium, enter the command multiple times, changing the ".db" each time.  If your local version of Foundry has a different User Data Path than my example, you'll need to change this text to use your Foundry's location. 
 
 ## More Fun with Git
 Now comes the final stages to 'push' your changes to the main gitlab website. 
 
-Open up git cmd and navigate back to your pf2e-dev folder. You need to tell git to make a 'branch', which is a version of Pathfinder 2 with your changes. Type in `git checkout -b [branchname]` where [branchname] is whatever you want. Choose something not too long, like "Corrected_Dragons", as you'll need to type it a few more times.
+Open up git cmd and navigate back to your master folder. You need to tell git to make a 'branch', which is a version of Pathfinder 2 with your changes. Type in `git checkout -b [branchname]` where [branchname] is whatever you want. Choose something not too long, like "Corrected_Dragons", as you'll need to type it a few more times.
 
 Then you type `git add packs/data/*` This tells git to put all the edits you've done into the files that will be uploaded onto the website.
 
@@ -55,6 +55,6 @@ Finally, go to the gitlab website and log in, and go to the Pathfinder 2 page. Y
 Adding your changes to the main system is called merging. Before that happens, someone will sanity check your changes. You should get emails about this - sometimes the sanity checker will notice mistakes, or have questions about what you've done. Once those points are addressed, they'll merge your changes - and you'll see them in the next version of the system that gets published!
 
 ## Making Your Next Changes
-When you stopped working in git, you were still messing around in your local little version or branch. Next time you want to work, go to the pf2e-dev folder and do `git checkout master`. This tells git to leave your local sub-version, and go back to the main folder. You'll want to do `git pull` next and start over from the `npm run build` step above. 
+When you stopped working in git, you were still messing around in your local little version or branch. Next time you want to work, go to the master folder and do `git checkout master`. This tells git to leave your local sub-version, and go back to the main folder. You'll want to do `git pull` next and start over from the `npm run build` step above. 
 
 Sometimes, git will complain about you having local files that will be lost. To shut it up, type `git stash save` and then `git stash drop` - this saves any left-over files, and then puts them in the bin. This probably isn't very good practise if you're using git properly, but it works for this dummy's guide version :).
