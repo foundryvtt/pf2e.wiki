@@ -301,48 +301,36 @@ The Multiple Attack Penalty rule element can change the MAP Progression of speci
 PF2E.RuleElement.MultipleAttackPenalty
 ```json
 {
-    "key": "PF2E.RuleElement.MultipleAttackPenalty",
-    "selector":"attack",
+    "key":"PF2E.RuleElement.MultipleAttackPenalty",
     "predicate": {
         "all": [
-            "agile"
+            "agile",
+            "hunted-prey"
         ]
     },
-    "value": {
-        "brackets": [
-            { 
-                "end": 16, 
-                "value": -2 
-            },
-            { 
-                "start": 17, 
-                "value": -1
-            }
-        ]
-    }
+    "roll-options": [
+        "all"
+    ],
+    "selector":"attack",
+    "value":-2
 }
 ```
 ```json
 {
-    "key": "PF2E.RuleElement.MultipleAttackPenalty",
-    "selector":"attack",
+    "key":"PF2E.RuleElement.MultipleAttackPenalty",
     "predicate": {
+        "all": [
+            "hunted-prey"
+        ],
         "not": [
             "agile"
         ]
     },
-    "value":{
-        "brackets": [
-            { 
-                "end": 16, 
-                "value": -3
-            },
-            { 
-                "start": 17, 
-                "value": -2 
-            }
-        ]
-    }
+    "roll-options": [
+        "all"
+    ],
+    "selector":"attack",
+    "value":-3
 }
 ```
 
@@ -578,6 +566,32 @@ Another way to prepend the selector is to use the "slugified" name of the weapon
 }
 ```
 
+### Predicate by proficiency
+
+Some Rule Elements should only work if the character uses a specific proficiency, this can be done with brackets over "actor.data.skills.at.rank" or with predicates. An Example is the Rangers Masterful Hunter Feature, here a RUle Element for the Flurry Hunter.
+```json
+{
+    "key":"PF2E.RuleElement.MultipleAttackPenalty",
+    "predicate": {
+        "all": [
+            "hunted-prey"
+        ],
+        "not": [
+            "agile"
+        ],
+        "any": [
+            "proficiency:master",
+            "proficiency:legendary"
+        ]
+    },
+    "roll-options": [
+        "all"
+    ],
+    "selector":"attack",
+    "value":-2
+}
+```
+
 ### custom weapon category
 As promised earlier in this guide here is a set of rule elements to create a proper Spiritual weapon attack. To get a custom martial proficiency create the proficiency first and then run this macro while substituting the name in it to your proficiencies name. If you have the console (f12) open at the same time you'll see an ID (some random letters/number) in a line when you run the macro, those will be the category for your custom proficient strike. If there is an error instead check that the name is exactly the same as on the sheet, including capitalization of the letters.
 ```js
@@ -759,6 +773,41 @@ let conditionType = PF2eConditionManager.getCondition('Clumsy'); // condition cl
   await updateHUD(conditionType)
 })();
 ```
+
+5. A full example of how to create a fully automation integrated action macro.
+
+The system is currently in the process of getting full action support. A supported action can be called in a macro like this:
+```js
+game.pf2e.actions.feint({ event });
+```
+
+Actions that have not yet gotten support or that you want to modify slightly for your game can be automated like this:
+
+```js
+const a = token.actor ?? game.user.character;
+const traits = ['concentrate', 'secret'];
+const options = a.getRollOptions([
+  'all',
+  'skill-check',
+  'arcana',
+  'action:recall-knowledge'
+]);
+options.push(...traits);
+options.push('action:recall-knowledge');
+
+PF2Check.roll(
+  new PF2CheckModifier('Recall Knowledge: Arcana', a.data.data.skills.arc),
+  {
+    actor: a,
+    type: 'skill-check',
+    options,
+    notes: a.data.data.skills.arc.notes,
+    traits,
+  },
+  event
+);
+```
+
 
 
 ## List of valid selectors
