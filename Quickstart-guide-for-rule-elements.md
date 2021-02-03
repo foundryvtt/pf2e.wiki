@@ -294,6 +294,33 @@ PF2E.RuleElement.Striking
 }
 ```
 
+Another Example would be the Handwraps of mighty blows at +1 striking:
+```json
+{
+    "key": "PF2E.RuleElement.WeaponPotency",
+    "predicate":{
+        "all":[
+            "unarmed"
+        ]
+    },
+    "selector": "attack",
+    "value": 1
+}
+```
+PF2E.RuleElement.Striking
+```json
+{
+    "key": "PF2E.RuleElement.Striking",
+    "predicate":{
+        "all":[
+            "unarmed"
+        ]
+    },
+    "selector": "damage",
+    "value": 1
+}
+```
+
 ### Multiple Attack Penalty
 
 The Multiple Attack Penalty rule element can change the MAP Progression of specific strikes, or the character as a whole. The two sample Rule Elements implement a flurry ranger, put them on an Effect item and they'll make you hit very often
