@@ -16,7 +16,9 @@ This tells git to go and find the Pathfinder 2e system, and put a copy of it int
 
 You next need to navigate into the newly created folder by typing `cd master` into git cmd. Once you're in there, type `npm ci`. This tells the computer to install node package manager, which will be used for the actual editing steps.
 
-Then, using Windows Explorer, go to the same folder. Find and open `foundryconfig.example.json`. You need to replace `PATH_TO_DATA_FOLDER/FoundryVTT` with the place that your local version of Foundry is installed. For most people on Windows, that'll be something like `C:/Users/YourUserName/AppData/Local/FoundryVTT` (make sure to use forward slashes, rather than backward slashes!). Update the text document, save it, and rename it to be `foundryconfig.json`. This will tell make your local version of Foundry use the Pathfinder 2 you've downloaded, rather than the normal one. You can open Foundry, and find out where local files are saved by looking at the User Data Path entry in the Configuration tab. 
+Then, using Windows Explorer, go to the same folder. Find and open `foundryconfig.example.json`. You need to replace `PATH_TO_DATA_FOLDER/FoundryVTT` with the place that your local version of Foundry is installed. For most people on Windows, that'll be something like `C:/Users/YourUserName/AppData/Local/FoundryVTT` (make sure to use forward slashes, rather than backward slashes especially if you copy this from Windows Explorer!).  
+
+Update the text document, save it, and rename it to be `foundryconfig.json`. This will tell make your local version of Foundry use the Pathfinder 2 you've downloaded, rather than the normal one. You can open Foundry, and find out where local files are saved by looking at the User Data Path entry in the Configuration tab. 
 
 Tip: if you start getting weird error messages later on, a good first step is to repeat `npm ci`, as it often works to fix things.
 
