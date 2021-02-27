@@ -1,0 +1,132 @@
+## Ancestries
+Click on the + symbol to open a folder with all the ancestries, and drag and drop the one you want into the ancestry box. 
+![image](uploads/23d4ab15cc93778e3643fc3d23a2c19e/image.png)
+
+The ancestries will automatically set your hit points, speed, size, and add the ancestry features onto the Feats page. If you need to make a choice for your ancestry, you’ll need to add that manually.
+
+### Heritages
+You need to type this in on the front page.  You should also add a copy to the ‘Feats’ page - you can find the heritages in the ‘Ancestry Features’ compendium. 
+
+The heritages (except those from the Lost Omens Ancestry Guide) should give bonuses automatically to skill rolls, saves, movement types etc. If a heritage gives you an extra feat, you’ll need to add that manually. 
+
+## Backgrounds
+Click on the + symbol to open a folder with all the backgrounds, and drag and drop the one you want into the background box. 
+
+The skill feat from your background will be added automatically. 
+
+## Classes
+Click on the + symbol to open a folder with all the classes, and drag and drop the one you want into the class box. 
+
+You’ll automatically get your class features added as you level up. The only exception are features where you have to decide between different options (barbarian instincts, rogue rackets, etc), in which case you need to add  the one you want. To find the class features, open the Feats tab of the compendium browser, and set the ‘feat type’ to ‘Class Features’.
+
+See below for information on how each class works in Foundry.  Firstly, here's some general advice on how class features and other abilities are implemented.
+
+### Temporary Bonuses
+Temporary enhancements to characters are handled in the same way, regardless of the class, using what’s called an ‘Effect':
+![image](uploads/ccca162911b3005110a9337595a5f486/image.png)
+
+Effects are listed in the source (e.g. the spell or feat that gives you them). You can either drag the effect onto the macro hotbar at the bottom of the screen, which create a button you can press to activate or deactivate the effect. Or, you can send the feat/spell/whatever into the chat log (by pressing the icon image), and drag the effect onto your token to activate it. 
+
+When you want to remove the effect, you can either delete it from the Effects tab on the character sheet, or by right clicking on the token buff bar on the right-hand side of the screen.
+
+### Spell Casting
+Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
+
+### Specific Weapon Proficiencies
+Some classes are proficient in a specific group of weapons. To add this, you need to go to the bottom of the Proficiencies page, and add a new proficiency with the right name (e.g. Rogue Weapons):
+![image](uploads/c74b0666aee79f244f48f8a6a3f93336/image.png)
+
+Then, when the PC has a weapon of that type in their inventory, you need to tell the weapon to use that proficiency instead of the normal one:
+![image](uploads/8ecb8e35e5d0ce73a5acc1f23e0d6300/image.png)
+
+## Class guide 
+This covers the unique features of each class - see above for general advice no spellcasting etc. If a feature isn’t mentioned that means Foundry doesn’t automate it, and you’ll have to track it manually. 
+
+### Alchemist
+This is probably the least-supported class right now.
+
+**Infused Reagents**
+
+Create a consumable item called “Infused Reagents”. Set the carried bulk to ‘Light’ and untick ‘Auto Destroy’ on the Details tab.
+![image](uploads/7f33dca99a9d22dd6c3d63b0848152e5/image.png)
+
+**Infused Items**
+
+There’s several options available. This guide describes one option - if this doesn’t work for you, come ask in the Discord for other options.
+
+Create a folder in the items directory. Add each alchemical item the PC can create into this folder, and add (Infused) to the name. Give the alchemist PC ownership of the folder. They can drag items from this folder into their character sheet when they create an infused item. 
+
+**Bombs**
+
+Bomb splash damage is added into the main damage of the bomb. 
+
+### Bard
+**Inspire Courage**
+
+Inspire Courage has a link to an effect within the spell description. 
+
+### Barbarian
+You need to manually add the instinct - make sure to add a specific instinct for animal or dragon, rather than the general one (e.g. you want Ape Instinct, not Animal Instinct). 
+
+**Rage**
+
+Once you have your instinct, applying the Rage effect (which you can find in the Rage action on your sheet) will add all the correct bonuses.
+
+### Champion
+**Champion Reactions**
+
+The reactions for good champions need to be handled manually, but the damage bonuses from the evil champion reactions are handled via two toggles (one for evil damage, and one for negative damage).
+
+### Cleric
+**Divine Font**
+
+The best way to track this is to make a divine spontaneous spellcasting entry with heal and/or harm in it.
+
+### Druid
+
+### Fighter
+
+### Investigator
+
+### Monk
+**Stances**
+
+The feats that give access to stances have links to the effects.
+
+**Handwraps of Mighty Blows**
+
+### Oracle
+The curses aren’t automated yet. 
+
+### Ranger
+**Hunt Prey**
+
+Hunt Prey adds a toggle on the action page. Tick it to indicate you're after your hunted prey, and it will apply your hunter's edge bonuses.
+
+### Rogue
+**Sneak Attack**
+
+Tick the ‘target is flat-footed’ button to correctly apply sneak attack damage.
+
+### Swashbuckler
+
+### Sorcerer
+**Blood Magic**
+
+There are links to blood magic effects in the class feature.
+
+### Witch
+
+### Wizard
+
+## Animals Companions and Familiars
+
+### Animal companions
+
+### Familiars
+
+## Equipment
+
+### Scrolls & Wands
+
+### Invested Items
