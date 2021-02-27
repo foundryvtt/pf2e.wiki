@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 ## Ancestries
 Click on the + symbol to open a folder with all the ancestries, and drag and drop the one you want into the ancestry box. 
 ![image](uploads/23d4ab15cc93778e3643fc3d23a2c19e/image.png)
@@ -21,23 +23,35 @@ You’ll automatically get your class features added as you level up. The only e
 
 See below for information on how each class works in Foundry.  Firstly, here's some general advice on how class features and other abilities are implemented.
 
-### Temporary Bonuses
+### Spell Casting
+
+Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
+
+If you're a prepared spellcaster, you can drag spells from any known level into any slot to heighten them.
+
+If you're a spontaneous caster, if you drag a spell from the compendium into a specific slot, it will automatically level. You can also drag spells between levels. The best way to do signature spells is to add the spell multiple times, one per known level.
+
+For multiple action spells, it can be easier to add rollable buttons to the spell text, like this:
+![image](uploads/a7faace27deacf3a2df3aa9d055b8399/image.png)
+To get these buttons, edit the spell and type:
+![image](uploads/21e00390f0b12862b7095742e8595e08/image.png)
+
+**Specific Weapon Proficiencies**
+
+Some classes are proficient in a specific group of weapons. To add this, you need to go to the bottom of the Proficiencies page, and add a new proficiency with the right name (e.g. Rogue Weapons):
+![image](uploads/c74b0666aee79f244f48f8a6a3f93336/image.png)
+
+Then, when the PC has a weapon of that type in their inventory, you need to tell the weapon to use that proficiency instead of the normal one:
+![image](uploads/8ecb8e35e5d0ce73a5acc1f23e0d6300/image.png)
+
+**Temporary Bonuses**
+
 Temporary enhancements to characters are handled in the same way, regardless of the class, using what’s called an ‘Effect':
 ![image](uploads/ccca162911b3005110a9337595a5f486/image.png)
 
 Effects are listed in the source (e.g. the spell or feat that gives you them). You can either drag the effect onto the macro hotbar at the bottom of the screen, which create a button you can press to activate or deactivate the effect. Or, you can send the feat/spell/whatever into the chat log (by pressing the icon image), and drag the effect onto your token to activate it. 
 
 When you want to remove the effect, you can either delete it from the Effects tab on the character sheet, or by right clicking on the token buff bar on the right-hand side of the screen.
-
-### Spell Casting
-Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
-
-### Specific Weapon Proficiencies
-Some classes are proficient in a specific group of weapons. To add this, you need to go to the bottom of the Proficiencies page, and add a new proficiency with the right name (e.g. Rogue Weapons):
-![image](uploads/c74b0666aee79f244f48f8a6a3f93336/image.png)
-
-Then, when the PC has a weapon of that type in their inventory, you need to tell the weapon to use that proficiency instead of the normal one:
-![image](uploads/8ecb8e35e5d0ce73a5acc1f23e0d6300/image.png)
 
 ## Class guide 
 This covers the unique features of each class - see above for general advice no spellcasting etc. If a feature isn’t mentioned that means Foundry doesn’t automate it, and you’ll have to track it manually. 
@@ -88,12 +102,20 @@ The best way to track this is to make a divine spontaneous spellcasting entry wi
 
 ### Investigator
 
+**Devise a Stratagem**
+
+If you tick the 'Devise a Stratagem' toggle on the action page, your attack roll will use Intelligence instead of Strength or Dexterity, and the damage from Strategic Strike will be applied. 
+
+There isn't a great way to model the 'roll before, and then decide what to do' - the best advice is to toggle Devise a Stratagem, roll the attack, and then use that to decide what to do. If you attack the same target, you can keep that attack roll (and if you press damage, it'll apply strategic strike). If you want to attack someone else, untick Devise a Stratagem to lose the Investigator bonuses. 
+
 ### Monk
 **Stances**
 
 The feats that give access to stances have links to the effects.
 
 **Handwraps of Mighty Blows**
+
+
 
 ### Oracle
 The curses aren’t automated yet. 
@@ -109,6 +131,13 @@ Hunt Prey adds a toggle on the action page. Tick it to indicate you're after you
 Tick the ‘target is flat-footed’ button to correctly apply sneak attack damage.
 
 ### Swashbuckler
+**Panache**
+
+When you have panache, tick the toggle marked Panache. This will apply all the bonuses automatically.
+
+**Finisher**
+
+If you want to make a finishing strike, tick the 'Finisher' toggle.
 
 ### Sorcerer
 **Blood Magic**
@@ -122,11 +151,29 @@ There are links to blood magic effects in the class feature.
 ## Animals Companions and Familiars
 
 ### Animal companions
+For now, create a PC sheet. This will be updated when the animal companion sheet is added.
 
 ### Familiars
+Use the familiar character sheet, and set the familiar's master from that sheet.
+
+There's a compendium called "familiar abilities" which has all of the familiar-only abilities. Drag and drop these onto the familiar sheet. The master abilities aren't automated yet, and you'll need to track those manually.
 
 ## Equipment
+Most items that give bonuses should work automatically.
 
 ### Scrolls & Wands
+To create a scroll or wand, drag and drop a spell into inventory!
+
+### Staves and Wands
+The best way to track staves and wands is to create a new spellcasting entry, one called 'Wands' (which can list all of your wands), and one for your staff. You can't track the charges in a staff correctly, and will need to do that by hand.
 
 ### Invested Items
+If you click the star icon, it'll track it as an invested item:
+![image](uploads/d0d6cf3005147a1daf4ebaec593f9ec4/image.png)
+
+### Unidentified Items
+See the NPC page for advice on setting up a loot actor with mystified/unidentified items. Note that all the automatically effects of the item will work whether it's identified or not - this can be a real give away if the item creates a toggle with it's name!
+
+### Weapon and Armor Runes
+You can apply weapon and armor runes from the 'Details' tab of the item:
+![image](uploads/5b5668578fb23309fd1efba948f3ad7a/image.png)
