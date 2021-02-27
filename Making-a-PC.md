@@ -23,7 +23,43 @@ You’ll automatically get your class features added as you level up. The only e
 
 See below for information on how each class works in Foundry.  Firstly, here's some general advice on how class features and other abilities are implemented.
 
-### Spell Casting
+**Specific Weapon Proficiencies**
+
+Some classes are proficient in a specific group of weapons. To add this, you need to go to the bottom of the Proficiencies page, and add a new proficiency with the right name (e.g. Rogue Weapons):
+![image](uploads/c74b0666aee79f244f48f8a6a3f93336/image.png)
+
+Then, when the PC has a weapon of that type in their inventory, you need to tell the weapon to use that proficiency instead of the normal one:
+![image](uploads/8ecb8e35e5d0ce73a5acc1f23e0d6300/image.png)
+
+## Temporary Bonuses (aka Effects)
+
+Temporary enhancements to characters are handled in the same way, regardless of the class, using what’s called an ‘Effect'. They all look something like this:
+![image](uploads/ccca162911b3005110a9337595a5f486/image.png)
+
+** Adding an Effect **
+
+Effects are listed in the source (e.g. the spell or feat that gives you them). You can either drag the effect onto the macro hotbar at the bottom of the screen, which creates a button you can press to activate or deactivate the effect. Or, you can send the feat/spell/whatever into the chat log (by pressing the icon image), and drag the effect onto your token or character sheet to apply it to that character. 
+
+** Adjusting an Effect **
+
+Some effects (like Magic Weapon) will need you to select the specific target. You might also need to adjust the level of the effect for a heightened spell. To do this, after you've added the effect to a PC, go to the Effects tab, and click on the edit button:
+![image](uploads/d38ee01f181bb0d8398bd11ade5a2918/image.png)
+You can adjust the effect's level, duration and target (if applicable) from here:
+![image](uploads/54b24f69c95694cc08b7e875956d8ae7/image.png)
+
+** Removing an Effect **
+
+When you want to remove the effect, you can either delete it from the Effects tab on the character sheet, or by right clicking on the token buff bar on the right-hand side of the screen:
+![image](uploads/3a14bfcfa1f4fd350451b38b0fb47997/image.png)
+
+** Durations **
+
+If an effect has a duration, it will show up as expired when that duration has passed. You can use the clock in Foundry to advance time, or the combat tracker - when you go to a new round, the duration of all effects will decrease. Here's how to access the clock:
+![image](uploads/0397aa6dbe2af7e9e3030c4d5e4d9030/image.png)
+
+If an effect says it's expired, it won't be automatically removed - you need to do that yourself.
+
+## Spell Casting
 
 Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
 
@@ -35,23 +71,6 @@ For multiple action spells, it can be easier to add rollable buttons to the spel
 ![image](uploads/a7faace27deacf3a2df3aa9d055b8399/image.png)
 To get these buttons, edit the spell and type:
 ![image](uploads/21e00390f0b12862b7095742e8595e08/image.png)
-
-**Specific Weapon Proficiencies**
-
-Some classes are proficient in a specific group of weapons. To add this, you need to go to the bottom of the Proficiencies page, and add a new proficiency with the right name (e.g. Rogue Weapons):
-![image](uploads/c74b0666aee79f244f48f8a6a3f93336/image.png)
-
-Then, when the PC has a weapon of that type in their inventory, you need to tell the weapon to use that proficiency instead of the normal one:
-![image](uploads/8ecb8e35e5d0ce73a5acc1f23e0d6300/image.png)
-
-**Temporary Bonuses**
-
-Temporary enhancements to characters are handled in the same way, regardless of the class, using what’s called an ‘Effect':
-![image](uploads/ccca162911b3005110a9337595a5f486/image.png)
-
-Effects are listed in the source (e.g. the spell or feat that gives you them). You can either drag the effect onto the macro hotbar at the bottom of the screen, which create a button you can press to activate or deactivate the effect. Or, you can send the feat/spell/whatever into the chat log (by pressing the icon image), and drag the effect onto your token to activate it. 
-
-When you want to remove the effect, you can either delete it from the Effects tab on the character sheet, or by right clicking on the token buff bar on the right-hand side of the screen.
 
 ## Class guide 
 This covers the unique features of each class - see above for general advice no spellcasting etc. If a feature isn’t mentioned that means Foundry doesn’t automate it, and you’ll have to track it manually. 
