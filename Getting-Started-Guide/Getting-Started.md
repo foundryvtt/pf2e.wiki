@@ -2,4 +2,4 @@ This guide assumes you're already familiar with the basics of Foundry, like how 
 
 [Making a PC](getting-started-guide/making-a-pc), which covers how to make a PC, animal companion or familiar, and how items work.
 
-[GM's Page](getting-started-guide/getting-started-gm) which covers how to make NCPs, hazards, loot actors, merchants and how to run combat.
+[GM's Page](getting-started-guide/GM's-Starter-Guide) which covers how to make NCPs, hazards, loot actors, merchants and how to run combat.
