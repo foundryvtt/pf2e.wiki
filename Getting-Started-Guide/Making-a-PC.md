@@ -35,7 +35,7 @@ Then, when the PC has a weapon of that type in their inventory, you need to tell
 
 ## Temporary Bonuses (aka Effects)
 
-Temporary enhancements to characters are handled in the same way, regardless of the class, using what’s called an ‘Effect'. They all look something like this:
+Temporary enhancements to characters are handled in the same way, regardless of the source (an item, a spell, a feat, a class feature, or whatever), using what’s called an ‘Effect'. They all look something like this, and all work in basically the same way:
 
 ![image](uploads/ccca162911b3005110a9337595a5f486/image.png)
 
@@ -66,6 +66,10 @@ If an effect has a duration, it will show up as expired when that duration has p
 ![image](uploads/0397aa6dbe2af7e9e3030c4d5e4d9030/image.png)
 
 If an effect says it's expired, it won't be automatically removed - you need to do that yourself.
+
+**Making Your Own Effects**
+
+Making your own effects is easy - have a look at [the quickstart guide for rule elements](Quickstart-guide-for-rule-elements) for more details!
 
 ## Spell Casting
 
