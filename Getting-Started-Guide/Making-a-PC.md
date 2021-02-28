@@ -99,7 +99,7 @@ Bomb splash damage is added into the main damage of the bomb.
 Inspire Courage has a link to an effect within the spell description. 
 
 ### Barbarian
-You need to manually add the instinct - make sure to add a specific instinct for animal or dragon, rather than the general one (e.g. you want Ape Instinct, not Animal Instinct). 
+You need to manually add the instinct - make sure to add a specific instinct for animal or dragon, rather than the general one (e.g. you want Ape Animal Instinct, not Animal Instinct). 
 
 **Rage**
 
