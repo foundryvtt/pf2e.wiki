@@ -25,6 +25,12 @@ The best way to do this is by hand - put the NPC sheet into edit mode, and start
 
 There is a module to import statblocks, but setting that up and using it is beyond the scope of this guide. If you want to know more about this option, come ask in the Discord!
 
+### NPCs and Items
+
+Adding items to an NPC won't give them new attacks or increase their AC, or do anything else really. Items for NPCs are there for PCs to loot!
+
+If you want to give an NPC a new attack, you need to create a new attack action, using the advice from the Gamesmaster Guide to set the appropriate values. 
+
 ### Miscellaneous Tips and Tricks
 
 **Spellcasting Modifiers**
