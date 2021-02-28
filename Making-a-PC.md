@@ -65,7 +65,7 @@ Create a spellcasting entry for each type of spellcasting you have. For example,
 
 If you're a prepared spellcaster, you can drag spells from any known level into any slot to heighten them.
 
-If you're a spontaneous caster, if you drag a spell from the compendium into a specific slot, it will automatically level. You can also drag spells between levels. The best way to do signature spells is to add the spell multiple times, one per known level.
+If you're a spontaneous caster, you can drag spells from the compendium into your repertoire. When you drag them, they'll only go into their basic level (e.g. Acid Arrow must be 2nd level). Once it's in your repertoire, you can drag it into a new level and everything will update automatically. The best way to do signature spells is to add the spell multiple times, one per known level.
 
 For multiple action spells, it can be easier to add rollable buttons to the spell text, like this:
 ![image](uploads/a7faace27deacf3a2df3aa9d055b8399/image.png)
