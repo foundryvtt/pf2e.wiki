@@ -132,8 +132,11 @@ There isn't a great way to model the 'roll before, and then decide what to do' -
 
 The feats that give access to stances have links to the effects.
 
-**Handwraps of Mighty Blows**
+**Mountain Stance**
 
+Due to the unique way Mountain Stance works (an item bonus that stacks with some, but not all, other item bonuses), you need to use a macro.  If you search in the 'PF2e Macros' compendium, there's one for Mountain Stance. Use this instead of anything else!
+
+**Handwraps of Mighty Blows**
 
 
 ### Oracle
@@ -148,6 +151,10 @@ Hunt Prey adds a toggle on the action page. Tick it to indicate you're after you
 **Sneak Attack**
 
 Tick the ‘target is flat-footed’ button to correctly apply sneak attack damage.
+
+** Thief Racket **
+
+To get the ability to use Dexterity for damage rolls, you must have the Thief racket. It also can't be renamed, as it's hardcoded into the system. 
 
 ### Swashbuckler
 **Panache**
