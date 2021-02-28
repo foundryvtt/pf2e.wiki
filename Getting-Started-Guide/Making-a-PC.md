@@ -116,6 +116,9 @@ The reactions for good champions need to be handled manually, but the damage bon
 The best way to track this is to make a divine spontaneous spellcasting entry with heal and/or harm in it.
 
 ### Druid
+** Wild Shape**
+
+The aerial form animal form, dinosaur form, and insect form spells all have effects in the system. For other spells, you might want to look at the Shapeshifting module for PF2.
 
 ### Fighter
 
