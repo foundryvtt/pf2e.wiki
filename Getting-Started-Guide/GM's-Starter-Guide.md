@@ -6,6 +6,7 @@ All published Paizo monsters are included in the system. All that's missing is t
 
 ### Which NPC Sheet
 There are two different NPC sheets available in Foundry. The default one is the old sheet, and you can access the new sheet from here:
+
 ![image](uploads/efd91aa9ae4356fc63c01bf2cb3b162f/image.png)
 
 The old sheet is 'UpdatedNPCActorPF2ESheet' and the new sheet is 'ActorSheetPF2eSimpleNPC'.
@@ -14,6 +15,7 @@ You can either set the new sheet as the default (which means every NPC will use 
 
 ### Experimental Strikes?
 The old sheet has two sets of NPC strikes:
+
 ![image](uploads/e2d0e497d5f21cc06f0063dbe6b7b909/image.png)
 
 The ‘experimental’ ones at the bottom of the sheet will take conditions into account - e.g. a monster that’s frightened 2 will have -2 to attack. However, they don’t work if your monster had the elite or weak adjustment applied using the buttons on the sheet (the experimental strikes will apply the bonuses/penalties from elite and weak twice!).
@@ -42,6 +44,7 @@ These work similarly to NPCs. All the Paizo ones should be included, and the sim
 
 ## Loot Actors
 One very useful actor type is the Loot Actor. There are two modes for this sheet: loot and merchant. To make a merchant version, create a loot actor, press ‘configure loot’ and select ‘merchant’:
+
 ![image](uploads/c481d54746279333f0607f47be6773dc/image.png)
 
 ### Loot
@@ -53,12 +56,15 @@ The items you add this way are only placed on the loot token within the scene, a
 
 One thing to be aware of is that a lot of NPCs don’t have the correct items. They might say ‘+1 striking longsword’ but it’s effectively a placeholder item. This is something that will be correct going forwards, but manually correcting all the existing NPCs is a lot of work and will take a while.
 
-** Mystification **
+**Mystification**
 
 When you add items onto a loot actor, you can press the ? symbol to obscure the identity of the item. The GM will see the real name in brackets, but the players only see “Unidentified Weapon”:
 GM's view
+
 ![image](uploads/a887bb63c272f16e03278f161038fcdd/image.png)
+
 Player's view
+
 ![image](uploads/8ecb8b78151ccb503315caf660b22b1a/image.png)
 
 If you click the ? again, it will show you the standard DCs to identify the item, based on it’s level and rarity. If you press Identify Item, it will reveal the identity.
@@ -78,9 +84,11 @@ A lot of people make use of the Quick Rolls module. This guide focuses on how to
 
 ### Initiative
 All NPCs have 0.5 added to their initiative rolls, to ensure they go before PCs on a tie. To have a PC use a different skill for initiative, there’s a drop down on the sidebar:
+
 ![image](uploads/52431b92744c75f2a9185f5f146a05a9/image.png)
 
 For NPCs, you need to the roll the correct skill, and press this button from chat:
+
 ![image](uploads/6c90f53c1e135fad05bf8cd72eaa64fa/image.png)
 
 If you know that all of your kobold rogue NPCs will always use Stealth for initiative, you could make their perception equal to their stealth to speed up rolling initiative. Just remember to note down the real perception value in case it becomes relevant!
@@ -91,6 +99,7 @@ There’s a toggle on the PC sheet to mark the target as flat-footed. This won�
 
 ### Saves
 If a PC or NPC casts a spell, anyone who’s affected can press the ‘Save DC’ button to make their character roll a save. If the spell has a trait (e.g. fear) and you have a bonus against such effects, it will be automatically applied.
+
 ![image](uploads/972fe3340983979888f8a17ec1b5fbf8/image.png)
 
 ### Action Macros
