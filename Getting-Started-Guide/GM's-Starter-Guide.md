@@ -104,3 +104,13 @@ If a PC or NPC casts a spell, anyone who’s affected can press the ‘Save DC�
 
 ### Action Macros
 There’s a compendium called Action Macros which has macros for every skill-based action you might do in combat. If a PC uses one of these macros, it will roll the correct skill and apply all the relevant modifiers, and show the traits of the action.
+
+### Conditions
+There's in-build support for all of the Pathfinder 2 conditions. Select a token, right click, and select the middle right icon to bring up the condition menu
+
+![image](uploads/69ab9c9ac10abb042d91301ae25a5da4/image.png)
+
+You can increase the value of a condition with left click, and decrease with right click.  The effects of conditions automatically apply to everything PCs do, and everything NPCs do (so long as you use experimental strikes).
+
+## Vision
+
