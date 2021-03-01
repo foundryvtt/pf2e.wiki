@@ -205,7 +205,7 @@ Hunt Prey adds a toggle on the action page. Tick it to indicate you're after you
 ### Rogue
 **Sneak Attack**
 
-Tick the ‘target is flat-footed’ button to correctly apply sneak attack damage.
+Tick the ‘target is flat-footed’ button to correctly apply sneak attack damage. You can also drag the toggle to the hotbar at the bottom of the screen to create a button to turn this on and off without opening the sheet.
 
 ** Thief Racket **
 
