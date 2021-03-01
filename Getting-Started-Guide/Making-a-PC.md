@@ -260,3 +260,14 @@ See the NPC page for advice on setting up a loot actor with mystified/unidentifi
 You can apply weapon and armor runes from the 'Details' tab of the item
 
 ![image](uploads/5b5668578fb23309fd1efba948f3ad7a/image.png)
+
+## Leveling Up
+You can alter your character's level in the top right corner of the sheet. The following things will be handled automatically:
+* HP increase
+* Class features (unless they're one you have to select from a list)
+* New feat slots
+
+You need to do the rest manually:
+* Increase proficiencies
+* Add spells and spell slots 
+* Alter your abilities if you get a boost
