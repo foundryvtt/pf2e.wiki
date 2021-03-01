@@ -85,13 +85,30 @@ Making your own effects is easy - have a look at [the quickstart guide for rule 
 
 Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
 
-If you're a prepared spellcaster, you can drag spells from any known level into any slot to heighten them.
+**Prepared Casting**
+When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's spellbook. You need to add spell slots by editing this number:
+
+![image](uploads/b16971eb7bab3d071efb399a8044672b/image.png)
+
+Once you can see the spell slots, you can drag spells from the spellbook into the slots. If you drag a lower level spell into a higher level slot, it will automatically heighten it.
+
+**Spontaneous Casting**
+When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's repertoire. 
+
+The blue-circled number is the number of remaining spell slots, and the red-circled number is the total number of spell slots for that level. The yellow -circled symbol will refresh your spell slots, and the 'Cast' button will use a slot up.
+
+![image](uploads/51ee76ffbd9f7b0d83ca87c8b3065e83/image.png)
 
 If you're a spontaneous caster, you can drag spells from the compendium into your repertoire. When you drag them, they'll only go into their basic level (e.g. Acid Arrow must be 2nd level). Once it's in your repertoire, you can drag it into a new level and everything will update automatically. The best way to do signature spells is to add the spell multiple times, one per known level.
 
+**Multi-Action Spells**
+
 For multiple action spells, it can be easier to add rollable buttons to the spell text, like this:
+
 ![image](uploads/a7faace27deacf3a2df3aa9d055b8399/image.png)
+
 To get these buttons, edit the spell and type:
+
 ![image](uploads/21e00390f0b12862b7095742e8595e08/image.png)
 
 **Heightening**
@@ -142,10 +159,18 @@ The reactions for good champions need to be handled manually, but the damage bon
 
 The best way to track this is to make a divine spontaneous spellcasting entry with heal and/or harm in it.
 
+**Divine Spells**
+
+You can drag every single divine spell into your cleric's prepared spellbook, but it's probably easier to just drag the spells in that they regularly prepare.
+
 ### Druid
 ** Wild Shape**
 
 The aerial form, animal form, dinosaur form, and insect form spells all have effects in the system. For other spells, you might want to look at the Shapeshifting module for PF2.
+
+**Primal Spells**
+
+You can drag every single primal spell into your druid's prepared spellbook, but it's probably easier to just drag the spells in that they regularly prepare.
 
 ### Fighter
 
