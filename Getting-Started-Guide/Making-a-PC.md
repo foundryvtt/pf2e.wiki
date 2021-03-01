@@ -33,6 +33,16 @@ Then, when the PC has a weapon of that type in their inventory, you need to tell
 
 ![image](uploads/8ecb8e35e5d0ce73a5acc1f23e0d6300/image.png)
 
+**Feats**
+
+Your class and ancestry tell the character sheet what feat slots to give you. To add a feat to a category, drag it from bonus feats into the correct slot.
+
+You can edit your class or ancestry to give more feat slots, but there's no support for e.g. getting an extra general feat from taking Versatile Heritage as a human. There's also no support for the Free Archetype Variant rule - but both of these features will be added 'soon'.
+
+Adding a new feat slot to a class:
+
+![image](uploads/aa550cb8666b3d54febfab51684e18be/image.png)
+
 ## Temporary Bonuses (aka Effects)
 
 Temporary enhancements to characters are handled in the same way, regardless of the source (an item, a spell, a feat, a class feature, or whatever), using what’s called an ‘Effect'. They all look something like this, and all work in basically the same way:
