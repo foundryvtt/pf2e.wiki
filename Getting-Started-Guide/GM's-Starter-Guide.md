@@ -112,6 +112,16 @@ There's in-build support for all of the Pathfinder 2 conditions. Select a token,
 
 You can increase the value of a condition with left click, and decrease with right click.  The effects of conditions automatically apply to everything PCs do, and everything NPCs do (so long as you use experimental strikes).
 
+### Seeing Conditions and Effects 
+
+You should be able to see all the conditions and effects on an actor in the top right-hand part of the screen. You can right-click on the icons here to remove the condition or effect, and can also mouse-over them for their name and remaining duration.
+
+![image](uploads/18b54597e4c26b9bc6ee20762230a192/image.png)
+
+If you can't see them, you can re-enable the setting from here:
+
+![image](uploads/7c9d4b60ddb6ddb759f6b75642fdcef7/image.png)
+
 ## Vision
 
 What Foundry calls 'Dim Vision' is the Pathfinder 2 equivalent of low-light vision, and 'Bright Vision' is equivalent to darkvision.
