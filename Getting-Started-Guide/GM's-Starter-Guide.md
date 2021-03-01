@@ -114,3 +114,13 @@ You can increase the value of a condition with left click, and decrease with rig
 
 ## Vision
 
+What Foundry calls 'Dim Vision' is the Pathfinder 2 equivalent of low-light vision, and 'Bright Vision' is equivalent to darkvision.
+
+For a PC with normal vision, it's best to set bright to 1 and dim to 5. This will let the player see their token, and a tiny haze of the world around them.
+
+For someone with low-light vision, set 'Dim Vision' to 200. There's no range limit on vision in Pathfinder 2, so you can adjust this number depending on the size of your map.
+
+for someone with darkvision, set 'Bright Vision' to 200, following the same logic.
+
+**Perfect Vision**
+There's an excellent module called Perfect Vision which makes token vision follow the Pathfinder 2 rules - including making darkvision only show black & white! You need to set the module to use the Pathfinder 2 rules, and that should be it.
