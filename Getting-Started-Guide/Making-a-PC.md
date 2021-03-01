@@ -191,8 +191,23 @@ The feats that give access to stances have links to the effects.
 
 Due to the unique way Mountain Stance works (an item bonus that stacks with some, but not all, other item bonuses), you need to use a macro.  If you search in the 'PF2e Macros' compendium, there's one for Mountain Stance. Use this instead of anything else!
 
-**Handwraps of Mighty Blows**
+**Handwraps of Mighty Blows and Monk Stances**
 
+Getting the Handwraps of Mighty Blows to affect the monk stance attacks is a bit tricky. Firstly, you need to enable the Advanced Rules UI from the game setting menu:
+
+![image](uploads/05862386c27203d4e53cf19685c2271e/image.png)
+
+Then, go to the Handwraps item and go to the Rules tab. Click "New Rule Element", and copy and paste the following text to add a +1 potency rune:
+`{"key":"PF2E.RuleElement.WeaponPotency","predicate":{"all":["unarmed"]},"selector":"attack","value":1}`
+
+To add a striking rune, press 'New Rule element' a second time, and copy and paste this in:
+`{"key":"PF2E.RuleElement.Striking","predicate":{"all":["unarmed"]},"selector":"damage","value":1}`
+
+It should end up looking like this
+
+![image](uploads/c0877f61e089f7cb8d244afc7526412d/image.png)
+
+When you get better runes, change the '1' to '2' or '3'. You can't do property runes this way.
 
 ### Oracle
 The curses aren’t automated yet. 
