@@ -2,14 +2,14 @@
 
 ## NPCs
 
-All published Paizo monsters are included in the system. All that's missing is the artwork, as we're not allowed to share that. You can get the artwork from the pdfs, google image search, or from the Archives of Nethys page. The compendium mapper module can help to manage artwork if you want to be super organised. 
+All published Paizo monsters are included in the system. All that's missing is the artwork, as we're not allowed to share that. You can get the artwork from official PDFs, google image search, or from the [Archives of Nethys](https://2e.aonprd.com/). If you'd like to update the artwork en masse, the [Compendium Image Mapper](https://foundryvtt.com/packages/imagemapper/) module can help automate most of the process.
 
 ### Which NPC Sheet
 There are two different NPC sheets available in Foundry. The default one is the old sheet, and you can access the new sheet from here:
 
 ![image](uploads/efd91aa9ae4356fc63c01bf2cb3b162f/image.png)
 
-The old sheet is 'UpdatedNPCActorPF2ESheet' and the new sheet is 'ActorSheetPF2eSimpleNPC'.
+The old sheet is "UpdatedNPCActorPF2ESheet," and the new sheet is "ActorSheetPF2eSimpleNPC." Be warned that the latter is in an experimental stage and lacks certain features.
 
 You can either set the new sheet as the default (which means every NPC will use it), or on a specific monster-by-monster basis. The two sheets have different strengths and weaknesses. In the long-term, the old sheet will be removed, but only once the new sheet can match all the features. 
 
@@ -37,7 +37,7 @@ If you want to give an NPC a new attack, you need to create a new attack action,
 
 **Spellcasting Modifiers**
 
-All NPCs use Intelligence as their casting stat. This is only relevant for cantrip damage. A quick fix is to make their Intelligence equal to their ‘real’ casting stat. 
+All NPCs use Intelligence as their casting stat. This is only relevant for cantrip damage. A quick fix is to make their Intelligence equal to their "real" casting stat. 
 
 ## Hazards
 These work similarly to NPCs. All the Paizo ones should be included, and the simplest way to make custom hazards is to type them in.
@@ -48,13 +48,13 @@ One very useful actor type is the Loot Actor. There are two modes for this sheet
 ![image](uploads/c481d54746279333f0607f47be6773dc/image.png)
 
 ### Loot
-The best practise is to create a single loot actor called ‘Party Loot’. Set all the players to observer mode. They won’t be able to see the actor in the Actor Pane, but will be able to see it as a token on the map.
+A common practice is to create a single loot actor called "Party Loot."
 
-When the party have defeated some NPCs, drag the party loot actor onto the scene. Open up the loot actor, and select the defeated foes, and press ‘Loot selected tokens’. That will move all the loot from the NPCs into the party loot chest. The PCs can now merrily loot the chest! 
+When the party have defeated some NPCs, drag the party loot actor onto the scene. Open up the loot actor, and select the defeated foes, and press "Loot selected tokens." That will move all the loot from the NPCs into the party loot chest. The PCs can now merrily loot the chest! 
 
 The items you add this way are only placed on the loot token within the scene, and not in the main actor directory. This means you can re-use the same party loot actor across multiple rooms/scenes, with each copy having different items on it.
 
-One thing to be aware of is that a lot of NPCs don’t have the correct items. They might say ‘+1 striking longsword’ but it’s effectively a placeholder item. This is something that will be correct going forwards, but manually correcting all the existing NPCs is a lot of work and will take a while.
+One thing to be aware of is that a lot of stock NPCs don't have "real" items. An item might say "+1 striking longsword" but it’s effectively a placeholder item. This is something that will be corrected going forward, but there is quite a list of such items and will take some time to update.
 
 **Mystification**
 
