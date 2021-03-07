@@ -25,6 +25,7 @@ The following classes have had their feats automated:
 - Bard
 - Barbarian
 - Champion
+
 As you may be able to guess, cleric will be next!
 
 There are occasional feats in other classes that work automatically. Hopefully these will be self-evident!
