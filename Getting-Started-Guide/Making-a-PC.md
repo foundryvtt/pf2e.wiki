@@ -116,10 +116,10 @@ To get these buttons, edit the spell and type:
 Most damage and healing spells will heighten automatically. The exceptions are spells that heighten with unusual patterns - like the Acid Splash cantrip. You need to manually update the information for these spells.
 
 ## Class guide 
-This covers the unique features of each class - see above for general advice no spellcasting etc. If a feature isn’t mentioned that means Foundry doesn’t automate it, and you’ll have to track it manually. 
+This covers the unique features of each class - see above for general advice on spellcasting etc. 
 
 ### Alchemist
-This is probably the least-supported class right now.
+This is probably the least-supported class right now. Some class feats have been automated, but there's no in-built formula book or ability to track infused reagents.
 
 **Infused Reagents**
 
@@ -138,6 +138,8 @@ Create a folder in the items directory. Add each alchemical item the PC can crea
 Bomb splash damage is added into the main damage of the bomb. 
 
 ### Bard
+The bard features, feats and focus spells have been automated. 
+
 **Inspire Courage**
 
 Inspire Courage has a link to an effect within the spell description. 
@@ -150,6 +152,8 @@ You need to manually add the instinct - make sure to add a specific instinct for
 Once you have your instinct, applying the Rage effect (which you can find in the Rage action on your sheet) will add all the correct bonuses.
 
 ### Champion
+The champion features, feats and focus spells have been automated. 
+
 **Champion Reactions**
 
 The reactions for good champions need to be handled manually, but the damage bonuses from the evil champion reactions are handled via two toggles (one for evil damage, and one for negative damage).
