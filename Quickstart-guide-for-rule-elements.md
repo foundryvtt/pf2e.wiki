@@ -126,6 +126,8 @@ PF2E.RuleElement.FlatModifier
 ```
 Brackets, by default, use the Level of the player or monster the Rule is attached to. This Modifier adds the Barbarian Rage Damage the way a Fury Instinct Barbarian does.
 
+For some cases, like a swashbuckler's precise strikes, "damageCategory" can be used to change the damage to precision damage, "damageType" can be used to change the damage to "fire" for certain barbarians.
+
 It is possible to query different values, as is explained in the advanced controls sections.
 
 ### Toggle Property
