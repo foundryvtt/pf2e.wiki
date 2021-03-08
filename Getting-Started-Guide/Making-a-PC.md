@@ -99,7 +99,11 @@ The blue-circled number is the number of remaining spell slots, and the red-circ
 
 ![image](uploads/51ee76ffbd9f7b0d83ca87c8b3065e83/image.png)
 
-If you're a spontaneous caster, you can drag spells from the compendium into your repertoire. When you drag them, they'll only go into their basic level (e.g. Acid Arrow must be 2nd level). Once it's in your repertoire, you can drag it into a new level and everything will update automatically. The best way to do signature spells is to add the spell multiple times, one per known level.
+If you're a spontaneous caster, you can drag spells from the compendium into your repertoire. When you drag them, they'll only go into their basic level (e.g. Acid Arrow must be 2nd level). Once it's in your repertoire, you can drag it into a new level and everything will update automatically. 
+
+To make a spell your signature spell, press the star icon. A copy of the spell will be added at each level, and if you cast from that level, the correct values will be used. The same description is shared across all the versions of the signature spell if you want to add any notes:
+
+![image](uploads/bfd3ce774ff186e5af726624c0682fe0/image.png)
 
 **Multi-Action Spells**
 
@@ -158,6 +162,16 @@ The champion features, feats and focus spells have been automated.
 
 The reactions for good champions need to be handled manually, but the damage bonuses from the evil champion reactions are handled via two toggles (one for evil damage, and one for negative damage).
 
+**Lay on Hands and Touch of Corruption**
+
+There are two versions of each of these spells, one that does healing and one that damage. 
+
+**Divine Ally (Blade)**
+
+Blade Ally lets you have more property runes than normal, and so there's a series of Effects for the blade ally runes. You need to set the target of the effect to your chosen weapon:
+
+![image](uploads/1943cca70a6b5a5c81bec11b1fa0e3f6/image.png)
+
 ### Cleric
 **Divine Font**
 
@@ -170,7 +184,7 @@ You can drag every single divine spell into your cleric's prepared spellbook, bu
 ### Druid
 ** Wild Shape**
 
-The aerial form, animal form, dinosaur form, and insect form spells all have effects in the system. For other spells, you might want to look at the Shapeshifting module for PF2.
+The aerial form, animal form, dinosaur form, insect form and pest form spells all have effects in the system. For other spells, you might want to look at the Shapeshifting module for PF2.
 
 **Primal Spells**
 
@@ -259,6 +273,18 @@ For now, create a PC sheet. This will be updated when the animal companion sheet
 Use the familiar character sheet, and set the familiar's master from that sheet.
 
 There's a compendium called "familiar abilities" which has all of the familiar-only abilities. Drag and drop these onto the familiar sheet. The master abilities aren't automated yet, and you'll need to track those manually.
+
+## Actions
+
+There's a compendium called "Actions", which has a description of each action. Drag and drop the ones you want onto your character sheet.
+
+some of these actions have links to 'action macros'. The links look like this:
+
+![image](uploads/ce953e72adeb986e20e2f037794f16e1/image.png)
+
+The action macros will take into account any effects that are specific to that action. For example, the Long Jump macro will make an Athletics roll and apply any bonuses that are specific to long jumps.  
+
+You can also find the action macros in the 'Action Macro' compendium.  If you use Token Action HUD, you can add them into the utility category for easy access.
 
 ## Equipment
 Most items that give bonuses should work automatically.
