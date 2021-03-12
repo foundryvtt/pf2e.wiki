@@ -155,6 +155,9 @@ You need to manually add the instinct - make sure to add a specific instinct for
 
 Once you have your instinct, applying the Rage effect (which you can find in the Rage action on your sheet) will add all the correct bonuses.
 
+The rage effects won't apply Clumsy. You can either do that manually, or use the wiki from this 
+[page](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Quickstart-guide-for-rule-elements#rule-elements-and-macros).
+
 ### Champion
 The champion features, feats and focus spells have been automated. 
 
@@ -186,7 +189,7 @@ The best way to track this is to make a divine spontaneous spellcasting entry wi
 You can drag every single divine spell into your cleric's prepared spellbook, but it's probably easier to just drag the spells in that they regularly prepare.
 
 ### Druid
-** Wild Shape**
+**Wild Shape**
 
 The aerial form, animal form, dinosaur form, insect form and pest form spells all have effects in the system. For other spells, you might want to look at the Shapeshifting module for PF2.
 
@@ -244,7 +247,7 @@ Hunt Prey adds a toggle on the action page. Tick it to indicate you're after you
 
 Tick the ‘target is flat-footed’ button to correctly apply sneak attack damage. You can also drag the toggle to the hotbar at the bottom of the screen to create a button to turn this on and off without opening the sheet.
 
-** Thief Racket **
+**Thief Racket**
 
 To get the ability to use Dexterity for damage rolls, you must have the Thief racket. It also can't be renamed, as it's hardcoded into the system. 
 
