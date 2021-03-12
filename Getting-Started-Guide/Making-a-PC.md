@@ -173,6 +173,10 @@ Blade Ally lets you have more property runes than normal, and so there's a serie
 ![image](uploads/1943cca70a6b5a5c81bec11b1fa0e3f6/image.png)
 
 ### Cleric
+**Doctrine**
+
+Foundry will automatically give you a generic doctrine at the relevant levels. You need to manually drag in the correct warpriest or cloistered cleric version - these are linked to from the generic doctrine
+
 **Divine Font**
 
 The best way to track this is to make a divine spontaneous spellcasting entry with heal and/or harm in it.
