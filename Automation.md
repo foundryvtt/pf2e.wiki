@@ -12,6 +12,11 @@ Very few spells are automated. The ones which will have a link to an effect, whi
 
 You can also look in the 'Spell Effects' compendium to have a more general browse.
 
+The follow class-specific focus spells have been automated:
+- Bard
+- Champion
+- Cleric
+
 ### Class Features
 Most of the class features that can be automated, have been. There are a few major gaps:
 - Alchemist infused items and reagents
@@ -25,8 +30,7 @@ The following classes have had their feats automated:
 - Bard
 - Barbarian
 - Champion
-
-As you may be able to guess, cleric will be next!
+- Cleric
 
 There are occasional feats in other classes that work automatically. Hopefully these will be self-evident!
 
