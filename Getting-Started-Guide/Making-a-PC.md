@@ -43,6 +43,12 @@ Adding a new feat slot to a class:
 
 ![image](uploads/aa550cb8666b3d54febfab51684e18be/image.png)
 
+**subclasses**
+
+Many classes have a choice of subclasses at level 1 Like Rogue Racket or Witch Patron Theme. Those will be added as a class feature that lists the available choices, you can post them to chat by clicking the icon or edit them to drag out the option onto the character sheet. After that the class feature can be safely deleted or kept
+
+![image](uploads/0d7827cf11454c386bf0349967d21d4b/image.png)
+
 ## Temporary Bonuses (aka Effects)
 
 Temporary enhancements to characters are handled in the same way, regardless of the source (an item, a spell, a feat, a class feature, or whatever), using what’s called an ‘Effect'. They all look something like this, and all work in basically the same way:
