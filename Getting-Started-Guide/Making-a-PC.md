@@ -195,9 +195,15 @@ The best way to track this is to make a divine spontaneous spellcasting entry wi
 You can drag every single divine spell into your cleric's prepared spellbook, but it's probably easier to just drag the spells in that they regularly prepare.
 
 ### Druid
-**Wild Shape**
+**Animal/Dinosaur/Whatever Form Spells**
 
 The aerial form, animal form, dinosaur form, insect form and pest form spells all have effects in the system. For other spells, you might want to look at the Shapeshifting module for PF2.
+
+When you use a form spell, you are allowed to use your own attack modifier instead of the spells. If you use your own modifier, you can benefit from item bonuses - however, any potency runes on a Handwrap of Mighty Blows won't apply at all when using the form spells. 
+
+**Wild Shape Focus Spell**
+
+If you add the Wild Shape focus spell, you get a toggle to activate a +2 status bonus to attack rolls. This should only be turned on if you're using your own attack modifier with the Wild Shape spell. The current version of the bonus isn't clever, and so will apply to any attack roll you make, regardless of what attack modifier you're using. Make sure to only tick the toggle when you're using your attack modifier!
 
 **Primal Spells**
 
