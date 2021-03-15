@@ -752,7 +752,7 @@ strikeItem().variants[1]?.roll(event, options);
 
 4. adding a condition and an effect with a single macro, using the giant rage as an example.
 ```js
-const ITEM_UUID = 'Compendium.pf2e.spell-effects.z3uyCMBddrPK5umr'; // Effect: Rage
+const ITEM_UUID = 'Compendium.pf2e.feature-effects.z3uyCMBddrPK5umr'; // Effect: Rage
 let conditionType = PF2eConditionManager.getCondition('Clumsy'); // condition clumsy
 
 (async () => {
