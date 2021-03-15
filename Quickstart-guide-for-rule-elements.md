@@ -752,18 +752,18 @@ strikeItem().variants[1]?.roll(event, options);
 
 4. adding a condition and an effect with a single macro, using the giant rage as an example.
 ```js
-const ITEM_UUID = 'Compendium.pf2e.feature-effects.z3uyCMBddrPK5umr'; // Effect: Rage
-let conditionType = PF2eConditionManager.getCondition('Clumsy'); // condition clumsy
+const ITEM_UUID = 'Compendium.pf2e.feature-effects.z3uyCMBddrPK5umr'; // const ITEM_UUID = 'Compendium.pf2e.feature-effects.z3uyCMBddrPK5umr'; // Effect: Rage
+let conditionType = game.pf2e.ConditionManager.getCondition('Clumsy'); // condition clumsy
 
 (async () => {
 // Clumsy first, the Spell effect follows clumsy
   let conditionName = conditionType.name;
   let conditionValue = (token.actor.data.items.find((x) => x.name === conditionType.name)) ? 0 : 1; // set the value of a valued condition here
-  if (conditionValue) await PF2eConditionManager.addConditionToToken(conditionType, token); 
-  await PF2eConditionManager.updateConditionValue(token.actor.data.items.find((x) => x.name === conditionType.name)._id, token, conditionValue); // only for conditions with a value
+  if (conditionValue) await game.pf2e.ConditionManager.addConditionToToken(conditionType, token); 
+  await game.pf2e.ConditionManager.updateConditionValue(token.actor.data.items.find((x) => x.name === conditionType.name)._id, token, conditionValue); // only for conditions with a value
 
 // make the effect follow the condition
-  const item = await fromUuid(ITEM_UUID);
+  let item = await fromUuid(ITEM_UUID);
   for (const token of canvas.tokens.controlled) {
     let existing = token.actor.items.filter(i => i.type === item.type).find(e => e.name === item.name);
     if (conditionValue) {
@@ -777,17 +777,7 @@ let conditionType = PF2eConditionManager.getCondition('Clumsy'); // condition cl
       }
     }
   }
-// update token
-  function updateHUD(type) {
-    let updates = [];
-    let item = token.actor.items.find(i => i.name === conditionType.name);
-    updates.push({
-      "_id": item._id,
-      "data.sources.hud": true
-    });
-    token.actor.updateEmbeddedEntity("OwnedItem", updates);
-  }
-  await updateHUD(conditionType)
+
 })();
 ```
 
