@@ -201,6 +201,8 @@ The aerial form, animal form, dinosaur form, insect form and pest form spells al
 
 When you use a form spell, you are allowed to use your own attack modifier instead of the spells. If you use your own modifier, you can benefit from item bonuses - however, any potency runes on a Handwrap of Mighty Blows won't apply at all when using the form spells. 
 
+The effects included with the system don't change the token's artwork when you shapeshift. This is fairly easy to do - we just don't have the artwork. Have a look at the rules element [page](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Quickstart-guide-for-rule-elements#token-image) for details on how to do this. 
+
 **Wild Shape Focus Spell**
 
 If you add the Wild Shape focus spell, you get a toggle to activate a +2 status bonus to attack rolls. This should only be turned on if you're using your own attack modifier with the Wild Shape spell. The current version of the bonus isn't clever, and so will apply to any attack roll you make, regardless of what attack modifier you're using. Make sure to only tick the toggle when you're using your attack modifier!
