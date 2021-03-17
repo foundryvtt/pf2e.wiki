@@ -833,6 +833,7 @@ int-based\
 wis-based\
 cha-based\
 attack\
+spell-attack\
 attack-roll\
 str-attack\
 dex-attack\
