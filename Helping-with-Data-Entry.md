@@ -18,7 +18,14 @@ You next need to navigate into the newly created folder by typing `cd master` in
 
 Then, using Windows Explorer, go to the same folder. Find and open `foundryconfig.example.json`. You need to replace `PATH_TO_DATA_FOLDER/FoundryVTT` with the place that your local version of Foundry is installed. For most people on Windows, that'll be something like `C:/Users/YourUserName/AppData/Local/FoundryVTT` (make sure to use forward slashes, rather than backward slashes especially if you copy this from Windows Explorer!).  
 
-Update the text document, save it, and rename it to be `foundryconfig.json`. This will tell make your local version of Foundry use the Pathfinder 2 you've downloaded, rather than the normal one. You can open Foundry, and find out where local files are saved by looking at the User Data Path entry in the Configuration tab. 
+Update the text document, save it, and rename it to be `foundryconfig.json`. This will tell make your local version of Foundry use the Pathfinder 2 you've downloaded, rather than the normal one. 
+
+It should look something like this when you're done: 
+![image](uploads/051c43ff3f5b6458c26e1e6fb9ef3de1/image.png)
+
+### Finding your 'Path to Data'
+You can open Foundry, and find out where local files are saved by looking at the User Data Path entry in the Configuration tab:
+![image](uploads/1332e9fe36a648bc8c7cb17b72f98923/image.png)
 
 Tip: if you start getting weird error messages later on, a good first step is to repeat `npm ci`, as it often works to fix things.
 
