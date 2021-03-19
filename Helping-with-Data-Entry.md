@@ -57,6 +57,10 @@ To save your changes properly, you need to use git cmd. Get back to the master f
 
 "spell-effects.db" should be replaced by the compendium you exported to within Foundry; if the compendium has more than one word in its name, they'll be separate with - instead of spaces. If you've edited more than one compendium, enter the command multiple times, changing the ".db" each time.  If your local version of Foundry has a different User Data Path than my example, you'll need to change this text to use your Foundry's location. 
 
+Here's an example of a successful extractPacks on the feats.db:
+
+![image](uploads/3760abf86ad091e1dabd4d6892e551c1/image.png)
+
 ## More Fun with Git
 Now comes the final stages to 'push' your changes to the main gitlab website. 
 
@@ -65,6 +69,10 @@ Open up git cmd and navigate back to your master folder. You need to tell git to
 Then you type `git add packs/data/*` This tells git to put all the edits you've done into the files that will be uploaded onto the website.
 
 At this point, I normally open up git gui, which is another bit of software that git installed. You'll see a lot of files on the right hand side, which are called 'Staged Changes'. These are the documents you'll be uploaded in a few moments. Check them over in case Foundry has decided that you've edited some files that you haven't touched. Press Control-T when you're highlighting a file to 'unstage' it - this gets it out of the way for the next steps.
+
+Here's what gitgui looks like with a load of 'staged changes'.  You can also use this programme to select each file and see what's changed in the yellow panel - deleted info is in red, and added info is in greeen:
+
+![image](uploads/7e2f65fa3dc07787afcbea65aa884a79/image.png)
 
 Then go back to git cmd, and type `git commit`. Notepad or a similar program should open - replace the text that's in there with a brief description of your changes. E.g. "Correcting errors in dragons from Bestiary 1 and 2". Save and close Notepad.
 
