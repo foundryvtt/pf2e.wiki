@@ -21,10 +21,12 @@ Then, using Windows Explorer, go to the same folder. Find and open `foundryconfi
 Update the text document, save it, and rename it to be `foundryconfig.json`. This will tell make your local version of Foundry use the Pathfinder 2 you've downloaded, rather than the normal one. 
 
 It should look something like this when you're done: 
+
 ![image](uploads/051c43ff3f5b6458c26e1e6fb9ef3de1/image.png)
 
 ### Finding your 'Path to Data'
 You can open Foundry, and find out where local files are saved by looking at the User Data Path entry in the Configuration tab:
+
 ![image](uploads/1332e9fe36a648bc8c7cb17b72f98923/image.png)
 
 Tip: if you start getting weird error messages later on, a good first step is to repeat `npm ci`, as it often works to fix things.
@@ -39,7 +41,17 @@ Once you're up-to-date, you need to get the the files set up properly. Do that b
 ## Work in Foundry
 Now you can open up Foundry! You'll know if the previous steps have worked if you check the version number of the Pathfinder 2 system - it should be something like 1.11.13, while the normal versions will be 1.11.13.12345.
 
+Here's what it should look like:
+
+![image](uploads/1e4ac0c3eb62e4d96a71e149443b4090/image.png)
+
 Go find the compendium you want to edit, and unlock it. There's a bug in Foundry that stops you editing items in compendia directly, so import the entries.  Make whatever changes you want, and then make sure all the items are in a folder. Right click on the folder, and chose 'Export to Compendium'. Select the correct compendium, and Foundry will put your edited files into the compendium.
+
+Here's an example of what it looks like: 
+
+![image](uploads/71cde6667a5a0626c7a01cc13b58e7cc/image.png)
+
+This is to add the monstrosity form spell effects into the spell-effects.db compendium. This is my data entry world, and so it has a lot of unlocked compendia to choose from.
 
 To save your changes properly, you need to use git cmd. Get back to the master folder, and type in `npm run extractPacks spell-effects.db C:\Users\YourUserName\AppData\Local\FoundryVTT\Config\options.json`.  
 
