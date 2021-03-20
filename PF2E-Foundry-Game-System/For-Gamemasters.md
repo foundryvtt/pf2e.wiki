@@ -160,7 +160,7 @@ if (!actor) {
   const modifiers = []
   // list custom modifiers for a single roll here
   //const modifiers = [
-  //new PF2Modifier('Expanded Healer\'s Tools', 1, 'item')
+  //new game.pf2e.Modifier('Expanded Healer\'s Tools', 1, 'item')
   //];
 
   const notes = [...token.actor.data.data.skills[skillKey].notes]; // add more notes if necessary
