@@ -240,6 +240,16 @@ PF2E.RuleElement.Note
 }
 ```
 
+for damage Rolls, it is possible to set a message only on a critical roll or only on a normal hit.
+```json
+{
+  "key": "PF2E.RuleElement.Note",
+  "selector": "damage",
+  "text": "<p class='compact-text'><strong>Axiomatic Rune</strong> When you critically succeed at an attack roll with this weapon against a chaotic creature, instead of rolling, count each weapon damage die as average damage rounded up (3 for d4, 4 for d6, 5 for d8, 6 for d10, 7 for d12).</p>",
+  "outcome": ["criticalSuccess"]
+}
+```
+
 ### Dexterity Modifier Cap
 
 Some spells and items, while not armor, do impose a cap on the dexterity modifier. For those, a Dexterity Modifier Cap can be set per Rule Element.
