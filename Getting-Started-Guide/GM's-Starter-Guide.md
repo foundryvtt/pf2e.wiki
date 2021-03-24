@@ -5,11 +5,11 @@
 All published Paizo monsters are included in the system. All that's missing is the artwork, as we're not allowed to share that. You can get the artwork from official PDFs, google image search, or from the [Archives of Nethys](https://2e.aonprd.com/). If you'd like to update the artwork en masse, the [Compendium Image Mapper](https://foundryvtt.com/packages/imagemapper/) module can help automate most of the process.
 
 ### Which NPC Sheet
-There are two different NPC sheets available in Foundry. The default one is the old sheet, and you can access the new sheet from here:
+There are two different NPC sheets available in Foundry. The default one is the old sheet, and you can access the new sheet (which has 'preview' at the end of the name) from here:
 
-![image](uploads/efd91aa9ae4356fc63c01bf2cb3b162f/image.png)
+![image](uploads/aad05241114d905e049a1c91f62b5cd8/image.png)
 
-The old sheet is "UpdatedNPCActorPF2ESheet," and the new sheet is "ActorSheetPF2eSimpleNPC." Be warned that the latter is in an experimental stage and lacks certain features.
+The preview sheet is in an experimental stage and lacks certain features.
 
 You can either set the new sheet as the default (which means every NPC will use it), or on a specific monster-by-monster basis. The two sheets have different strengths and weaknesses. In the long-term, the old sheet will be removed, but only once the new sheet can match all the features. 
 
@@ -93,9 +93,17 @@ For NPCs, you need to the roll the correct skill, and press this button from cha
 
 If you know that all of your kobold rogue NPCs will always use Stealth for initiative, you could make their perception equal to their stealth to speed up rolling initiative. Just remember to note down the real perception value in case it becomes relevant!
 
-### Flat-Footed?
+### Targeting
+If you target a creature with a specific condition (like flat-footed), situational effects (like a rogue's sneak attack) will automatically activate. 
 
-There’s a toggle on the PC sheet to mark the target as flat-footed. This won’t apply the condition to the target. What it does do is activate sneak attack and other effects that care about a flat-footed target.
+You can also indicate that you're attacking a flat-footed target by using the toggle at the top of the PC's action tab. This won’t apply the condition to the target. What it does do is activate sneak attack and other effects that care about a flat-footed target.
+
+### Automatic AC Comparision
+If you have a target selected and attack them, the GM (and only the GM!) will see this information in chat:
+
+![image](uploads/5eb449eadbe1ce610484564e58fc7146/image.png) 
+
+Note, if you're using Token Action HUD, this doesn't work right now. 
 
 ### Saves
 If a PC or NPC casts a spell, anyone who’s affected can press the ‘Save DC’ button to make their character roll a save. If the spell has a trait (e.g. fear) and you have a bonus against such effects, it will be automatically applied.
