@@ -16,7 +16,7 @@ The follow class-specific focus spells have been automated:
 - Bard
 - Champion
 - Cleric
-- Druid
+- Druid 
 
 ### Class Features
 Most of the class features that can be automated, have been. There are a few major gaps:
@@ -33,6 +33,7 @@ The following classes have had their feats automated:
 - Champion
 - Cleric
 - Druid
+- Fighter
 
 There are occasional feats in other classes that work automatically. Hopefully these will be self-evident!
 
