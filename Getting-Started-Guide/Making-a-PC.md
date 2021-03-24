@@ -197,7 +197,7 @@ You can drag every single divine spell into your cleric's prepared spellbook, bu
 ### Druid
 **Animal/Dinosaur/Whatever Form Spells**
 
-The aerial form, animal form, dinosaur form, insect form and pest form spells all have effects in the system. For other spells, you might want to look at the Shapeshifting module for PF2.
+All of the form spells (except Dragon Form, which is in the next release) are included in the Spell Effect compendium.
 
 When you use a form spell, you are allowed to use your own attack modifier instead of the spells. If you use your own modifier, you can benefit from item bonuses - however, any potency runes on a Handwrap of Mighty Blows won't apply at all when using the form spells. 
 
@@ -212,6 +212,14 @@ If you add the Wild Shape focus spell, you get a toggle to activate a +2 status 
 You can drag every single primal spell into your druid's prepared spellbook, but it's probably easier to just drag the spells in that they regularly prepare.
 
 ### Fighter
+
+All of the fighter feats that can be automated, have been. 
+
+**Combat Flexibility**
+
+There's no specific automation for this class feature. The best solution is to put the extra feats into the 'bonus feats' part of the character sheet, perhaps with a note in the feat title to indicate the source. 
+
+![image](uploads/c603a8b036322866996b24e6add4f9f7/image.png)
 
 ### Investigator
 
@@ -329,7 +337,7 @@ You can apply weapon and armor runes from the 'Details' tab of the item
 
 ![image](uploads/5b5668578fb23309fd1efba948f3ad7a/image.png)
 
-## Leveling Up
+## Levelling Up
 You can alter your character's level in the top right corner of the sheet. The following things will be handled automatically:
 * HP increase
 * Class features (unless they're one you have to select from a list)
