@@ -631,6 +631,11 @@ Some Rule Elements should only work if the character uses a specific proficiency
 }
 ```
 
+### Options vs. Traits for Strikes 
+
+For Strike rules elements, you can add options, e.g. 
+`"options": ["dragon-jaws"]`. Other rules elements can then target this with predicates. This is basically the same as giving a strike a trait, but it doesn't show up in the UI, which can be handy!
+
 ### custom weapon category
 As promised earlier in this guide here is a set of rule elements to create a proper Spiritual weapon attack. To get a custom martial proficiency create the proficiency first and then run this macro while substituting the name in it to your proficiencies name. If you have the console (f12) open at the same time you'll see an ID (some random letters/number) in a line when you run the macro, those will be the category for your custom proficient strike. If there is an error instead check that the name is exactly the same as on the sheet, including capitalization of the letters.
 ```js
