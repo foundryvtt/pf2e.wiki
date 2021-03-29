@@ -1,10 +1,24 @@
 [[_TOC_]]
 
+## Attributes
+You can find the attributes at the bottom of the character sheet. You need to enter the value by typing in the circled box:
+
+![image](uploads/86c27ec9a870d029a99bf0f23f96b109/image.png)
+
+The modifier will be automatically calculated.
+
+## Proficiencies
+Some of your proficiencies will be automatically set by adding your ancestry or class. Any proficiency from another source (like your background!), relates to a Lore skill, or that requires a choice needs to be manually set. 
+
+There's a small box next to anything that has a proficiency. If you left click, it increases your proficiency by one step. If you right click, it decreases your proficiency by one step. Each degree of proficiency also has a different colour to make it easier to distinguish:
+
+![image](uploads/f2a7f53e7a6bb3bb9853421e830bc423/image.png)
+
 ## Ancestries
 Click on the + symbol to open a folder with all the ancestries, and drag and drop the one you want into the ancestry box. 
 ![image](uploads/23d4ab15cc93778e3643fc3d23a2c19e/image.png)
 
-The ancestries will automatically set your hit points, speed, size, and add the ancestry features onto the Feats page. If you need to make a choice for your ancestry, you’ll need to add that manually.
+The ancestries will automatically set your hit points, speed, size, and add the ancestry features onto the Feats page of the character sheet. If you need to make a choice for your ancestry, you’ll need to add that manually.
 
 ### Heritages
 You need to type this in on the front page.  You should also add a copy to the ‘Feats’ page - you can find the heritages in the ‘Ancestry Features’ compendium. 
@@ -20,6 +34,8 @@ The skill feat from your background will be added automatically.
 Click on the + symbol to open a folder with all the classes, and drag and drop the one you want into the class box. 
 
 You’ll automatically get your class features added as you level up. The only exception are features where you have to decide between different options (barbarian instincts, rogue rackets, etc), in which case you need to add  the one you want. To find the class features, open the Feats tab of the compendium browser, and set the ‘feat type’ to ‘Class Features’.
+
+You also get your hit points from your class automatically (this, plus the automatical hit points from your ancestry mean you don't need to calculate this manually), and your proficiencies will also advance as you level.
 
 See below for information on how each class works in Foundry.  Firstly, here's some general advice on how class features and other abilities are implemented.
 
@@ -43,11 +59,49 @@ Adding a new feat slot to a class:
 
 ![image](uploads/aa550cb8666b3d54febfab51684e18be/image.png)
 
-**subclasses**
+**Subclasses**
 
 Many classes have a choice of subclasses at level 1 Like Rogue Racket or Witch Patron Theme. Those will be added as a class feature that lists the available choices, you can post them to chat by clicking the icon or edit them to drag out the option onto the character sheet. After that the class feature can be safely deleted or kept
 
 ![image](uploads/0d7827cf11454c386bf0349967d21d4b/image.png)
+
+## Spell Casting
+
+Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
+
+**Prepared Casting**
+When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's spellbook. You need to add spell slots by editing this number:
+
+![image](uploads/b16971eb7bab3d071efb399a8044672b/image.png)
+
+Once you can see the spell slots, you can drag spells from the spellbook into the slots. If you drag a lower level spell into a higher level slot, it will automatically heighten it.
+
+**Spontaneous Casting**
+When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's repertoire. 
+
+The blue-circled number is the number of remaining spell slots, and the red-circled number is the total number of spell slots for that level. The yellow -circled symbol will refresh your spell slots, and the 'Cast' button will use a slot up.
+
+![image](uploads/51ee76ffbd9f7b0d83ca87c8b3065e83/image.png)
+
+If you're a spontaneous caster, you can drag spells from the compendium into your repertoire. When you drag them, they'll only go into their basic level (e.g. Acid Arrow must be 2nd level). Once it's in your repertoire, you can drag it into a new level and everything will update automatically. 
+
+To make a spell your signature spell, press the star icon. A copy of the spell will be added at each level, and if you cast from that level, the correct values will be used. The same description is shared across all the versions of the signature spell if you want to add any notes:
+
+![image](uploads/bfd3ce774ff186e5af726624c0682fe0/image.png)
+
+**Multi-Action Spells**
+
+For multiple action spells, it can be easier to add rollable buttons to the spell text, like this:
+
+![image](uploads/a7faace27deacf3a2df3aa9d055b8399/image.png)
+
+To get these buttons, edit the spell and type:
+
+![image](uploads/21e00390f0b12862b7095742e8595e08/image.png)
+
+**Heightening**
+
+Most damage and healing spells will heighten automatically. The exceptions are spells that heighten with unusual patterns - like the Acid Splash cantrip. You need to manually update the information for these spells.
 
 ## Temporary Bonuses (aka Effects)
 
@@ -87,43 +141,6 @@ If an effect says it's expired, it won't be automatically removed - you need to 
 
 Making your own effects is easy - have a look at [the quickstart guide for rule elements](Quickstart-guide-for-rule-elements) for more details!
 
-## Spell Casting
-
-Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
-
-**Prepared Casting**
-When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's spellbook. You need to add spell slots by editing this number:
-
-![image](uploads/b16971eb7bab3d071efb399a8044672b/image.png)
-
-Once you can see the spell slots, you can drag spells from the spellbook into the slots. If you drag a lower level spell into a higher level slot, it will automatically heighten it.
-
-**Spontaneous Casting**
-When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's repertoire. 
-
-The blue-circled number is the number of remaining spell slots, and the red-circled number is the total number of spell slots for that level. The yellow -circled symbol will refresh your spell slots, and the 'Cast' button will use a slot up.
-
-![image](uploads/51ee76ffbd9f7b0d83ca87c8b3065e83/image.png)
-
-If you're a spontaneous caster, you can drag spells from the compendium into your repertoire. When you drag them, they'll only go into their basic level (e.g. Acid Arrow must be 2nd level). Once it's in your repertoire, you can drag it into a new level and everything will update automatically. 
-
-To make a spell your signature spell, press the star icon. A copy of the spell will be added at each level, and if you cast from that level, the correct values will be used. The same description is shared across all the versions of the signature spell if you want to add any notes:
-
-![image](uploads/bfd3ce774ff186e5af726624c0682fe0/image.png)
-
-**Multi-Action Spells**
-
-For multiple action spells, it can be easier to add rollable buttons to the spell text, like this:
-
-![image](uploads/a7faace27deacf3a2df3aa9d055b8399/image.png)
-
-To get these buttons, edit the spell and type:
-
-![image](uploads/21e00390f0b12862b7095742e8595e08/image.png)
-
-**Heightening**
-
-Most damage and healing spells will heighten automatically. The exceptions are spells that heighten with unusual patterns - like the Acid Splash cantrip. You need to manually update the information for these spells.
 
 ## Class guide 
 This covers the unique features of each class - see above for general advice on spellcasting etc. 
