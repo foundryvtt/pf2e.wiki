@@ -481,10 +481,12 @@ PF2E.RuleElement.EffectTarget
 ```
 
 ### Adding Traits
-```{
+```
+{
   "key": "PF2E.RuleElement.ActorTraits",
   "add": ["humanoid", "human", "elf"]
-}```
+}
+```
 
 ## Advanced Rule Element Controls
 
