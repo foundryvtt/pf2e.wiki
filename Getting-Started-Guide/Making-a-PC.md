@@ -1,7 +1,7 @@
 [[_TOC_]]
 
-## Attributes
-You can find the attributes at the bottom of the character sheet. You need to enter the value by typing in the circled box:
+## Abilities
+You can find the ability scores at the bottom of the character sheet. You need to enter the value by typing in the circled box:
 
 ![image](uploads/86c27ec9a870d029a99bf0f23f96b109/image.png)
 
