@@ -103,43 +103,6 @@ To get these buttons, edit the spell and type:
 
 Most damage and healing spells will heighten automatically. The exceptions are spells that heighten with unusual patterns - like the Acid Splash cantrip. You need to manually update the information for these spells.
 
-## Temporary Bonuses (aka Effects)
-
-Temporary enhancements to characters are handled in the same way, regardless of the source (an item, a spell, a feat, a class feature, or whatever), using what’s called an ‘Effect'. They all look something like this, and all work in basically the same way:
-
-![image](uploads/ccca162911b3005110a9337595a5f486/image.png)
-
-**Adding an Effect**
-
-Effects are listed in the source (e.g. the spell or feat that gives you them). You can either drag the effect onto the macro hotbar at the bottom of the screen, which creates a button you can press to activate or deactivate the effect. Or, you can send the feat/spell/whatever into the chat log (by pressing the icon image), and drag the effect onto your token or character sheet to apply it to that character. 
-
-**Adjusting an Effect**
-
-Some effects (like Magic Weapon) will need you to select the specific target. You might also need to adjust the level of the effect for a heightened spell. To do this, after you've added the effect to a PC, go to the Effects tab, and click on the edit button:
-
-![image](uploads/d38ee01f181bb0d8398bd11ade5a2918/image.png)
-
-You can adjust the effect's level, duration and target (if applicable) from here:
-
-![image](uploads/54b24f69c95694cc08b7e875956d8ae7/image.png)
-
-**Removing an Effect**
-
-When you want to remove the effect, you can either delete it from the Effects tab on the character sheet, or by right clicking on the token buff bar on the right-hand side of the screen:
-
-![image](uploads/3a14bfcfa1f4fd350451b38b0fb47997/image.png)
-
-**Durations**
-
-If an effect has a duration, it will show up as expired when that duration has passed. You can use the clock in Foundry to advance time, or the combat tracker - when you go to a new round, the duration of all effects will decrease. Here's how to access the clock:
-
-![image](uploads/0397aa6dbe2af7e9e3030c4d5e4d9030/image.png)
-
-If an effect says it's expired, it won't be automatically removed - you need to do that yourself.
-
-**Making Your Own Effects**
-
-Making your own effects is easy - have a look at [the quickstart guide for rule elements](Quickstart-guide-for-rule-elements) for more details!
 
 
 ## Class guide 
@@ -332,6 +295,45 @@ The action macros will take into account any effects that are specific to that a
 
 You can also find the action macros in the 'Action Macro' compendium.  If you use Token Action HUD, you can add them into the utility category for easy access.
 
+## Temporary Bonuses (aka Effects)
+
+Temporary enhancements to characters are handled in the same way, regardless of the source (an item, a spell, a feat, a class feature, or whatever), using what’s called an ‘Effect'. They all look something like this, and all work in basically the same way:
+
+![image](uploads/ccca162911b3005110a9337595a5f486/image.png)
+
+**Adding an Effect**
+
+Effects are listed in the source (e.g. the spell or feat that gives you them). You can either drag the effect onto the macro hotbar at the bottom of the screen, which creates a button you can press to activate or deactivate the effect. Or, you can send the feat/spell/whatever into the chat log (by pressing the icon image), and drag the effect onto your token or character sheet to apply it to that character. 
+
+**Adjusting an Effect**
+
+Some effects (like Magic Weapon) will need you to select the specific target. You might also need to adjust the level of the effect for a heightened spell. To do this, after you've added the effect to a PC, go to the Effects tab, and click on the edit button:
+
+![image](uploads/d38ee01f181bb0d8398bd11ade5a2918/image.png)
+
+You can adjust the effect's level, duration and target (if applicable) from here:
+
+![image](uploads/54b24f69c95694cc08b7e875956d8ae7/image.png)
+
+**Removing an Effect**
+
+When you want to remove the effect, you can either delete it from the Effects tab on the character sheet, or by right clicking on the token buff bar on the right-hand side of the screen:
+
+![image](uploads/3a14bfcfa1f4fd350451b38b0fb47997/image.png)
+
+**Durations**
+
+If an effect has a duration, it will show up as expired when that duration has passed. You can use the clock in Foundry to advance time, or the combat tracker - when you go to a new round, the duration of all effects will decrease. Here's how to access the clock:
+
+![image](uploads/0397aa6dbe2af7e9e3030c4d5e4d9030/image.png)
+
+If an effect says it's expired, it won't be automatically removed - you need to do that yourself.
+
+**Making Your Own Effects**
+
+Making your own effects is easy - have a look at [the quickstart guide for rule elements](Quickstart-guide-for-rule-elements) for more details!
+
+
 ## Equipment
 Most items that give bonuses should work automatically.
 
@@ -364,3 +366,4 @@ You need to do the rest manually:
 * Increase proficiencies
 * Add spells and spell slots 
 * Alter your abilities if you get a boost
+* Add feats into your new slots
