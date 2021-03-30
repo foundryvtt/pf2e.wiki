@@ -55,7 +55,7 @@ If an attack has a secondary effect (e.g. Grab), it should be linked into the at
 
 ![image](uploads/8a955819cefc3d45a956e1a76f8c97f8/image.png)
 
-For this monster, a passive ability called 1d6 persistent poison damage has been created:
+For this monster, a passive ability called 1d6 persistent acid damage has been created:
 
 ![image](uploads/04456567137ba99393b03208aeb7ca64/image.png)
 
