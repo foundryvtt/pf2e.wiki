@@ -14,5 +14,5 @@ If the same item is referenced again, it shouldn't be linked. The exception is f
 
 Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recharges in 1d4 rounds') or value that's handy to output to chat (e.g. 'the monster heals 10 hit points after using this ability'). 
 
-The correct syntax is: "[[/r 1d6 #fire]] fire damage" for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use "[[/r 1d6 #damage]] damage".
-If the number isn't a damage value, use something like "[[/r 1d4 #rounds]] rounds" or equivalent.
+The correct syntax is: `[[/r 1d6 #fire]] fire damage` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6 #damage]] damage`.
+If the number isn't a damage value, use something like `[[/r 1d4 #rounds]] rounds` or equivalent.
