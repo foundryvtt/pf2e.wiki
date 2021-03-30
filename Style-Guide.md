@@ -18,3 +18,11 @@ Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recha
 
 The correct syntax is: `[[/r 1d6 #fire]] fire damage` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]] damage`.
 If the number isn't a damage value, use something like `[[/r 1d4 #rounds]] rounds` or equivalent.
+
+### General Formatting
+
+Paizo's text is sometimes very compressed, as they have to worry about fitting things onto physical pages of printed text. We don't have that problem, and so extra line breaks and formatting can (and should!) be added to aid readability. For example, look at our version of Animal Form versus the pdf:
+
+![image](uploads/f2bd454c2aec09ca5782e2364e048261/image.png)
+
+![image](uploads/62adccefaf8dbf02d9f9a3dcdd18d374/image.png) 
