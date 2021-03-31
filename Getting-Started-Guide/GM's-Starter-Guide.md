@@ -73,7 +73,7 @@ The automated effects of items aren’t affected by mystification. If someone ha
 
 ### Merchants
 
-If a player takes an item from a merchant, it will automatically deduct the relevant amount of gold from the PC.  The only exception is if the PC owns the merchant actor - in which case, all the items are free!
+If a player takes an item from a merchant, it will automatically deduct the relevant amount of gold from the PC.  The exceptions are if the PC owns the merchant actor or the merchant still has the edit box checked - in which case, all the items are free!
 
 You can adjust the price of items within the merchant manually, but there’s no way to set a global discount.
 
