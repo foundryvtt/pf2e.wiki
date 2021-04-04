@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 This page describes how to help out with the glamourous task of data entry and updating.
 
 The basic principle is simple: you create a local copy of the Pathfinder 2 system, make your edits in Foundry, and then submit your changes. The changes get sanity checked by someone else, and then added into the next release of the system!
@@ -5,6 +7,12 @@ The basic principle is simple: you create a local copy of the Pathfinder 2 syste
 The rest of the page describes these steps in more detail, and assume that you have very little technical knowledge, and are using Windows 10. 
 
 If you're familiar with git, go read contributing.md, as that has the short version of this page ;).
+
+## Making a Fork
+
+Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitLab account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or GitHub or whatnot just go into your account settings and change the password.
+
+After you set up your Fork you want to enable mirroring to always have the current state of the repository in your own Fork. To do so, on your fork, go to settings -> Repository in the menu on the left side. Expand "Mirroring repositories" and paste "https://gitlab.com/hooking/foundry-vtt---pathfinder-2e.git" into the Git Repository URL Box. Use your GitLab account as the authentication method, make sure that the mirror direction is "pull" and the mirrored branch is master. Lastly click Mirror Repository and it should be all set up.
 
 ## Making a Local Version
 You need to install some software first, which will let you download the Pathfinder 2 system and edit it. Download and install these programs:
