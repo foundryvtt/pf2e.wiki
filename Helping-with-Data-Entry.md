@@ -10,16 +10,16 @@ If you're familiar with git, go read contributing.md, as that has the short vers
 
 ## Making a Fork
 
-Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitLab account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or GitHub or whatnot just go into your account settings and change the password.
+Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitLab account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or GitHub or whatnot just go into your Gitlab account settings and change the password.
 
-After you set up your Fork you want to enable mirroring to always have the current state of the repository in your own Fork. To do so, on your fork, go to settings -> Repository in the menu on the left side. Expand "Mirroring repositories" and paste "https://gitlab.com/hooking/foundry-vtt---pathfinder-2e.git" into the Git Repository URL Box. Use your GitLab account as the authentication method, make sure that the mirror direction is "pull" and the mirrored branch is master. Lastly click Mirror Repository and it should be all set up.
+After you set up your Fork you want to enable mirroring to always have the current state of the repository in your own Fork. To do so, on your fork, go to settings -> Repository in the menu on the left side. Expand "Mirroring repositories" and paste `https://gitlab.com/hooking/foundry-vtt---pathfinder-2e.git` into the Git Repository URL Box. Use your GitLab account as the authentication method, make sure that the mirror direction is "pull" and the mirrored branch is master. Lastly click Mirror Repository and it should be all set up.
 
 ## Making a Local Version
 You need to install some software first, which will let you download the Pathfinder 2 system and edit it. Download and install these programs:
 * [Node.js](https://nodejs.org/en/download/current/)
 * [Git](https://git-scm.com/download/win)
 
-The next step is to use these bits of software to create your own local version. Start up "git cmd" - if you're on Windows, it should start up in your local user folder, which is fine. Type in the following text into the command line, and press enter `git clone https://gitlab.com/hooking/foundry-vtt---pathfinder-2e.git master` 
+The next step is to use these bits of software to create your own local version. Start up "git cmd" - if you're on Windows, it should start up in your local user folder, which is fine. Replace the <yourName> in the following text, type it into the command line, and press enter `git clone https://gitlab.com/<yourName>/foundry-vtt---pathfinder-2e.git master` 
 This tells git to go and find the Pathfinder 2e system, and put a copy of it into a folder called 'master'. 
 
 You next need to navigate into the newly created folder by typing `cd master` into git cmd. Once you're in there, type `npm ci`. This tells the computer to install node package manager, which will be used for the actual editing steps.
