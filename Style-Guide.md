@@ -47,7 +47,9 @@ Paizo sometimes saves space by saying an ability is identical to that of another
 
 ### Bestiary Ability Glossary
 
-There's a compendium with this name which contains commonly-used monster abilities. If you're editing the monster with an ability from here, add a fresh copy onto the monster.
+There's a compendium with this name which contains commonly-used monster abilities. If you're editing the monster with an ability from here, add a fresh copy onto the monster. 
+
+For effects like telepathy, scent and so on, add the extra info about the range or degree of precision into the ability title (e.g. "Telepathy 100 Feet" or "Scent (Imprecise) 60 Feet)"). If there's a lot of information here, it may be better off in the first line of the ability (e.g. "Telepathy 100 Feet" as the title, with "Other myconids and those affected by purple poison only" in the main ability body. 
 
 ### Attack Effects
 
@@ -57,11 +59,37 @@ If an attack has a secondary effect (e.g. Grab), it should be linked into the at
 
 ### Persistent Damage
 
-Add any persistent damage into the attack's description, as Foundry doesn't 'do' persistent damage properly right now.
+Add any persistent damage into the attack's description, as Foundry doesn't 'do' persistent damage properly right now. Make the damage value rollable, and cross-link to the condition (e.g. "[[/r 1d8]] @Compendium[pf2e.conditionitems.lDVqvLKA6eF3Df60]{Persistent Cold Damage}".
 
 ### Rules Effects
 
 Many monster abilities can be automated by adding rules elements to the relevant ability. See the rules element page on the wiki for details on how to do this.
+
+### Monster Spells
+
+#### DCs and attack rolls
+ 
+Sometimes only a DC is listed. In this case, put the DC - 10 into the attack value, so we don't have an empty box.
+
+#### At Will and Constant Spells
+
+If a spell is at will or constant, add that into the spell's title. You should also add the 'at will spells' or 'constant spells' ability from the glossary.
+
+#### Bespoke Spells
+
+If a spell has a restricted target or other note, update it to match that info, as well as putting it in the title.
+
+#### Heightened Spells
+
+Monster spells need to be heightened manually. For example, to add a 4th level fireball, you need to drag and drop fireball from the spell compendium. Then, edit the spell and set the level to 4th, and manually adjust the damage. 
+
+![image](uploads/5fa3cf7c7156d5afeb55bb5efd8dbca9/image.png)
+
+### Auras
+
+Add a link to the aura entry in the ability glossary to all aura abilities, like so:
+![image](uploads/b986668f985d9cc35f1ced6be344ebee/image.png)
+
 
 ## Spells
 
