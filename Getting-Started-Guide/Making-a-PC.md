@@ -361,6 +361,7 @@ You can alter your character's level in the top right corner of the sheet. The f
 * HP increase
 * Class features (unless they're one you have to select from a list)
 * New feat slots
+* Proficiency value from level
 
 You need to do the rest manually:
 * Increase proficiencies
