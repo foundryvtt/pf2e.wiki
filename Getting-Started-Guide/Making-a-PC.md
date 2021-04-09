@@ -39,12 +39,6 @@ You also get your hit points from your class automatically (this, plus the autom
 
 See below for information on how each class works in Foundry.  Firstly, here's some general advice on how class features and other abilities are implemented.
 
-![image](uploads/c74b0666aee79f244f48f8a6a3f93336/image.png)
-
-Then, when the PC has a weapon of that type in their inventory, you need to tell the weapon to use that proficiency instead of the normal one:
-
-![image](uploads/8ecb8e35e5d0ce73a5acc1f23e0d6300/image.png)
-
 **Feats**
 
 Your class and ancestry tell the character sheet what feat slots to give you. To add a feat to a category, drag it from bonus feats into the correct slot.
@@ -61,11 +55,24 @@ Many classes have a choice of subclasses at level 1 Like Rogue Racket or Witch P
 
 ![image](uploads/0d7827cf11454c386bf0349967d21d4b/image.png)
 
+**Proficiency with a Specific Chosen Weapon**
+
+Some classes give you proficiency with a specific weapon group that you pick, e.g. a cleric's favoured weapon, or a fighter's chosen weapon group. If your class automatically gives you proficiency with a specific weapon (e.g. for bards, rogues and wizards), you can skip this step - it's only relevant if you get to pick the type of weapon.
+
+To add a new proficiency, go to the bottom of the Proficiencies page, and add a new proficiency with the correct name, e.g.:
+
+![image](uploads/0c6bb3535a51d5a3d0375c4241ee8393/image.png)
+
+You need to manually update the relevant weapon to use this proficiency, rather than the standard one:
+
+![image](uploads/82741c2e7ffa147150ab1c0560b891fd/image.png)
+
 ## Spell Casting
 
 Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
 
 **Prepared Casting**
+
 When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's spellbook. You need to add spell slots by editing this number:
 
 ![image](uploads/b16971eb7bab3d071efb399a8044672b/image.png)
@@ -73,6 +80,7 @@ When you create a prepared casting entry, it'll be empty. Click on 'Spell Browse
 Once you can see the spell slots, you can drag spells from the spellbook into the slots. If you drag a lower level spell into a higher level slot, it will automatically heighten it.
 
 **Spontaneous Casting**
+
 When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's repertoire. 
 
 The blue-circled number is the number of remaining spell slots, and the red-circled number is the total number of spell slots for that level. The yellow -circled symbol will refresh your spell slots, and the 'Cast' button will use a slot up.
@@ -98,8 +106,6 @@ To get these buttons, edit the spell and type:
 **Heightening**
 
 Most damage and healing spells will heighten automatically. The exceptions are spells that heighten with unusual patterns - like the Acid Splash cantrip. You need to manually update the information for these spells.
-
-
 
 ## Class guide 
 This covers the unique features of each class - see above for general advice on spellcasting etc. 
@@ -182,6 +188,41 @@ The effects included with the system don't change the token's artwork when you s
 **Wild Shape Focus Spell**
 
 If you add the Wild Shape focus spell, you get a toggle to activate a +2 status bonus to attack rolls. This should only be turned on if you're using your own attack modifier with the Wild Shape spell. The current version of the bonus isn't clever, and so will apply to any attack roll you make, regardless of what attack modifier you're using. Make sure to only tick the toggle when you're using your attack modifier!
+
+Here's some more advice on setting this up correctly:
+
+If your attack proficiency is **lower** than the form spell's (even with the +2 status bonus from Wild Shape), you can use the strike applied by the form spell. Don't tick the 'Use your own attack...' box!
+
+If your attack proficiency is **higher** than the spell's, tick the 'Use your own attack...' toggle. When you attack, use the strike button from the spell. Foundry will automatically apply your proficiency bonus (because it's higher than the spell's), and you'll get the +2 status bonus as well.
+
+If your attack proficiency is **one lower** than the spell's, things are a bit more complicated. You need to tick the 'Use your own attack...' toggle, and then manually select the correct proficiency when making the strike: 
+
+![image](uploads/16d72cb1dedd5ee7302f17e7aa8b8074/image.png)
+
+This will give you the correct result, i.e. a +1 bonus compared to using the spell's attack value. 
+
+**Handwraps of Mighty Blows and Wild Shape**
+
+Getting the Handwraps of Mighty Blows to affect the wild shape is a bit tricky. You should **only do this if you're going to use your own proficiency instead of the spell's bonus**, as otherwise you'll end up gaining a bonus that you shouldn't. 
+
+Firstly, you need to enable the Advanced Rules UI from the game setting menu:
+
+![image](uploads/05862386c27203d4e53cf19685c2271e/image.png)
+
+Then, go to the Handwraps item and go to the Rules tab. Click "New Rule Element", and copy and paste the following text to add a +1 potency rune:
+`{"key":"PF2E.RuleElement.WeaponPotency","predicate":{"all":["polymorph"]},"selector":"attack","value":1}`
+
+It should end up looking like this
+
+![image](uploads/5a6fe52b531be0f2cd9435486eff1faa/image.png)
+
+When you get a better potency rune, change the '1' to '2' or '3'. 
+
+When you attack in Wild Shape, you need to select the toggle to use your own bonus, and manually change the proficiency:
+
+![image](uploads/dbba698083f833fc3d2281672ac8b22e/image.png)
+
+At some point, this will hopefully become a bit smoother!  
 
 **Primal Spells**
 
@@ -328,7 +369,6 @@ If an effect says it's expired, it won't be automatically removed - you need to 
 **Making Your Own Effects**
 
 Making your own effects is easy - have a look at [the quickstart guide for rule elements](Quickstart-guide-for-rule-elements) for more details!
-
 
 ## Equipment
 Most items that give bonuses should work automatically.
