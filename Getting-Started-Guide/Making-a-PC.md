@@ -39,10 +39,6 @@ You also get your hit points from your class automatically (this, plus the autom
 
 See below for information on how each class works in Foundry.  Firstly, here's some general advice on how class features and other abilities are implemented.
 
-**Specific Weapon Proficiencies**
-
-Some classes are proficient in a specific group of weapons. To add this, you need to go to the bottom of the Proficiencies page, and add a new proficiency with the right name (e.g. Rogue Weapons):
-
 ![image](uploads/c74b0666aee79f244f48f8a6a3f93336/image.png)
 
 Then, when the PC has a weapon of that type in their inventory, you need to tell the weapon to use that proficiency instead of the normal one:
