@@ -130,6 +130,18 @@ If you can't see them, you can re-enable the setting from here:
 
 ![image](uploads/7c9d4b60ddb6ddb759f6b75642fdcef7/image.png)
 
+### Adjusting Damage or Healing for Resistances and Weaknesses
+
+To adjust the Damage taken by a creature according to circumstantial changes you can use the buttons on a damage roll. (in order: Normal damage, half damage, double damage, toggle shield block state (if you have a shield equipped and this button is dark it will automatically reduce the final damage taken by the shields hardness and apply it to both the worn shield and the actor) and healing. 
+
+If you hold shift while clicking on any of these buttons save the shield block toggle a menu will come up that allows you to increase the damage by typing in the number of additional damage taken (like weakness 3 to positive damage)
+
+![image](uploads/4aebdcd31984b9ed787c59a7c17aa821/image.png)
+
+If you want to increase a healing roll up (for a 2 action heal for example) you have to type a negative value.
+
+![image](uploads/3a00d6e93a3b7d14e1cce5e5ac362a20/image.png)
+
 ## Vision
 
 What Foundry calls 'Dim Vision' is the Pathfinder 2 equivalent of low-light vision, and 'Bright Vision' is equivalent to darkvision.
