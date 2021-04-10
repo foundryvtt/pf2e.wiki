@@ -27,6 +27,10 @@ Paizo's text is sometimes very compressed, as they have to worry about fitting t
 
 ![image](uploads/62adccefaf8dbf02d9f9a3dcdd18d374/image.png)
 
+If an ability has critical success/success etc. outcomes, these should be separated from the main ability text by a horizontal line:
+
+![image](uploads/430d65805c5d6678e8520f4d8a3d7ae6/image.png)
+
 #### Action Symbols
 
 Use the in-build font style for action symbols (make sure the text isn't set to bold, as otherwise they're hard to read). If you're updating an older item, the action symbols will be in a different font style that doesn't fit as well within the lines - and so they should be replaced with the new version.
@@ -43,13 +47,19 @@ The exception is italicising compendium links. It's already very clear if someth
 
 ### Abbreviated Abilities
 
-Paizo sometimes saves space by saying an ability is identical to that of another monster. We don't have to worry as much about space, and so always copy and paste the full text in.
+Paizo sometimes saves space by saying an ability is identical to that of another monster. We don't have to worry as much about space, and so always copy and paste the full text in (remember to update DCs and damage values!).
 
 ### Bestiary Ability Glossary
 
 There's a compendium with this name which contains commonly-used monster abilities. If you're editing the monster with an ability from here, add a fresh copy onto the monster. 
 
 For effects like telepathy, scent and so on, add the extra info about the range or degree of precision into the ability title (e.g. "Telepathy 100 Feet" or "Scent (Imprecise) 60 Feet)"). If there's a lot of information here, it may be better off in the first line of the ability (e.g. "Telepathy 100 Feet" as the title, with "Other myconids and those affected by purple poison only" in the main ability body. 
+
+### Auras
+
+Add a link to the ability glossary 'aura' after the brief description of the aura's range, e.g.:
+
+![image](uploads/b7160eaf4acdfa83d2dae75999d33fec/image.png)
 
 ### Attack Effects
 
@@ -69,7 +79,7 @@ Many monster abilities can be automated by adding rules elements to the relevant
 
 #### DCs and attack rolls
  
-Sometimes only a DC is listed. In this case, put the DC - 10 into the attack value, so we don't have an empty box.
+Sometimes only a DC is listed. In this case, put the DC - 8 into the attack value, so we don't have an empty box (the tables in the GMG always set the attack value at 8 lower than the DC).
 
 #### At Will and Constant Spells
 
@@ -77,7 +87,9 @@ If a spell is at will or constant, add that into the spell's title. You should a
 
 #### Bespoke Spells
 
-If a spell has a restricted target or other note, update it to match that info, as well as putting it in the title.
+If a spell has a restricted target or other note, update it (both the description and details page) to match that info, as well as putting it in the title. 
+
+If the alterations are really long-winded they'll make the spell look weird. Instead, add 'Modified' to the spell name and list the modifications at the start of the spell's description
 
 #### Heightened Spells
 
