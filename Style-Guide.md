@@ -1,5 +1,7 @@
 A style guide to help with data entry.
 
+[[_TOC_]]
+
 ## General Principles 
 
 When this page talks about items, it's using the Foundry definition - so equipment, spells, feats, effects, individual monster abilities are all items.
