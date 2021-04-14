@@ -121,12 +121,6 @@ Monster spells need to be heightened manually. For example, to add a 4th level f
 
 ![image](uploads/5fa3cf7c7156d5afeb55bb5efd8dbca9/image.png)
 
-### Auras
-
-Add a link to the aura entry in the ability glossary to all aura abilities, like so:
-![image](uploads/b986668f985d9cc35f1ced6be344ebee/image.png)
-
-
 ## Spells
 
 ### Damage
