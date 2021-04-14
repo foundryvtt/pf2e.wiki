@@ -31,9 +31,9 @@ The traits should come from the ability. Remember to add `damaging-effect` to ma
 
 You can make text visible to GMs only by using `<span data-visibility="gm">DC 39</span>`
 
-this can be combined with the DC button above. In that case, you should make the GM visibility a <strong> tag, as you get loads of weird line breaks with sequential <spans>
+this can be combined with the DC button above. In that case, you should make the GM visibility a `<strong>` tag, as you get loads of weird line breaks with sequential `<spans>`
 
-`<span data-pf2-saving-throw="reflex" data-pf2-dc="39" data-pf2-traits="acid,arcane,evocation"><strong data-visibility="gm">DC 39</strong> basic Reflex save).</span>`
+`<span data-pf2-saving-throw="reflex" data-pf2-dc="39" data-pf2-traits="acid,arcane,evocation,damaging-effect"><strong data-visibility="gm">DC 39</strong> basic Reflex save).</span>`
 
 Looks like this to a player:
 
