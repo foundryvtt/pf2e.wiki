@@ -39,6 +39,10 @@ Looks like this to a player:
 
 ![image](uploads/55883b9a3cbba1aa471c04b282bae059/image.png)
 
+In this case, all the information about the recharge timer has gone into another hidden span. The recharge roll itself should be set to `/br` so that the result is also hidden from players.
+
+`<span data-visibility="gm">It can't use Breath Weapon again for [[/br 1d4 #rounds]] rounds.</span>`
+
 ### Formatting
 
 Paizo's text is sometimes very compressed, as they have to worry about fitting things onto physical pages of printed text. We don't have that problem, and so extra line breaks and formatting can (and should!) be added to aid readability. For example, look at our version of Animal Form versus the pdf:
@@ -146,4 +150,4 @@ There should be a horizontal line between the main part of the spell and the hei
 
 For spells with different effects on critical success through to critical failure, put each entry onto its own line - it makes it much easier to read.
 
-You can put a horizontal line between the spell introduction and the saving throw breakdown.
+You can put a horizontal line between the spell introduction and the saving throw breakdown.'
