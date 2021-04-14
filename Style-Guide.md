@@ -21,6 +21,24 @@ Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recha
 The correct syntax is: `[[/r 1d6 #fire]] fire damage` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]] damage`.
 If the number isn't a damage value, use something like `[[/r 1d4 #rounds]] rounds` or equivalent.
 
+### DC Rollable Buttons
+
+You can make a rollable button for a DC, and set the type of save and also traits. This puts up a button for the players to click on which will apply all the correct bonuses and penalties.
+`<span data-pf2-saving-throw="reflex" data-pf2-dc="39" data-pf2-traits="acid,arcane,evocation,damaging-effect"> DC 39 basic Reflex save).</span>`
+The traits should come from the ability. Remember to add `damaging-effect` to make Bulwark work properly.
+
+### Secret GM Text
+
+You can make text visible to GMs only by using `<span data-visibility="gm">DC 39</span>`
+
+this can be combined with the DC button above. In that case, you should make the GM visibility a <strong> tag, as you get loads of weird line breaks with sequential <spans>
+
+`<span data-pf2-saving-throw="reflex" data-pf2-dc="39" data-pf2-traits="acid,arcane,evocation"><strong data-visibility="gm">DC 39</strong> basic Reflex save).</span>`
+
+Looks like this to a player:
+
+![image](uploads/55883b9a3cbba1aa471c04b282bae059/image.png)
+
 ### Formatting
 
 Paizo's text is sometimes very compressed, as they have to worry about fitting things onto physical pages of printed text. We don't have that problem, and so extra line breaks and formatting can (and should!) be added to aid readability. For example, look at our version of Animal Form versus the pdf:
