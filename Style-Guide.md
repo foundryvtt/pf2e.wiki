@@ -99,6 +99,20 @@ Add any persistent damage into the attack's description, as Foundry doesn't 'do'
 
 Many monster abilities can be automated by adding rules elements to the relevant ability. See the rules element page on the wiki for details on how to do this.
 
+### Skills
+
+Many NPCs have bonuses to skills in specific situations, e.g. a +4 to Stealth in forests. To access the menu to set these bonuses, click here:
+
+![image](uploads/af50be108b079aff10c0d7ed3d70ab35/image.png)
+
+Once the dialogue is open, go to the 'Details' tab. The label is what will appear on the statblock, and the roll modifiers is what macros and other parts of the system will interact with:
+
+![image](uploads/b6b434c3b5de48889697214f56bb0a99/image.png)
+
+Typical options for roll modifiers are `terrain:X`, `target:X` for a condition on the target, and so-on (to be expanded when I remember more examples).
+
+You can also add a rules element to the rules tab to fully automate this. See the rules element page on how to write this; you want a flat modifier type of element.
+
 ### Monster Spells
 
 #### DCs and attack rolls
