@@ -856,6 +856,7 @@ int-based\
 wis-based\
 cha-based\
 attack\
+mundane-attack\
 spell-attack\
 attack-roll\
 str-attack\
