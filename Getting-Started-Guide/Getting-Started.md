@@ -3,3 +3,8 @@ This guide assumes you're already familiar with the basics of Foundry, like how 
 [Making a PC](getting-started-guide/making-a-pc), which covers how to make a PC, animal companion or familiar, and how items work.
 
 [GM's Page](getting-started-guide/GM's-Starter-Guide) which covers how to make NCPs, hazards, loot actors, merchants and how to run combat.
+
+There's a few Pathfinder 2-specific tricks in Foundry:
+- You can Shift click on any button to skip the detailed roll dialogue (or make it appear, if you've set the default to off)
+- You can Control click on any button to make it a blind GM roll
+- Control and rightclick will delete an item, effect or feat without asking you for confirmation
