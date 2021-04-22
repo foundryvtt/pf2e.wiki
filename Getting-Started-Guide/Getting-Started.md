@@ -5,6 +5,7 @@ This guide assumes you're already familiar with the basics of Foundry, like how 
 [GM's Page](getting-started-guide/GM's-Starter-Guide) which covers how to make NCPs, hazards, loot actors, merchants and how to run combat.
 
 There's a few Pathfinder 2-specific tricks in Foundry:
+- You can Shift click the apply damage/healing buttons on all non-check rolls to adjust the actually taken damage/healing. Useful for weaknesses and resistances.
 - You can Shift click on any button to skip the detailed roll dialogue (or make it appear, if you've set the default to off)
 - You can Control click on any button to make it a blind GM roll
 - Control and rightclick will delete an item, effect or feat without asking you for confirmation
