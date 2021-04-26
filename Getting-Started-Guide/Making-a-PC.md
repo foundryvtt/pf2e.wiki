@@ -319,6 +319,8 @@ There are links to blood magic effects in the class feature.
 ### Animal companions
 For now, create a PC sheet. This will be updated when the animal companion sheet is added.
 
+Alternatively, there's a module called PF2 Animal Companion Compendia, which works really nicely. This adds new compendia with ancestries and features, which you can add to a PC sheet to create your animal companion.
+
 ### Familiars
 Use the familiar character sheet, and set the familiar's master from that sheet.
 
