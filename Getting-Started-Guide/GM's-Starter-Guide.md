@@ -79,6 +79,16 @@ You can adjust the price of items within the merchant manually, but there’s no
 
 PCs also can’t sell automatically to merchants - if they transfer an item, they don’t get any money back. 
 
+### Looting the Dead
+
+If you toggle on this option:
+
+![image](uploads/45022f7d4569f30bc77aeee534c06dbb/image.png)
+
+Then players can open up the sheet of an NPC that has zero HP, and take their loot. This is what the player will see:
+
+![image](uploads/e7e2c12ce1a4c740fea53a640359723a/image.png)
+
 ## Running Combats
 A lot of people make use of the Quick Rolls module. This guide focuses on how to run combats without that module.
 
