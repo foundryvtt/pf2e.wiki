@@ -24,8 +24,8 @@ If the number isn't a damage value, use something like `[[/r 1d4 #rounds]] round
 ### DC Rollable Buttons
 
 You can make a rollable button for a DC, and set the type of save and also traits. This puts up a button for the players to click on which will apply all the correct bonuses and penalties.
-`<span data-pf2-saving-throw="reflex" data-pf2-dc="39" data-pf2-traits="acid,arcane,evocation,damaging-effect"> DC 39 basic Reflex save).</span>`
-The traits should come from the ability. Remember to add `damaging-effect` to make Bulwark work properly.
+`<span data-pf2-saving-throw="fortitude" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">basic Fortitude</span>`
+The traits should come from the ability. Remember to add `damaging-effect` to make Bulwark work properly. You can change "gm" to "all" if everyone should see the DC. 
 
 ### Secret GM Text
 
