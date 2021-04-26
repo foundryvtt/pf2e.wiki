@@ -18,11 +18,11 @@ The follow class-specific focus spells have been automated:
 - Cleric
 - Druid 
 - Monk
+- Oracle
 
 ### Class Features
 Most of the class features that can be automated, have been. There are a few major gaps:
 - Alchemist infused items and reagents
-- Oracular curses
 - Features that give weapon critical specialisations. These will be added for all classes at once, to make sure it works for everyone properly
 
 ### Feats
@@ -36,6 +36,7 @@ The following classes have had their feats automated:
 - Druid
 - Fighter
 - Monk
+- Oracle
 
 There are occasional feats in other classes that work automatically. Hopefully these will be self-evident!
 
