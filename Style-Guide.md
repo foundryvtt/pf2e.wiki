@@ -29,19 +29,15 @@ The traits should come from the ability. Remember to add `damaging-effect` to ma
 
 ### Secret GM Text
 
-You can make text visible to GMs only by using `<span data-visibility="gm">DC 39</span>`
+You can make text visible to GMs only by using `<em data-visibility="gm">GM-Only Text Here</em>` This feature is included with the DC button above (the show-dc="gm" portion).
 
-this can be combined with the DC button above. In that case, you should make the GM visibility a `<strong>` tag, as you get loads of weird line breaks with sequential `<spans>`
-
-`<span data-pf2-saving-throw="reflex" data-pf2-dc="39" data-pf2-traits="acid,arcane,evocation,damaging-effect"><strong data-visibility="gm">DC 39 </strong>basic Reflex save).</span>`
-
-Looks like this to a player:
+A saving throw roll with a GM only DC looks like this to a player:
 
 ![image](uploads/55883b9a3cbba1aa471c04b282bae059/image.png)
 
 In this case, all the information about the recharge timer has gone into another hidden span. The recharge roll itself should be set to `/br` so that the result is also hidden from players.
 
-`<span data-visibility="gm">It can't use Breath Weapon again for [[/br 1d4 #rounds]] rounds.</span>`
+`<em data-visibility="gm">It can't use Breath Weapon again for [[/br 1d4 #rounds]] rounds.</em>`
 
 ### Formatting
 
