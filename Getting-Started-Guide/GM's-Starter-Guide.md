@@ -120,6 +120,22 @@ If a PC or NPC casts a spell, anyone who’s affected can press the ‘Save DC�
 
 ![image](uploads/972fe3340983979888f8a17ec1b5fbf8/image.png)
 
+Monster abilities that ask for a save (like a dragon's breath weapon) also have a button for players to press. The GM can see the DC:
+
+![image](uploads/7629d14797027626f7b1549273f775b0/image.png)
+
+But the player can't:
+
+![image](uploads/4fe6b73c824f45fe4cae3041926aeabc/image.png)
+
+If the player presses the save button, the GM will also see the result of the save:
+
+![image](uploads/8a4d54b49a9323d67af25ca016c907b7/image.png)
+
+The player doesn't see the DC or the save outcome line.
+
+In some cases, other information will be GM-only, e.g. recharge rolls. This is slowly being added into the existing monsters.
+
 ### Action Macros
 There’s a compendium called Action Macros which has macros for every skill-based action you might do in combat. If a PC uses one of these macros, it will roll the correct skill and apply all the relevant modifiers, and show the traits of the action.
 
