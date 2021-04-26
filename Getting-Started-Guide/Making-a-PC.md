@@ -274,7 +274,11 @@ It should end up looking like this
 When you get better runes, change the '1' to '2' or '3'. You can't do property runes this way.
 
 ### Oracle
-The curses aren’t automated yet. 
+** Mysteries and Curses **
+
+Each mystery has a separate effect for its minor, moderate and major curse. You need to apply the correct level of curse, and remove any other levels - e.g. if you activate your Moderate Curse, you should remove the Minor Curse. You probably want to drag the curse effects for your mystery to the action bar for easy access.
+
+Each curse has a short summary at the end about which effects are automated, and which ones aren't.
 
 ### Ranger
 **Hunt Prey**
