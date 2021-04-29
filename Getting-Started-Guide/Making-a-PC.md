@@ -238,6 +238,14 @@ There's no specific automation for this class feature. The best solution is to p
 
 ![image](uploads/c603a8b036322866996b24e6add4f9f7/image.png)
 
+** Fighter Weapon Mastery and Weapon Legend **
+
+You need to set the chosen weapon group manually by pressing the 'Add' button next to combat proficiencies:
+
+![image](uploads/1f953c79d52b8312cbe9008d9a8fe913/image.png)
+
+This will give you master proficiency in all weapons of that group, instead of only simple and martial weapons. If you need to be specific about having lower proficiency with advanced weapons of that type, you'll need to select the specific weapon groups individually. 
+
 ### Investigator
 
 **Devise a Stratagem**
@@ -254,6 +262,14 @@ The feats that give access to stances have links to the effects.
 **Mountain Stance**
 
 Due to the unique way Mountain Stance works (an item bonus that stacks with some, but not all, other item bonuses), you need to use a macro.  If you search in the 'PF2e Macros' compendium, there's one for Mountain Stance. Use this instead of anything else!
+
+** Monastic Weaponry **
+
+You need to set the chosen weapon groups manually by pressing the 'Add' button next to combat proficiencies:
+
+![image](uploads/1f953c79d52b8312cbe9008d9a8fe913/image.png)
+
+You can either add all of the monk weapons one-by-one, or just the ones you use regularly. 
 
 **Handwraps of Mighty Blows and Monk Stances**
 
