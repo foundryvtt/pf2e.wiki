@@ -238,7 +238,7 @@ There's no specific automation for this class feature. The best solution is to p
 
 ![image](uploads/c603a8b036322866996b24e6add4f9f7/image.png)
 
-** Fighter Weapon Mastery and Weapon Legend **
+**Fighter Weapon Mastery and Weapon Legend**
 
 You need to set the chosen weapon group manually by pressing the 'Add' button next to combat proficiencies:
 
@@ -263,7 +263,7 @@ The feats that give access to stances have links to the effects.
 
 Due to the unique way Mountain Stance works (an item bonus that stacks with some, but not all, other item bonuses), you need to use a macro.  If you search in the 'PF2e Macros' compendium, there's one for Mountain Stance. Use this instead of anything else!
 
-** Monastic Weaponry **
+**Monastic Weaponry**
 
 You need to set the chosen weapon groups manually by pressing the 'Add' button next to combat proficiencies:
 
