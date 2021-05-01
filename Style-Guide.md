@@ -27,6 +27,10 @@ You can make a rollable button for a DC, and set the type of save and also trait
 `<span data-pf2-saving-throw="fortitude" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">basic Fortitude</span>`
 The traits should come from the ability. Remember to add `damaging-effect` to make Bulwark work properly. You can change "gm" to "all" if everyone should see the DC. 
 
+You need to add this info in the HTML editor, which you access from here:
+
+![image](uploads/99bef60f5f673aae5507bd620c43a3ba/image.png)
+
 ### Secret GM Text
 
 You can make text visible to GMs only by using `<em data-visibility="gm">GM-Only Text Here</em>` This feature is included with the DC button above (the show-dc="gm" portion).
