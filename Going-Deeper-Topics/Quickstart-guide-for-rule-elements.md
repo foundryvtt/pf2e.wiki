@@ -907,4 +907,10 @@ stealth\
 survival\
 thievery
 
+spell dcs\
+${tradition}-spell-dc\
+spell-dc\
+${ability}-based\
+all\
+
 </details>
