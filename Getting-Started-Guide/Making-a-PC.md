@@ -43,7 +43,7 @@ See below for information on how each class works in Foundry.  Firstly, here's s
 
 Your class and ancestry tell the character sheet what feat slots to give you. To add a feat to a category, drag it from bonus feats into the correct slot.
 
-You can edit your class or ancestry to give more feat slots, but there's no support for e.g. getting an extra general feat from taking Versatile Heritage as a human. There's also no support for the Free Archetype Variant rule - but both of these features will be added 'soon'.
+You can edit your class or ancestry to give more feat slots, but there's no support for e.g. getting an extra general feat from taking Versatile Heritage as a human. 
 
 Adding a new feat slot to a class:
 
@@ -59,13 +59,9 @@ Many classes have a choice of subclasses at level 1 Like Rogue Racket or Witch P
 
 Some classes give you proficiency with a specific weapon group that you pick, e.g. a cleric's favoured weapon, or a fighter's chosen weapon group. If your class automatically gives you proficiency with a specific weapon (e.g. for bards, rogues and wizards), you can skip this step - it's only relevant if you get to pick the type of weapon.
 
-To add a new proficiency, go to the bottom of the Proficiencies page, and add a new proficiency with the correct name, e.g.:
+To add a new proficiency, go to the bottom of the Proficiencies page, and select the one you want. You can select an entire group of weapons, or a single one.
 
-![image](uploads/0c6bb3535a51d5a3d0375c4241ee8393/image.png)
-
-You need to manually update the relevant weapon to use this proficiency, rather than the standard one:
-
-![image](uploads/82741c2e7ffa147150ab1c0560b891fd/image.png)
+![image](uploads/8b3055bfd7cf424cc95e213e3a99e078/image.png)
 
 ## Spell Casting
 
