@@ -419,10 +419,9 @@ You can alter your character's level in the top right corner of the sheet. The f
 * HP increase
 * Class features (unless they're one you have to select from a list)
 * New feat slots
-* Proficiency value from level
+* Proficiency increases (unless they're from a feat that says something like "When your proficiency with simple weapons advances, advance your proficiency with this weapon too").
 
 You need to do the rest manually:
-* Increase proficiencies
 * Add spells and spell slots 
 * Alter your abilities if you get a boost
 * Add feats into your new slots
