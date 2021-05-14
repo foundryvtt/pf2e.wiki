@@ -393,7 +393,7 @@ If an effect says it's expired, it stops applying any bonuses. You can either le
 Making your own effects is easy - have a look at [the quickstart guide for rule elements](Going-Deeper-Topics/Quickstart-guide-for-rule-elements) for more details!
 
 ## Equipment
-Most items that give bonuses should work automatically.
+Most items that give bonuses should work automatically, so long as you have worn or invested them. 
 
 ### Scrolls & Wands
 To create a scroll or wand, drag and drop a spell into inventory!
@@ -402,12 +402,12 @@ To create a scroll or wand, drag and drop a spell into inventory!
 The best way to track staves and wands is to create a new spellcasting entry, one called 'Wands' (which can list all of your wands), and one for your staff. You can't track the charges in a staff correctly, and will need to do that by hand.
 
 ### Invested Items
-If you click the star icon, it'll track it as an invested item
+If you click the star icon, it'll track it as an invested item, and also start to apply its effects. 
 
 ![image](uploads/d0d6cf3005147a1daf4ebaec593f9ec4/image.png)
 
 ### Unidentified Items
-See the NPC page for advice on setting up a loot actor with mystified/unidentified items. Note that all the automatically effects of the item will work whether it's identified or not - this can be a real give away if the item creates a toggle with it's name!
+See the NPC page for advice on setting up a loot actor with mystified/unidentified items.
 
 ### Weapon and Armor Runes
 You can apply weapon and armor runes from the 'Details' tab of the item
