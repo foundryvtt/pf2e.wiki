@@ -5,6 +5,7 @@
 All published Paizo monsters are included in the system. All that's missing is the artwork, as we're not allowed to share that. You can get the artwork from official PDFs, google image search, or from the [Archives of Nethys](https://2e.aonprd.com/). If you'd like to update the artwork en masse, the [Compendium Image Mapper](https://foundryvtt.com/packages/imagemapper/) module can help automate most of the process.
 
 ### Creating or Editing NPCs
+
 The best way to do this is by hand - start typing! 
 
 If an NPC has a button for a saving throw (like a dragon's breath weapon) you need to go into the html editor to change the DC:
@@ -21,7 +22,10 @@ Adding items to an NPC won't give them new attacks or increase their AC, or do a
 
 If you want to give an NPC a new attack, you need to create a new attack action, using the advice from the Gamesmaster Guide to set the appropriate values. 
 
-### Miscellaneous Tips and Tricks
+## Time
+There's a clock in-built with the system, which lets you tracks rounds, hours, days and weeks. If you advance time too far, you can go back by entering a negative value in the 'advance' box:
+
+![image](uploads/0ca96a5ea84467c74e7edba32727e9a0/image.png)
 
 ## Hazards
 These work similarly to NPCs. All the Paizo ones should be included, and the simplest way to make custom hazards is to type them in.
@@ -168,3 +172,15 @@ for someone with darkvision, set 'Bright Vision' to 200, following the same logi
 
 **Perfect Vision**
 There's an excellent module called Perfect Vision which makes token vision follow the Pathfinder 2 rules - including making darkvision only show black & white! You need to set the module to use the Pathfinder 2 rules, and that should be it.
+
+## Variant Rules & Homebrew
+
+If you go to the system option pages, there's support for the following optional rules:
+- Stamina
+- Automatic bonus progression
+- Free archetype
+- Proficiency without level
+
+![image](uploads/76df1020d4bf181715c8e59d5de6066f/image.png)
+
+The 'Homebrew settings' option pages lets you add new traits, languages, magic schools, weapon groups, which you can then apply to custom items.
