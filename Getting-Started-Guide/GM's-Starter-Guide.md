@@ -4,26 +4,14 @@
 
 All published Paizo monsters are included in the system. All that's missing is the artwork, as we're not allowed to share that. You can get the artwork from official PDFs, google image search, or from the [Archives of Nethys](https://2e.aonprd.com/). If you'd like to update the artwork en masse, the [Compendium Image Mapper](https://foundryvtt.com/packages/imagemapper/) module can help automate most of the process.
 
-### Which NPC Sheet
-There are two different NPC sheets available in Foundry. The default one is the old sheet, and you can access the new sheet (which has 'preview' at the end of the name) from here:
-
-![image](uploads/aad05241114d905e049a1c91f62b5cd8/image.png)
-
-The preview sheet is in an experimental stage and lacks certain features.
-
-You can either set the new sheet as the default (which means every NPC will use it), or on a specific monster-by-monster basis. The two sheets have different strengths and weaknesses. In the long-term, the old sheet will be removed, but only once the new sheet can match all the features. 
-
-### Experimental Strikes?
-The old sheet has two sets of NPC strikes:
-
-![image](uploads/e2d0e497d5f21cc06f0063dbe6b7b909/image.png)
-
-The ‘experimental’ ones at the bottom of the sheet will take conditions into account - e.g. a monster that’s frightened 2 will have -2 to attack. However, they don’t work if your monster had the elite or weak adjustment applied using the buttons on the sheet (the experimental strikes will apply the bonuses/penalties from elite and weak twice!).
-
-The new sheet only has the non-experimental strikes available. If you use the Token Action HUD module, it lets you access experimental strikes without opening the sheet.
-
 ### Creating or Editing NPCs
-The best way to do this is by hand - put the NPC sheet into edit mode, and start typing! There’s a few minor quirks to be aware of. Firstly, you can drag feats onto NPC sheets in edit mode, but they won’t appear outside of edit mode. The best work around is to copy and paste the relevant text. 
+The best way to do this is by hand - start typing! 
+
+If an NPC has a button for a saving throw (like a dragon's breath weapon) you need to go into the html editor to change the DC:
+
+![image](uploads/24928a74842e1762ca353a295ece1841/image.png)
+
+![image](uploads/0f4eca2562cf257c1e9d9f6f6dbd51ac/image.png)
 
 There is a module to import statblocks, but setting that up and using it is beyond the scope of this guide. If you want to know more about this option, come ask in the Discord!
 
@@ -34,10 +22,6 @@ Adding items to an NPC won't give them new attacks or increase their AC, or do a
 If you want to give an NPC a new attack, you need to create a new attack action, using the advice from the Gamesmaster Guide to set the appropriate values. 
 
 ### Miscellaneous Tips and Tricks
-
-**Spellcasting Modifiers**
-
-All NPCs use Intelligence as their casting stat. This is only relevant for cantrip damage. A quick fix is to make their Intelligence equal to their "real" casting stat. 
 
 ## Hazards
 These work similarly to NPCs. All the Paizo ones should be included, and the simplest way to make custom hazards is to type them in.
@@ -69,7 +53,11 @@ Player's view
 
 If you click the ? again, it will show you the standard DCs to identify the item, based on it’s level and rarity. If you press Identify Item, it will reveal the identity.
 
-The automated effects of items aren’t affected by mystification. If someone has the Boots of Speed in the inventory, their speed will increase whether they have the item marked as worn or invested or not. 
+You can also set an item as unidentified by editing the item:
+
+![image](uploads/a5e0608d4d0cc05373b7ffc657a76789/image.png)
+
+The mystification tab also lets you set a different icon, name and description text for the unidentified version. By default, unidentified items are called "Unusual (item)" and have the same description.
 
 ### Merchants
 
@@ -108,7 +96,7 @@ If you target a creature with a specific condition (like flat-footed), situation
 
 You can also indicate that you're attacking a flat-footed target by using the toggle at the top of the PC's action tab. This won’t apply the condition to the target. What it does do is activate sneak attack and other effects that care about a flat-footed target.
 
-### Automatic AC Comparision
+### Automatic AC Comparison
 If you have a target selected and attack them, the GM (and only the GM!) will see this information in chat:
 
 ![image](uploads/5eb449eadbe1ce610484564e58fc7146/image.png) 
