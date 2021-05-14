@@ -386,11 +386,11 @@ If an effect has a duration, it will show up as expired when that duration has p
 
 ![image](uploads/0397aa6dbe2af7e9e3030c4d5e4d9030/image.png)
 
-If an effect says it's expired, it won't be automatically removed - you need to do that yourself.
+If an effect says it's expired, it stops applying any bonuses. You can either leave the expired effects in place, or delete them to tidy things up.
 
 **Making Your Own Effects**
 
-Making your own effects is easy - have a look at [the quickstart guide for rule elements](Quickstart-guide-for-rule-elements) for more details!
+Making your own effects is easy - have a look at [the quickstart guide for rule elements](Going-Deeper-Topics/Quickstart-guide-for-rule-elements) for more details!
 
 ## Equipment
 Most items that give bonuses should work automatically.
