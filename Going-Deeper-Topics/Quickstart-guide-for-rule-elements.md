@@ -603,13 +603,24 @@ To edit rolls derived from an item (only strikes and damage right now) you can p
     "label": "Ignited"
 }
 ```
-Another way to prepend the selector is to use the "slugified" name of the weapon group like this:
+Another way to prepend the selector is to use the "slugified" name of the weapon group or the weapon name like these:
 ```json
 {
     "key": "PF2E.RuleElement.FlatModifier",
     "selector": "brawling-weapon-group-damage",
     "value": 1,
     "label": "Ignited"
+}
+```
+```json
+{
+    "selector":"smoking-sword-damage",
+    "critical":false,
+    "key":"PF2E.RuleElement.DamageDice",
+    "diceNumber":1,
+    "dieSize":"d6",
+    "damageType":"fire",
+    "label":"Stoke Flames"
 }
 ```
 
