@@ -225,7 +225,7 @@ PF2E.RuleElement.Strike
     ]
 }
 ```
-If necessary an "ability": "int"-entry could be used for a strike that scales its to-hit with intelligence, as the "Spiritual Weapon" Spell could. This works with the other 3 character ability shorthands too. The advanced section will cover how to use a custom weapon proficiency with a strike. To add a Flat part to the damage like an ability modifier, add an additional Flat Modifier Element.
+If necessary an "ability": "int"-entry could be used for a strike that scales its to-hit with intelligence, as the "Spiritual Weapon" Spell could. This works with the other 3 character ability shorthands too. To add a Flat part to the damage like an ability modifier, add an additional Flat Modifier Element.
 
 ### Note
 
@@ -654,79 +654,6 @@ Some Rule Elements should only work if the character uses a specific proficiency
 
 For Strike rules elements, you can add options, e.g. 
 `"options": ["dragon-jaws"]`. Other rules elements can then target this with predicates. This is basically the same as giving a strike a trait, but it doesn't show up in the UI, which can be handy!
-
-### custom weapon category
-As promised earlier in this guide here is a set of rule elements to create a proper Spiritual weapon attack. To get a custom martial proficiency create the proficiency first and then run this macro while substituting the name in it to your proficiencies name. If you have the console (f12) open at the same time you'll see an ID (some random letters/number) in a line when you run the macro, those will be the category for your custom proficient strike. If there is an error instead check that the name is exactly the same as on the sheet, including capitalization of the letters.
-```js
-console.log(actor.items.find(i => i.name === 'spell')._id)
-```
-```json
-{
-    "key":"PF2E.RuleElement.Strike",
-    "category":"XU2ucQfB5Ojpdn2m",
-    "damage":{
-        "base":{
-            "damageType":"force",
-            "dice":1,
-            "die":"d8"
-        }
-    },
-    "group":"club",
-    "label":"Spiritual Weapon",
-    "range":"melee",
-    "ability":"int"
-}
-```
-this one needs to be on the effect to add the spellcasting modifier, set to int in this example.
-```json
-{
-    "key":"PF2E.RuleElement.FlatModifier",
-    "label":"Intelligence",
-    "selector":"spiritual-weapon-damage",
-    "type":"status",
-    "value":"@abilities.int.mod - @abilities.str.mod"
-}
-```
-and the last one to accommodate heightening:
-```json
-{
-    "key":"PF2E.RuleElement.DamageDice",
-    "label":"Heightening",
-    "selector": "spiritual-weapon-damage",
-    "value": {
-        "brackets": [
-            {
-                "end": 5,
-                "start": 4,
-                "value": {
-                    "diceNumber": 1
-                }
-            },
-            {
-                "end": 7,
-                "start": 6,
-                "value": {
-                    "diceNumber": 2
-                }
-            },
-            {
-                "end": 9,
-                "start": 8,
-                "value": {
-                    "diceNumber": 3
-                }
-            },
-            {
-                "start": 10,
-                "value": {
-                    "diceNumber": 4
-                }
-            }
-        ],
-        "field":"item|data.level.value"
-    }
-}
-```
 
 ### Rule Elements and Macros
 
