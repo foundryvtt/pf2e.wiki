@@ -149,6 +149,7 @@ ChatMessage.create({user: game.user._id, content : `Hero Point(s) given to ${Hna
 A customizable Macro template to roll specific skills, extensible to add DCs or callback functions.
 
 ```javascript
+This is all we have. slight_smile 
 if (!actor) {
   ui.notifications.warn("You must have an actor selected");
 } else {
@@ -164,13 +165,14 @@ if (!actor) {
   //];
 
   const notes = [...token.actor.data.data.skills[skillKey].notes]; // add more notes if necessary
+    // add note objects after a comma right between '.notes' and ']' Syntax for a note: {"outcome":[], "selector":"crafting", "text":'<p><a class="entity-link" draggable="true" data-entity="Item" data-id="TSxkmgfLWwNQnAnA"> Overdrive II</a><strong>Critical Success</strong></p><p><a class="entity-link" draggable="true" data-entity="Item" data-id="MDGROvBFqiOFm8Iv"> Overdrive I</a><strong>Success</strong></p>'}
   const options = token.actor.getRollOptions(['all', 'skill-check', skillName.toLowerCase()]);
-  options.push(`action:${actionSlug}`);
+  options.push(`action:${actionSlug}`); // add more traits here in new lines
   game.pf2e.Check.roll(
     new game.pf2e.CheckModifier(
       `<span class="pf2-icon">A</span> <b>${actionName}</b> - <p class="compact-text">${skillName } Skill Check</p>`,
       token.actor.data.data.skills[skillKey], modifiers ),
-      { actor: token.actor, type: 'skill-check', options, notes }, //for DC insert: , dc: {value: 30}
+      { actor: token.actor, type: 'skill-check', options, notes }, // add dc: { value: 25 } in the object to roll against a dc
       event
       //for callback: ,(Roll) => {console.log(Roll);}
   );
