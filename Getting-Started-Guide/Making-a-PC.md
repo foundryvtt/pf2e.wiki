@@ -306,6 +306,12 @@ Tick the ‘target is flat-footed’ button to correctly apply sneak attack dama
 
 To get the ability to use Dexterity for damage rolls, you must have the Thief racket. It also can't be renamed, as it's hardcoded into the system. 
 
+**Ruffian Racket**
+Sneak attack doesn't work with simple weapons automatically. To make it work, you need to add the following rules element to every simple weapon your rogue uses (see the monk section above on how to turn on rules elements). Copy and paste:
+`{"category":"precision","dieSize":"d6","key":"PF2E.RuleElement.DamageDice","predicate":{"all":["target:flatFooted"]},"selector":"{item|_id}-damage","value":{"brackets":[{"end":4,"value":{"diceNumber":1}},{"end":10,"start":5,"value":{"diceNumber":2}},{"end":16,"start":11,"value":{"diceNumber":3}},{"start":17,"value":{"diceNumber":4}}]},"label":"Sneak Attack"}`
+
+![image](uploads/627b2d1c6b8018a9d5ba3b2e3a91b5ba/image.png)
+
 ### Swashbuckler
 **Panache**
 
