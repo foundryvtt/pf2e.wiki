@@ -67,6 +67,8 @@ To add a new proficiency, go to the bottom of the Proficiencies page, and select
 
 Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
 
+When you create a spellcasting entry, you have to pick the magic tradition (e.g. arcane, divine, occult or primal) and the spellcasting type (prepared, spontaneous or innate).  
+
 **Prepared Casting**
 
 When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's spellbook. You need to add spell slots by editing this number:
@@ -88,6 +90,15 @@ If you're a spontaneous caster, you can drag spells from the compendium into you
 To make a spell your signature spell, press the star icon. A copy of the spell will be added at each level, and if you cast from that level, the correct values will be used. The same description is shared across all the versions of the signature spell if you want to add any notes:
 
 ![image](uploads/bfd3ce774ff186e5af726624c0682fe0/image.png)
+
+**Focus Spells**
+To set up focus spells, you pick that from the magic tradition menu, and the type is largely irrelevant.
+
+![image](uploads/251a82b93bfc375acb12471328657def/image.png)
+
+Once you have a focus spellcasting entry, the red circled part tracks your current focus points. To increase your number of points, type into the green circled box.
+
+![image](uploads/c4b1f3b76c6f80fa831fdc73b8baf43c/image.png)
 
 **Multi-Action Spells**
 
