@@ -655,6 +655,30 @@ Some Rule Elements should only work if the character uses a specific proficiency
 For Strike rules elements, you can add options, e.g. 
 `"options": ["dragon-jaws"]`. Other rules elements can then target this with predicates. This is basically the same as giving a strike a trait, but it doesn't show up in the UI, which can be handy!
 
+### Changing Degree of Success
+
+The type can be `save`, `skill` or `attribute` (`attribute` can only take `perception` as a selector).  Adjustment has the same format as
+
+```ts
+interface PF2CheckDCModifiers {
+    all?: 'one-degree-better' | 'one-degree-worse';
+    criticalFailure?: 'one-degree-better' | 'one-degree-worse';
+    failure?: 'one-degree-better' | 'one-degree-worse';
+    success?: 'one-degree-better' | 'one-degree-worse';
+    criticalSuccess?: 'one-degree-better' | 'one-degree-worse';
+}
+```
+
+Example (Juggernaut Feat):  
+```json
+{"key":"PF2E.RuleElement.AdjustDegreeOfSuccess","type":"save","selector":"fortitude","adjustment":{"success":"one-degree-better"}}
+```
+  
+Example (Risky Surgery Feat):  
+```json
+{"key":"PF2E.RuleElement.AdjustDegreeOfSuccess","type":"skill","selector":"medicine","predicate":{"all":["risky-surgery"]},"adjustment":{"success":"one-degree-better"}}
+```
+
 ### Rule Elements and Macros
 
 Macros can fill many purposes in conjunction with Rule Elements. three of these uses are included in this guide:
