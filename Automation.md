@@ -64,6 +64,7 @@ These are the big gaps:
 - Anything which grants a condition
 - Anything that improves your proficiency
 - Almost anything that modifies a spell
+- Ability boosts, from class, ancestry, background, levelling or apex items
 
 ## How Can I Tell?
 You can check if something is automated by looking at the Rules Tab. If you can't see the Rules Tab, turn on this option in the system settings:
