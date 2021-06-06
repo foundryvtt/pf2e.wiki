@@ -138,6 +138,10 @@ There’s several options available. This guide describes one option - if this d
 
 Create a folder in the items directory. Add each alchemical item the PC can create into this folder, and add (Infused) to the name. Give the alchemist PC ownership of the folder. They can drag items from this folder into their character sheet when they create an infused item. 
 
+**Formula Book**
+
+There are a couple of options to track your known formulae. One option is a journal page, and another is to edit the 'formula book (blank)' item. You can drag an alchemical item into the journal/item description in edit mode, and Foundry will create a link automatically.
+
 **Bombs**
 
 Bomb splash damage is added into the main damage of the bomb. 
