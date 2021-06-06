@@ -151,6 +151,8 @@ Spells should always have the condition linked the first time it's referenced. I
 
 ![image](uploads/195c19a517349752b2e917770918eaac/image.png)
 
+Here's the correct format for linking conditions, which should happen automatically if you drag and drop within Foundry: `@Compendium[pf2e.conditionitems.<Capitalizedcondition>]{<Conditiontextandnumber>}` e.g. `@Compendium[pf2e.conditionitems.Stupefied]{Stupefied 1}`
+
 ### Formatting
 There should be a horizontal line between the main part of the spell and the heightened text.
 
