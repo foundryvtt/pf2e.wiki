@@ -55,6 +55,12 @@ Many classes have a choice of subclasses at level 1 Like Rogue Racket or Witch P
 
 ![image](uploads/0d7827cf11454c386bf0349967d21d4b/image.png)
 
+**Key Attributes**
+
+If your class or subclass lets you pick your key attribute, you need to set it manually. 
+
+![image](uploads/cf9ffec6df2b999b7cf68be03f87a989/image.png)
+
 **Proficiency with a Specific Chosen Weapon**
 
 Some classes give you proficiency with a specific weapon group that you pick, e.g. a cleric's favoured weapon, or a fighter's chosen weapon group. If your class automatically gives you proficiency with a specific weapon (e.g. for bards, rogues and wizards), you can skip this step - it's only relevant if you get to pick the type of weapon.
@@ -312,6 +318,10 @@ Hunt Prey adds a toggle on the action page. Tick it to indicate you're after you
 **Sneak Attack**
 
 Tick the ‘target is flat-footed’ button to correctly apply sneak attack damage. You can also drag the toggle to the hotbar at the bottom of the screen to create a button to turn this on and off without opening the sheet.
+
+**Rackets & Attributes**
+
+Remember to set the key attribute for your racket.
 
 **Thief Racket**
 
