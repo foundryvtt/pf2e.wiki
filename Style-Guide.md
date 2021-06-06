@@ -67,6 +67,13 @@ We generally follow Paizo's lead here:
 
 The exception is italicising compendium links. It's already very clear if something is a cross-reference to a compendium item, and so that doesn't need to be italicised as well.
 
+### Conditions
+A condition should be linked the first time it's referenced. If there's a number associated, make sure to link it each time, like Fear:
+
+![image](uploads/195c19a517349752b2e917770918eaac/image.png)
+
+Here's the correct format for linking conditions, which should happen automatically if you drag and drop within Foundry: `@Compendium[pf2e.conditionitems.<Capitalizedcondition>]{<Conditiontextandnumber>}` e.g. `@Compendium[pf2e.conditionitems.Stupefied]{Stupefied 1}`
+
 ## Bestiaries
 
 ### Abbreviated Abilities
@@ -145,13 +152,6 @@ The exceptions are:
 1) A spell that does more than one type of damage. A spell can only have one damage type in Foundry, and so any secondary types should be made into rollable buttons.
 
 2) Spells with non-linear heightening patterns. Spells like fireball that increase in damage every level will heighten automatically. Spells like Acid Splash with more complicated patterns can't be handled by Foundry, and so these should be made into rollable buttons.
-
-### Conditions
-Spells should always have the condition linked the first time it's referenced. If there's a number associated, make sure to link it each time, like Fear:
-
-![image](uploads/195c19a517349752b2e917770918eaac/image.png)
-
-Here's the correct format for linking conditions, which should happen automatically if you drag and drop within Foundry: `@Compendium[pf2e.conditionitems.<Capitalizedcondition>]{<Conditiontextandnumber>}` e.g. `@Compendium[pf2e.conditionitems.Stupefied]{Stupefied 1}`
 
 ### Formatting
 There should be a horizontal line between the main part of the spell and the heightened text.
