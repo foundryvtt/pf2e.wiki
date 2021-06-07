@@ -82,7 +82,9 @@ Here's what gitgui looks like with a load of 'staged changes'.  You can also use
 
 ![image](uploads/7e2f65fa3dc07787afcbea65aa884a79/image.png)
 
-Then go back to git cmd, and type `git commit`. Notepad or a similar program should open - replace the text that's in there with a brief description of your changes. E.g. "Correcting errors in dragons from Bestiary 1 and 2". Save and close Notepad.
+You need to commit your staged changes next. Type a brief description into the commit message box, and press commit:
+
+![image](uploads/b71f662ae76b9a92aa619e0ca86315fc/image.png)
 
 Go back to git cmd again. Type in `git push --set-upstream origin [branchname]`, where [branchname] is what you picked before. This line tells git to 'push' your changes to the main website.
 
