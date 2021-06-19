@@ -97,3 +97,12 @@ Adding your changes to the main system is called merging. Before that happens, s
 When you stopped working in git, you were still messing around in your local little version or branch. Next time you want to work, go to the master folder and do `git checkout master`. This tells git to leave your local sub-version, and go back to the main folder. You'll want to do `git pull` next and start over from the `npm run build` step above. 
 
 Sometimes, git will complain about you having local files that will be lost. To shut it up, type `git stash save` and then `git stash drop` - this saves any left-over files, and then puts them in the bin. This probably isn't very good practise if you're using git properly, but it works for this dummy's guide version :).
+
+## Reminder List
+Once you're familiar with the above, here's a quick summary of the steps you need to do with git and foundry to make a new branch:
+* git checkout -b new_branch 
+* some work 
+* git gui 
+* choose your commits and write a commit message 
+* commit and push from the gui (easier than terminal) 
+* git checkout master so the changes you just made don't move onto your next project
