@@ -27,6 +27,8 @@ You can make a rollable button for a DC, and set the type of save and also trait
 `<span data-pf2-saving-throw="fortitude" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">basic Fortitude</span>`
 The traits should come from the ability. Remember to add `damaging-effect` to make Bulwark work properly. You can change "gm" to "all" if everyone should see the DC. 
 
+Skill rolls can also be made using the following syntax: `<span data-pf2-skill-check="athletics" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">Athletics</span>` as well as Perception rolls: `<span data-pf2-perception-check="True" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">Perception</span>`
+
 You need to add this info in the HTML editor, which you access from here:
 
 ![image](uploads/99bef60f5f673aae5507bd620c43a3ba/image.png)
@@ -85,6 +87,14 @@ Paizo sometimes saves space by saying an ability is identical to that of another
 There's a compendium with this name which contains commonly-used monster abilities. If you're editing the monster with an ability from here, add a fresh copy onto the monster. 
 
 For effects like telepathy, scent and so on, add the extra info about the range or degree of precision into the ability title (e.g. "Telepathy 100 Feet" or "Scent (Imprecise) 60 Feet)"). If there's a lot of information here, it may be better off in the first line of the ability (e.g. "Telepathy 100 Feet" as the title, with "Other myconids and those affected by purple poison only" in the main ability body. 
+
+### Bestiary Monster Lore 
+
+Lore that's available in the Bestiaries and `Adventure Toolbox` sections of APs can and should be added to monsters where possible. This can be done on the `Notes` tab of the default NPC sheet.
+
+![image](uploads/2ec1a38a4cfe4a9e743114e199773c51/image.png)
+
+Text specific to a monster should go above text specific to a family of monsters, and should be separated by a horizontal line, as shown above.
 
 ### Auras
 
