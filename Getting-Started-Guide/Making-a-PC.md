@@ -290,19 +290,17 @@ You can either add all of the monk weapons one-by-one, or just the ones you use 
 
 **Handwraps of Mighty Blows and Monk Stances**
 
-Getting the Handwraps of Mighty Blows to affect the monk stance attacks is a bit tricky. Firstly, you need to enable the Advanced Rules UI from the game setting menu:
+Getting the Handwraps of Mighty Blows to affect the monk stance attacks works with newly created Handwraps of mighty blows.
+
+Getting Property runes to work is a bit more tricky. Firstly, you need to enable the Advanced Rules UI from the game setting menu:
 
 ![image](uploads/05862386c27203d4e53cf19685c2271e/image.png)
 
-Then, go to the Handwraps item and go to the Rules tab. Click "New Rule Element", and copy and paste the following text to add a +1 potency rune:
-`{"key":"PF2E.RuleElement.WeaponPotency","predicate":{"all":["unarmed"]},"selector":"attack","value":1}`
+Then, go to the Handwraps item and go to the Rules tab. Click "New Rule Element", and copy and paste one of the rule elements in this file: [TextFile](https://cdn.discordapp.com/attachments/697845559435853865/834987795126812682/handwrap_runes.txt)
 
-To add a striking rune, press 'New Rule element' a second time, and copy and paste this in:
-`{"key":"PF2E.RuleElement.Striking","predicate":{"all":["unarmed"]},"selector":"damage","value":1}`
+The result should look similar to this. 
 
-It should end up looking like this
-
-![image](uploads/c0877f61e089f7cb8d244afc7526412d/image.png)
+![image](uploads/81f2d720a761954617f120fc29b9e06a/image.png)
 
 When you get better runes, change the '1' to '2' or '3'. You can't do property runes this way.
 
