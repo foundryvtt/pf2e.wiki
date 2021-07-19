@@ -18,8 +18,8 @@ The exception is for the most basic actions like Strike, Stride, Step and so on.
 
 Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recharges in 1d4 rounds') or value that's handy to output to chat (e.g. 'the monster heals 10 hit points after using this ability'). 
 
-The correct syntax is: `[[/r 1d6 #fire]] fire damage` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]] damage`.
-If the number isn't a damage value, use something like `[[/r 1d4 #rounds]] rounds` or equivalent.
+The correct syntax is: `[[/r 1d6 #fire]]{1d6 fire damage}` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]]{1d6 damage}`.
+If the number isn't a damage value, use something like `[[/r 1d4 #rounds]]{1d4 rounds}` or equivalent.
 
 ### DC Rollable Buttons
 
@@ -43,7 +43,7 @@ A saving throw roll with a GM only DC looks like this to a player:
 
 In this case, all the information about the recharge timer has gone into another hidden span. The recharge roll itself should be set to `/br` so that the result is also hidden from players.
 
-`<em data-visibility="gm">It can't use Breath Weapon again for [[/br 1d4 #rounds]] rounds.</em>`
+`<em data-visibility="gm">It can't use Breath Weapon again for [[/br 1d4 #rounds]]{1d4 rounds}.</em>`
 
 ### Formatting
 
