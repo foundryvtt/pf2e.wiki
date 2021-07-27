@@ -29,6 +29,8 @@ The traits should come from the ability. Remember to add `damaging-effect` to ma
 
 Skill rolls can also be made using the following syntax: `<span data-pf2-skill-check="athletics" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">Athletics</span>` as well as Perception rolls: `<span data-pf2-perception-check="True" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">Perception</span>`
 
+you can also do flat checks: `<span data-pf2-check="flat" data-pf2-dc="4">DC 4 flat check</span>`
+
 You need to add this info in the HTML editor, which you access from here:
 
 ![image](uploads/99bef60f5f673aae5507bd620c43a3ba/image.png)
