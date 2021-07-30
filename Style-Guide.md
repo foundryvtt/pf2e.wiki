@@ -24,16 +24,32 @@ If the number isn't a damage value, use something like `[[/r 1d4 #rounds]]{1d4 r
 ### DC Rollable Buttons
 
 You can make a rollable button for a DC, and set the type of save and also traits. This puts up a button for the players to click on which will apply all the correct bonuses and penalties.
-`<span data-pf2-saving-throw="fortitude" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">basic Fortitude</span>`
+`<span data-pf2-check="fortitude" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">basic Fortitude</span>`
 The traits should come from the ability. Remember to add `damaging-effect` to make Bulwark work properly. You can change "gm" to "all" if everyone should see the DC. 
 
-Skill rolls can also be made using the following syntax: `<span data-pf2-skill-check="athletics" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">Athletics</span>` as well as Perception rolls: `<span data-pf2-perception-check="True" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">Perception</span>`
+Skill rolls can also be made using the following syntax: `<span data-pf2-check="athletics" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">Athletics</span>` as well as Perception rolls: `<span data-pf2-check="perception" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">Perception</span>`
 
 you can also do flat checks: `<span data-pf2-check="flat" data-pf2-dc="4">DC 4 flat check</span>`
 
 You need to add this info in the HTML editor, which you access from here:
 
 ![image](uploads/99bef60f5f673aae5507bd620c43a3ba/image.png)
+
+### In-line Template Buttons
+
+Buttons can be made to create pre set templates.  These use the PF2e names for the templates, not the Foundry names.  Any Foundry template parameter can be passed to the template.  The template data, except for the area type, is passed in a JSON format.
+
+`<span data-pf2-effect-area="cone" data-pf2-template-data='{"fillColor": "#15B39D", "distance": 15, "angle": 90}'>15 foot cone</span>`
+
+`<span data-pf2-effect-area="burst" data-pf2-template-data='{"fillColor": "#BAB39D", "distance": 30}'>30 foot burst</span>`
+
+`<span data-pf2-effect-area="emanation" data-pf2-template-data='{"fillColor": "#BAB39D", "distance": 10}'>10 foot emanation</span>`
+
+`<span data-pf2-effect-area="line" data-pf2-template-data='{"fillColor": "#F7D600", "distance": 25, "width": 5}'>25 foot line</span>`
+
+`<span data-pf2-effect-area="rect" data-pf2-template-data='{"fillColor": "#BAB39D", "direction": 56.309932474020215, "distance": 18.027756377319946}'>10x15 rectangle</span>`
+
+The "rect" tempalte is included for completeness but does not exist in pf2e.
 
 ### Secret GM Text
 
