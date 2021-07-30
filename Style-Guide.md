@@ -53,7 +53,7 @@ The "rect" tempalte is included for completeness but does not exist in pf2e.
 
 ### Secret GM Text
 
-You can make text visible to GMs only by using `<em data-visibility="gm">GM-Only Text Here</em>` This feature is included with the DC button above (the show-dc="gm" portion).
+You can make text visible to GMs only by using `<span data-visibility="gm">GM-Only Text Here</span>` This feature is included with the DC button above (the show-dc="gm" portion).
 
 A saving throw roll with a GM only DC looks like this to a player:
 
