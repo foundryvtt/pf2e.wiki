@@ -679,6 +679,82 @@ Example (Risky Surgery Feat):
 {"key":"PF2E.RuleElement.AdjustDegreeOfSuccess","type":"skill","selector":"medicine","predicate":{"all":["risky-surgery"]},"adjustment":{"success":"one-degree-better"}}
 ```
 
+### Active Effect Like Rule Element.
+
+The Active Effect like Rule Element is incredibly flexible.  These are more flexible than regular active effects and should be preferred due to performance improvements and reliability.  The values it writes are done before many of the other steps of data preparation, making it safe to set flags that other rule elements can read from.  This rule element from the barbarian dedication feat sets a flag that the barbarian instincts can pick up in their predicates to change the damage dealt to be correct for the dedication.  By setting the flag under `flags.pf2e.rollOptions...` it can be read by predicates like those set by ToggleProperty or SetProperty.  Setting flags with this should be considered more reliable than the other rule elements since we know it comes before all other rule elements in data preparation.  Best practice is also `camelCaseForPropertyNames`.
+
+Example (Barbarian Dedication flag)
+```json
+{
+	"key": "PF2E.RuleElement.ActiveEffectLike",
+	"mode": "upgrade",
+	"path": "flags.pf2e.rollOptions.all.barbarianDedication",
+	"value": 1
+}
+```
+
+These flags can be stored as boolean, but javascript interprets non-zero numbers as true, and 0 as false.  So a value of `"@data.details.level.value - 15"` would be read as true until the actor reached level 15, then turn false.  At level 16 the flag would again be read as true.
+
+We can also store custom modifiers.  Each feat in the barbarian dedication has this rule element on it using the `add` mode to count the number of feats taken from the dedication.
+
+```json
+{
+	"key": "PF2E.RuleElement.ActiveEffectLike",
+	"mode": "add",
+	"path": "data.data.custom.modifiers.barbarianDedicationDount",
+	"value": 1
+}
+```
+
+This is paired with a flat modifier rule element on the Barbarian Resiliency feat to add 3 HP for every taken feat.
+
+```json
+{
+	"key": "PF2E.RuleElement.FlatModifier",
+	"selector": "hp",
+	"value": "3*@data.custom.modifiers.barbarianDedicationCount"
+}
+```
+
+The upgrade mode can also be used to increase ranks like so
+
+```json
+{
+	"key": "PF2E.RuleElement.ActiveEffectLike",
+	"mode": "upgrade",
+	"path": "data.skills.rel.rank",
+	"value": 1
+}
+```
+
+Lastly this rule element is able to use brackets, like this rule element from Acrobat Dedication
+
+```json
+{
+	"key": "PF2E.RuleElement.ActiveEffectLike",
+	"mode": "upgrade",
+	"path": "data.skills.acr.rank",
+	"value": {
+		"brackets": [{
+			"end": 6,
+			"start": 1,
+			"value": 2
+		}, {
+			"end": 14,
+			"start": 7,
+			"value": 3
+		}, {
+			"start": 15,
+			"value": 4
+		}]
+	}
+}
+```
+
+The brackets used in this are the same as any other rule element, however care should be taken to not rely on other rule elements or active effects to modify the bracketed value.  Character level, item level, ability scores, and other values not modified by rule elements should be safe to bracket on.  Bracketing on the rank of a skill or weapon proficiency will not be safe since these are modified by other rule elements and the order of data preparation may yield unreliable results.
+
+The modes available for use are 'multiply', 'add', 'downgrade', 'upgrade', and 'override'.  It can write numbers, strings, and booleans and the value field accepts roll syntax similar to other rule elements.
+
 ### Rule Elements and Macros
 
 Macros can fill many purposes in conjunction with Rule Elements. three of these uses are included in this guide:
