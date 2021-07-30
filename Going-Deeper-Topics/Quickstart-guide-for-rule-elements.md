@@ -701,7 +701,7 @@ We can also store custom modifiers.  Each feat in the barbarian dedication has t
 {
 	"key": "PF2E.RuleElement.ActiveEffectLike",
 	"mode": "add",
-	"path": "data.data.custom.modifiers.barbarianDedicationDount",
+	"path": "data.data.custom.modifiers.barbarianDedicationCount",
 	"value": 1
 }
 ```
