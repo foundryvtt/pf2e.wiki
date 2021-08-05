@@ -192,6 +192,8 @@ You can put a horizontal line between the spell introduction and the saving thro
 
 ## Manual edits
 
+### details.source.value
+
 each item and actor has a source value, usually close to the top. these should be filled according to the book the creature or item is from. It's only necessary for the base sheet, not embedded items like NPC-strikes
 ```json
         "details": {
