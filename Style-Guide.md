@@ -189,3 +189,19 @@ There should be a horizontal line between the main part of the spell and the hei
 For spells with different effects on critical success through to critical failure, put each entry onto its own line - it makes it much easier to read.
 
 You can put a horizontal line between the spell introduction and the saving throw breakdown.'
+
+## Manual edits
+
+each item and actor has a source value, usually close to the top. these should be filled according to the book the creature or item is from. It's only necessary for the base sheet, not embedded items like NPC-strikes
+```json
+        "details": {
+            "alignment": {
+                "value": "CE"
+            },
+            "creatureType": "",
+            "level": {
+                "value": 23
+            },
+            "source": {
+                "value": "Pathfinder Bestiary 3"
+```
