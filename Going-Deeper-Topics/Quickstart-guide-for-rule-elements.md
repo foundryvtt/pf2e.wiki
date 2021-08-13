@@ -36,7 +36,7 @@ A correctly created rule element will do the work of several lines of macro.  On
 The first Rule Element for this guide is the Item Bonus of the Armbands of Athleticism
 ```json
 {
-    "key":"PF2E.RuleElement.FlatModifier",
+    "key":"FlatModifier",
     "label":"Armbands of Athleticism",
     "selector":"athletics",
     "type":"item",
@@ -61,12 +61,12 @@ Let's break these down:
 
 A slightly more advanced case appears in inspire courage, only one of these contains the new element, so this guide will keep the other two "minified"
 ```json
-{"key":"PF2E.RuleElement.FlatModifier","label":"Inspire Courage","selector":"attack","type":"status","value":1}
+{"key":"FlatModifier","label":"Inspire Courage","selector":"attack","type":"status","value":1}
 
-{"key":"PF2E.RuleElement.FlatModifier","label":"Inspire Courage","selector":"damage","type":"status","value":1}
+{"key":"FlatModifier","label":"Inspire Courage","selector":"damage","type":"status","value":1}
 
 {
-    "key":"PF2E.RuleElement.FlatModifier",
+    "key":"FlatModifier",
     "label":"Inspire Courage (vs fear)",
     "predicate":{
         "all":[
@@ -93,10 +93,10 @@ This and the following section will present basic variations of all Rule Element
 
 In the introduction Flat Modifiers got a lot of spotlights already, but they are good to introduce one more of the major automation features, brackets:
 
-PF2E.RuleElement.FlatModifier
+FlatModifier
 ```json
 {
-    "key": "PF2E.RuleElement.FlatModifier",
+    "key": "FlatModifier",
     "selector": "damage",
     "label": "Rage",
     "predicate": {
@@ -134,10 +134,10 @@ It is possible to query different values, as is explained in the advanced contro
 
 A Toggle Property adds a checkbox to the Character's action sheet. The path in the property follows the schema "flags.pf2e.rollOptions.<selector>.<name>" where <selector> corresponds to the selector of another Rule Element that gets activated or deactivated with the toggle and <name> is a unique name for the toggle that is used in the predicate of the other Rule Element.
 
-PF2E.RuleElement.ToggleProperty
+ToggleProperty
 ```json
 {
-    "key": "PF2E.RuleElement.ToggleProperty",
+    "key": "ToggleProperty",
     "property": "flags.pf2e.rollOptions.damage-roll.power-attack"
 }
 ```
@@ -147,11 +147,11 @@ A toggle Property may also have a label to change the text beside the checkbox f
 
 A Damage Dice Rule element adds additional Dice to damage or critical damage rolls. The example adds 3d6 piercing damage to a critical strike with an improvised weapon.
 
-PF2E.RuleElement.DamageDice
+DamageDice
 ```json
 {
     "critical": true,
-    "key": "PF2E.RuleElement.DamageDice",
+    "key": "DamageDice",
     "selector": "damage",
     "diceNumber": 3,
     "dieSize": "d6",
@@ -174,10 +174,10 @@ To add a base speed value, maybe with a Fly Spell Effect or with a feat granting
 
 The speed rule elements were built for the familiars, with the intention of refactoring the PCs to use the same data structure for speed. That refactoring has not (yet?) happened.
 
-PF2E.RuleElement.BaseSpeed
+BaseSpeed
 ```json
 {
-    "key": "PF2E.RuleElement.BaseSpeed",
+    "key": "BaseSpeed",
     "selector": "fly",
     "value": 30
 }
@@ -188,12 +188,12 @@ The selector for the Base Speed Element differs from the list of selectors at th
 
 This Rule Element can be used well for Animal Form and similar spells, as the name suggests it sets the proficiency to the given value. It appears in the game as a modifier to the skill that makes up for the difference.
 
-PF2E.RuleElement.FixedProficiency
+FixedProficiency
 ```json
 {
-    "key":"PF2E.RuleElement.FixedProficiency",
-    "selector":"athletics",
-    "value":9
+    "key": "FixedProficiency",
+    "selector": "athletics",
+    "value": 9
 }
 ```
 The Fixed Proficiency Rule supports a label and a name if the label is not unique.
@@ -202,10 +202,10 @@ The Fixed Proficiency Rule supports a label and a name if the label is not uniqu
 
 This rule element is a bit trickier in that there are a lot of necessary fields. The easiest way to create your own custom strike would be to start from a finished strike like the monk's Tiger Claw strike here.
 
-PF2E.RuleElement.Strike
+Strike
 ```json
 {
-    "key": "PF2E.RuleElement.Strike",
+    "key": "Strike",
     "category": "unarmed",
     "damage": {
         "base": {
@@ -231,10 +231,10 @@ If necessary an "ability": "int"-entry could be used for a strike that scales it
 
 The Note Rule Element adds additional text to the chat output of a roll. The Example (taken from the Alchemist's Evasion Feat) adds a reminder to all reflex saves about the feat.
 
-PF2E.RuleElement.Note
+Note
 ```json
 {
-    "key":"PF2E.RuleElement.Note",
+    "key":"Note",
     "selector":"reflex",
     "text":"<p class='compact-text'><strong>{item|name}</strong> When you roll a success on a Reflex save, you get a critical success instead.</p>"
 }
@@ -243,7 +243,7 @@ PF2E.RuleElement.Note
 for damage Rolls, it is possible to set a message only on a critical roll or only on a normal hit.
 ```json
 {
-  "key": "PF2E.RuleElement.Note",
+  "key": "Note",
   "selector": "damage",
   "text": "<p class='compact-text'><strong>Axiomatic Rune</strong> When you critically succeed at an attack roll with this weapon against a chaotic creature, instead of rolling, count each weapon damage die as average damage rounded up (3 for d4, 4 for d6, 5 for d8, 6 for d10, 7 for d12).</p>",
   "outcome": ["criticalSuccess"]
@@ -254,22 +254,22 @@ for damage Rolls, it is possible to set a message only on a critical roll or onl
 
 Some spells and items, while not armor, do impose a cap on the dexterity modifier. For those, a Dexterity Modifier Cap can be set per Rule Element.
 
-PF2E.RuleElement.DexterityModifierCap
+DexterityModifierCap
 ```json
 {
-    "key": "PF2E.RuleElement.DexterityModifierCap",
+    "key": "DexterityModifierCap",
     "value": 5
 }
 ```
 
 ### Sense
 
-A Rule ELement for Feats, Spells, and Items that grant additional senses or increase the acuity of existing ones. The Examples are the bloodhound mask and the Sensate Gnomes scent.
+A Rule Element for Feats, Spells, and Items that grant additional senses or increase the acuity of existing ones. The Examples are the bloodhound mask and the Sensate Gnomes scent.
 
-PF2E.RuleElement.Sense
+Sense
 ```json
 {
-    "key": "PF2E.RuleElement.Sense",
+    "key": "Sense",
     "label": "PF2E.SensesDarkvision",
     "selector": "darkvision"
 }
@@ -277,7 +277,7 @@ PF2E.RuleElement.Sense
 ```json
 {
     "acuity":"imprecise",
-    "key":"PF2E.RuleElement.Sense",
+    "key":"Sense",
     "label":"PF2E.SensesScent",
     "range":30,
     "selector":"scent"
@@ -289,18 +289,18 @@ For these Rules, the Label is queried from the language database.
 
 The weapon potency and striking rule elements do basically the same as the flat modifier and damage dice rule elements, but with the additional feature of properly changing the damage rolls for things like backstabber (+2 to damage with a +3 potency rune) and deadly (more dice if striking rune).
 
-PF2E.RuleElement.WeaponPotency
+WeaponPotency
 ```json
 {
-    "key": "PF2E.RuleElement.WeaponPotency",
+    "key": "WeaponPotency",
     "selector": "{item|data.target}-attack",
     "value": 1
 }
 ```
-PF2E.RuleElement.Striking
+Striking
 ```json
 {
-    "key": "PF2E.RuleElement.Striking",
+    "key": "Striking",
     "selector": "{item|data.target}-damage",
     "value": 1
 }
@@ -309,7 +309,7 @@ PF2E.RuleElement.Striking
 Another Example would be the Handwraps of mighty blows at +1 striking:
 ```json
 {
-    "key": "PF2E.RuleElement.WeaponPotency",
+    "key": "WeaponPotency",
     "predicate":{
         "all":[
             "unarmed"
@@ -319,10 +319,10 @@ Another Example would be the Handwraps of mighty blows at +1 striking:
     "value": 1
 }
 ```
-PF2E.RuleElement.Striking
+Striking
 ```json
 {
-    "key": "PF2E.RuleElement.Striking",
+    "key": "Striking",
     "predicate":{
         "all":[
             "unarmed"
@@ -337,10 +337,10 @@ PF2E.RuleElement.Striking
 
 The Multiple Attack Penalty rule element can change the MAP Progression of specific strikes, or the character as a whole. The two sample Rule Elements implement a flurry ranger, put them on an Effect item and they'll make you hit very often
 
-PF2E.RuleElement.MultipleAttackPenalty
+MultipleAttackPenalty
 ```json
 {
-    "key":"PF2E.RuleElement.MultipleAttackPenalty",
+    "key":"MultipleAttackPenalty",
     "predicate": {
         "all": [
             "agile",
@@ -356,7 +356,7 @@ PF2E.RuleElement.MultipleAttackPenalty
 ```
 ```json
 {
-    "key":"PF2E.RuleElement.MultipleAttackPenalty",
+    "key":"MultipleAttackPenalty",
     "predicate": {
         "all": [
             "hunted-prey"
@@ -382,16 +382,16 @@ While these Rule Elements can be used anywhere, just like the rest, they are usu
 
 Just as the name implies this Rule element adds Temporary HP to a character the moment it is added. Many Temp HP Effects derive their value from player stats, the Rage Element is a prime example of how this can be done with the system. The first example is from the Aeon Stone (Pink Rhomboid).
 
-PF2E.RuleElement.TempHP
+TempHP
 ```json
 {
-    "key": "PF2E.RuleElement.TempHP",
+    "key": "TempHP",
     "value": 15
 }
 ```
 ```json
 {
-    "key": "PF2E.RuleElement.TempHP",
+    "key": "TempHP",
     "value": "@details.level.value + @abilities.con.mod"
 }
 ```
@@ -400,10 +400,10 @@ PF2E.RuleElement.TempHP
 
 This works as a toggle property or with a toggle property to toggle it off/on. It does, however, not add the checkbox to the Actions tab.
 
-PF2E.RuleElement.SetProperty
+SetProperty
 ```json
 {
-    "key": "PF2E.RuleElement.SetProperty",
+    "key": "SetProperty",
     "property": "flags.pf2e.rollOptions.all.rage",
     "on": {
         "added": true,
@@ -423,16 +423,16 @@ Rage has a lot of different mechanics depending on the instinct and some feats, 
 
 This will apply an effect icon to the token it is applied to.
 
-PF2E.RuleElement.TokenEffectIcon
+TokenEffectIcon
 ```json
 {
-    "key":"PF2E.RuleElement.TokenEffectIcon"
+    "key":"TokenEffectIcon"
 }
 ```
 By Default the Effect Icon is the Icon of the Item/feat/Effect that carries the Rule element, to change that an additional field can be used.
 ```json
 {
-    "key":"PF2E.RuleElement.TokenEffectIcon",
+    "key":"TokenEffectIcon",
     "value":"systems/pf2e/icons/spells/all-is-one-one-is-all.jpg"
 }
 ```
@@ -441,30 +441,23 @@ By Default the Effect Icon is the Icon of the Item/feat/Effect that carries the 
 
 This rule element will change the token of an actor to the boar token that is included in the system. It is useful for Wild Shape or can be customized to set expressions on PCs per effect item.
 
-PF2E.RuleElement.TokenImage
+TokenImage
 ```json
 {
-    "key":"PF2E.RuleElement.TokenImage",
+    "key":"TokenImage",
     "value":"systems/pf2e/icons/bestiary-1/boar.webp"
 }
 ```
 
-### Token Size
+### Creature Size
 
-This rule element can be used on a 2nd level enlarge spell effect to resize the token. Deleting the latest TokenSize effect from the token will reset the size to the original token size again.
+This rule element can be used on a 2nd level enlarge spell effect to resize an actor and its token. Removing the item with this rule element will reset the size to the original token size again.
 
-PF2E.RuleElement.TokenSize
+CreatureSize
 ```json
 {
-    "key":"PF2E.RuleElement.TokenSize",
-    "value":2
-}
-```
-or:
-```json
-{
-    "key":"PF2E.RuleElement.TokenSize",
-    "value":"large"
+    "key": "CreatureSize",
+    "value": "large"
 }
 ```
 
@@ -472,10 +465,10 @@ or:
 
 The effect target rule element will add a dropdown to the effect sheet, so you can make a selection - for example for a weapon. You can then use that for creating a dynamic selector to target an effect to a single weapon.
 
-PF2E.RuleElement.EffectTarget
+EffectTarget
 ```json
 {
-    "key": "PF2E.RuleElement.EffectTarget",
+    "key": "EffectTarget",
     "scope": "weapon"
 }
 ```
@@ -483,7 +476,7 @@ PF2E.RuleElement.EffectTarget
 ### Adding Traits
 ```
 {
-  "key": "PF2E.RuleElement.ActorTraits",
+  "key": "ActorTraits",
   "add": ["humanoid", "human", "elf"]
 }
 ```
@@ -495,7 +488,7 @@ PF2E.RuleElement.EffectTarget
 This Rule Element uses brackets that do not depend on the players level but on the carrier items level instead (In this case the Spell Effect for Heroism)
 ```json
 {
-    "key":"PF2E.RuleElement.FlatModifier",
+    "key":"FlatModifier",
     "label":"Heroism",
     "selector":"saving-throw",
     "type":"status",
@@ -526,7 +519,7 @@ This Rule Element uses brackets that do not depend on the players level but on t
 in a value, the @ notation can be used to query anything under the actor.data path.
 ```json
 {
-    "key": "PF2E.RuleElement.TempHP",
+    "key": "TempHP",
     "value": "@details.level.value + @abilities.con.mod"
 }
 ```
@@ -536,7 +529,7 @@ in a value, the @ notation can be used to query anything under the actor.data pa
 "value":{"brackets":[]} can be used to edit properties that are not the value property by declaring the properties in an object under "value". This example acts as a diceNumber Property on the lowest level of the Rule ELement.
 ```json
 {
-    "key": "PF2E.RuleElement.DamageDice",
+    "key": "DamageDice",
     "predicate": {
         "all": [
             "melee",
@@ -575,7 +568,7 @@ in a value, the @ notation can be used to query anything under the actor.data pa
 It is possible to override damage dice properties by using an override field. In this case the Rule element will model the effect of a critical fatal d12 strike against a creature that is immune to critical damage, by increasing the number of dice by one undeclared (weapon) die and the range of the die to d12, regardless of the base damage die size.
 ```json
 {
-    "key": "PF2E.RuleElement.DamageDice",
+    "key": "DamageDice",
     "selector": "{item|_id}-damage",
     "critical": true,
     "diceNumber": 1,
@@ -590,7 +583,7 @@ It is possible to override damage dice properties by using an override field. In
 To edit rolls derived from an item (only strikes and damage right now) you can prepend the selector with either a "slugified" version of the name (only small letters and "-") or the ID of the item. If you place the rule on the item you can use "{item|_id}" as part of the selector, this will be translated to the items ID without the hassle to look it up and is portable between items.
 ```json
 {
-    "key": "PF2E.RuleElement.DamageDice",
+    "key": "DamageDice",
     "selector": "{item|_id}-damage",
     "diceNumber": 1,
     "dieSize": "d4",
@@ -606,7 +599,7 @@ To edit rolls derived from an item (only strikes and damage right now) you can p
 Another way to prepend the selector is to use the "slugified" name of the weapon group or the weapon name like these:
 ```json
 {
-    "key": "PF2E.RuleElement.FlatModifier",
+    "key": "FlatModifier",
     "selector": "brawling-weapon-group-damage",
     "value": 1,
     "label": "Ignited"
@@ -616,7 +609,7 @@ Another way to prepend the selector is to use the "slugified" name of the weapon
 {
     "selector":"smoking-sword-damage",
     "critical":false,
-    "key":"PF2E.RuleElement.DamageDice",
+    "key":"DamageDice",
     "diceNumber":1,
     "dieSize":"d6",
     "damageType":"fire",
@@ -626,10 +619,10 @@ Another way to prepend the selector is to use the "slugified" name of the weapon
 
 ### Predicate by proficiency
 
-Some Rule Elements should only work if the character uses a specific proficiency, this can be done with brackets over "actor.data.skills.at.rank" or with predicates. An Example is the Rangers Masterful Hunter Feature, here a RUle Element for the Flurry Hunter.
+Some Rule Elements should only work if the character uses a specific proficiency, this can be done with brackets over "actor.data.skills.at.rank" or with predicates. An Example is the Rangers Masterful Hunter Feature.
 ```json
 {
-    "key":"PF2E.RuleElement.MultipleAttackPenalty",
+    "key":"MultipleAttackPenalty",
     "predicate": {
         "all": [
             "hunted-prey"
@@ -671,22 +664,22 @@ interface PF2CheckDCModifiers {
 
 Example (Juggernaut Feat):  
 ```json
-{"key":"PF2E.RuleElement.AdjustDegreeOfSuccess","type":"save","selector":"fortitude","adjustment":{"success":"one-degree-better"}}
+{"key":"AdjustDegreeOfSuccess","type":"save","selector":"fortitude","adjustment":{"success":"one-degree-better"}}
 ```
   
 Example (Risky Surgery Feat):  
 ```json
-{"key":"PF2E.RuleElement.AdjustDegreeOfSuccess","type":"skill","selector":"medicine","predicate":{"all":["risky-surgery"]},"adjustment":{"success":"one-degree-better"}}
+{"key":"AdjustDegreeOfSuccess","type":"skill","selector":"medicine","predicate":{"all":["risky-surgery"]},"adjustment":{"success":"one-degree-better"}}
 ```
 
 ### Active Effect Like Rule Element.
 
-The Active Effect like Rule Element is incredibly powerful.  It is more flexible than regular active effects and should be preferred due to performance improvements and reliability.  The values it writes are done before many of the other steps of data preparation, making it safe to set flags that other rule elements can read from.  This rule element from the barbarian dedication feat sets a flag that the barbarian instincts can pick up in their predicates to change the damage dealt to be correct for the dedication.  By setting the flag under `flags.pf2e.rollOptions...` it can be read by predicates like those set by ToggleProperty or SetProperty.  Setting flags with this should be considered more reliable than the other rule elements since we know it comes before all other rule elements in data preparation.  Best practice is also `camelCaseForPropertyNames`.
+The ActiveEffect-Like Rule Element is incredibly powerful.  It is more flexible than regular active effects and should be preferred due to performance improvements and reliability.  The values it writes are done before many of the other steps of data preparation, making it safe to set flags that other rule elements can read from.  This rule element from the barbarian dedication feat sets a flag that the barbarian instincts can pick up in their predicates to change the damage dealt to be correct for the dedication.  By setting the flag under `flags.pf2e.rollOptions...` it can be read by predicates like those set by ToggleProperty or SetProperty.  Setting flags with this should be considered more reliable than the other rule elements since we know it comes before all other rule elements in data preparation.  Best practice is also `camelCaseForPropertyNames`.
 
 Example (Barbarian Dedication flag)
 ```json
 {
-	"key": "PF2E.RuleElement.ActiveEffectLike",
+	"key": "ActiveEffectLike",
 	"mode": "upgrade",
 	"path": "flags.pf2e.rollOptions.all.barbarianDedication",
 	"value": 1
@@ -699,7 +692,7 @@ We can also store custom modifiers.  Each feat in the barbarian dedication has t
 
 ```json
 {
-	"key": "PF2E.RuleElement.ActiveEffectLike",
+	"key": "ActiveEffectLike",
 	"mode": "add",
 	"path": "data.data.custom.modifiers.barbarianDedicationCount",
 	"value": 1
@@ -710,7 +703,7 @@ This is paired with a flat modifier rule element on the Barbarian Resiliency fea
 
 ```json
 {
-	"key": "PF2E.RuleElement.FlatModifier",
+	"key": "FlatModifier",
 	"selector": "hp",
 	"value": "3*@data.custom.modifiers.barbarianDedicationCount"
 }
@@ -720,7 +713,7 @@ The upgrade mode can also be used to increase ranks like so
 
 ```json
 {
-	"key": "PF2E.RuleElement.ActiveEffectLike",
+	"key": "ActiveEffectLike",
 	"mode": "upgrade",
 	"path": "data.skills.rel.rank",
 	"value": 1
@@ -731,7 +724,7 @@ Lastly this rule element is able to use brackets, like this rule element from Ac
 
 ```json
 {
-	"key": "PF2E.RuleElement.ActiveEffectLike",
+	"key": "ActiveEffectLike",
 	"mode": "upgrade",
 	"path": "data.skills.acr.rank",
 	"value": {
@@ -793,7 +786,7 @@ actor.setRollOption('all', 'target:flatFooted', true);
 3. Activate a Predicate using a Rule element. As written this macro and Effect will only work if the Effect is on a weapon called "Greataxe", because the Macro is rather restricted.
 ```json
 {
-  "key":"PF2E.RuleElement.FlatModifier",
+  "key":"FlatModifier",
   "label":"Sweep",
   "selector":"{item|_id}-attack",
   "type":"circumstance",
