@@ -37,19 +37,21 @@ You need to add this info in the HTML editor, which you access from here:
 
 ### In-line Template Buttons
 
-Buttons can be made to create pre set templates.  These use the PF2e names for the templates, not the Foundry names.  Any Foundry template parameter can be passed to the template.  The template data, except for the area type, is passed in a JSON format.
+Buttons can be made to create pre set templates.  These use the PF2e names for the templates, not the Foundry names.  You only need to specify the shape and distance, by default it uses the user's assigned color.
+
+`<span data-pf2-effect-area="emanation" data-pf2-distance="30">30-foot emanation</span>`
+
+`<span data-pf2-effect-area="burst" data-pf2-distance="15">15-foot burst</span>`
+
+`<span data-pf2-effect-area="cone" data-pf2-distance="60">60-foot cone</span>`
+
+`<span data-pf2-effect-area="line" data-pf2-distance="20">20-foot line</span>`
+
+If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  These should not be used often in the system but are provided here for user reference.
 
 `<span data-pf2-effect-area="cone" data-pf2-template-data='{"fillColor": "#15B39D", "distance": 15, "angle": 90}'>15 foot cone</span>`
 
-`<span data-pf2-effect-area="burst" data-pf2-template-data='{"fillColor": "#BAB39D", "distance": 30}'>30 foot burst</span>`
-
-`<span data-pf2-effect-area="emanation" data-pf2-template-data='{"fillColor": "#BAB39D", "distance": 10}'>10 foot emanation</span>`
-
-`<span data-pf2-effect-area="line" data-pf2-template-data='{"fillColor": "#F7D600", "distance": 25, "width": 5}'>25 foot line</span>`
-
-`<span data-pf2-effect-area="rect" data-pf2-template-data='{"fillColor": "#BAB39D", "direction": 56.309932474020215, "distance": 18.027756377319946}'>10x15 rectangle</span>`
-
-The "rect" tempalte is included for completeness but does not exist in pf2e.
+The "rect" template is included for completeness but does not exist in pf2e, line with a width of higher than 5 can be passed with the above JSON object.
 
 ### Secret GM Text
 
