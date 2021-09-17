@@ -293,7 +293,7 @@ WeaponPotency
 ```json
 {
     "key": "WeaponPotency",
-    "selector": "{item|data.target}-attack",
+    "selector": "{item|_id}-attack",
     "value": 1
 }
 ```
@@ -301,7 +301,7 @@ Striking
 ```json
 {
     "key": "Striking",
-    "selector": "{item|data.target}-damage",
+    "selector": "{item|_id}-damage",
     "value": 1
 }
 ```
