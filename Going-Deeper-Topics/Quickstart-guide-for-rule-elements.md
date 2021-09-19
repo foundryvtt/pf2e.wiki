@@ -395,7 +395,7 @@ We can also store custom modifiers.  Each feat in the barbarian dedication has t
 {
 	"key": "ActiveEffectLike",
 	"mode": "add",
-	"path": "data.data.custom.modifiers.barbarianDedicationCount",
+	"path": "data.custom.modifiers.barbarianDedicationCount",
 	"value": 1
 }
 ```
