@@ -12,6 +12,8 @@ If you're familiar with git, go read contributing.md, as that has the short vers
 
 Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitLab account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or GitHub or whatnot just go into your Gitlab account settings and change the password.
 
+You will need to set your repository to public, on your fork go to settings -> general -> visibility, and set the fork to be public.  If you cannot set up mirroring in the next step this is the most likely culprit.
+
 After you set up your Fork you want to enable mirroring to always have the current state of the repository in your own Fork. To do so, on your fork, go to settings -> Repository in the menu on the left side. Expand "Mirroring repositories" and paste `https://gitlab.com/hooking/foundry-vtt---pathfinder-2e.git` into the Git Repository URL Box. Use your GitLab account as the authentication method, make sure that the mirror direction is "pull" and the mirrored branch is master. Lastly click Mirror Repository and it should be all set up.
 
 ## Making a Local Version
@@ -89,6 +91,8 @@ You need to commit your staged changes next. Type a brief description into the c
 Go back to git cmd again. Type in `git push --set-upstream origin [branchname]`, where [branchname] is what you picked before. This line tells git to 'push' your changes to the main website.
 
 Finally, go to the gitlab website and log in, and go to the Pathfinder 2 page. You should see a button near the top, asking you if you want to create merge request - press it!  On the next page, create a short title ("Fixing errors in dragons") and a longer description ("Correcting errors in all dragons from Bestiaries 1 and 2"). Press 'Create Merge Request' and you're done.
+
+If your Gitlab account was created after May 2021 you will need to go through additional account verification in order to run the "pipeline", which verifies that the files you are merging is compatible.  This process was restricted to require accounts be verified with a credit card (no charge) in order to prevent abuse by bitcoin miners.  We, and many other projects on gitlab, have asked for this practice to end.
 
 ## Sanity Checking and Merging
 Adding your changes to the main system is called merging. Before that happens, someone will sanity check your changes. You should get emails about this - sometimes the sanity checker will notice mistakes, or have questions about what you've done. Once those points are addressed, they'll merge your changes - and you'll see them in the next version of the system that gets published!
