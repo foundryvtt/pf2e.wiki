@@ -55,13 +55,9 @@ Here's what it should look like:
 
 ![image](uploads/1e4ac0c3eb62e4d96a71e149443b4090/image.png)
 
-Go find the compendium you want to edit, and unlock it. There's a bug in Foundry that stops you editing items in compendia directly, so import the entries.  Make whatever changes you want, and then make sure all the items are in a folder. Right click on the folder, and chose 'Export to Compendium'. Select the correct compendium, and Foundry will put your edited files into the compendium.
+Go find the compendium you want to edit, and unlock it by right clicking.  Then open the compendium and edit the item you want to make changes to directly in the compendium.
 
-Here's an example of what it looks like: 
-
-![image](uploads/71cde6667a5a0626c7a01cc13b58e7cc/image.png)
-
-This is to add the monstrosity form spell effects into the spell-effects.db compendium. This is my data entry world, and so it has a lot of unlocked compendia to choose from.
+If you are adding new items to a compendium create a folder in the items or actors sidebar and create the new item(s) or actor(s)
 
 To save your changes properly, you need to use git cmd. Get back to the master folder, and type in `npm run extractPacks spell-effects.db C:\Users\YourUserName\AppData\Local\FoundryVTT\Config\options.json`.  
 
@@ -88,7 +84,7 @@ You need to commit your staged changes next. Type a brief description into the c
 
 ![image](uploads/b71f662ae76b9a92aa619e0ca86315fc/image.png)
 
-Go back to git cmd again. Type in `git push --set-upstream origin [branchname]`, where [branchname] is what you picked before. This line tells git to 'push' your changes to the main website.
+Once you have the commit set you can click the push button to push your changes from your computer locally to your fork on gitlab.
 
 Finally, go to the gitlab website and log in, and go to the Pathfinder 2 page. You should see a button near the top, asking you if you want to create merge request - press it!  On the next page, create a short title ("Fixing errors in dragons") and a longer description ("Correcting errors in all dragons from Bestiaries 1 and 2"). Press 'Create Merge Request' and you're done.
 
