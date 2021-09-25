@@ -474,29 +474,6 @@ TempHP
 }
 ```
 
-### Set Property
-
-This works as a toggle property or with a toggle property to toggle it off/on. It does, however, not add the checkbox to the Actions tab.
-
-SetProperty
-```json
-{
-    "key": "SetProperty",
-    "property": "flags.pf2e.rollOptions.all.rage",
-    "on": {
-        "added": true,
-        "removed": false
-    },
-    "retain": true
-}
-```
-Rage has a lot of different mechanics depending on the instinct and some feats, some of these need to be on an Effect item, like the temp HP and token size or even image changes. to avoid clutter it's easier to use predicated rules on feats and features and set them active with a rage effect using the setProperty rule element. Some breakdown:
-
-1. property: this works the same way as in the toggle property "flags.pf2e.rollOptions.<selector>.name"
-2. on -> added: technically optional but mostly useless without it
-3. on -> removed: optional, will disable the "retain" field if present
-4. retain: optional, will restore the old value when an item with this rule element is deleted from the character. 
-
 ### Token Effect Icon
 
 This will apply an effect icon to the token it is applied to.
