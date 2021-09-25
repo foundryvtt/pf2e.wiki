@@ -263,13 +263,12 @@ DexterityModifierCap
 
 ### Sense
 
-A Rule Element for Feats, Spells, and Items that grant additional senses or increase the acuity of existing ones. The Examples are the bloodhound mask and the Sensate Gnomes scent.
+A Rule Element for Feats, Spells, and Items that grant additional senses or increase the acuity of existing ones. For an unusual sense, a label should be provided.
 
 Sense
 ```json
 {
     "key": "Sense",
-    "label": "PF2E.SensesDarkvision",
     "selector": "darkvision"
 }
 ```
@@ -277,7 +276,6 @@ Sense
 {
     "acuity":"imprecise",
     "key":"Sense",
-    "label":"PF2E.SensesScent",
     "range":30,
     "selector":"scent"
 }
