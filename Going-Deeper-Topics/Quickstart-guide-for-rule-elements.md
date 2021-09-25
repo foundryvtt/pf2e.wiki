@@ -48,8 +48,7 @@ They might be tricky to get the hang of.  These once set up, will save you lines
 Let's break these down:
 1. Key: This is the name given to the rule element within the code.
     - If this is not correct your rule with do nothing!
-2. Label: Name your rule. For flat modifiers text will show up when you look at the modifiers of a given roll
-    - To see this in action apply the rule effect then look at the ac modifiers, you should see "Inspire courage"
+2. Label: Name your rule. Some rule elements will use this for displaying in the UI: e.g., FlatModifier, which will use the label for the modifier appearing in roll cards. If a label is omitted, the name of the rule element's parent item is used instead.
 3. Selector: Specifies, or selects, what to apply your modifier to.
     - There is a list at the bottom of the document.
     - An incorrect selector will make your rule do nothing
