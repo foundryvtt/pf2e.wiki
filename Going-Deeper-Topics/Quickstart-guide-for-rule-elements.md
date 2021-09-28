@@ -167,6 +167,16 @@ dieSize and damageType can be omitted to add additional damage dice of the type 
 
 The diceNumber or dieSize properties can be set in a value brackets object, examples for such use are in the advanced section. Targeting a very specific weapon with this rule is also explained in the advanced section.
 
+The DamageDice rule element can also pass traits to the roll.
+
+```json
+{
+    "key": "DamageDice",
+    "selector": "jaws-damage",
+    "traits": ["poison"]
+}
+```  These can be used regardless of whether dice are added or not.  However, these traits are not "functional" in the way normally added traits are. So adding `deadly-d8` would show on the chat card but would not be factored into the damage on a critical. Since they only add on damage they also cannot be used to trigger parts of the attack roll, for example a weapon being given the poison trait vs an NPC with a bonus to AC vs poison would not be automated using this. A more comprehensive and functional trait adding rule element will be added later.
+
 ### Base Speed
 
 To add a base speed value, maybe with a Fly Spell Effect or with a feat granting a climbing speed a Base Speed Rule can be used.
