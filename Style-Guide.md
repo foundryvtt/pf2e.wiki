@@ -18,8 +18,8 @@ The exception is for the most basic actions like Strike, Stride, Step and so on.
 
 Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recharges in 1d4 rounds') or value that's handy to output to chat (e.g. 'the monster heals 10 hit points after using this ability'). 
 
-The correct syntax is: `[[/r 1d6 #fire]]{1d6 fire damage}` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]]{1d6 damage}`.
-If the number isn't a damage value, use something like `[[/r 1d4 #rounds]]{1d4 rounds}` or equivalent.
+The correct syntax is: `[[/r {1d6}[fire]]]{1d6 Fire Damage}` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]]{1d6 damage}`.
+If the number isn't a damage value, use something like `[[/br 1d4 #rounds]]{1d4 rounds}` or equivalent, for monster cooldowns we use blind rolls instead of normal rolls.
 
 ### DC Rollable Buttons
 
@@ -130,7 +130,7 @@ If an attack has a secondary effect (e.g. Grab), it should be linked into the at
 
 ### Persistent Damage
 
-Add any persistent damage into the attack's description, as Foundry doesn't 'do' persistent damage properly right now. Make the damage value rollable, and cross-link to the condition (e.g. `[[/r 1d6 #persistent bleed]] @Compendium[pf2e.conditionitems.Persistent Damage]{Persistent Bleed Damage}`.
+Add any persistent damage into the attack's description, as Foundry doesn't 'do' persistent damage properly right now. Make the damage value rollable, and cross-link to the condition (e.g. `[[/r {1d6}[persistent,bleed]]]{1d6 Persistent Bleed} @Compendium[pf2e.conditionitems.Persistent Damage]{Persistent Bleed Damage}`.
 
 ### Rules Effects
 
