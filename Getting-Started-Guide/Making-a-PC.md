@@ -102,7 +102,7 @@ To set up focus spells, you pick that from the magic tradition menu, and the typ
 
 ![image](uploads/251a82b93bfc375acb12471328657def/image.png)
 
-Once you have a focus spellcasting entry, the red circled part tracks your current focus points. To increase your number of points, type into the green circled box.
+Once you have a focus spellcasting entry, the number in the blue circle will show the size of your focus pool. As you acquire new class features and feats, it will increase.
 
 ![image](uploads/c4b1f3b76c6f80fa831fdc73b8baf43c/image.png)
 
@@ -128,7 +128,7 @@ This is probably the least-supported class right now. Some class feats have been
 
 **Infused Reagents**
 
-Create a consumable item called “Infused Reagents”. Set the carried bulk to ‘Light’ and untick ‘Auto Destroy’ on the Details tab.
+Create a consumable item called “Infused Reagents”. Set the carried bulk to "Light" and untick ‘Auto Destroy’ on the Details tab.
 
 ![image](uploads/7f33dca99a9d22dd6c3d63b0848152e5/image.png)
 
