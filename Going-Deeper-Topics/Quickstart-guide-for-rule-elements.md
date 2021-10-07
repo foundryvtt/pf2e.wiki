@@ -383,9 +383,9 @@ MultipleAttackPenalty
 }
 ```
 
-### Active Effect Like Rule Element.
+### ActiveEffect-Like
 
-The ActiveEffect-Like Rule Element is incredibly powerful.  It is more flexible than regular active effects and should be preferred due to performance improvements and reliability.  The values it writes are done before many of the other steps of data preparation, making it safe to set flags that other rule elements can read from.  This rule element from the barbarian dedication feat sets a flag that the barbarian instincts can pick up in their predicates to change the damage dealt to be correct for the dedication.  By setting the flag under `flags.pf2e.rollOptions...` it can be read by predicates like those set by `ToggleProperty` or `RollOption`.  Setting flags with this should be considered more reliable than the other rule elements since we know it comes before all other rule elements in data preparation.  Best practice is also `camelCaseForPropertyNames`.
+The ActiveEffect-Like Rule Element is incredibly powerful. It is more performant, flexible, and reliable than core Foundry active effects.  The values it writes are done before many of the other steps of data preparation, making it safe to set flags that other rule elements can read from.  This rule element from the barbarian dedication feat sets a flag that the barbarian instincts can pick up in their predicates to change the damage dealt to be correct for the dedication.  By setting the flag under `flags.pf2e.rollOptions...` it can be read by predicates like those set by `ToggleProperty` or `FlatModifier`.  Setting flags with this should be considered more reliable than the other rule elements since we know it comes before all other rule elements in data preparation.  Best practice is also `camelCaseForPropertyNames`.
 
 Example (Barbarian Dedication flag)
 ```json
