@@ -163,6 +163,7 @@ DamageDice
     "label": "Shattering Strike"
 }
 ```
+
 dieSize and damageType can be omitted to add additional damage dice of the type and size that the weapon already has to the damage.
 
 The diceNumber or dieSize properties can be set in a value brackets object, examples for such use are in the advanced section. Targeting a very specific weapon with this rule is also explained in the advanced section.
@@ -205,6 +206,7 @@ FixedProficiency
     "value": 9
 }
 ```
+
 The Fixed Proficiency Rule supports a label and a name if the label is not unique.
 
 ### Strike
@@ -234,6 +236,7 @@ Strike
     ]
 }
 ```
+
 If necessary an "ability": "int"-entry could be used for a strike that scales its to-hit with intelligence, as the "Spiritual Weapon" Spell could. This works with the other 3 character ability shorthands too. To add a Flat part to the damage like an ability modifier, add an additional Flat Modifier Element.
 
 ### Note
@@ -382,7 +385,7 @@ MultipleAttackPenalty
 
 ### Active Effect Like Rule Element.
 
-The ActiveEffect-Like Rule Element is incredibly powerful.  It is more flexible than regular active effects and should be preferred due to performance improvements and reliability.  The values it writes are done before many of the other steps of data preparation, making it safe to set flags that other rule elements can read from.  This rule element from the barbarian dedication feat sets a flag that the barbarian instincts can pick up in their predicates to change the damage dealt to be correct for the dedication.  By setting the flag under `flags.pf2e.rollOptions...` it can be read by predicates like those set by ToggleProperty or SetProperty.  Setting flags with this should be considered more reliable than the other rule elements since we know it comes before all other rule elements in data preparation.  Best practice is also `camelCaseForPropertyNames`.
+The ActiveEffect-Like Rule Element is incredibly powerful.  It is more flexible than regular active effects and should be preferred due to performance improvements and reliability.  The values it writes are done before many of the other steps of data preparation, making it safe to set flags that other rule elements can read from.  This rule element from the barbarian dedication feat sets a flag that the barbarian instincts can pick up in their predicates to change the damage dealt to be correct for the dedication.  By setting the flag under `flags.pf2e.rollOptions...` it can be read by predicates like those set by `ToggleProperty` or `RollOption`.  Setting flags with this should be considered more reliable than the other rule elements since we know it comes before all other rule elements in data preparation.  Best practice is also `camelCaseForPropertyNames`.
 
 Example (Barbarian Dedication flag)
 ```json
@@ -394,7 +397,7 @@ Example (Barbarian Dedication flag)
 }
 ```
 
-These flags can be stored as boolean, but javascript interprets non-zero numbers as true, and 0 as false.  So a value of `"@data.details.level.value - 15"` would be read as true until the actor reached level 15, then turn false.  At level 16 the flag would again be read as true.
+These flags can be stored as boolean, but JavaScript interprets non-zero numbers as true, and 0 as false.  So a value of `"@data.details.level.value - 15"` would be read as true until the actor reached level 15, then turn false.  At level 16 the flag would again be read as true.
 
 We can also store custom modifiers.  Each feat in the barbarian dedication has this rule element on it using the `add` mode to count the number of feats taken from the dedication.
 
@@ -491,6 +494,7 @@ TokenEffectIcon
     "key":"TokenEffectIcon"
 }
 ```
+
 By Default the Effect Icon is the Icon of the Item/feat/Effect that carries the Rule element, to change that an additional field can be used.
 ```json
 {
@@ -667,6 +671,7 @@ Another way to prepend the selector is to use the "slugified" name of the weapon
     "label": "Ignited"
 }
 ```
+
 ```json
 {
     "selector":"smoking-sword-damage",
@@ -764,6 +769,7 @@ const ITEM_UUID = 'Compendium.pf2e.spell-effects.Jemq5UknGdMO7b73'; // Spell Eff
 ```js
 actor.toggleRollOption('all', 'target:flatFooted');
 ```
+
 To not toggle but fix the state of the toggle this line can be used:
 ```js
 actor.setRollOption('all', 'target:flatFooted', true);
@@ -780,45 +786,36 @@ actor.setRollOption('all', 'target:flatFooted', true);
   "predicate":{"all":["Sweep"]}
 }
 ```
+
 ```js
-let options = actor.getRollOptions(['attack']);
-options.push('Sweep');
-const strikeItem = () => ((actor.data.data.actions ?? [])
+const options = [...actor.getRollOptions(["attack"]), "sweep"];
+const strikeItem = (actor.data.data.actions ?? [])
   .filter((action) => action.type === "strike")
-  .find((strike) => strike.name === "Greataxe")
-);
-strikeItem().variants[1]?.roll(event, options);
+  .find((strike) => strike.name === "Greataxe");
+strikeItem?.variants?.[1]?.roll(event, options);
 ```
 
 4. adding a condition and an effect with a single macro, using the giant rage as an example.
 ```js
 const ITEM_UUID = 'Compendium.pf2e.feature-effects.z3uyCMBddrPK5umr'; // const ITEM_UUID = 'Compendium.pf2e.feature-effects.z3uyCMBddrPK5umr'; // Effect: Rage
-let conditionType = game.pf2e.ConditionManager.getCondition('Clumsy'); // condition clumsy
+const conditionType = game.pf2e.ConditionManager.getCondition("Clumsy"); // condition clumsy
 
-(async () => {
 // Clumsy first, the Spell effect follows clumsy
-  let conditionName = conditionType.name;
-  let conditionValue = (token.actor.data.items.find((x) => x.name === conditionType.name)) ? 0 : 1; // set the value of a valued condition here
-  if (conditionValue) await game.pf2e.ConditionManager.addConditionToToken(conditionType, token); 
-  await game.pf2e.ConditionManager.updateConditionValue(token.actor.data.items.find((x) => x.name === conditionType.name)._id, token, conditionValue); // only for conditions with a value
+const conditionName = conditionType.name;
+const conditionValue = (token.actor.data.items.find((x) => x.name === conditionType.name)) ? 0 : 1; // set the value of a valued condition here
+if (conditionValue) await game.pf2e.ConditionManager.addConditionToToken(conditionType, token); 
+await game.pf2e.ConditionManager.updateConditionValue(token.actor.data.items.find((x) => x.name === conditionType.name).id, token, conditionValue); // only for conditions with a value
 
 // make the effect follow the condition
-  let item = await fromUuid(ITEM_UUID);
-  for (const token of canvas.tokens.controlled) {
-    let existing = token.actor.items.filter(i => i.type === item.type).find(e => e.name === item.name);
-    if (conditionValue) {
-      if (!existing) {
-        item = duplicate(item);
-        await token.actor.createOwnedItem(item);
-      }
-    } else {
-      if (existing) {
-        await token.actor.deleteOwnedItem(existing._id);
-      }
+const item = await fromUuid(ITEM_UUID);
+for (const token of canvas.tokens.controlled) {
+    const existing = token.actor.itemTypes[item.type].find(e => e.name === item.name);
+    if (conditionValue && !existing) {
+        await token.actor.createEmbeddedDocuments("Item"], [item.toObject()]);
+    } else if (existing) {
+        await token.actor.deleteOwnedItem(existing.id);
     }
-  }
-
-})();
+}
 ```
 
 5. A full example of how to create a fully automation integrated action macro.
@@ -854,8 +851,6 @@ PF2Check.roll(
   event
 );
 ```
-
-
 
 ## List of valid selectors
 
