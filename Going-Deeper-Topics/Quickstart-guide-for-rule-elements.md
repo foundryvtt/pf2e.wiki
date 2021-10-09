@@ -176,7 +176,8 @@ The DamageDice rule element can also pass traits to the roll.
     "selector": "jaws-damage",
     "traits": ["poison"]
 }
-```  These can be used regardless of whether dice are added or not.  However, these traits are not "functional" in the way normally added traits are. So adding `deadly-d8` would show on the chat card but would not be factored into the damage on a critical. Since they only add on damage they also cannot be used to trigger parts of the attack roll, for example a weapon being given the poison trait vs an NPC with a bonus to AC vs poison would not be automated using this. A more comprehensive and functional trait adding rule element will be added later.
+```
+These can be used regardless of whether dice are added or not.  However, these traits are not "functional" in the way normally added traits are. So adding `deadly-d8` would show on the chat card but would not be factored into the damage on a critical. Since they only add on damage they also cannot be used to trigger parts of the attack roll, for example a weapon being given the poison trait vs an NPC with a bonus to AC vs poison would not be automated using this. A more comprehensive and functional trait adding rule element will be added later.
 
 ### Base Speed
 
