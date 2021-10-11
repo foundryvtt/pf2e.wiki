@@ -36,11 +36,11 @@ A correctly created rule element will do the work of several lines of macro.  On
 The first Rule Element for this guide is the Item Bonus of the Armbands of Athleticism
 ```json
 {
-    "key":"FlatModifier",
-    "label":"Armbands of Athleticism",
-    "selector":"athletics",
-    "type":"item",
-    "value":2
+    "key": "FlatModifier",
+    "label": "Armbands of Athleticism",
+    "selector": "athletics",
+    "type": "item",
+    "value": 2
 }
 ```
 They might be tricky to get the hang of.  These once set up, will save you lines and lines of code.
