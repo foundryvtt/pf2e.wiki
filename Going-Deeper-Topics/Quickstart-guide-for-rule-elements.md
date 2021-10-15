@@ -129,6 +129,54 @@ For some cases, like a swashbuckler's precise strikes, "damageCategory" can be u
 
 It is possible to query different values, as is explained in the advanced controls sections.
 
+### Immunity, Weakness, Resistance
+
+You can add immunity, weakness, resistance (IWR) to a creature with rule elements.  The automation for application of damage is not complete yet but this rule element lets you easily track your IWR.  Using any of them is quite straightforward.
+
+example (fire weakness)
+```json
+{
+    "key": "Weakness",
+    "type": "fire",
+    "value": 5
+}
+```
+
+But they can also be handed roll syntax to evaluate the value.
+
+example (negative resist equal to half level minimum 1)
+```json
+{
+    "key": "Resistance",
+    "type": "negative",
+    "value": "max(1,floor(@details.level.value/2))"
+}
+```
+
+Immunity can be to a damage type or a condition.
+
+example (bleed immunity)
+```json
+{
+    "key": "Immunity",
+    "type": "bleed"
+}
+```
+
+You can also set exceptions.
+
+example (resist all except force)
+```json
+{
+    "key": "Resistance",
+    "type": "all",
+    "value": 5,
+    "except": "force"
+}
+```
+
+You cannot set the type to a damage type or condition that does not exist however, if you added a resistance to "holy" damage the resistance would not appear, but changing the type to "good" would allow it to show up.  Unique resistances, such as resistance 10 to ranged weapons, need to be handled as unique abilities instead.
+
 ### Toggle Property
 
 A Toggle Property adds a checkbox to the Character's action sheet. The path in the property follows the schema "flags.pf2e.rollOptions.<selector>.<name>" where <selector> corresponds to the selector of another Rule Element that gets activated or deactivated with the toggle and <name> is a unique name for the toggle that is used in the predicate of the other Rule Element.
@@ -388,7 +436,7 @@ MultipleAttackPenalty
 
 The ActiveEffect-Like Rule Element is incredibly powerful. It is more performant, flexible, and reliable than core Foundry active effects.  The values it writes are done before many of the other steps of data preparation, making it safe to set flags that other rule elements can read from.  This rule element from the barbarian dedication feat sets a flag that the barbarian instincts can pick up in their predicates to change the damage dealt to be correct for the dedication.  By setting the flag under `flags.pf2e.rollOptions...` it can be read by predicates like those set by `ToggleProperty` or `FlatModifier`.  Setting flags with this should be considered more reliable than the other rule elements since we know it comes before all other rule elements in data preparation.  Best practice is also `camelCaseForPropertyNames`.
 
-Example (Barbarian Dedication flag)
+Example (Barbarian Dedication flag) (See RollOption below for an easier implementation of some types of flags)
 ```json
 {
 	"key": "ActiveEffectLike",
@@ -462,6 +510,20 @@ The modes available for use are 'multiply', 'add', 'downgrade', 'upgrade', and '
 
 you can add a field "priority" to control the order of application of the AE-likes. The lower the value the earlier the AE like gets applied during data preparation. without specifying they will default to 10 for multiply, 20 for add, 30 for downgrade, 40 for upgrade and 50 for override, making override usually effectively ignore all other AElikes.
 
+### RollOption
+
+RollOption is an new extension of the AE-like rule element, but made to be easier to use for setting roll options.  It should be seen as the successor to the now depreciated SetProperty RE.  A RollOption RE has two mandatory fields: `domain` and `option`. These correspond to the place under `pf2e.flags.roll-options` that the property is set.  The option is the thing that gets predicated on in other rule elements. So unlike ToggleProperty or the AE like example barbarian flag above you don't need to type out the entire path, or even set mod, value, etc. Only the domain and the name of the option have to be set up. Below is an alternative to the system's current rage effect RE.
+
+Example RollOption (rage effect)
+```json
+{
+    "key": "RollOption",
+    "domain": "all",
+    "option": "rage"
+}
+```
+
+You can use any domain or option, but not all types of rolls check all domains for options.  For example an Athletics roll does not check the `damage-roll` or `ac` domains.  All rolls check the `all` domain, however we want to avoid overstuffing one domain. As a general rule use `all` if unsure or if multiple types of roll will predicate off this option.  Other rule elements can be told to check non-standard domains by adding the line `"roll-options":["domain1"]".  Notice that the brackets indicate an array, so you can include multiple domains to check, but you must have the brackets there.
 
 ## Effect Rule Elements
 
@@ -746,7 +808,7 @@ Macros can fill many purposes in conjunction with Rule Elements. three of these 
 
 1. Adding an Effect Item (that usually will have rule elements on it) directly from the compendium or the Item Directory (this Macro can be used to add any other items as well once you get the hang of it)
 
-To find the ITEM_UUID of the Effect, jsut drag it into an items description, you'll get something like this: @Compendium[pf2e.equipment-srd.Kf4eJEXnFPuAsseP]{Chain Mail}
+To find the ITEM_UUID of the Effect, just drag it into an items description, you'll get something like this: @Compendium[pf2e.equipment-srd.Kf4eJEXnFPuAsseP]{Chain Mail}
 
 To add this Item then to your Inventory (or delete it if you have it) set the ITEM_UUID to 'Compendium.pf2e.equipment-srd.Kf4eJEXnFPuAsseP'
 ```js
