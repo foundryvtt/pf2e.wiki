@@ -39,15 +39,15 @@ You need to add this info in the HTML editor, which you access from here:
 
 Buttons can be made to create pre set templates.  These use the PF2e names for the templates, not the Foundry names.  You only need to specify the shape and distance, by default it uses the user's assigned color.
 
-`@Template[type:emanation|distance:x|traits:x|damaging:x]{button label}`
+`@Template[type:emanation|distance:x|traits:x|extraTraits:x]{button label}`
 
-`@Template[type:burst|distance:x|traits:x|damaging:x]{x-foot burst}`
+`@Template[type:burst|distance:x|traits:x|extraTraits:x]{x-foot burst}`
 
-`@Template[type:cone|distance:x|traits:x|damaging:x]{x-foot cone}`
+`@Template[type:cone|distance:x|traits:x|extraTraits:x]{x-foot cone}`
 
-`@Template[type:line|distance:x|traits:x|damaging:x|width:x]{x-foot line}`
+`@Template[type:line|distance:x|traits:x|extraTraits:x|width:x]{x-foot line}`
 
-The `traits`, `damaging`, and `width` fields are all optional, and should be ommitted if they are left blank.
+The `traits`, `extraTraits`, and `width` fields are all optional, and should be ommitted if they are left blank.
 
 If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  These should not be used often in the system but are provided here for user reference.
 
