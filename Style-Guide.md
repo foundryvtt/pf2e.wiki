@@ -209,5 +209,6 @@ each item and actor has a source value, usually close to the top. these should b
             "source": {
                 "value": "Pathfinder Bestiary 3"
 
-For NPC actors, this field can now be set on the `Notes` tab of the default NPC sheet. For all other entities, this field must still be changed by manual json editing.
 ```
+
+For NPC actors, this field can now be set on the `Notes` tab of the default NPC sheet. For all other entities, this field must still be changed by manual json editing.
