@@ -39,19 +39,19 @@ You need to add this info in the HTML editor, which you access from here:
 
 Buttons can be made to create pre set templates.  These use the PF2e names for the templates, not the Foundry names.  You only need to specify the shape and distance, by default it uses the user's assigned color.
 
-`<span data-pf2-effect-area="emanation" data-pf2-distance="30">30-foot emanation</span>`
+`@Template[type:emanation|distance:x|traits:x|damaging:x]{button label}`
 
-`<span data-pf2-effect-area="burst" data-pf2-distance="15">15-foot burst</span>`
+`@Template[type:burst|distance:x|traits:x|damaging:x]{x-foot burst}`
 
-`<span data-pf2-effect-area="cone" data-pf2-distance="60">60-foot cone</span>`
+`@Template[type:cone|distance:x|traits:x|damaging:x]{x-foot cone}`
 
-`<span data-pf2-effect-area="line" data-pf2-distance="20">20-foot line</span>`
+`@Template[type:line|distance:x|traits:x|damaging:x|width:x]{x-foot line}`
+
+The `traits`, `damaging`, and `width` fields are all optional, and should be ommitted if they are left blank.
 
 If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  These should not be used often in the system but are provided here for user reference.
 
 `<span data-pf2-effect-area="cone" data-pf2-template-data='{"fillColor": "#15B39D", "distance": 15, "angle": 90}'>15 foot cone</span>`
-
-The "rect" template is included for completeness but does not exist in pf2e, line with a width of higher than 5 can be passed with the above JSON object.
 
 ### Secret GM Text
 
@@ -208,4 +208,6 @@ each item and actor has a source value, usually close to the top. these should b
             },
             "source": {
                 "value": "Pathfinder Bestiary 3"
+
+For NPC actors, this field can now be set on the `Notes` tab of the default NPC sheet. For all other entities, this field must still be changed by manual json editing.
 ```
