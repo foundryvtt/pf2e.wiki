@@ -150,21 +150,18 @@ Strikes are the most complicated part of the above example, but each line should
 
 ```json
 "strikes": {
-	"claw": {
-		"ability": "str",
-		"baseType": "claw",
+	"horn": {
 		"category": "unarmed",
 		"damage": {
-			"damageType": "slashing",
+			"damageType": "piercing",
 			"dice": 1,
 			"die": "d8"
 		},
 		"group": "brawling",
-		"label": "PF2E.Weapon.Base.claw",
-		"traits": ["unarmed", "agile"]
+		"label": "PF2E.Battleform.Attack.Horn",
+		"traits": ["unarmed", "deadly-d10"]
 	},
 	"jaws": {
-		"ability": "str",
 		"baseType": "jaws",
 		"category": "unarmed",
 		"damage": {
@@ -175,12 +172,28 @@ Strikes are the most complicated part of the above example, but each line should
 		"group": "brawling",
 		"label": "PF2E.Weapon.Base.jaws",
 		"traits": ["unarmed"]
+	},
+	"acidSpit": {
+		"category": "martial",
+                "ability": "dex",
+		"damage": {
+			"damageType": "acid",
+			"dice": 3,
+			"die": "d6"
+		},
+		"group": "bomb",
+		"label": "Acid Spit",
+		"traits": ["unarmed","range-30"]
 	}
 },
 ```
-Some forms will include additional effects such as an angel form with a flaming longsword may need a second DamageDice RE to add the d6 of fire damage and a Note RE to add a persistent damage note to critical hits. These can reference the strikes made by the BattleForm RE the same way they can reference any strike, by name in the selector. In the above example these can be referenced in the selector of another RE by `claw-damage` or `jaws-attack`, etc.
+Some forms will include additional effects such as an angel form with a flaming longsword may need a second DamageDice RE to add the d6 of fire damage and a Note RE to add a persistent damage note to critical hits. These can reference the strikes made by the BattleForm RE the same way they can reference any strike, by name in the selector. In the above example these can be referenced in the selector of another RE by `horn-damage` or `jaws-attack`, etc.
 
 Also note that the label can be set using a translation, by default it will use the name given under strikes but by calling `PF2E.Weapon.Base.jaws` the text is pulled from a language file and is automatically translated.  This does not change the underlying name of the strike, so the above REs referencing `claw-damage` would still work.
+
+If your strike is a `claw`, `jaws`, `fist`, or a physical weapon like `longsword` you will want `baseType` set.  This is because those are base weapons in the system.  Only those 3 unarmed strikes are baseTypes for this.
+
+The ability score used for the attack can be manually overridden.  This won't change the damage, but it will change whether the attack is affected by enfeebled, clumsy, etc as well as changing the breakdown of the attack.  strength is the default and does not need to be changed.
 
 Something not shown here is that a custom image can be supplied, however if the RE is not told to use an image it will try to find a matching image (match by name) from the system's image folder. Before specifying an image see if the system can find one without needing to do so.
 
@@ -205,7 +218,6 @@ Many form spells can be heightened, this heightening is handled by brackets. *Ou
 		},
 		"strikes": {
 			"claw": {
-				"ability": "str",
 				"baseType": "claw",
 				"category": "unarmed",
 				"damage": {
@@ -218,7 +230,6 @@ Many form spells can be heightened, this heightening is handled by brackets. *Ou
 				"traits": ["unarmed", "agile"]
 			},
 			"jaws": {
-				"ability": "str",
 				"baseType": "jaws",
 				"category": "unarmed",
 				"damage": {
