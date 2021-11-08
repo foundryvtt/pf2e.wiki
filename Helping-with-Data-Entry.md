@@ -46,7 +46,7 @@ Hurrah, you now have a local version of the Pathfinder 2 system that you can edi
 
 The Pathfinder 2 system is updated a lot. You need to make sure that your local copy is up-to-date with the 'master' version on the gitlab website. You do this by typing `git pull`, which means 'go get the new version from the website'. You almost can't do this step too often!
 
-Once you're up-to-date, you need to get the the files set up properly. Do that by typing `npm run build:dev` into the git cmd program (make sure you're in the master folder).  This process can take several seconds.
+Once you're up-to-date, you need to get the the files set up properly. Do that by typing `npm run build` into the git cmd program (make sure you're in the master folder).  This process can take several seconds.
 
 ## Work in Foundry
 Now you can open up Foundry! You'll know if the previous steps have worked if you check the version number of the Pathfinder 2 system - it should be something like 1.11.13, while the normal versions will be 1.11.13.12345.
