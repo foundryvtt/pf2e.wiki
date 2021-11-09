@@ -130,7 +130,7 @@ If an attack has a secondary effect (e.g. Grab), it should be linked into the at
 
 ### Persistent Damage
 
-Add any persistent damage into the attack's description, as Foundry doesn't 'do' persistent damage properly right now. Make the damage value rollable, and cross-link to the condition (e.g. `[[/r {1d6}[persistent,bleed]]]{1d6 Persistent Bleed} @Compendium[pf2e.conditionitems.Persistent Damage]{Persistent Bleed Damage}`.
+Add any persistent damage into the attack's description, as Foundry doesn't 'do' persistent damage properly right now. Make the damage value rollable, and cross-link to the condition (e.g. `[[/r {1d6}[persistent,bleed]]] @Compendium[pf2e.conditionitems.Persistent Damage]{Persistent Bleed Damage}`.
 
 ### Rules Effects
 
