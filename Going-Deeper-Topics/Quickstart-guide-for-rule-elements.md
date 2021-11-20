@@ -276,7 +276,6 @@ Strike
     },
     "group": "brawling",
     "label": "Tiger Claw",
-    "range": "melee",
     "traits": [
         "agile",
         "finesse",
@@ -286,7 +285,7 @@ Strike
 }
 ```
 
-If necessary an "ability": "int"-entry could be used for a strike that scales its to-hit with intelligence, as the "Spiritual Weapon" Spell could. This works with the other 3 character ability shorthands too. To add a Flat part to the damage like an ability modifier, add an additional Flat Modifier Element.
+If necessary an "ability": "int"-entry could be used for a strike that scales its to-hit with intelligence, as the "Spiritual Weapon" Spell could. This works with the other 3 character ability shorthands too. To add a Flat part to the damage like an ability modifier, add an additional Flat Modifier Element.  An optional `"range": 30` parameter can be given to denote the range of an attack.  This only accepts a number or `null`.  It no longer needs to specify melee.
 
 ### Note
 
