@@ -837,7 +837,8 @@ To not toggle but fix the state of the toggle this line can be used:
 actor.setRollOption('all', 'target:flatFooted', true);
 ```
 
-3. Activate a Predicate using a Rule element. As written this macro and Effect will only work if the Effect is on a weapon called "Greataxe", because the Macro is rather restricted.
+3. Activate a Predicate using a Rule element. As written this macro and Effect will only work if the Effect is on a weapon with a base type of "greataxe".
+
 ```json
 {
   "key":"FlatModifier",
@@ -845,15 +846,15 @@ actor.setRollOption('all', 'target:flatFooted', true);
   "selector":"{item|_id}-attack",
   "type":"circumstance",
   "value":1,
-  "predicate":{"all":["Sweep"]}
+  "predicate":{"all":["trait:sweep"]}
 }
 ```
 
 ```js
-const options = [...actor.getRollOptions(["attack"]), "sweep"];
+const options = [...actor.getRollOptions(["attack"]), "trait:sweep"];
 const strikeItem = (actor.data.data.actions ?? [])
   .filter((action) => action.type === "strike")
-  .find((strike) => strike.name === "Greataxe");
+  .find((strike) => strike.baseItem === "greataxe");
 strikeItem?.variants?.[1]?.roll(event, options);
 ```
 
