@@ -4,7 +4,7 @@ This page attempts to document areas in the 2nd Edition rules that gave us, the 
 
 <hr />
 
-##### _Q: Why did the **Healing Touch feat increase my already-existing focus pool by one point despite the text of the feat saying, "If you don’t already have one, you gain a focus pool of 1 Focus Point?"_
+##### _Q: Why did the Healing Touch feat increase my already-existing focus pool by one point despite the text of the feat saying, "If you don’t already have one, you gain a focus pool of 1 Focus Point?"_
 
 A: The rules for adding to a character's focus pool in lieu of granting one are as follows (CRB pg. 301):
 
