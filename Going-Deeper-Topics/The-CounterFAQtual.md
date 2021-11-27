@@ -1,6 +1,6 @@
 Pathfinder, like virtually all tabletop roleplaying games, was not written to be implemented as a computer program. Ambiguities, contradictions, and other issues in TTRPG rules are normally not so serious a flaw that a gamemaster cannot make rulings ad hoc to resolve whatever has caused a pause in the flow of play.
 
-This page attempts to document areas in the 2nd Edition rules that gave us, the system developers pause—as well as common questions among users of the system that have (in our opinion) clear resolutions.
+This page attempts to document areas in the 2nd Edition rules that gave us, the system developers, pause—as well as common questions among users of the system that have (in our opinion) clear resolutions.
 
 <hr />
 
