@@ -2,7 +2,7 @@ This page documents ambiguities, contradictions, and other issues in the Pathfin
 
 ---
 
-##### Q:  Why did the **Healing Touch feat increase my already-existing focus pool by one point despite the text of the feat saying, "**<span dir="">If you don’t already have one, you gain a focus pool of 1 Focus Point</span>?"
+##### _Q: Why did the **Healing Touch feat increase my already-existing focus pool by one point despite the text of the feat saying, "**<span dir="">If you don’t already have one, you gain a focus pool of 1 Focus Point</span>?"_
 
 A: The rules for adding to a character's focus pool in lieu of granting one are as follows (CRB pg. 301):
 
@@ -10,13 +10,13 @@ A: The rules for adding to a character's focus pool in lieu of granting one are 
 
 The text of the Healing Touch feat would seem to exclude itself from the above rule. However, in the same section, Healing Touch is actually cited as an example of this very same rule (ibid.):
 
-> For instance, if you were a cleric with the Domain Initiate feat, you would have a pool with 1 Focus Point. Let’s say you then took the champion multiclass archetype and the Healing Touch feat. Normally, this feat would give you a focus pool. Since you already have one, it instead increases your existing pool’s capacity by 1. 
+> For instance, if you were a cleric with the Domain Initiate feat, you would have a pool with 1 Focus Point. Let’s say you then took the champion multiclass archetype and the Healing Touch feat. Normally, this feat would give you a focus pool. Since you already have one, it instead increases your existing pool’s capacity by 1.
 
 In the Foundry PF2e system, we've decided to resolve this contradiction by treating feats that grant a focus pool only if the character doesn't already have one as unconditionally granting a pool or increasing their pool size by one.
 
 ---
 
-##### Q: I am using the Free Archetype variant rule and am trying to add the Medic archetype's Treat Condition feat to an archetype feat slot. Why can't I do this in Foundry?
+##### _Q: I am using the Free Archetype variant rule and am trying to add the Medic archetype's Treat Condition feat to an archetype feat slot. Why can't I do this in Foundry?_
 
 A: Treat Condition is an archetype _skill_ feat. From the Free Archetype rules (GMG pg. 194):
 
