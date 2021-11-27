@@ -1,0 +1,1 @@
+This page will document ambiguities, contradictions, and other issues in the Pathfinder 2nd Edition rules that impact VTT implementation. Most also impact standard, live-table play, but the PF2e system developers must occasionally make decisions for the codebase that would otherwise be a GM's ad hoc judgment calls.
