@@ -1,12 +1,14 @@
-This page documents ambiguities, contradictions, and other issues in the Pathfinder 2nd Edition rules that impact VTT implementation. Common rules misunderstandings are also listed here for easy reference. Most of what follows impact standard, live-table play as well, but the PF2e system developers must occasionally make decisions for the codebase that would otherwise be a GM's ad hoc judgment calls.
+Pathfinder, like virtually all tabletop roleplaying games, was not written to be implemented as a computer program. Ambiguities, contradictions, and other issues in TTRPG rules are normally not so serious a flaw that a gamemaster cannot make rulings ad hoc to resolve whatever has caused a pause in the flow of play.
 
----
+This page attempts to document areas in the 2nd Edition rules that gave us, the system developers pause—as well as common questions among users of the system that have (in our opinion) clear resolutions.
 
-##### _Q: Why did the **Healing Touch feat increase my already-existing focus pool by one point despite the text of the feat saying, "**<span dir="">If you don’t already have one, you gain a focus pool of 1 Focus Point</span>?"_
+<hr />
+
+##### _Q: Why did the **Healing Touch feat increase my already-existing focus pool by one point despite the text of the feat saying, "If you don’t already have one, you gain a focus pool of 1 Focus Point?"_
 
 A: The rules for adding to a character's focus pool in lieu of granting one are as follows (CRB pg. 301):
 
-> <span dir="">It’s possible, especially through archetypes, to gain focus spells and Focus Points from more than one source. If this happens, you have just one focus pool, adding all the Focus Points together to determine the total size of your pool. (Remember that the maximum number of Focus Points a pool can have is 3.) If you have multiple abilities that give you a focus pool, each one adds 1 Focus Point to your pool.</span>
+> It’s possible, especially through archetypes, to gain focus spells and Focus Points from more than one source. If this happens, you have just one focus pool, adding all the Focus Points together to determine the total size of your pool. (Remember that the maximum number of Focus Points a pool can have is 3.) If you have multiple abilities that give you a focus pool, each one adds 1 Focus Point to your pool.
 
 The text of the Healing Touch feat would seem to exclude itself from the above rule. However, in the same section, Healing Touch is actually cited as an example of this very same rule (ibid.):
 
@@ -14,7 +16,7 @@ The text of the Healing Touch feat would seem to exclude itself from the above r
 
 In the Foundry PF2e system, we've decided to resolve this contradiction by treating feats that grant a focus pool only if the character doesn't already have one as unconditionally granting a pool or increasing their pool size by one.
 
----
+<hr />
 
 ##### _Q: I am using the Free Archetype variant rule and am trying to add the Medic archetype's Treat Condition feat to an archetype feat slot. Why can't I do this in Foundry?_
 
