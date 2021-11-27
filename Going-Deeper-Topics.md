@@ -1,1 +1,0 @@
-The PF2e System for Foundry VTT has its own methods that can be incorporated into advanced customization. Currently the most prestigious options for this are the game.pf2e object that implements large parts of the systems automatable functions and the Rule Elements System that handles most permanent or returning changes to a characters stats
