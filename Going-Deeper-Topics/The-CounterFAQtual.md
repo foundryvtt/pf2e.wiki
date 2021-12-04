@@ -1,6 +1,6 @@
-Pathfinder, like virtually all tabletop roleplaying games, was not written to be implemented as a computer program. Ambiguities, contradictions, and other issues in TTRPG rules are normally not so serious a flaw that a gamemaster cannot make rulings ad hoc to resolve whatever has caused a pause in the flow of play.
+Pathfinder, like virtually all tabletop roleplaying games, was not written to be implemented as a computer program. At a live table, ambiguities, contradictions, and other issues in TTRPG rules are normally not so serious a flaw that a gamemaster cannot make rulings ad hoc to resolve whatever has caused a pause in the flow of play. This is sometimes not the case in an implementation for a VTT, and occasionally the developers feel it necessary to bake in RAI judgement calls.
 
-This page attempts to document areas in the 2nd Edition rules that gave us, the system developers, pause—as well as common questions among users of the system that have (in our opinion) clear resolutions.
+This page attempts to document areas in the 2nd Edition rules that gave us pause—as well as common questions among users of the system that we believe have clear RAW answers.
 
 ---
 
@@ -13,11 +13,11 @@ The rules for adding to a character's focus pool in lieu of granting one are as 
 
 > It’s possible, especially through archetypes, to gain focus spells and Focus Points from more than one source. If this happens, you have just one focus pool, adding all the Focus Points together to determine the total size of your pool. (Remember that the maximum number of Focus Points a pool can have is 3.) If you have multiple abilities that give you a focus pool, each one adds 1 Focus Point to your pool.
 
-The text of the Healing Touch feat would seem to exclude itself from the above rule. However, in the same section, Healing Touch is actually cited as an example of this very same rule (ibid.):
+The text of the Healing Touch feat would seem to exclude itself from the above. However, in the same section, Healing Touch is actually cited as an example of this very same rule (ibid.):
 
 > For instance, if you were a cleric with the Domain Initiate feat, you would have a pool with 1 Focus Point. Let’s say you then took the champion multiclass archetype and the Healing Touch feat. Normally, this feat would give you a focus pool. Since you already have one, it instead increases your existing pool’s capacity by 1.
 
-In the Foundry PF2e system, we've decided to resolve this contradiction by treating feats that grant a focus pool only if the character doesn't already have one as unconditionally granting a pool or increasing their pool size by one.
+In the Foundry PF2e system, we've decided to resolve this contradiction by treating feats that only grant a focus pool if the character doesn't already have one as unconditionally granting a pool or increasing their pool size by one.
 </details>
 
 ---
