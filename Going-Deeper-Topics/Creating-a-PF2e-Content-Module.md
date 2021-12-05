@@ -175,6 +175,23 @@ Notice that you can simply use `"trait-slug": "Trait Name"` to register the trai
 
 Notice that you can use the system translation keys (or even your own if your module supports that, though that is outside the scope of this document). The above example registers capacity 2 to use the system's capacity trait description at a number that doesn't exist in the system. These traits will not have automatic function however, for example you could register `Fatal d20` but this will not automatically add a d20 on critical hits.  For things like that rule elements would be needed on the items to mimic a working trait.
 
+The full list of registerable traits and items are as follows:
+
+```json
+[
+        "creatureTraits",
+        "featTraits",
+        "languages",
+        "magicSchools",
+        "spellTraits",
+        "weaponCategories",
+        "weaponGroups",
+        "baseWeapons",
+        "weaponTraits",
+        "equipmentTraits",
+]
+```
+
 For a full example of how this is used see the module.json of the PF2e Expansion Pack module version 2.0 (coming soon).
 
 ## Step 2: Inputting the content
