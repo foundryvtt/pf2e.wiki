@@ -166,7 +166,9 @@ As of PF2e 2.20.0 you can pre-register traits in the system inside your `module.
       }
     }
   }
-}```
+}
+```
+
 Notice that you can simply use `"trait-slug": "Trait Name"` to register the trait, but you can also use an object structure to provide a description.  These descriptions show up on strikes, items, feats, etc when moused over on a sheet.  This lets you give descriptions to new traits inside the system in a very sleek way.
 
 ![image](uploads/467097e7937ae013a2af1c7bc33ee57a/image.png)
