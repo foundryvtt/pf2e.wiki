@@ -121,6 +121,60 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
 
 Here I've included examples of packs of several different types. Packs can only contain one type of thing, an `Actor` compendium cannot contain items for example. It is worth noting that in Foundry terms an item is something that goes onto an actor. So equipment, feats, spells, ancestries, classes, effect, etc are all types of "item". This list would add a compendium that contains actors, two different item compendiums (feats and spells), maps, and journal entries for an adventure. Now that the compendiums are made and linked in the module.json we can verify that the compendiums appear in Foundry (make sure to enable the example module in your world).
 
+### Setting up Traits
+
+As of PF2e 2.20.0 you can pre-register traits in the system inside your `module.json` by adding a structure for flags.  If you will be heavily relying on custom traits this will prevent you from having to shove multiple traits into the custom field on items, it will also make the items work nicely and give fancy descriptions.
+
+```json
+"flags": {
+  "pf2e-expansion-pack": {
+    "pf2e-homebrew": {
+      "baseWeapons": {
+        "nashi-bomblobber": "Nashi Bomblobber",
+        "nashi-flamebelcher": "Nashi Flamebelcher"
+      },
+      "creatureTraits": {
+        "bugbear": "Bugbear",
+        "dragonkin": "Dragonkin"
+      },
+      "equipmentTraits": {
+        "body-paint": {
+          "label": "Body Paint",
+          "description": "<p>A body paint is...</p><p>Second Paragraph...</p>"
+        },
+        "cartridge": {
+          "label": "Cartridge",
+          "description": "Alchemical cartridges are..."
+        }
+      },
+      "featTraits": {
+        "bugbear": "Bugbear",
+        "yroometji": "Yroometji"
+      },
+      "spellTraits": {
+        "tanuki": "Tanuki"
+      },
+      "weaponTraits": {
+        "capacity-2": {
+          "label": "Capacity 2",
+          "description": "PF2E.TraitDescriptionCapacity"
+        },
+        "return": {
+          "label": "Return",
+          "description": "A weapon with this trait..."
+        }
+      }
+    }
+  }
+}```
+Notice that you can simply use `"trait-slug": "Trait Name"` to register the trait, but you can also use an object structure to provide a description.  These descriptions show up on strikes, items, feats, etc when moused over on a sheet.  This lets you give descriptions to new traits inside the system in a very sleek way.
+
+![image](uploads/467097e7937ae013a2af1c7bc33ee57a/image.png)
+
+Notice that you can use the system translation keys (or even your own if your module supports that, though that is outside the scope of this document). The above example registers capacity 2 to use the system's capacity trait description at a number that doesn't exist in the system. These traits will not have automatic function however, for example you could register `Fatal d20` but this will not automatically add a d20 on critical hits.  For things like that rule elements would be needed on the items to mimic a working trait.
+
+For a full example of how this is used see the module.json of the PF2e Expansion Pack module version 2.0 (coming soon).
+
 ## Step 2: Inputting the content
 
 This will be the longest step, while making a module work in Foundry the first time can be a daunting task especially if you've never worked with computers at this level it usually doesn't take longer than actually entering the data into foundry itself. This will be the section that details the use of the data entry script(s), but first I want to give some general advice.
