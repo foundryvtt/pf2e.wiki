@@ -39,6 +39,7 @@ The first Rule Element for this guide is the Item Bonus of the Armbands of Athle
     "key": "FlatModifier",
     "label": "Armbands of Athleticism",
     "selector": "athletics",
+    "slug": "armbands-of-athleticism-1"
     "type": "item",
     "value": 2
 }
@@ -48,11 +49,12 @@ They might be tricky to get the hang of.  These once set up, will save you lines
 Let's break these down:
 1. Key: This is the name given to the rule element within the code.
     - If this is not correct your rule with do nothing!
-2. Label: Name your rule. Some rule elements will use this for displaying in the UI: e.g., FlatModifier, which will use the label for the modifier appearing in roll cards. If a label is omitted, the name of the rule element's parent item is used instead.
+2. Label: Name your rule. Some rule elements will use this for displaying in the UI: e.g., `FlatModifier`, which will use the label for the modifier appearing in roll cards. If a label is omitted, the name of the rule element's parent item is used instead.
 3. Selector: Specifies, or selects, what to apply your modifier to.
     - There is a list at the bottom of the document.
     - An incorrect selector will make your rule do nothing
     - Add the _id/ of an item to the selector to target a specific item or item type
+4. Slug: If more than one rule element has the same selector and label, all but the first will be dropped. A slug allows one to work around this limitation. It is not usually needed, however, since rarely will the selector/label combination have any collisions to worry about.
 4. Type: This is the modifier type,
     - With this set appropriately the modifier will be taken into account for bonus stacking rules
 5. Value: the value can be minus if you are applying a penalty
