@@ -626,6 +626,79 @@ For an example, Canny Acumen uses a Choice Set to pick either one of the three s
 }
 ```
 
+### Grant Item
+
+The Grant Item Rule Element allows an item to be granted to a character by another item. This occurs when the item is first added to the actor, and the Rule Element will not work if added to items already on a character. The example here is the Shield Block feature for Fighter, to grant then the Shield Block general feat.
+```json
+{
+	"key":"GrantItem",
+	"uuid":"Compendium.pf2e.feats-srd.jM72TjJ965jocBV8"
+}
+```
+You can also use predicates to grant an item only to certain characters. This works like other predicates, and is useful for abilities and options granted depending on the character. Here, the Perpetual Infusion class feature grants a specific item depending on subclass. However, due to how Grant Item works, if a character is updated to meet the predicate after the rule has been added, the item still will not be granted.
+```json
+{
+	"key": "GrantItem",
+	"replaceSelf":true,
+	"uuid": "Compendium.pf2e.feats-srd.7LB00jkh6JaJr3vS",
+	"predicate":{
+		"all":[
+			"self:feature:bomber"
+		]
+	}
+}
+```
+```json
+{
+	"key": "GrantItem",
+	"replaceSelf":true,
+	"uuid": "Compendium.pf2e.feats-srd.fzvIe6FwwCuIdnjX",
+	"predicate":{
+		"all":[
+			"self:feature:chirurgeon"
+		]
+	}
+}
+```
+"replaceSelf" is used here to delete the original item once the Rule Element item is granted.
+
+You can also use Grant Item with Choice Set, to allow the character to choose an item from a list, and grant it to themselves. This can be seen on the Rule Elements for subclass selection, such as the Druid's Order.
+```json
+{
+	"key":"ChoiceSet",
+	"adjustName":false,
+	"prompt":"Select a Druidic Order."
+	"choices":[{
+		"value":"Compendium.pf2e.classfeatures.POBvoXifa9HaejAg"
+	},{
+		"value":"Compendium.pf2e.classfeatures.NdeFvIXdHwKYLiUj"
+	},{
+		"value":"Compendium.pf2e.classfeatures.u4nlOzPj2WHkIj9l"
+	},{
+		"value":"Compendium.pf2e.classfeatures.fKTewWlYgFuhl4KA"
+	},{
+		"value":"Compendium.pf2e.classfeatures.acqqlYmti8D9QJi0"
+	},{
+		"value":"Compendium.pf2e.classfeatures.FuUXyv2yBs7zRgqT"
+	},{
+		"value":"Compendium.pf2e.classfeatures.v0EjtiwdeMj8ykI0"
+		}],
+	"allowedDrops":{
+		"all":[
+	"item:level:1",
+	"item:trait:druid",
+	"item:type:feature"
+	],
+		"label":"level 1 druid class feature"}
+}
+```
+```json
+{
+	"key":"GrantItem",
+	"uuid":"{item|flags.pf2e.rulesSelections.druidicOrder}"
+}
+```
+
 ## Effect Rule Elements
 
 While these Rule Elements can be used anywhere, just like the rest, they are usually used for temporary Effects and for technical reasons work better when used on an Effect item than with a Toggle Property.
