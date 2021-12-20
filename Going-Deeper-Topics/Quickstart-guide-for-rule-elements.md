@@ -526,6 +526,106 @@ Example RollOption (rage effect)
 
 You can use any domain or option, but not all types of rolls check all domains for options.  For example an Athletics roll does not check the `damage-roll` or `ac` domains.  All rolls check the `all` domain, however we want to avoid overstuffing one domain. As a general rule use `all` if unsure or if multiple types of roll will predicate off this option.  Other rule elements can be told to check non-standard domains by adding the line `"roll-options":["domain1"]".  Notice that the brackets indicate an array, so you can include multiple domains to check, but you must have the brackets there.
 
+### Choice Set
+
+The Choice Set Rule Element is a highly flexible Rule Element, prompting a character to make a choice from a list of options. This choice is then stored as a flag on the actor, which can be referenced in other Rule Elements, using the data path "flags.pf2e.rulesSelections..".
+
+ChoiceSet 
+```json
+{
+	"key": "ChoiceSet",
+    "choices": [{
+        "label": "PF2E.TraitFire",
+        "value": "fire"
+    }, {
+        "label": "PF2E.TraitWater",
+        "value": "water"
+    }, {
+        "label": "PF2E.TraitEarth",
+        "value": "earth"
+    }, {
+        "label": "PF2E.TraitAir",
+        "value": "air"
+    }]
+}
+```
+
+Another use is for the choices to be the uuids of items. In combination with Grant Item, this is used for subclass selection, and features like the Dwarf's Clan Weapon.
+ ```json
+{
+	"key":"ChoiceSet",
+	"prompt":"Select a clan weapon."
+```
+"prompt" creates a heading on the prompt, to tell the character what choice they are making.
+```json
+	"adjustName":false
+```
+"adjustName" determines whether to edit the name of the original item to include the selection made.
+```json
+	"choices":[{
+		"value":"Compendium.pf2e.equipment-srd.kJJvKm80KwWXPukV"
+	}, {
+		"value":"Compendium.pf2e.equipment-srd.BtncTx8EfxTsHqQI"
+	}]
+```
+The choices are defined here. A label isn't needed if a uuid is supplied, as it will default to the item's name.
+```json
+	"label":"Clan Weapon",
+	"flag":"clanWeapon"
+```
+"flag" manually sets the flag's name for the rulesSelections data path. This is useful if you do not want it to use the item's name.
+```json
+	"allowedDrops":{
+		"all":[
+	"item:level:0",
+	"item:trait:dwarf",
+	"item:type:weapon"
+	],
+		"label":"level-0 dwarf weapon"}
+}
+```
+"allowedDrops" allows for other items to be dropped in, and defines which items are valid to be added. The "label" here is used to indicate what items can be dragged in.
+
+For an example, Canny Acumen uses a Choice Set to pick either one of the three saves, or Perception, and then an AELike to upgrade our proficiency in that choice.
+```json
+{
+	"key":"ChoiceSet",
+	"choices":[{
+		"label":"PF2E.SavesFortitude",
+		"value":"data.saves.fortitude.rank"
+	},{
+		"label":"PF2E.SavesReflex",
+		"value":"data.saves.reflex.rank"
+	},{
+		"label":"PF2E.SavesWill",
+		"value":"data.saves.will.rank"
+	},{
+		"label":"PF2E.PerceptionLabel",
+		"value":"data.attributes.perception.rank"
+	}]
+}
+```
+```json
+{
+	"key":"ActiveEffectLike",
+	"mode":"upgrade",
+	"path":"{item|flags.pf2e.rulesSelections.cannyAcumen}",
+	"value":{
+		"brackets":[
+			{
+				"end":16,
+				"start":1,
+				"value":2
+			},
+			{
+				"start":17,
+				"value":3
+			}
+		]
+	}
+}
+```
+
 ## Effect Rule Elements
 
 While these Rule Elements can be used anywhere, just like the rest, they are usually used for temporary Effects and for technical reasons work better when used on an Effect item than with a Toggle Property.
