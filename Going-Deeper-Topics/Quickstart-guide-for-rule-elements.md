@@ -39,7 +39,7 @@ The first Rule Element for this guide is the Item Bonus of the Armbands of Athle
     "key": "FlatModifier",
     "label": "Armbands of Athleticism",
     "selector": "athletics",
-    "slug": "armbands-of-athleticism-1"
+    "slug": "armbands-of-athleticism-1",
     "type": "item",
     "value": 2
 }
