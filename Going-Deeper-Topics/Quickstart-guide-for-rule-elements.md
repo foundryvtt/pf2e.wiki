@@ -466,7 +466,7 @@ This is paired with a flat modifier rule element on the Barbarian Resiliency fea
 {
 	"key": "FlatModifier",
 	"selector": "hp",
-	"value": "3*@custom.modifiers.barbarianDedicationCount"
+	"value": "3*@actor.data.data.custom.modifiers.barbarian-dedication-count"
 }
 ```
 
