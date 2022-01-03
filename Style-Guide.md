@@ -39,15 +39,17 @@ You need to add this info in the HTML editor, which you access from here:
 
 Buttons can be made to create pre set templates.  These use the PF2e names for the templates, not the Foundry names.  You only need to specify the shape and distance, by default it uses the user's assigned color.
 
-`@Template[type:emanation|distance:x|traits:x|extraTraits:x]{button label}`
+`@Template[type:emanation|distance:x|traits:x]{button label}`
 
-`@Template[type:burst|distance:x|traits:x|extraTraits:x]{x-foot burst}`
+`@Template[type:burst|distance:x|traits:x]{x-foot burst}`
 
-`@Template[type:cone|distance:x|traits:x|extraTraits:x]{x-foot cone}`
+`@Template[type:cone|distance:x|traits:x]{x-foot cone}`
 
-`@Template[type:line|distance:x|traits:x|extraTraits:x|width:x]{x-foot line}`
+`@Template[type:line|distance:x|traits:x|width:x]{x-foot line}`
 
-The `traits`, `extraTraits`, and `width` fields are all optional, and should be ommitted if they are left blank.
+- The `traits` field is optional, and should be ommitted if left blank. By default the command will provide the traits from item data.
+- The `width` field is optional, and should be ommitted left blank. It can be used to create a line template with a width larger than 5 feet (default if omitted).
+- The button label can be omitted in most cases. The `@Template` command will create a default label instead (e.g. 10-Foot Burst for `@Template[type:burst|distance:10]`)
 
 If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  These should not be used often in the system but are provided here for user reference.
 
@@ -55,7 +57,7 @@ If you need to make a very specific template the shape can be passed and the tem
 
 ### Secret GM Text
 
-You can make text visible to GMs only by using `<span data-visibility="gm">GM-Only Text Here</span>` This feature is included with the DC button above (the show-dc="gm" portion).
+You can make text visible to GMs only by using `<p data-visibility="gm">GM-Only Text Here</p>` or wrap multiple `<p>` in one `<div data-visibility"gm"> <p>Text 1</p> <p>Text 2</p> </div>` This feature is included with the DC button above (the show-dc="gm" portion).
 
 A saving throw roll with a GM only DC looks like this to a player:
 
@@ -63,7 +65,14 @@ A saving throw roll with a GM only DC looks like this to a player:
 
 In this case, all the information about the recharge timer has gone into another hidden span. The recharge roll itself should be set to `/br` so that the result is also hidden from players.
 
-`<em data-visibility="gm">It can't use Breath Weapon again for [[/br 1d4 #rounds]]{1d4 rounds}.</em>`
+`<p data-visibility="gm">It can't use Breath Weapon again for [[/br 1d4 #Recharge Breath Weapon]]{1d4 rounds}.</p>`
+
+The following parts of an ability description should get hidden using gm visibility:
+- Requirements
+- Triggers
+- Frequency
+- Recharges
+- Clearly separated degree of success sections
 
 ### Formatting
 
