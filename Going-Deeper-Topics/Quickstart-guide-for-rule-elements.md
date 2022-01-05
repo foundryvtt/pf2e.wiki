@@ -151,7 +151,7 @@ example (negative resist equal to half level minimum 1)
 {
     "key": "Resistance",
     "type": "negative",
-    "value": "max(1,floor(@details.level.value/2))"
+    "value": "max(1,floor(@actor.level/2))"
 }
 ```
 
@@ -447,7 +447,7 @@ Example (Barbarian Dedication flag) (See RollOption below for an easier implemen
 }
 ```
 
-These flags can be stored as boolean, but JavaScript interprets non-zero numbers as true, and 0 as false.  So a value of `"@data.details.level.value - 15"` would be read as true until the actor reached level 15, then turn false.  At level 16 the flag would again be read as true.
+These flags can be stored as boolean, but JavaScript interprets non-zero numbers as true, and 0 as false.  So a value of `"@actor - 15"` would be read as true until the actor reached level 15, then turn false.  At level 16 the flag would again be read as true.
 
 We can also store custom modifiers.  Each feat in the barbarian dedication has this rule element on it using the `add` mode to count the number of feats taken from the dedication.
 
@@ -717,7 +717,7 @@ TempHP
 ```json
 {
     "key": "TempHP",
-    "value": "@details.level.value + @abilities.con.mod"
+    "value": "@actor.level + @actor.abilities.con.mod"
 }
 ```
 
@@ -823,7 +823,7 @@ in a value, the @ notation can be used to query anything under the actor.data pa
 ```json
 {
     "key": "TempHP",
-    "value": "@details.level.value + @abilities.con.mod"
+    "value": "@actor.level + @actor.abilities.con.mod"
 }
 ```
 
