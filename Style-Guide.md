@@ -19,7 +19,7 @@ The exception is for the most basic actions like Strike, Stride, Step and so on.
 Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recharges in 1d4 rounds') or value that's handy to output to chat (e.g. 'the monster heals 10 hit points after using this ability'). 
 
 The correct syntax is: `[[/r {1d6}[fire]]]{1d6 Fire Damage}` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]]{1d6 damage}`.
-If the number isn't a damage value, use something like `[[/br 1d4 #rounds]]{1d4 rounds}` or equivalent, for monster cooldowns we use blind rolls instead of normal rolls.
+If the number isn't a damage value, use something like `[[/br 1d4 #Breath Weapon Cooldown]]{1d4 rounds}` or equivalent, for monster cooldowns we use blind rolls instead of normal rolls.
 
 ### DC Rollable Buttons
 
@@ -44,14 +44,13 @@ The full list of applicable fields is as follows. For the purposes of data entry
 
 `showDC` - Defaults to GM Visible only. Can be changed to `owner` or `all` to show DCs to players as well
 
-`adjustment` - Increases or decreases the dc field based on the value passed. This can be used alongside of `@self.level` t replicate "Very Hard" DCs by level
+`adjustment` - Increases or decreases the dc field based on the value passed when used alongside `dc:@self.level` to replicate "Very Hard" or other adjusted DCs by level
 
-`immutable:true` - The DC is static and will not be changed by modifiers.
+`immutable:true` - The DC is static and will not be changed by modifiers like frightened, elite, or weak.
 
 `name` - The name of the check in the rolled chat card. This will default to {itemName} DC if no name parameter is given.
 
-`traits` - Any additional traits that the roll should have. If no traits parameter is given the roll traits will default to the  item traits. The final traits
-                 will be a deduplicated list of item traits and parameter traits.
+`traits` - Any additional traits that the roll should have. If no traits parameter is given the roll traits will default to the  item traits. The final traits will be a deduplicated list of item traits and parameter traits.
 
 `overrideTraits:true` - The roll traits will omit the item traits.
 
@@ -71,7 +70,7 @@ Buttons can be made to create pre set templates.  These use the PF2e names for t
 - The `width` field is optional, and should be ommitted left blank. It can be used to create a line template with a width larger than 5 feet (default if omitted).
 - The button label can be omitted in most cases. The `@Template` command will create a default label instead (e.g. 10-Foot Burst for `@Template[type:burst|distance:10]`)
 
-If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  These should not be used often in the system but are provided here for user reference.
+If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  These should not be used in the system but are provided here for user reference.
 
 `<span data-pf2-effect-area="cone" data-pf2-template-data='{"fillColor": "#15B39D", "distance": 15, "angle": 90}'>15 foot cone</span>`
 
