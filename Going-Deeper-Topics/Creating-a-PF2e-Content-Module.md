@@ -73,7 +73,7 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
 "packs": [
     {
       "label": "Example - Bestiary",
-      "entity": "Actor",
+      "type": "Actor",
       "name": "example-bestiary",
       "path": "./packs/example-bestiary.db",
       "system": "pf2e",
@@ -82,7 +82,7 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
     },
     {
       "label": "Example - Feats",
-      "entity": "Item",
+      "type": "Item",
       "name": "example-feats",
       "path": "./packs/example-feats.db",
       "system": "pf2e",
@@ -91,7 +91,7 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
     },
     {
       "label": "Example - Spells",
-      "entity": "Item",
+      "type": "Item",
       "name": "example-spells",
       "path": "./packs/example-spells.db",
       "system": "pf2e",
@@ -100,7 +100,7 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
     },
     {
       "label": "Example - Maps",
-      "entity": "Scene",
+      "type": "Scene",
       "name": "example-maps",
       "path": "./packs/example-maps.db",
       "system": "pf2e",
@@ -109,7 +109,7 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
     },
     {
       "label": "Example - Wrath of the Mitflits",
-      "entity": "JournalEntry",
+      "type": "JournalEntry",
       "name": "example-wrath-of-the-mitflits",
       "path": "./packs/example-wrath-of-the-mitflits.db",
       "system": "pf2e",
