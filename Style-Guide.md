@@ -24,16 +24,36 @@ If the number isn't a damage value, use something like `[[/br 1d4 #rounds]]{1d4 
 ### DC Rollable Buttons
 
 You can make a rollable button for a DC, and set the type of save and also traits. This puts up a button for the players to click on which will apply all the correct bonuses and penalties.
-`<span data-pf2-check="fortitude" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">basic Fortitude</span>`
-The traits should come from the ability. Remember to add `damaging-effect` to make Bulwark work properly. You can change "gm" to "all" if everyone should see the DC. 
+`@Check[type:fortitude|dc:20|basic:true]`
+The button will inherit the traits from the ability. Remember to add `damaging-effect` to make Bulwark work properly. If a save is marked as a "basic" save, the `damaging-effect` trait is passed automatically. 
 
-Skill rolls can also be made using the following syntax: `<span data-pf2-check="athletics" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">Athletics</span>` as well as Perception rolls: `<span data-pf2-check="perception" data-pf2-traits="" data-pf2-label="" data-pf2-dc="20" data-pf2-show-dc="gm">Perception</span>`
+Skill rolls can also be made using the following syntax: `@Check[type:athletics|dc:20]` as well as Perception rolls: `@Check[type:perception|dc:20]`
 
-you can also do flat checks: `<span data-pf2-check="flat" data-pf2-dc="4">DC 4 flat check</span>`
+you can also do flat checks: `@Check[type:flat|dc:4]`
 
-You need to add this info in the HTML editor, which you access from here:
+The full list of applicable fields is as follows. For the purposes of data entry into the system, the attributes should be order in the the order presented below:
 
-![image](uploads/99bef60f5f673aae5507bd620c43a3ba/image.png)
+`type` - Supported type values are: flat, perception, fortitude, reflex, will, a skill slug in short or long form e.g. med  or medicine, or a lore slug.
+              Everything except lores will have a default localized inline link label that can be overwritten by adding `{Some Label}` to the check.
+              This is the only mandatory parameter.
+
+`dc` - A numeric value, @self.level for a level based DC of the roller, resolve(@actor.level) or resolve(max(1,5,@actor.level)).
+         resolve() will try to resolve any value on the item (@item.data.data...value) or the actor (@actor.data.data...value).
+
+`basic:true` -  Only works with save checks. The inline roll label will be Basic {checkName} e.g. Basic Reflex Save.
+
+`showDC` - Defaults to GM Visible only. Can be changed to `owner` or `all` to show DCs to players as well
+
+`adjustment` - Increases or decreases the dc field based on the value passed. This can be used alongside of `@self.level` t replicate "Very Hard" DCs by level
+
+`immutable:true` - The DC is static and will not be changed by modifiers.
+
+`name` - The name of the check in the rolled chat card. This will default to {itemName} DC if no name parameter is given.
+
+`traits` - Any additional traits that the roll should have. If no traits parameter is given the roll traits will default to the  item traits. The final traits
+                 will be a deduplicated list of item traits and parameter traits.
+
+`overrideTraits:true` - The roll traits will omit the item traits.
 
 ### In-line Template Buttons
 
