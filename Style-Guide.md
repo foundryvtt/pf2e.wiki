@@ -76,7 +76,7 @@ If you need to make a very specific template the shape can be passed and the tem
 
 ### Secret GM Text
 
-You can make text visible to GMs only by using `<p data-visibility="gm">GM-Only Text Here</p>` or wrap multiple `<p>` in one `<div data-visibility"gm"> <p>Text 1</p> <p>Text 2</p> </div>` This feature is included with the DC button above (the show-dc="gm" portion).
+You can make text visible to GMs only by using `<p data-visibility="gm">GM-Only Text Here</p>` or wrap multiple `<p>` in one `<div data-visibility"gm"> <p>Text 1</p> <p>Text 2</p> </div>` This feature is included with the DC button above (the showDC="gm" portion).
 
 A saving throw roll with a GM only DC looks like this to a player:
 
