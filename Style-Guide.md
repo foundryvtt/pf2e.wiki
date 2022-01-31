@@ -27,7 +27,7 @@ You can make a rollable button for a DC, and set the type of save and also trait
 `@Check[type:fortitude|dc:20|basic:true]`
 The button will inherit the traits from the ability. Remember to add `damaging-effect` to make Bulwark work properly. If a save is marked as a "basic" save, the `damaging-effect` trait is passed automatically. 
 
-Skill rolls can also be made using the following syntax: `@Check[type:athletics|dc:20]` as well as Perception rolls: `@Check[type:perception|dc:20]`
+Skill rolls can also be made using the following syntax: `@Check[type:athletics|dc:20]` as well as Perception rolls: `@Check[type:perception|dc:20]` or `@Check[type:perception|dc:24|traits:action:search,secret]` to have a blind rolled search check.
 
 you can also do flat checks: `@Check[type:flat|dc:4]`
 
