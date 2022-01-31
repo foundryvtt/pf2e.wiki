@@ -50,9 +50,10 @@ The full list of applicable fields is as follows. For the purposes of data entry
 
 `name` - The name of the check in the rolled chat card. This will default to {itemName} DC if no name parameter is given.
 
-`traits` - Any additional traits that the roll should have. If no traits parameter is given the roll traits will default to the  item traits. The final traits will be a deduplicated list of item traits and parameter traits.
+`traits` - Any additional traits that the roll should have. If no traits parameter is given the roll traits will default to the  item traits. The final traits will be a deduplicated list of item traits and parameter traits. Any check with the **secret** trait will be rolled as a blind roll by the system.
 
 `overrideTraits:true` - The roll traits will omit the item traits.
+
 
 ### In-line Template Buttons
 
