@@ -1,6 +1,6 @@
-Pathfinder, like virtually all tabletop roleplaying games, was not written to be implemented as a computer program. At a live table, ambiguities, contradictions, and other issues in TTRPG rules are typically not so serious that a gamemaster cannot make rulings ad hoc to resolve whatever has caused a pause in the flow of play. This is sometimes not the case in an implementation for a VTT, and occasionally the developers feel it necessary to bake in RAI judgement calls.
+Pathfinder, like virtually all tabletop roleplaying games, was not written to be implemented as a computer program. At a live table, when there are ambiguities, apparent contradictions, and similar issues in the rules, they are not typically so serious that a gamemaster cannot make rulings ad hoc to resolve whatever has caused a pause in the flow of play. With a VTT implementation, there is sometimes greater tension when it comes to automating these rules, and occasionally the developers feel it necessary to bake in RAI judgement calls.
 
-This page attempts to document areas in the 2nd Edition rules that gave us pause, as well as common questions among users of the system that we believe have clear RAW answers.
+This page attempts to document areas in the 2nd Edition rules that made us feel compelled to make such calls, as well as common questions among users of the system that we believe have clear RAW answers.
 
 ---
 
