@@ -14,8 +14,6 @@ Forking is as easy as clicking the fork button on the main Foundry page and sign
 
 You will need to set your repository to public, on your fork go to settings -> general -> visibility, and set the fork to be public.  If you cannot set up mirroring in the next step this is the most likely culprit.
 
-After you set up your Fork you want to enable mirroring to always have the current state of the repository in your own Fork. To do so, on your fork, go to settings -> Repository in the menu on the left side. Expand "Mirroring repositories" and paste `https://gitlab.com/hooking/foundry-vtt---pathfinder-2e.git` into the Git Repository URL Box. Use your GitLab account as the authentication method, make sure that the mirror direction is "pull" and the mirrored branch is master. Lastly click Mirror Repository and it should be all set up.
-
 ## Making a Local Version
 You need to install some software first, which will let you download the Pathfinder 2 system and edit it. Download and install these programs:
 * [Node.js](https://nodejs.org/en/download/) (Use Node version 16)
