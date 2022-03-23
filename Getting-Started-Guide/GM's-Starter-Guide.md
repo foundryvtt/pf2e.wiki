@@ -2,19 +2,14 @@
 
 ## NPCs
 
-All published Paizo monsters are included in the system. All that's missing is the artwork, as we're not allowed to share that. You can get the artwork from official PDFs, google image search, or from the [Archives of Nethys](https://2e.aonprd.com/). If you'd like to update the artwork en masse, the [Compendium Image Mapper](https://foundryvtt.com/packages/imagemapper/) module can help automate most of the process.
+All published Paizo monsters are included in the system. All that's missing is the artwork, as we're not allowed to share that. You can get the artwork from official PDFs, extract and apply them with the 
+ PDF to Foundry module (you need to drag the creatures out of the compendium to see the art, not all creatures have art that can be added this way), google image search, or from the [Archives of Nethys](https://2e.aonprd.com/). If you'd like to update the artwork en masse, the [Compendium Image Mapper](https://foundryvtt.com/packages/imagemapper/) module can help automate most of the process.
 
 ### Creating or Editing NPCs
 
 The best way to do this is by hand - start typing! 
 
-If an NPC has a button for a saving throw (like a dragon's breath weapon) you need to go into the html editor to change the DC:
-
-![image](uploads/24928a74842e1762ca353a295ece1841/image.png)
-
-![image](uploads/0f4eca2562cf257c1e9d9f6f6dbd51ac/image.png)
-
-There is a module to import statblocks, but setting that up and using it is beyond the scope of this guide. If you want to know more about this option, come ask in the Discord!
+If an NPC has a button for a saving throw (like a dragon's breath weapon) you need to edit the text according to the [Style Guide](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Style-Guide)
 
 ### NPCs and Items
 
