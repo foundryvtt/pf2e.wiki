@@ -42,7 +42,7 @@ The full list of applicable fields is as follows. For the purposes of data entry
 
 `basic:true` -  Only works with save checks. The inline roll label will be Basic {checkName} e.g. Basic Reflex Save.
 
-`showDC` - Defaults to GM Visible only. Can be changed to `owner` or `all` to show DCs to players as well
+`showDC` - Defaults to `owner` visible only. Can be changed to `gm` to only show the GM or `all` to show DCs to all players
 
 `adjustment` - Increases or decreases the dc field based on the value passed when used alongside `dc:@self.level` to replicate "Very Hard" or other adjusted DCs by level
 
