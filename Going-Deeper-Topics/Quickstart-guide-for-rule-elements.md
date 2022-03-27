@@ -179,7 +179,21 @@ example (resist all except force)
 
 You cannot set the type to a damage type or condition that does not exist however, if you added a resistance to "holy" damage the resistance would not appear, but changing the type to "good" would allow it to show up.  Unique resistances, such as resistance 10 to ranged weapons, need to be handled as unique abilities instead.
 
-### Toggle Property
+### Fast Healing
+
+The FastHealing rule element can provide a reminder that you have fast healing active on the character.
+
+LifeBoost
+```json
+{
+    "key": "FastHealing",
+    "value": "@item.level * 2"
+}
+```
+
+### Toggle Property (Deprecated as of PF2e version 3.8)
+
+Toggle property has been removed from the system. If you are on an older version of the system it will automatically change to the new rule element: RollOption.  RollOption is taking over the function because it is more data safe in how it functions.
 
 A Toggle Property adds a checkbox to the Character's action sheet. The path in the property follows the schema "flags.pf2e.rollOptions.<selector>.<name>" where <selector> corresponds to the selector of another Rule Element that gets activated or deactivated with the toggle and <name> is a unique name for the toggle that is used in the predicate of the other Rule Element.
 
@@ -430,6 +444,77 @@ MultipleAttackPenalty
     ],
     "selector":"attack",
     "value":-3
+}
+```
+
+### Adjust Strike
+
+AdjustStrike allows you to modify the properties of an existing strike, such as adding or removing a trait from the strike. You must provide a definition for the strikes to be modified. You can define the adjustment to hit specific weapon names/slugs, such as the example below which adds the trip trait to the wolf jaws strike when flanking.
+
+```json
+{
+    "definition": {
+        "all": ["weapon:wolf-jaws"]
+    },
+    "key": "AdjustStrike",
+    "mode": "add",
+    "predicate": {
+        "all": ["self:flanking"]
+    },
+    "property": "traits",
+    "value": "trip"
+}
+```
+
+Any roll option can be used in the definition, so a rule element to add sweep to all finesse weapons can be done. Note that you want to provide the full roll option in the definition. `weapon:trait:finesse` instead of just `finesse`.
+
+### Adjust Modifier
+
+AdjustModifier allows you to take a named modifier from some source and modify it before applying it. This is useful for feats that do things like breaking stacking rules like this rule from Mountain Stance that modifies the bonus from Bracers of Armor to allow for stacking of otherwise unstackable bonuses without the need to use a separate macro.
+
+```json
+{
+    "key": "AdjustModifier",
+    "mode": "add",
+    "relabel": "PF2E.SpecificRule.MountainStance.BracersOfArmor",
+    "selector": "ac",
+    "slug": "bracers-of-armor",
+    "value": 4
+}
+```
+
+Note that this combines with the flat modifier on the Bracers of Armor
+
+```json
+{
+    "key": "FlatModifier",
+    "selector": "ac",
+    "slug": "bracers-of-armor",
+    "type": "item",
+    "value": 1
+}
+```
+
+The AdjustModifer searches for the bonus with the same selector with the same slug and adds 4. This supports add, multiply, and override so you could double a bonus, increase it by 50%, or replace it entirely with a static number as well by changing the mode. Relabel relabels the bonus, in this case it will appear as `Mountain Stance w/ Bracers of Armor` with the relabel field referring to our system localization files, but straight text in there works to provide a custom label.
+
+### Token Light
+
+The TokenLight rule element can be used to add light to a token with an effect. It should contain all the needed Foundry data for a light source, so any additional data you want to pass can be done. We suggest using a sample token to get the light looking goof for you then take the values from that token to fill in the needed data for the rule element.
+
+```json
+{
+    "key": "TokenLight",
+    "value": {
+        "animation": {
+            "intensity": 4,
+            "speed": 1,
+            "type": "torch"
+        },
+        "bright": 20,
+        "color": "#9b7337",
+        "dim": 40,
+        "shadows": 0.2
+    }
 }
 ```
 
@@ -968,12 +1053,29 @@ interface PF2CheckDCModifiers {
 
 Example (Juggernaut Feat):  
 ```json
-{"key":"AdjustDegreeOfSuccess","type":"save","selector":"fortitude","adjustment":{"success":"one-degree-better"}}
+{
+    "key": "AdjustDegreeOfSuccess",
+    "type": "save",
+    "selector": "fortitude",
+    "adjustment": {
+        "success": "one-degree-better"
+    }
+}
 ```
   
 Example (Risky Surgery Feat):  
 ```json
-{"key":"AdjustDegreeOfSuccess","type":"skill","selector":"medicine","predicate":{"all":["risky-surgery"]},"adjustment":{"success":"one-degree-better"}}
+{
+    "key": "AdjustDegreeOfSuccess",
+    "type": "skill",
+    "selector": "medicine",
+    "predicate": {
+        "all": ["risky-surgery"]
+    },
+    "adjustment": {
+        "success": "one-degree-better"
+    }
+}
 ```
 
 ### Rule Elements and Macros
@@ -1033,30 +1135,7 @@ const strikeItem = (actor.data.data.actions ?? [])
 strikeItem?.variants?.[1]?.roll(event, options);
 ```
 
-4. adding a condition and an effect with a single macro, using the giant rage as an example.
-```js
-const ITEM_UUID = 'Compendium.pf2e.feature-effects.z3uyCMBddrPK5umr'; // const ITEM_UUID = 'Compendium.pf2e.feature-effects.z3uyCMBddrPK5umr'; // Effect: Rage
-const conditionType = game.pf2e.ConditionManager.getCondition("Clumsy"); // condition clumsy
-
-// Clumsy first, the Spell effect follows clumsy
-const conditionName = conditionType.name;
-const conditionValue = (token.actor.data.items.find((x) => x.name === conditionType.name)) ? 0 : 1; // set the value of a valued condition here
-if (conditionValue) await game.pf2e.ConditionManager.addConditionToToken(conditionType, token); 
-await game.pf2e.ConditionManager.updateConditionValue(token.actor.data.items.find((x) => x.name === conditionType.name).id, token, conditionValue); // only for conditions with a value
-
-// make the effect follow the condition
-const item = await fromUuid(ITEM_UUID);
-for (const token of canvas.tokens.controlled) {
-    const existing = token.actor.itemTypes[item.type].find(e => e.name === item.name);
-    if (conditionValue && !existing) {
-        await token.actor.createEmbeddedDocuments("Item"], [item.toObject()]);
-    } else if (existing) {
-        await token.actor.deleteOwnedItem(existing.id);
-    }
-}
-```
-
-5. A full example of how to create a fully automation integrated action macro.
+4. A full example of how to create a fully automation integrated action macro.
 
 The system is currently in the process of getting full action support. A supported action can be called in a macro like this:
 ```js
@@ -1116,6 +1195,8 @@ wis-attack\
 cha-attack
 
 damage
+strike-damage
+spell-damage
 
 saving-throw\
 fortitude\
