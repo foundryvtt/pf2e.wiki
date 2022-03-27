@@ -518,6 +518,39 @@ The TokenLight rule element can be used to add light to a token with an effect. 
 }
 ```
 
+### Martial Proficiency
+
+The MartialProficiency rule element defines a new martial proficiency group.  This RE from the Gunslinger class for example
+
+```json
+{
+    "definition": {
+        "all": [
+            "weapon:category:martial"
+        ],
+        "any": [
+            "weapon:group:firearm",
+            "weapon:tag:crossbow"
+        ]
+    },
+    "key": "MartialProficiency",
+    "label": "PF2E.SpecificRule.MartialProficiency.MartialFirearmsCrossbows",
+    "slug": "martial-firearms-crossbows",
+    "value": 2
+}
+```
+
+This defines all martial firearms and crossbows into one group and sets the proficiency to 2 (expert). A separate AE-Like rule can then modify the proficiency by referencing the slug provided by this RE like so:
+
+```json
+{
+    "key": "ActiveEffectLike",
+    "mode": "upgrade",
+    "path": "data.martial.martial-firearms-crossbows.rank",
+    "value": 3
+}
+```
+
 ### ActiveEffect-Like
 
 The ActiveEffect-Like Rule Element is incredibly powerful. It is more performant, flexible, and reliable than core Foundry active effects.  The values it writes are done before many of the other steps of data preparation, making it safe to set flags that other rule elements can read from.  This rule element from the barbarian dedication feat sets a flag that the barbarian instincts can pick up in their predicates to change the damage dealt to be correct for the dedication.  By setting the flag under `flags.pf2e.rollOptions...` it can be read by predicates like those set by `ToggleProperty` or `FlatModifier`.  Setting flags with this should be considered more reliable than the other rule elements since we know it comes before all other rule elements in data preparation.  Best practice is also `camelCaseForPropertyNames`.
@@ -532,7 +565,7 @@ Example (Barbarian Dedication flag) (See RollOption below for an easier implemen
 }
 ```
 
-These flags can be stored as boolean, but JavaScript interprets non-zero numbers as true, and 0 as false.  So a value of `"@actor - 15"` would be read as true until the actor reached level 15, then turn false.  At level 16 the flag would again be read as true.
+These flags can be stored as boolean, but JavaScript interprets non-zero numbers as true, and 0 as false.  So a value of `"@actor.level - 15"` would be read as true until the actor reached level 15, then turn false.  At level 16 the flag would again be read as true.
 
 We can also store custom modifiers.  Each feat in the barbarian dedication has this rule element on it using the `add` mode to count the number of feats taken from the dedication.
 
