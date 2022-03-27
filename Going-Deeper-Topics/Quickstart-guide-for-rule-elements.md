@@ -447,6 +447,17 @@ MultipleAttackPenalty
 }
 ```
 
+### Lose Hit Points
+
+The LoseHitPoints rule element is for effects that remove max and current HP from an actor. The only use in the system is Drained currently, but anything else that works similarly can be automated with it. This example below removes the actor's level from hit points. The difference between this and a negative FlatModifier to hp is that this also reduces the current HP on application, effectively damaging the actor at the same time as reducing the maximum.
+
+```json
+{
+    "key": "LoseHitPoints",
+    "value": "@actor.level"
+}
+```
+
 ### Adjust Strike
 
 AdjustStrike allows you to modify the properties of an existing strike, such as adding or removing a trait from the strike. You must provide a definition for the strikes to be modified. You can define the adjustment to hit specific weapon names/slugs, such as the example below which adds the trip trait to the wolf jaws strike when flanking.
