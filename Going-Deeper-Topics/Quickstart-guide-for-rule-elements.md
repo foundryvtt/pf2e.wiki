@@ -74,7 +74,7 @@ A slightly more advanced case appears in inspire courage, only one of these cont
             "fear"
         ]
     },
-    "selector":"will",
+    "selector":"saving-throw",
     "type":"status",
     "value":1
 }
