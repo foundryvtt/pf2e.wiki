@@ -694,11 +694,11 @@ Another use is for the choices to be the uuids of items. In combination with Gra
  ```json
 {
 	"key":"ChoiceSet",
-	"prompt":"Select a clan weapon."
+	"prompt":"Select a clan weapon.",
 ```
 "prompt" creates a heading on the prompt, to tell the character what choice they are making.
 ```json
-	"adjustName":false
+	"adjustName":false,
 ```
 "adjustName" determines whether to edit the name of the original item to include the selection made.
 ```json
@@ -706,12 +706,12 @@ Another use is for the choices to be the uuids of items. In combination with Gra
 		"value":"Compendium.pf2e.equipment-srd.kJJvKm80KwWXPukV"
 	}, {
 		"value":"Compendium.pf2e.equipment-srd.BtncTx8EfxTsHqQI"
-	}]
+	}],
 ```
 The choices are defined here. A label isn't needed if a uuid is supplied, as it will default to the item's name.
 ```json
 	"label":"Clan Weapon",
-	"flag":"clanWeapon"
+	"flag":"clanWeapon",
 ```
 "flag" manually sets the flag's name for the rulesSelections data path. This is useful if you do not want it to use the item's name.
 ```json
