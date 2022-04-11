@@ -53,20 +53,25 @@ Create a spellcasting entry for each type of spellcasting you have. For example,
 When you create a spellcasting entry, you have to pick the spellcasting type (prepared, spontaneous, innate, focus, or ritual), the magic tradition (arcane, divine, occult or primal), and the spell ability. If you select prepared, you can also choose to be a flexible prepared caster.
 
 All spellcasting entries will start empty. To add spells to a spellcasting entry, click on the magnifying glass and drag the spell you want onto the sheet into the appropriately leveled slot:
+
 ![image](uploads/a7c60b5d1fe6786a7d6ab7edfa15236e/image.png)
+
 The spell browser will be automatically filtered to e.g. show 1st level arcane spells only.
 
 To cast a spell, press the cast button. The spell will appear in the chat log, and the number of uses per day will go down by 1 except for cantrips.
+
 ![image](uploads/9957e8f63a372ab598701c077ebd1712/image.png)]
 
 You can also click on the spell's icon to send it to chat without casting it.
 
 **Innate Casting**
 To increase the uses per day of an innate spell, type into the right-most tiny box. Press the refresh icon to recover any expended uses.
+
 ![image](uploads/f21b6af3aa77c24bc36eb2c8740cde56/image.png)
 
 **Prepared Casting**
 As well as adding spells to your preparation shortlist, you need to set your spell slots for each spell level:
+
 ![image](uploads/5ef410078b6993feb93b9cfe1a94ed35/image.png)
 
 Once you have some spell slots, you can drag spells from the preparation shortlist into the relevant slot. To heighten a spell, simply drag it onto a higher level slot:
@@ -76,6 +81,7 @@ You can click the book icon to hide the preparation shortlist for that level of 
 
 **Spontaneous Casting**
 To increase the uses per day of a spontaneous spell, type into the right-most tiny box. Press the refresh icon to recover any expended uses.
+
 ![image](uploads/f21b6af3aa77c24bc36eb2c8740cde56/image.png)
 
 you can drag spells onto a higher level slot if you learn them as a heightened spell.
@@ -110,23 +116,26 @@ Most damage and healing spells will heighten automatically. The exceptions are s
 This covers the unique features of each class - see above for general advice on spellcasting etc. 
 
 ### Alchemist
-This is probably the least-supported class right now. Some class feats have been automated, but there's no in-built formula book or ability to track infused reagents.
+Navigate to the Crafting tab to manage your reagents and infused items. Firstly, you need to add some formulae to 'Known Formulas' by pressing "Open Inventory Browser":
 
-**Infused Reagents**
+![image](uploads/f796fb7e7b4b84c97f66958828222192/image.png)
 
-Create a consumable item called “Infused Reagents”. Set the carried bulk to "Light" and untick ‘Auto Destroy’ on the Details tab.
+The browser will show all consumable items - use the filters on the left to narrow down the options, and then drag and drop into 'Known Formulas'. 
 
-![image](uploads/7f33dca99a9d22dd6c3d63b0848152e5/image.png)
+**Advanced Alchemy**
+Drag the formulas you want to create in the morning here:
 
-**Infused Items**
+![image](uploads/2f28e932db36e56464955fc3ab9357cf/image.png)
 
-There’s several options available. This guide describes one option - if this doesn’t work for you, come ask in the Discord for other options.
+Use the + and - to adjust how many of each item you want, and the stars to track signature items. The reagent cost box shows you the total cost in terms of infused reagents. Once you're done, press "Complete Daily Crafting" and you'll expend the correct number of infused reagents and create temporary items in your inventory:
 
-Create a folder in the items directory. Add each alchemical item the PC can create into this folder, and add (Infused) to the name. Give the alchemist PC ownership of the folder. They can drag items from this folder into their character sheet when they create an infused item. 
+![image](uploads/f19b201755b96c803017895d88531328/image.png)
 
-**Formula Book**
+**Quick Alchemy**
 
-There are a couple of options to track your known formulae. One option is a journal page, and another is to edit the 'formula book (blank)' item. You can drag an alchemical item into the journal/item description in edit mode, and Foundry will create a link automatically.
+Tick the ticky box, and then press the little hammer symbol for the relevant item:
+
+![image](uploads/b56fc06b7a7c58c788e1c12ade37ab5b/image.png)
 
 **Bombs**
 
