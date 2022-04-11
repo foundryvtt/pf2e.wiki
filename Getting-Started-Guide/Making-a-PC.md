@@ -8,11 +8,12 @@ You can find the ability scores at the bottom of the character sheet. You need t
 The modifier will be automatically calculated.
 
 ## Proficiencies
-Some of your proficiencies will be automatically set by adding your ancestry or class. Any proficiency from another source (like your background!), relates to a Lore skill, or that requires a choice needs to be manually set. 
+Some of your proficiencies will be automatically set by adding your ancestry and heritage, background, class or deity. 
 
-There's a small box next to anything that has a proficiency. If you left click, it increases your proficiency by one step. If you right click, it decreases your proficiency by one step. Each degree of proficiency also has a different colour to make it easier to distinguish:
+You need to manually set proficiences for Lore skills, or where you need to make a choice (like a Fighter deciding between Acrobatics and Athletics. 
 
-![image](uploads/f2a7f53e7a6bb3bb9853421e830bc423/image.png)
+To set a proficiency, click on 'Untrained' and select the correct training level from the drop down:
+![image](uploads/d3af5a2e39e7e6a858933cdcdf7ab61a/image.png)
 
 ## Ancestries
 Click on the + symbol to open a folder with all the ancestries, and drag and drop the one you want into the ancestry box. 
@@ -21,39 +22,23 @@ Click on the + symbol to open a folder with all the ancestries, and drag and dro
 The ancestries will automatically set your hit points, speed, size, and add the ancestry features onto the Feats page of the character sheet. If you need to make a choice for your ancestry, you’ll need to add that manually.
 
 ### Heritages
-You need to type this in on the front page.  You should also add a copy to the ‘Feats’ page - you can find the heritages in the ‘Ancestry Features’ compendium. 
+Click on the + symbol to open a folder with all the heritages, and drag and drop the one you want into the heritage box. 
 
-The heritages (except those from the Lost Omens Ancestry Guide) should give bonuses automatically to skill rolls, saves, movement types etc. If a heritage gives you an extra feat, you’ll need to add that manually. 
+Heritages will automatically give you any relevant skills, feats, and actions.
 
 ## Backgrounds
 Click on the + symbol to open a folder with all the backgrounds, and drag and drop the one you want into the background box. 
 
-The skill feat from your background will be added automatically. 
+The skill feat and trained skill (except the Lore skill!) from your background will be added automatically. 
 
 ## Classes
 Click on the + symbol to open a folder with all the classes, and drag and drop the one you want into the class box. 
 
-You’ll automatically get your class features added as you level up. The only exception are features where you have to decide between different options (barbarian instincts, rogue rackets, etc), in which case you need to add  the one you want. To find the class features, open the Feats tab of the compendium browser, and set the ‘feat type’ to ‘Class Features’.
+You’ll automatically get your class features added as you level up. 
 
-You also get your hit points from your class automatically (this, plus the automatical hit points from your ancestry mean you don't need to calculate this manually), and your proficiencies will also advance as you level.
+You also get your hit points from your class automatically (this, plus the automatic hit points from your ancestry mean you don't need to calculate this manually), and your proficiencies will also advance as you level.
 
 See below for information on how each class works in Foundry.  Firstly, here's some general advice on how class features and other abilities are implemented.
-
-**Feats**
-
-Your class and ancestry tell the character sheet what feat slots to give you. To add a feat to a category, drag it from bonus feats into the correct slot.
-
-You can edit your class or ancestry to give more feat slots, but there's no support for e.g. getting an extra general feat from taking Versatile Heritage as a human. 
-
-Adding a new feat slot to a class:
-
-![image](uploads/aa550cb8666b3d54febfab51684e18be/image.png)
-
-**Subclasses**
-
-Many classes have a choice of subclasses at level 1 Like Rogue Racket or Witch Patron Theme. Those will be added as a class feature that lists the available choices, you can post them to chat by clicking the icon or edit them to drag out the option onto the character sheet. After that the class feature can be safely deleted or kept
-
-![image](uploads/0d7827cf11454c386bf0349967d21d4b/image.png)
 
 **Key Attributes**
 
@@ -61,50 +46,51 @@ If your class or subclass lets you pick your key attribute, you need to set it m
 
 ![image](uploads/cf9ffec6df2b999b7cf68be03f87a989/image.png)
 
-**Proficiency with a Specific Chosen Weapon**
-
-Some classes give you proficiency with a specific weapon group that you pick, e.g. a cleric's favoured weapon, or a fighter's chosen weapon group. If your class automatically gives you proficiency with a specific weapon (e.g. for bards, rogues and wizards), you can skip this step - it's only relevant if you get to pick the type of weapon.
-
-To add a new proficiency, go to the bottom of the Proficiencies page, and select the one you want. You can select an entire group of weapons, or a single one.
-
-![image](uploads/8b3055bfd7cf424cc95e213e3a99e078/image.png)
-
 ## Spell Casting
 
 Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
 
-When you create a spellcasting entry, you have to pick the magic tradition (e.g. arcane, divine, occult or primal) and the spellcasting type (prepared, spontaneous or innate).  
+When you create a spellcasting entry, you have to pick the spellcasting type (prepared, spontaneous, innate, focus, or ritual), the magic tradition (arcane, divine, occult or primal), and the spell ability. If you select prepared, you can also choose to be a flexible prepared caster.
+
+All spellcasting entries will start empty. To add spells to a spellcasting entry, click on the magnifying glass and drag the spell you want onto the sheet into the appropriately leveled slot:
+![image](uploads/a7c60b5d1fe6786a7d6ab7edfa15236e/image.png)
+The spell browser will be automatically filtered to e.g. show 1st level arcane spells only.
+
+To cast a spell, press the cast button. The spell will appear in the chat log, and the number of uses per day will go down by 1 except for cantrips.
+![image](uploads/9957e8f63a372ab598701c077ebd1712/image.png)]
+
+You can also click on the spell's icon to send it to chat without casting it.
+
+**Innate Casting**
+To increase the uses per day of an innate spell, type into the right-most tiny box. Press the refresh icon to recover any expended uses.
+![image](uploads/f21b6af3aa77c24bc36eb2c8740cde56/image.png)
 
 **Prepared Casting**
+As well as adding spells to your preparation shortlist, you need to set your spell slots for each spell level:
+![image](uploads/5ef410078b6993feb93b9cfe1a94ed35/image.png)
 
-When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's spellbook. You need to add spell slots by editing this number:
+Once you have some spell slots, you can drag spells from the preparation shortlist into the relevant slot. To heighten a spell, simply drag it onto a higher level slot:
+![image](uploads/842e7e7e8924b8f825d482b4f180d092/image.png)
 
-![image](uploads/b16971eb7bab3d071efb399a8044672b/image.png)
-
-Once you can see the spell slots, you can drag spells from the spellbook into the slots. If you drag a lower level spell into a higher level slot, it will automatically heighten it.
+You can click the book icon to hide the preparation shortlist for that level of spells.
 
 **Spontaneous Casting**
+To increase the uses per day of a spontaneous spell, type into the right-most tiny box. Press the refresh icon to recover any expended uses.
+![image](uploads/f21b6af3aa77c24bc36eb2c8740cde56/image.png)
 
-When you create a prepared casting entry, it'll be empty. Click on 'Spell Browser' to browse the list of spells (you can use the filters on the right to see a more relevant subset). Drag the spell you want into the prepared spellcasting area, and it will be entered into the character's repertoire. 
-
-The blue-circled number is the number of remaining spell slots, and the red-circled number is the total number of spell slots for that level. The yellow -circled symbol will refresh your spell slots, and the 'Cast' button will use a slot up.
-
-![image](uploads/51ee76ffbd9f7b0d83ca87c8b3065e83/image.png)
-
-If you're a spontaneous caster, you can drag spells from the compendium into your repertoire. When you drag them, they'll only go into their basic level (e.g. Acid Arrow must be 2nd level). Once it's in your repertoire, you can drag it into a new level and everything will update automatically. 
+you can drag spells onto a higher level slot if you learn them as a heightened spell.
 
 To make a spell your signature spell, press the star icon. A copy of the spell will be added at each level, and if you cast from that level, the correct values will be used. The same description is shared across all the versions of the signature spell if you want to add any notes:
 
 ![image](uploads/bfd3ce774ff186e5af726624c0682fe0/image.png)
 
 **Focus Spells**
-To set up focus spells, you pick that from the magic tradition menu, and the type is largely irrelevant.
-
-![image](uploads/251a82b93bfc375acb12471328657def/image.png)
-
 Once you have a focus spellcasting entry, the number in the blue circle will show the size of your focus pool. As you acquire new class features and feats, it will increase.
 
 ![image](uploads/c4b1f3b76c6f80fa831fdc73b8baf43c/image.png)
+
+As you cast focus spells, you'll automatically spend focus points. Click the empty circle when you refocus.
+![image](uploads/0c5091ed61cba24796761968e661e3e5/image.png)
 
 **Multi-Action Spells**
 
