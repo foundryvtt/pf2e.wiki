@@ -116,46 +116,6 @@ let weapon = 'Fist';
 (actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event);
 ```
 </details>
-<details id="Adding-Bonus-Dice">
-  <summary>Adding Bonus Dice</summary>
-**Adding Bonus Dice**
-
-The Macro below will show you the basic framework on how to add bonus dice to your actor (character) and then to include it in your damage rolls. We will use precise strike from the Swashbuckler as an example of this.
-
-To do this is as a simple 4 step process.
-
-1. First you need to determine the size of the dice you're attempting to add to your damage. Below is a small script that should be easy enough to understand. diceNumber is the size of your dice, die size is d6, etc, and so forth.
-2. Run the script in a macro in your game with the desired token/actor selected with which you wish to apply this too.
-3. Create a damage macro referring to the weapon's damage you wish to roll and select the Precise Strike dice that was previously added to your character.
-4. You can now roll this macro with the custom dice from your hotbar.
-
-Below are the example scripts to help get you started with adding custom bonus dice and how to roll them.
-
-
-
-**Example script to add Precise Strike bonus dice to a character.**
-
-``` js
-actor.addDamageDice({
-    selector: 'damage',
-    name: 'Precise Strike',
-    diceNumber: 1,
-    dieSize: 'd6',
-    category: 'precision',
-    options: {
-      all: ['Precise Strike']
-    }
-});
-```
-
-**Example Critical Damage macro using Precise Strike as bonus dice.**
-
-```js
-let weapon = 'Fist';
-(actor.data.data.actions ?? []).filter(action => action.type === 'strike').find(strike => strike.name === weapon)?.critical(event, [`Precise Strike`]);
-```
-
-</details>
 
 ### Adding Custom Modifiers
 
@@ -264,26 +224,6 @@ Thievery
 
 </details>
 
-<details id="Pathfinder-Agent-Dedication">
-  <summary>Pathfinder Agent Dedication</summary>
-
-This macro will add the Pathfinder Agent Dedication skill to your character sheet. 
-
-``` js
-const level = actor.data.data.details.level.value; 
-const skills = Object.values(actor.data.data.skills); 
-(async () => { 
-  for (const skill of skills) { 
-    await actor.removeCustomModifier(skill.name, 'Pathfinder Agent Dedication');
-    if (skill.rank === 0) {
-      await actor.addCustomModifier(skill.name, 'Pathfinder Agent Dedication', level, 'proficiency'); 
-    }
-  } 
-})();
-```
-
-</details>
-
 
 ### Other automations
 
@@ -291,7 +231,7 @@ const skills = Object.values(actor.data.data.skills);
 <details>
   <summary> Consumable Tracking - Bolts </summary>
 
-This Macro is pretty self explanatory. It will look for a consumable in the selected character's inventory called "Bolts" and use and remove one of them. Useful for quickly removing bolts every time they are fired.
+This Macro is pretty self explanatory. It will look for a consumable in the selected character's inventory called "Bolts" and use and remove one of them. Useful for quickly removing bolts every time they are fired. This is left as an example of a complex macro, ammunition tracking is part of the base system.
 
 
 ```js
@@ -332,7 +272,7 @@ speaker: { actor: actor, alias: actor.name },
 <details id="Craft-Item">
   <summary> Craft Item </summary>
 
-This macro will allow you to roll the relevant craft checks required for crafting an item as per the craft in the PF2E Craft item rules.
+This macro will allow you to roll the relevant craft checks required for crafting an item as per the craft in the PF2E Craft item rules. This is left as an example of a complex macro, this functionality is baked in as part of the crafting tab on PC sheets.
 
 
 ``` js
@@ -1063,21 +1003,4 @@ if (actor) {
 }
 ```
 
-</details>
-
-<details id="weapon-specialization">
-  <summary>Remove obsolete Weapon Specialization</summary>
-
-Before version 1.9.2, Weapon Specialization and Greater Weapon Specialization were not automated by the system and were provided by a macro on this page. The following macro will remove leftover modifiers from actors that used either Weapon Specialization macro prior to its automation.
-
-```js
-(async () => {
-  await actor.removeCustomModifier('expert-damage', 'Weapon Specialization');
-  await actor.removeCustomModifier('master-damage', 'Weapon Specialization');
-  await actor.removeCustomModifier('legendary-damage', 'Weapon Specialization');
-  await actor.removeCustomModifier('expert-damage', 'Greater Weapon Specialization');
-  await actor.removeCustomModifier('master-damage', 'Greater Weapon Specialization');
-  await actor.removeCustomModifier('legendary-damage', 'Greater Weapon Specialization');
-})();
-```
 </details>
