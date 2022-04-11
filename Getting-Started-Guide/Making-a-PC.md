@@ -123,6 +123,7 @@ Navigate to the Crafting tab to manage your reagents and infused items. Firstly,
 The browser will show all consumable items - use the filters on the left to narrow down the options, and then drag and drop into 'Known Formulas'. 
 
 **Advanced Alchemy**
+
 Drag the formulas you want to create in the morning here:
 
 ![image](uploads/2f28e932db36e56464955fc3ab9357cf/image.png)
@@ -149,14 +150,19 @@ The bard features, feats and focus spells have been automated.
 Inspire Courage has a link to an effect within the spell description. 
 
 ### Barbarian
-You need to manually add the instinct - make sure to add a specific instinct for animal or dragon, rather than the general one (e.g. you want Ape Animal Instinct, not Animal Instinct). 
 
 **Rage**
 
 Once you have your instinct, applying the Rage effect (which you can find in the Rage action on your sheet) will add all the correct bonuses.
 
-The rage effects won't apply Clumsy. You can either do that manually, or use the wiki from this 
-[page](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Quickstart-guide-for-rule-elements#rule-elements-and-macros).
+** Giant Instinct Weapon**
+
+All weapons are medium sized by default. To increase the weapon size (and get the benefits of your Rage!), click here:
+
+![image](uploads/678349f7416e132d51174bdc20baea89/image.png)
+
+The rage for a giant instinct barbarian won't apply Clumsy automatically, and so you'll need to do that manually.
+
 
 ### Champion
 The champion features, feats and focus spells have been automated. 
@@ -176,9 +182,6 @@ Blade Ally lets you have more property runes than normal, and so there's a serie
 ![image](uploads/1943cca70a6b5a5c81bec11b1fa0e3f6/image.png)
 
 ### Cleric
-**Doctrine**
-
-Foundry will automatically give you a generic doctrine at the relevant levels. You need to manually drag in the correct warpriest or cloistered cleric version - these are linked to from the generic doctrine
 
 **Divine Font**
 
@@ -189,9 +192,10 @@ The best way to track this is to make a divine spontaneous spellcasting entry wi
 You can drag every single divine spell into your cleric's prepared spellbook, but it's probably easier to just drag the spells in that they regularly prepare.
 
 ### Druid
+
 **Animal/Dinosaur/Whatever Form Spells**
 
-All of the form spells (except Dragon Form, which is in the next release) are included in the Spell Effect compendium.
+All of the form spells are included in the Spell Effect compendium.
 
 When you use a form spell, you are allowed to use your own attack modifier instead of the spells. If you use your own modifier, you can benefit from item bonuses - however, any potency runes on a Handwrap of Mighty Blows won't apply at all when using the form spells. 
 
@@ -258,6 +262,14 @@ You need to set the chosen weapon group manually by pressing the 'Add' button ne
 
 This will give you master proficiency in all weapons of that group, instead of only simple and martial weapons. If you need to be specific about having lower proficiency with advanced weapons of that type, you'll need to select the specific weapon groups individually. 
 
+### Gunslinger
+
+to be updated
+
+### Inventor
+
+to be updated
+
 ### Investigator
 
 **Devise a Stratagem**
@@ -265,6 +277,10 @@ This will give you master proficiency in all weapons of that group, instead of o
 If you tick the 'Devise a Stratagem' toggle on the action page, your attack roll will use Intelligence instead of Strength or Dexterity, and the damage from Strategic Strike will be applied. 
 
 There isn't a great way to model the 'roll before, and then decide what to do' - the best advice is to toggle Devise a Stratagem, roll the attack, and then use that to decide what to do. If you attack the same target, you can keep that attack roll (and if you press damage, it'll apply strategic strike). If you want to attack someone else, untick Devise a Stratagem to lose the Investigator bonuses. 
+
+### Magus
+
+to be updated
 
 ### Monk
 **Stances**
@@ -330,6 +346,15 @@ Sneak attack doesn't work with simple weapons automatically. To make it work, yo
 
 ![image](uploads/627b2d1c6b8018a9d5ba3b2e3a91b5ba/image.png)
 
+### Sorcerer
+**Blood Magic**
+
+There are links to blood magic effects in the class feature.
+
+### Summoner
+
+to be updated
+
 ### Swashbuckler
 **Panache**
 
@@ -340,11 +365,6 @@ When you have panache, all the relevant bonuses should be automatically applied.
 **Finisher**
 
 If you want to make a finishing strike, tick the 'Finisher' toggle.
-
-### Sorcerer
-**Blood Magic**
-
-There are links to blood magic effects in the class feature.
 
 ### Witch
 
@@ -412,6 +432,9 @@ If an effect says it's expired, it stops applying any bonuses. You can either le
 
 Making your own effects is easy - have a look at [the quickstart guide for rule elements](Going-Deeper-Topics/Quickstart-guide-for-rule-elements) for more details!
 
+## Crafting
+to be updated
+
 ## Equipment
 Most items that give bonuses should work automatically, so long as you have worn or invested them. 
 
@@ -433,6 +456,9 @@ See the NPC page for advice on setting up a loot actor with mystified/unidentifi
 You can apply weapon and armor runes from the 'Details' tab of the item
 
 ![image](uploads/5b5668578fb23309fd1efba948f3ad7a/image.png)
+
+## Hiding Bits of the Character Sheet
+to be updated
 
 ## Levelling Up
 You can alter your character's level in the top right corner of the sheet. The following things will be handled automatically:
