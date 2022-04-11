@@ -159,39 +159,11 @@ let weapon = 'Fist';
 
 ### Adding Custom Modifiers
 
-There are a number of methods to add modifiers/Penalties as well as conditional modifiers/Penalties to the PC whether it be through the UI, Macros, or scripting it through the Rule Elements. Below we briefly lay out the framework for adding and removing them via Macros & via the Rule Elements UI.
-
-<details id="custom-mods-via-script">
-  <summary>Adding Custom Modifiers (using scripts (Old method))</summary>
-
-
-To add extra rules that can be toggled on when using the optional "Shift" command roll you will need to add custom modifiers via scripts. Similar to how Bonus dice are added. The below example will add "Keen Eyes" to your character sheet as an optional bonus in the bonuses menu.
-
-
-```js
-actor.addCustomModifier('perception', 'Keen Eyes', 2, 'circumstance', { all: ['visual'] });
-```
-
-Another example of conditional modifiers is the short script below for Backstabber which will add +1 untyped damage to any damage rolls that contain the trait "Backstabber" and the target is flat-footed.
-
-```js
-actor.addCustomModifier('damage', 'Backstabber', 1, 'untyped', { all: ['backstabber', 'target:flatFooted'] });
-```
-
-Unlike adding custom modifiers to skills, however, you can't use the UI to remove bonuses to attack/damage rolls and will have to use a script so use these with caution. Below is an example of removing the backstabber custom modifier.
-
-```js
-actor.removeCustomModifier('damage', 'Backstabber')
-
-```
-
-
-</details>
 
 <details id="custom-mods-via-rules">
   <summary>Adding Custom Modifiers (using Rule Elements)</summary>
 
-Rules Element is a method of adding modular penalties/bonuses to your character through the use of custom rules assigned to items or objects in your game.
+Rules Element is the method of adding modular penalties/bonuses to your character through the use of custom rules assigned to items or objects in your game.
 
 To enable rule elements browse to your "Configure Settings" on the settings tab denoted by cogwheels in the top right-hand corner.
 
@@ -199,14 +171,12 @@ Tick the "Advanced Rule Element UI" and Save Changes.
 
 You show now see a new tab on almost every object/item/feat/spell etc in PF2E called "Rule". While this item is on your PC it will add its relevant bonuses in much the same way adding custom modifiers via script does.
 
-**WARNING** These are still experimental and can break your character sheet. It's suggested you don't mess with these unless you know what you are doing (Or make backups of PCs).
-
 
 Below is an example of adding the "Backstabber" trait via a rule element to your PC.
 
 ```js
 {
-    "key":"PF2E.RuleElement.FlatModifier",
+    "key":"FlatModifier",
     "selector":"damage",
     "label":"Backstabber",
     "value":2,
