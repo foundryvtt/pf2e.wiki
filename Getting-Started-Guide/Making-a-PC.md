@@ -65,11 +65,13 @@ To cast a spell, press the cast button. The spell will appear in the chat log, a
 You can also click on the spell's icon to send it to chat without casting it.
 
 **Innate Casting**
+
 To increase the uses per day of an innate spell, type into the right-most tiny box. Press the refresh icon to recover any expended uses.
 
 ![image](uploads/f21b6af3aa77c24bc36eb2c8740cde56/image.png)
 
 **Prepared Casting**
+
 As well as adding spells to your preparation shortlist, you need to set your spell slots for each spell level:
 
 ![image](uploads/5ef410078b6993feb93b9cfe1a94ed35/image.png)
@@ -80,6 +82,7 @@ Once you have some spell slots, you can drag spells from the preparation shortli
 You can click the book icon to hide the preparation shortlist for that level of spells.
 
 **Spontaneous Casting**
+
 To increase the uses per day of a spontaneous spell, type into the right-most tiny box. Press the refresh icon to recover any expended uses.
 
 ![image](uploads/f21b6af3aa77c24bc36eb2c8740cde56/image.png)
@@ -91,12 +94,17 @@ To make a spell your signature spell, press the star icon. A copy of the spell w
 ![image](uploads/bfd3ce774ff186e5af726624c0682fe0/image.png)
 
 **Focus Spells**
+
 Once you have a focus spellcasting entry, the number in the blue circle will show the size of your focus pool. As you acquire new class features and feats, it will increase.
 
 ![image](uploads/c4b1f3b76c6f80fa831fdc73b8baf43c/image.png)
 
 As you cast focus spells, you'll automatically spend focus points. Click the empty circle when you refocus.
 ![image](uploads/0c5091ed61cba24796761968e661e3e5/image.png)
+
+When you add a new focus spell, you can use the Class filter to help narrow the search. To find focus cantrips, make sure to select 'cantrip' as well as 'focus'
+
+![image](uploads/458f4ef71b4e41f181f42049137ec3fa/image.png)
 
 **Multi-Action Spells**
 
@@ -143,11 +151,7 @@ Tick the ticky box, and then press the little hammer symbol for the relevant ite
 Bomb splash damage is added into the main damage of the bomb. 
 
 ### Bard
-The bard features, feats and focus spells have been automated. 
-
-**Inspire Courage**
-
-Inspire Courage has a link to an effect within the spell description. 
+The bard features, feats and focus spells have been automated, but you need to add the individual focus spells manually. To apply buffs like Inspire Courage to your allies, get their players to drag and drop the spell effect from the spell's description onto their PC token.
 
 ### Barbarian
 
@@ -169,7 +173,7 @@ The champion features, feats and focus spells have been automated.
 
 **Champion Reactions**
 
-The reactions for good champions need to be handled manually, but the damage bonuses from the evil champion reactions are handled via two toggles (one for evil damage, and one for negative damage).
+You need to manually assign the reaction type for your type of champion. The effects of the good champion reactions need to be handled manually, but the damage bonuses from the evil champion reactions are handled via two toggles (one for evil damage, and one for negative damage).
 
 **Lay on Hands and Touch of Corruption**
 
@@ -177,9 +181,7 @@ There are two versions of each of these spells, one that does healing and one th
 
 **Divine Ally (Blade)**
 
-Blade Ally lets you have more property runes than normal, and so there's a series of Effects for the blade ally runes. You need to set the target of the effect to your chosen weapon:
-
-![image](uploads/1943cca70a6b5a5c81bec11b1fa0e3f6/image.png)
+Blade Ally lets you have more property runes than normal, and so there's a series of Effects for the blade ally runes. When you apply the rune, you'll be prompted to select a weapon.
 
 ### Cleric
 
@@ -200,22 +202,6 @@ All of the form spells are included in the Spell Effect compendium.
 When you use a form spell, you are allowed to use your own attack modifier instead of the spells. If you use your own modifier, you can benefit from item bonuses - however, any potency runes on a Handwrap of Mighty Blows won't apply at all when using the form spells. 
 
 The effects included with the system don't change the token's artwork when you shapeshift. This is fairly easy to do - we just don't have the artwork. Have a look at the rules element [page](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Quickstart-guide-for-rule-elements#token-image) for details on how to do this. 
-
-**Wild Shape Focus Spell**
-
-If you add the Wild Shape focus spell, you get a toggle to activate a +2 status bonus to attack rolls. This should only be turned on if you're using your own attack modifier with the Wild Shape spell. The current version of the bonus isn't clever, and so will apply to any attack roll you make, regardless of what attack modifier you're using. Make sure to only tick the toggle when you're using your attack modifier!
-
-Here's some more advice on setting this up correctly:
-
-If your attack proficiency is **lower** than the form spell's (even with the +2 status bonus from Wild Shape), you can use the strike applied by the form spell. Don't tick the 'Use your own attack...' box!
-
-If your attack proficiency is **higher** than the spell's, tick the 'Use your own attack...' toggle. When you attack, use the strike button from the spell. Foundry will automatically apply your proficiency bonus (because it's higher than the spell's), and you'll get the +2 status bonus as well.
-
-If your attack proficiency is **one lower** than the spell's, things are a bit more complicated. You need to tick the 'Use your own attack...' toggle, and then manually select the correct proficiency when making the strike: 
-
-![image](uploads/16d72cb1dedd5ee7302f17e7aa8b8074/image.png)
-
-This will give you the correct result, i.e. a +1 bonus compared to using the spell's attack value. 
 
 **Handwraps of Mighty Blows and Wild Shape**
 
@@ -298,22 +284,6 @@ You need to set the chosen weapon groups manually by pressing the 'Add' button n
 ![image](uploads/1f953c79d52b8312cbe9008d9a8fe913/image.png)
 
 You can either add all of the monk weapons one-by-one, or just the ones you use regularly. 
-
-**Handwraps of Mighty Blows and Monk Stances**
-
-Getting the Handwraps of Mighty Blows to affect the monk stance attacks works with newly created Handwraps of mighty blows.
-
-Getting Property runes to work is a bit more tricky. Firstly, you need to enable the Advanced Rules UI from the game setting menu:
-
-![image](uploads/05862386c27203d4e53cf19685c2271e/image.png)
-
-Then, go to the Handwraps item and go to the Rules tab. Click "New Rule Element", and copy and paste one of the rule elements in this file: [TextFile](https://cdn.discordapp.com/attachments/697845559435853865/834987795126812682/handwrap_runes.txt)
-
-The result should look similar to this. 
-
-![image](uploads/81f2d720a761954617f120fc29b9e06a/image.png)
-
-When you get better runes, change the '1' to '2' or '3'. You can't do property runes this way.
 
 ### Oracle
 ** Mysteries and Curses **
