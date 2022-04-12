@@ -242,11 +242,13 @@ There's no specific automation for this class feature. The best solution is to p
 
 ### Gunslinger
 
-to be updated
+Once you've selected your Way, you need to add the actions it grants manually. 
 
 ### Inventor
 
-to be updated
+** Innovation **
+
+Innovations aren't automated. You'll need to create the relevant item manually. You can add any automatic effects (e.g. the bonuses from Muscular Exoskeleton) using rules elements. 
 
 ### Investigator
 
@@ -258,7 +260,9 @@ There isn't a great way to model the 'roll before, and then decide what to do' -
 
 ### Magus
 
-to be updated
+**Spellstrike**
+
+Spellstrike isn't automated - you'll need to select the appropriate damage or critical effect based on the result of your strike.
 
 ### Monk
 **Stances**
