@@ -326,7 +326,7 @@ There's a compendium called "familiar abilities" which has all of the familiar-o
 
 There's a compendium called "Actions", which has a description of each action. Drag and drop the ones you want onto your character sheet.
 
-some of these actions have links to 'action macros'. The links look like this:
+Some of these actions have links to 'action macros'. The links look like this:
 
 ![image](uploads/ce953e72adeb986e20e2f037794f16e1/image.png)
 
@@ -376,7 +376,22 @@ Making your own effects is easy - have a look at [the quickstart guide for rule 
 to be updated
 
 ## Equipment
-Most items that give bonuses should work automatically, so long as you have worn or invested them. 
+Most items that give bonuses should work automatically, so long as you have worn or invested them:
+
+![image](uploads/749526672278d52884df87ddb48fd957/image.png)
+
+## Weapons
+When you add a weapon, it's sheathed by default. You need to Draw it from the action tab to be able to use it. If the weapon can be wielded in one or two hands, you can draw it either way:
+
+![image](uploads/62456397e52f578c4a7de98ab72b7d73/image.png)
+
+Pressing drop won't actually remove the item from your inventory, and adds an options to pick it up:
+
+![image](uploads/13cf7b20872fb361a27d011e2bb17844/image.png)
+
+To be able to use a ranged weapon, you need to add the appropriate type of ammo:
+
+![image](uploads/ef9bccffb5faf93024c7c8883a81863a/image.png)
 
 ### Scrolls & Wands
 To create a scroll or wand, drag and drop a spell into inventory!
@@ -398,7 +413,9 @@ You can apply weapon and armor runes from the 'Details' tab of the item
 ![image](uploads/5b5668578fb23309fd1efba948f3ad7a/image.png)
 
 ## Hiding Bits of the Character Sheet
-to be updated
+You can hide un-needed tabs from here:
+
+![image](uploads/4bfdbadfd2867a44c9785018384b7389/image.png)
 
 ## Levelling Up
 You can alter your character's level in the top right corner of the sheet. The following things will be handled automatically:
