@@ -240,14 +240,6 @@ There's no specific automation for this class feature. The best solution is to p
 
 ![image](uploads/c603a8b036322866996b24e6add4f9f7/image.png)
 
-**Fighter Weapon Mastery and Weapon Legend**
-
-You need to set the chosen weapon group manually by pressing the 'Add' button next to combat proficiencies:
-
-![image](uploads/1f953c79d52b8312cbe9008d9a8fe913/image.png)
-
-This will give you master proficiency in all weapons of that group, instead of only simple and martial weapons. If you need to be specific about having lower proficiency with advanced weapons of that type, you'll need to select the specific weapon groups individually. 
-
 ### Gunslinger
 
 to be updated
@@ -273,48 +265,26 @@ to be updated
 
 The feats that give access to stances have links to the effects.
 
-**Mountain Stance**
-
-Due to the unique way Mountain Stance works (an item bonus that stacks with some, but not all, other item bonuses), you need to use a macro.  If you search in the 'PF2e Macros' compendium, there's one for Mountain Stance. Use this instead of anything else!
-
-**Monastic Weaponry**
-
-You need to set the chosen weapon groups manually by pressing the 'Add' button next to combat proficiencies:
-
-![image](uploads/1f953c79d52b8312cbe9008d9a8fe913/image.png)
-
-You can either add all of the monk weapons one-by-one, or just the ones you use regularly. 
-
 ### Oracle
 ** Mysteries and Curses **
 
-Each mystery has a separate effect for its minor, moderate and major curse. You need to apply the correct level of curse, and remove any other levels - e.g. if you activate your Moderate Curse, you should remove the Minor Curse. You probably want to drag the curse effects for your mystery to the action bar for easy access.
+When you apply a curse effect, you can select the level of the curse. When your curse increases, apply the curse again and select the next level. Remove each level of the curse when it goes down. 
 
 Each curse has a short summary at the end about which effects are automated, and which ones aren't.
 
 ### Ranger
 **Hunt Prey**
 
-Hunt Prey adds a toggle on the action page. Tick it to indicate you're after your hunted prey, and it will apply your hunter's edge bonuses.
+Hunt Prey adds a toggle on the action page. Tick it to indicate you're after your hunted prey, and it will apply your hunter's edge bonuses. 
 
 ### Rogue
 **Sneak Attack**
 
-Tick the ‘target is flat-footed’ button to correctly apply sneak attack damage. You can also drag the toggle to the hotbar at the bottom of the screen to create a button to turn this on and off without opening the sheet.
+If the target is flanked or flat-footed, this will automatically apply. If you need to trigger sneak attack manually, press the ‘enable abilities that require a flat-footed target’ button. You can also drag the toggle to the hotbar at the bottom of the screen to create a button to turn this on and off without opening the sheet.
 
 **Rackets & Attributes**
 
 Remember to set the key attribute for your racket.
-
-**Thief Racket**
-
-To get the ability to use Dexterity for damage rolls, you must have the Thief racket. It also can't be renamed, as it's hardcoded into the system. 
-
-**Ruffian Racket**
-Sneak attack doesn't work with simple weapons automatically. To make it work, you need to add the following rules element to every simple weapon your rogue uses (see the monk section above on how to turn on rules elements). Copy and paste:
-`{"category":"precision","dieSize":"d6","key":"PF2E.RuleElement.DamageDice","predicate":{"all":["target:flatFooted"]},"selector":"{item|_id}-damage","value":{"brackets":[{"end":4,"value":{"diceNumber":1}},{"end":10,"start":5,"value":{"diceNumber":2}},{"end":16,"start":11,"value":{"diceNumber":3}},{"start":17,"value":{"diceNumber":4}}]},"label":"Sneak Attack"}`
-
-![image](uploads/627b2d1c6b8018a9d5ba3b2e3a91b5ba/image.png)
 
 ### Sorcerer
 **Blood Magic**
