@@ -72,16 +72,6 @@ You can adjust the price of items within the merchant manually, but there’s no
 
 PCs also can’t sell automatically to merchants - if they transfer an item, they don’t get any money back. 
 
-### Looting the Dead
-
-If you toggle on this option:
-
-![image](uploads/45022f7d4569f30bc77aeee534c06dbb/image.png)
-
-Then players can open up the sheet of an NPC that has zero HP, and take their loot. This is what the player will see:
-
-![image](uploads/e7e2c12ce1a4c740fea53a640359723a/image.png)
-
 ## Running Combats
 A lot of people make use of the Quick Rolls module. This guide focuses on how to run combats without that module.
 
@@ -160,14 +150,12 @@ If you hold shift while clicking on any of these buttons (save the shield block 
 
 ![image](uploads/4aebdcd31984b9ed787c59a7c17aa821/image.png)
 
-## Variant Rules & Homebrew
+## Options and Settings
 
-If you go to the system option pages, there's support for the following optional rules:
-- Stamina
-- Automatic bonus progression
-- Free archetype
-- Proficiency without level
+If you go to the system setting page in Foundry, there's a load of different options to control:
+- automation (e.g. effects expiring, or detecting flanking)
+- metagame information (controls how much info players can see about DCs, roll results and so on)
+- variant rules (this is where you can turn on automatic bonus progression or free archetype)
+- homebrew elements (lets you add new traits)
 
-![image](uploads/76df1020d4bf181715c8e59d5de6066f/image.png)
-
-The 'Homebrew settings' option pages lets you add new traits, languages, magic schools, weapon groups, which you can then apply to custom items.
+![image](uploads/46e7fce9ba5cbc6324cc98c6d768b38b/image.png)
