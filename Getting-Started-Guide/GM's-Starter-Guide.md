@@ -1,5 +1,10 @@
 [[_TOC_]]
 
+## Modules
+There's a load of modules for PF2e, but the best advice is to start without **any** of them and only add them if you think you need them - the system is designed to be complete without using modules! 
+
+There's a list of currently recommended modules in the [FAQ] (https://discord.com/channels/880968862240239708/880968862961655819/926307091688333354on) Discord
+
 ## NPCs
 
 All published Paizo monsters are included in the system. Don't import all the NPCs at once - just import them as you need them. If you import every single NPC, your Foundry world will grind to a halt, and you'll miss any corrections to the NPCs.
@@ -154,9 +159,6 @@ To adjust the Damage taken by a creature according to circumstantial changes you
 If you hold shift while clicking on any of these buttons (save the shield block toggle) a menu will come up that allows you to increase the damage by typing in the number of additional damage taken (like weakness 3 to positive damage)
 
 ![image](uploads/4aebdcd31984b9ed787c59a7c17aa821/image.png)
-
-## Persistent Damage
-The PF2e Persistent Damage module makes handling this type of damage much easier.
 
 ## Variant Rules & Homebrew
 
