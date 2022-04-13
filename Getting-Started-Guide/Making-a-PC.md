@@ -296,8 +296,9 @@ Remember to set the key attribute for your racket.
 There are links to blood magic effects in the class feature.
 
 ### Summoner
+**Eidolon**
 
-to be updated
+There's no specific sheet for an eidolon. The best solution is to use the PF2 Animal Companion Compendia module. Set the eidolon's HP to zero, and apply all damage taken by the summoner or eidolon to the summoner's HP.
 
 ### Swashbuckler
 **Panache**
@@ -311,8 +312,11 @@ When you have panache, all the relevant bonuses should be automatically applied.
 If you want to make a finishing strike, tick the 'Finisher' toggle.
 
 ### Witch
+See the sections on spellcasting and familiars.
 
 ### Wizard
+**Drain Bonded Item**
+There's no way in the system to track this ability at present.
 
 ## Animals Companions and Familiars
 
@@ -377,7 +381,13 @@ If an effect says it's expired, it stops applying any bonuses. You can either le
 Making your own effects is easy - have a look at [the quickstart guide for rule elements](Going-Deeper-Topics/Quickstart-guide-for-rule-elements) for more details!
 
 ## Crafting
-to be updated
+Navigate to the Crafting tab. Add some formulae to 'Known Formulas' by pressing "Open Inventory Browser":
+
+![image](uploads/f796fb7e7b4b84c97f66958828222192/image.png)
+
+The browser will show all consumable items - use the filters on the left to narrow down the options, and then drag and drop into 'Known Formulas'. 
+
+
 
 ## Equipment
 Most items that give bonuses should work automatically, so long as you have worn or invested them:
