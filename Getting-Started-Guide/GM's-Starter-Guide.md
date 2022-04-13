@@ -169,7 +169,7 @@ For someone with low-light vision, set 'Dim Vision' to 200. There's no range lim
 for someone with darkvision, set 'Bright Vision' to 200, following the same logic.
 
 **Perfect Vision**
-There's an excellent module called Perfect Vision which makes token vision follow the Pathfinder 2 rules - including making darkvision only show black & white! You need to set the module to use the Pathfinder 2 rules, and that should be it.
+A module called Perfect Vision can making darkvision show in monochrome.
 
 ## Variant Rules & Homebrew
 
