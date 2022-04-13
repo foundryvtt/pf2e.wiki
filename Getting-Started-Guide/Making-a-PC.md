@@ -13,10 +13,12 @@ Some of your proficiencies will be automatically set by adding your ancestry and
 You need to manually set proficiences for Lore skills, or where you need to make a choice (like a Fighter deciding between Acrobatics and Athletics. 
 
 To set a proficiency, click on 'Untrained' and select the correct training level from the drop down:
+
 ![image](uploads/d3af5a2e39e7e6a858933cdcdf7ab61a/image.png)
 
 ## Ancestries
 Click on the + symbol to open a folder with all the ancestries, and drag and drop the one you want into the ancestry box. 
+
 ![image](uploads/23d4ab15cc93778e3643fc3d23a2c19e/image.png)
 
 The ancestries will automatically set your hit points, speed, size, and add the ancestry features onto the Feats page of the character sheet. If you need to make a choice for your ancestry, you’ll need to add that manually.
@@ -77,6 +79,7 @@ As well as adding spells to your preparation shortlist, you need to set your spe
 ![image](uploads/5ef410078b6993feb93b9cfe1a94ed35/image.png)
 
 Once you have some spell slots, you can drag spells from the preparation shortlist into the relevant slot. To heighten a spell, simply drag it onto a higher level slot:
+
 ![image](uploads/842e7e7e8924b8f825d482b4f180d092/image.png)
 
 You can click the book icon to hide the preparation shortlist for that level of spells.
@@ -100,6 +103,7 @@ Once you have a focus spellcasting entry, the number in the blue circle will sho
 ![image](uploads/c4b1f3b76c6f80fa831fdc73b8baf43c/image.png)
 
 As you cast focus spells, you'll automatically spend focus points. Click the empty circle when you refocus.
+
 ![image](uploads/0c5091ed61cba24796761968e661e3e5/image.png)
 
 When you add a new focus spell, you can use the Class filter to help narrow the search. To find focus cantrips, make sure to select 'cantrip' as well as 'focus'
@@ -159,7 +163,7 @@ The bard features, feats and focus spells have been automated, but you need to a
 
 Once you have your instinct, applying the Rage effect (which you can find in the Rage action on your sheet) will add all the correct bonuses.
 
-** Giant Instinct Weapon**
+**Giant Instinct Weapon**
 
 All weapons are medium sized by default. To increase the weapon size (and get the benefits of your Rage!), click here:
 
@@ -167,9 +171,7 @@ All weapons are medium sized by default. To increase the weapon size (and get th
 
 The rage for a giant instinct barbarian won't apply Clumsy automatically, and so you'll need to do that manually.
 
-
 ### Champion
-The champion features, feats and focus spells have been automated. 
 
 **Champion Reactions**
 
@@ -232,8 +234,6 @@ You can drag every single primal spell into your druid's prepared spellbook, but
 
 ### Fighter
 
-All of the fighter feats that can be automated, have been. 
-
 **Combat Flexibility**
 
 There's no specific automation for this class feature. The best solution is to put the extra feats into the 'bonus feats' part of the character sheet, perhaps with a note in the feat title to indicate the source. 
@@ -246,7 +246,7 @@ Once you've selected your Way, you need to add the actions it grants manually.
 
 ### Inventor
 
-** Innovation **
+**Innovation**
 
 Innovations aren't automated. You'll need to create the relevant item manually. You can add any automatic effects (e.g. the bonuses from Muscular Exoskeleton) using rules elements. 
 
@@ -270,7 +270,7 @@ Spellstrike isn't automated - you'll need to select the appropriate damage or cr
 The feats that give access to stances have links to the effects.
 
 ### Oracle
-** Mysteries and Curses **
+**Mysteries and Curses**
 
 When you apply a curse effect, you can select the level of the curse. When your curse increases, apply the curse again and select the next level. Remove each level of the curse when it goes down. 
 
@@ -421,12 +421,12 @@ You can hide un-needed tabs from here:
 
 ![image](uploads/4bfdbadfd2867a44c9785018384b7389/image.png)
 
-## Levelling Up
+## Leveling Up
 You can alter your character's level in the top right corner of the sheet. The following things will be handled automatically:
 * HP increase
-* Class features (unless they're one you have to select from a list)
+* Class features
 * New feat slots
-* Proficiency increases (unless they're from a feat that says something like "When your proficiency with simple weapons advances, advance your proficiency with this weapon too").
+* Proficiency increases
 
 You need to do the rest manually:
 * Add spells and spell slots 
