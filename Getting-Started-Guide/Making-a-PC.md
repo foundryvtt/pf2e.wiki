@@ -383,11 +383,15 @@ Making your own effects is easy - have a look at [the quickstart guide for rule 
 ## Crafting
 Navigate to the Crafting tab. Add some formulae to 'Known Formulas' by pressing "Open Inventory Browser":
 
-![image](uploads/f796fb7e7b4b84c97f66958828222192/image.png)
+![image](uploads/0093b7095290fe09026c5bf7eadfdf5b/image.png)
 
 The browser will show all consumable items - use the filters on the left to narrow down the options, and then drag and drop into 'Known Formulas'. 
 
+To craft an item, press the hammer icon. The PC will make a Crafting roll, and if they succeed, a copy of the item will be created. 
 
+![image](uploads/0e7babbd22abe371734583ad683062e2/image.png)
+
+If you select 'Free Crafting', there's no roll - the item is automatically added into your inventory.
 
 ## Equipment
 Most items that give bonuses should work automatically, so long as you have worn or invested them:
