@@ -158,19 +158,6 @@ If you hold shift while clicking on any of these buttons (save the shield block 
 ## Persistent Damage
 The PF2e Persistent Damage module makes handling this type of damage much easier.
 
-## Vision
-
-What Foundry calls 'Dim Vision' is the Pathfinder 2 equivalent of low-light vision, and 'Bright Vision' is equivalent to darkvision.
-
-For a PC with normal vision, it's best to set bright to 1 and dim to 5. This will let the player see their token, and a tiny haze of the world around them.
-
-For someone with low-light vision, set 'Dim Vision' to 200. There's no range limit on vision in Pathfinder 2, so you can adjust this number depending on the size of your map.
-
-for someone with darkvision, set 'Bright Vision' to 200, following the same logic.
-
-**Perfect Vision**
-A module called Perfect Vision can making darkvision show in monochrome.
-
 ## Variant Rules & Homebrew
 
 If you go to the system option pages, there's support for the following optional rules:
