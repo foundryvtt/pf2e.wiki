@@ -3,7 +3,7 @@
 ## Modules
 There's a load of modules for PF2e, but the best advice is to start without **any** of them and only add them if you think you need them - the system is designed to be complete without using modules! 
 
-There's a list of currently recommended modules in the [FAQ] (https://discord.com/channels/880968862240239708/880968862961655819/926307091688333354on) Discord
+There's a list of currently recommended modules in the [FAQ](https://discord.com/channels/880968862240239708/880968862961655819/926307091688333354/) on the Community Discord.
 
 ## NPCs
 
