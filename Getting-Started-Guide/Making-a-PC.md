@@ -298,7 +298,7 @@ There are links to blood magic effects in the class feature.
 ### Summoner
 **Eidolon**
 
-There's no specific sheet for an eidolon. The best solution is to use the PF2 Animal Companion Compendia module. Set the eidolon's HP to zero, and apply all damage taken by the summoner or eidolon to the summoner's HP.
+There's no specific sheet for an eidolon (yet!). The best solution is to use the PF2 Animal Companion Compendia module. Set the eidolon's HP to zero, and apply all damage taken by the summoner or eidolon to the summoner's HP.
 
 ### Swashbuckler
 **Panache**
