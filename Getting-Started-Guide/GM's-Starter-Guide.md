@@ -76,15 +76,13 @@ PCs also can’t sell automatically to merchants - if they transfer an item, the
 A lot of people make use of the Quick Rolls module. This guide focuses on how to run combats without that module.
 
 ### Initiative
-All NPCs have 0.5 added to their initiative rolls, to ensure they go before PCs on a tie. To have a PC use a different skill for initiative, there’s a drop down on the sidebar:
+To have a PC use a different skill for initiative, there’s a drop down on the sidebar:
 
 ![image](uploads/52431b92744c75f2a9185f5f146a05a9/image.png)
 
-For NPCs, you need to the roll the correct skill, and press this button from chat:
+For NPCs, click here:
 
-![image](uploads/6c90f53c1e135fad05bf8cd72eaa64fa/image.png)
-
-If you know that all of your kobold rogue NPCs will always use Stealth for initiative, you could make their perception equal to their stealth to speed up rolling initiative. Just remember to note down the real perception value in case it becomes relevant!
+![image](uploads/958f86460dad5f8e5d53509538f3a54f/image.png)
 
 ### Flanking
 Flanking is detected automatically, taking into account position, reach and abilities that prevent being flanked. It only applies to creatures on the same 'team', e.g. two player-owned tokens can flank a GM-owned token, or two GM-owned tokens can flank a player-owned token. There's no way to indicate temporary allies for the purposes of flanking.
@@ -95,11 +93,9 @@ If you target a creature with a specific condition (like flat-footed), situation
 You can also indicate that you're attacking a flat-footed target by using the toggle at the top of the PC's action tab. This won’t apply the condition to the target. What it does do is activate sneak attack and other effects that care about a flat-footed target.
 
 ### Automatic AC Comparison
-If you have a target selected and attack them, the GM (and only the GM!) will see this information in chat:
+If you have a target selected and attack them, the GM (you can adjust this in the Automation part of the system settings)) will see this information in chat:
 
 ![image](uploads/5eb449eadbe1ce610484564e58fc7146/image.png) 
-
-Note, if you're using Token Action HUD, this doesn't work right now. 
 
 ### Saves
 If a PC or NPC casts a spell, anyone who’s affected can press the ‘Save DC’ button to make their character roll a save. If the spell has a trait (e.g. fear) and you have a bonus against such effects, it will be automatically applied.
@@ -130,7 +126,7 @@ There's in-build support for all of the Pathfinder 2 conditions. Select a token,
 
 ![image](uploads/69ab9c9ac10abb042d91301ae25a5da4/image.png)
 
-You can increase the value of a condition with left click, and decrease with right click.  The effects of conditions automatically apply to everything PCs do, and everything NPCs do (so long as you use experimental strikes).
+You can increase the value of a condition with left click, and decrease with right click.  The effects of conditions automatically apply to everything PCs do, and everything NPCs do.
 
 ### Seeing Conditions and Effects 
 
@@ -144,7 +140,7 @@ If you can't see them, you can re-enable the setting from here:
 
 ### Adjusting Damage or Healing for Resistances and Weaknesses
 
-To adjust the Damage taken by a creature according to circumstantial changes you can use the buttons on a damage roll. (in order: Normal damage, half damage, double damage, toggle shield block state (if you have a shield equipped and this button is dark it will automatically reduce the final damage taken by the shields hardness and apply it to both the worn shield and the actor) and healing. 
+To adjust the damage taken by a creature according to circumstantial changes you can use the buttons on a damage roll. (in order: normal damage, half damage, double damage, toggle shield block state (if you have a shield equipped and this button is dark it will automatically reduce the final damage taken by the shields hardness and apply it to both the worn shield and the actor) and healing. 
 
 If you hold shift while clicking on any of these buttons (save the shield block toggle) a menu will come up that allows you to increase the damage by typing in the number of additional damage taken (like weakness 3 to positive damage)
 
