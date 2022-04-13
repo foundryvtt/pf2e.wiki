@@ -2,8 +2,9 @@
 
 ## NPCs
 
-All published Paizo monsters are included in the system. All that's missing is the artwork, as we're not allowed to share that. You can get the artwork from official PDFs, extract and apply them with the 
- PDF to Foundry module (you need to drag the creatures out of the compendium to see the art, not all creatures have art that can be added this way), google image search, or from the [Archives of Nethys](https://2e.aonprd.com/). If you'd like to update the artwork en masse, the [Compendium Image Mapper](https://foundryvtt.com/packages/imagemapper/) module can help automate most of the process.
+All published Paizo monsters are included in the system. Don't import all the NPCs at once - just import them as you need them. If you import every single NPC, your Foundry world will grind to a halt, and you'll miss any corrections to the NPCs.
+
+Artwork isn't included, as we're not allowed to share that. You can get the artwork from official PDFs, extract and apply them with the PDF to Foundry module (you need to drag the creatures out of the compendium to see the art, not all creatures have art that can be added this way), google image search, or from the [Archives of Nethys](https://2e.aonprd.com/). If you'd like to update the artwork en masse, the [Compendium Image Mapper](https://foundryvtt.com/packages/imagemapper/) module can help automate most of the process.
 
 ### Creating or Editing NPCs
 
@@ -90,6 +91,9 @@ For NPCs, you need to the roll the correct skill, and press this button from cha
 
 If you know that all of your kobold rogue NPCs will always use Stealth for initiative, you could make their perception equal to their stealth to speed up rolling initiative. Just remember to note down the real perception value in case it becomes relevant!
 
+### Flanking
+Flanking is detected automatically, taking into account position, reach and abilities that prevent being flanked. It only applies to creatures on the same 'team', e.g. two player-owned tokens can flank a GM-owned token, or two GM-owned tokens can flank a player-owned token. There's no way to indicate temporary allies for the purposes of flanking.
+
 ### Targeting
 If you target a creature with a specific condition (like flat-footed), situational effects (like a rogue's sneak attack) will automatically activate. 
 
@@ -147,13 +151,12 @@ If you can't see them, you can re-enable the setting from here:
 
 To adjust the Damage taken by a creature according to circumstantial changes you can use the buttons on a damage roll. (in order: Normal damage, half damage, double damage, toggle shield block state (if you have a shield equipped and this button is dark it will automatically reduce the final damage taken by the shields hardness and apply it to both the worn shield and the actor) and healing. 
 
-If you hold shift while clicking on any of these buttons save the shield block toggle a menu will come up that allows you to increase the damage by typing in the number of additional damage taken (like weakness 3 to positive damage)
+If you hold shift while clicking on any of these buttons (save the shield block toggle) a menu will come up that allows you to increase the damage by typing in the number of additional damage taken (like weakness 3 to positive damage)
 
 ![image](uploads/4aebdcd31984b9ed787c59a7c17aa821/image.png)
 
-If you want to increase a healing roll up (for a 2 action heal for example) you have to type a negative value.
-
-![image](uploads/3a00d6e93a3b7d14e1cce5e5ac362a20/image.png)
+## Persistent Damage
+The PF2e Persistent Damage module makes handling this type of damage much easier.
 
 ## Vision
 
