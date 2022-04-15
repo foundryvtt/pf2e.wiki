@@ -1137,39 +1137,7 @@ Example (Risky Surgery Feat):
 
 Macros can fill many purposes in conjunction with Rule Elements. three of these uses are included in this guide:
 
-1. Adding an Effect Item (that usually will have rule elements on it) directly from the compendium or the Item Directory (this Macro can be used to add any other items as well once you get the hang of it)
-
-To find the ITEM_UUID of the Effect, just drag it into an items description, you'll get something like this: @Compendium[pf2e.equipment-srd.Kf4eJEXnFPuAsseP]{Chain Mail}
-
-To add this Item then to your Inventory (or delete it if you have it) set the ITEM_UUID to 'Compendium.pf2e.equipment-srd.Kf4eJEXnFPuAsseP'
-```js
-const ITEM_UUID = 'Compendium.pf2e.spell-effects.Jemq5UknGdMO7b73'; // Spell Effect: Shield
-
-(async () => {
-  const item = await fromUuid(ITEM_UUID);
-  for (const token of canvas.tokens.controlled) {
-    let existing = token.actor.items.filter(i => i.type === item.type).find(e => e.name === item.name);
-    if (existing) {
-      await token.actor.deleteOwnedItem(existing._id);
-    } else {
-      item = duplicate(item);
-      await token.actor.createOwnedItem(item);
-    }
-  }
-})();
-```
-
-2. toggling a toggle (not really a high value for a macro, but some people like the keyboard)
-```js
-actor.toggleRollOption('all', 'target:flatFooted');
-```
-
-To not toggle but fix the state of the toggle this line can be used:
-```js
-actor.setRollOption('all', 'target:flatFooted', true);
-```
-
-3. Activate a Predicate using a Rule element. As written this macro and Effect will only work if the Effect is on a weapon with a base type of "greataxe".
+Activate a Predicate using a Rule element. As written this macro and Effect will only work if the Effect is on a weapon with a base type of "greataxe".
 
 ```json
 {
@@ -1190,7 +1158,7 @@ const strikeItem = (actor.data.data.actions ?? [])
 strikeItem?.variants?.[1]?.roll(event, options);
 ```
 
-4. A full example of how to create a fully automation integrated action macro.
+A full example of how to create a fully automation integrated action macro.
 
 The system is currently in the process of getting full action support. A supported action can be called in a macro like this:
 ```js
