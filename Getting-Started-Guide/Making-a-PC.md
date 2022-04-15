@@ -132,7 +132,7 @@ Navigate to the Crafting tab to manage your reagents and infused items. Firstly,
 
 ![image](uploads/f796fb7e7b4b84c97f66958828222192/image.png)
 
-The browser will show all consumable items - use the filters on the left to narrow down the options, and then drag and drop into 'Known Formulas'. 
+The browser will show all consumable items - use the filters on the left to narrow down the options, and then drag and drop into 'Known Formulas'. Bombs are classified as weapons, rather than consumables and so you'll need to adjust the filters to see them.
 
 **Advanced Alchemy**
 
@@ -385,7 +385,7 @@ Navigate to the Crafting tab. Add some formulae to 'Known Formulas' by pressing 
 
 ![image](uploads/0093b7095290fe09026c5bf7eadfdf5b/image.png)
 
-The browser will show all consumable items - use the filters on the left to narrow down the options, and then drag and drop into 'Known Formulas'. 
+The browser will show all consumable items - use the filters on the left to narrow down the options, and then drag and drop into 'Known Formulas'. Bombs are classified as weapons, rather than consumables and so you'll need to adjust the filters to see them.
 
 To craft an item, press the hammer icon. The PC will make a Crafting roll, and if they succeed, a copy of the item will be created. 
 
