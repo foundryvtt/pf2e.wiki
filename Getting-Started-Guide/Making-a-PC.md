@@ -451,11 +451,11 @@ You need to do the rest manually:
 There's a setting the GM can enable to allow for dual class PCs, but it only adds extra feat slots. To make it work more smoothly, you should do the following:
 * Import both classes into your world. Look at the Details tab, and decide which one to use as the main class - probably the one with the most features.
 * Add the second class's features onto the main class by dragging and dropping from the Class Features compendium (you might find the Quick Insert module really handy here)
-* Add a [roll option rules element](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Going-Deeper-Topics/Quickstart-guide-for-rule-elements#rolloption) to the main class which has the name of the second class. This will allow features like Sneak Attack to work properly, as they need to 'see' the rogue class. An example of the roll option rules element would be:
+* Add a [roll option rules element](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Going-Deeper-Topics/Quickstart-guide-for-rule-elements#rolloption) to the main class which has the name of the second class. This will allow features like Sneak Attack to work properly, as otherwise Foundry won't realise that you also have this class. An example of the roll option rules element would be - just replace `rogue` with the name of the second class:
 `{
     "key": "RollOption",
     "domain": "all",
-    "option": "rogue"
+    "option": "class:rogue"
 }
 `
 * Add the upgraded main class onto the PC sheet as normal.
