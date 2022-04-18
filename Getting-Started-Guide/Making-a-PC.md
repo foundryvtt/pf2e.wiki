@@ -446,3 +446,16 @@ You need to do the rest manually:
 * Add spells and spell slots 
 * Alter your abilities if you get a boost
 * Add feats into your new slots
+
+## Dual Class PCs
+There's a setting the GM can enable to allow for dual class PCs, but it only adds extra feat slots. To make it work more smoothly, you should do the following:
+* Import both classes into your world. Look at the Details tab, and decide which one to use as the main class - probably the one with the most features.
+* Add the second class's features onto the main class by dragging and dropping from the Class Features compendium (you might find the Quick Insert module really handy here)
+* Add a [roll option rules element](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Going-Deeper-Topics/Quickstart-guide-for-rule-elements#rolloption) to the main class which has the name of the second class. This will allow features like Sneak Attack to work properly, as they need to 'see' the rogue class. An example of the roll option rules element would be:
+`{
+    "key": "RollOption",
+    "domain": "all",
+    "option": "rogue"
+}
+`
+* Add the upgraded main class onto the PC sheet as normal.
