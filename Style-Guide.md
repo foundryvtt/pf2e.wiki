@@ -44,7 +44,7 @@ The full list of applicable fields is as follows. For the purposes of data entry
 
 `showDC` - Defaults to `owner` visible only. Can be changed to `gm` to only show the GM or `all` to show DCs to all players
 
-`adjustment` - Increases or decreases the dc field based on the value passed when used alongside `dc:@self.level` to replicate "Very Hard" or other adjusted DCs by level
+`adjustment` - Increases or decreases the dc field based on the value passed when used alongside `dc:@self.level` to replicate "Very Hard" or other adjusted DCs by level. For example `@Check[type:performance|dc:@self.level|adjustment:2|traits:action:perform]` Would be a button to roll a perform check at a hard DC for the roller's level, useful for things like Lingering Composition or One for All.
 
 `immutable:true` - The DC is static and will not be changed by modifiers like frightened, elite, or weak.
 
