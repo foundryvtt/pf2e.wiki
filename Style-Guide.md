@@ -37,8 +37,8 @@ The full list of applicable fields is as follows. For the purposes of data entry
               Everything except lores will have a default localized inline link label that can be overwritten by adding `{Some Label}` to the check.
               This is the only mandatory parameter.
 
-`dc` - A numeric value, @self.level for a level based DC of the roller, resolve(@actor.level) or resolve(max(1,5,@actor.level)).
-         resolve() will try to resolve any value on the item (@item.data.data...value) or the actor (@actor.data.data...value).
+`dc` - A numeric value, @self.level for a level based DC of the roller from the DC by level chart, resolve(@actor.attributes.classDC.value) or resolve(max(1,5,@actor.level)).
+         resolve() will try to resolve any value on the item (@item.data.data...value) or the actor (@actor.data.data...value). For example, a button resolving the class DC would be `@Check[type:reflex|dc:resolve(@actor.attributes.classDC.value)]`
 
 `basic:true` -  Only works with save checks. The inline roll label will be Basic {checkName} e.g. Basic Reflex Save.
 
