@@ -110,6 +110,17 @@ When you add a new focus spell, you can use the Class filter to help narrow the 
 
 ![image](uploads/458f4ef71b4e41f181f42049137ec3fa/image.png)
 
+**Setting up Spellcasting Summary**
+1. Determine the Type, Tradition and Ability for your character by looking at the Class info
+2. Create the appropriate type of Spellcasting Entry
+3. For each spell level, add the number of spell slots available
+4. Drag spells from Compendium into the entry
+5. If you have type as "Prepared" these will populate your Spellbook
+5a. You then have to drag from your Spellbook into the actual slots to be able to cast them
+6. If you have type as "Spontaneous" it will auto-populate your spell slots
+7. Rinse and repeat for the different types of spellcasting entry your character might have
+8. To clean up the window, close your spellbook for each Spellcasting entry
+
 **Multi-Action Spells**
 
 For multiple action spells, it can be easier to add rollable buttons to the spell text, like this:
