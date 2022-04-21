@@ -256,6 +256,10 @@ The downsides of using Binder is that it cannot run pyperclip (even telling Bind
 
 Now that you have the formatted text open the feat/ability/etc and edit the description, then open the HTML source with the `<>` button. Past the formatted text in and audit it. Make sure the script got all the inline rolls, look at our style guide and follow the best practices laid out in that. If there are inline saves that need traits added add them, if an effect is a basic saving throw the script knows to add the `damaging-effect` trait but for non basic save damaging effects it will need to be added. The script does what it can with lists, but unordered lists lack a close `</li></ul>` set of tags, find where these go and place them. It will also help to add appropriate `<strong></strong>` tags around bolded words.
 
+### Spell entry
+
+For spellcasters grabbing links for a dozen spells can be tedious. To help reduce this a macro exists to help speed things up a bit by attempting to fetch the links and outputting them to chat. It's available at this gitlab snippet https://gitlab.com/-/snippets/2147203 and can be ran from inside Foundry like any macro. To use it copy the entire spell block, from the `arcane prepared spell` to the last cantrip. Then paste that into the macro window. The macro will attempt to find links to as many spells as it can and output them to chat. They can be dragged from there onto the spellcasting entry like any spell link.
+
 ### Automating the content.
 
 The script adds most of the inline automation for you, but rule elements need to be added to automate things. This guide cannot possibly go into depths on how to automate things. Rule elements will be the main tool of automation, see the rule element guide on this wiki, and look to similar abilities or items for guidance on automation. If all else fails feel free to ask in the PF2e Foundry discord for help. I suggest using the rule element generator and keeping a scratch notepad full of rule elements you can quickly alter and copy.
