@@ -228,7 +228,13 @@ This diagram shows the 3 regions of the NPC sheet, and how the actions on them a
 
 <https://github.com/TikaelSol/PF2e-Foundry-Data-Entry>
 
-To speed up our lives we have a script to do the heavy lifting for us. This does not copy an entire actor into Foundry, rather it takes the raw text from them and makes the formatting nicer to be displayed. There are two ways to run this script, Spyder (more set up but recommended) or Binder (no install but the script misses some formatting).
+To speed up our lives we have a script to do the heavy lifting for us. This does not copy an entire actor into Foundry, rather it takes the raw text from their abilities and makes the formatting nicer to be displayed. There are three ways to run this script: The standalone program, using the python script, or a Jupyter notebook (like Binder). The standalone program requires no installation and is simply the python version of the script with a UI applied and wrapped in an exe file using pyinstaller. Simply download dataEntry.exe from the github link above and run it.
+
+![image](uploads/412e882f9f1971b4d2521f014c8b1991/image.png)
+
+Pastr the text on the left side and click reformat text. The input text can be cleaned up or altered as you want before reformatting it. There are options to handle more specific content, such as some font elements used in certain third party PDFs, animal companion or eidolon stat blocks, or ancestry descriptions (for detecting the "You might..." and similar text). These may not work on every PDF and can stay unchecked if you aren't sure or are getting bad results from them.
+
+If you want to modify the script to handle your specific content faster the .py file is available and can be run in any python environment, however because the script uses new line characters to do some detection and many python IDEs strip those characters out when pasting the preferred IDE for the python script is Spyder.
 
 #### Spyder
 
@@ -250,7 +256,7 @@ Run the script (play button at the top or click in the block of code and use shi
 
 ![module_6](uploads/d29d3a526d3e7f5b39100ce0b0166173/module_6.PNG)
 
-The downsides of using Binder is that it cannot run pyperclip (even telling Binder to include the package will not work, Binder's servers simply will not cooperate with it). Second, Binder (and bafflingly every Python environment I've tried except Spyder), strips out newlines. The newlines are a pain when copy and pasting but we can use them as cues in the script for the context of some words to improve accuracy. These two reasons alone are enough to recommend a local install of Spyder, but Binder also has the issue of the kernel that runs it shutting down after several minutes of inactivity. 
+The downsides of using Binder is that it cannot run pyperclip (even telling Binder to include the package will not work, Binder's servers simply will not cooperate with it). Second, Binder (and bafflingly every Python environment I've tried except Spyder), strips out newlines. The newlines are a pain when copy and pasting but we can use them as cues in the script for the context of some words to improve accuracy. These two reasons alone are enough to recommend using the standalone program or a local install of Spyder, but Binder also has the issue of the kernel that runs it shutting down after several minutes of inactivity. Binder is a good choice if you do not wish to (or cannot) install or download an executable file however, as it runs entirely online.
 
 ### Using the formatted text
 
