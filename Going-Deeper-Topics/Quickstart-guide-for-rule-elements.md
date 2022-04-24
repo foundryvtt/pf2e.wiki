@@ -460,7 +460,7 @@ The LoseHitPoints rule element is for effects that remove max and current HP fro
 
 ### Adjust Strike
 
-AdjustStrike allows you to modify the properties of an existing strike, such as adding or removing a trait from the strike. You must provide a definition for the strikes to be modified. You can define the adjustment to hit specific weapon names/slugs, such as the example below which adds the trip trait to the wolf jaws strike when flanking.
+AdjustStrike allows you to modify the properties of an existing strike by adding a trait from the strike. You must provide a definition for the strikes to be modified. You can define the adjustment to hit specific weapon names/slugs, such as the example below which adds the trip trait to the wolf jaws strike when flanking.
 
 ```json
 {
@@ -478,6 +478,8 @@ AdjustStrike allows you to modify the properties of an existing strike, such as 
 ```
 
 Any roll option can be used in the definition, so a rule element to add sweep to all finesse weapons can be done. Note that you want to provide the full roll option in the definition. `weapon:trait:finesse` instead of just `finesse`.
+
+Currently, only the `add` mode is supported. In the future other modes are planned to be added to allow for the removal or overriding of traits.
 
 ### Adjust Modifier
 
