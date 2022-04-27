@@ -770,14 +770,16 @@ For an example, Canny Acumen uses a Choice Set to pick either one of the three s
 
 ### Grant Item
 
-The Grant Item Rule Element allows an item to be granted to a character by another item. This occurs when the item is first added to the actor, and the Rule Element will not work if added to items already on a character. The example here is the Shield Block feature for Fighter, to grant then the Shield Block general feat.
+The Grant Item Rule Element allows an item to be granted to a character by another item. This occurs when the item is first added to the actor, and the Rule Element will not work if added to items already on a character.
+
+The example here is the Shield Block feature for Fighter, to grant then the Shield Block general feat.
 ```json
 {
 	"key":"GrantItem",
 	"uuid":"Compendium.pf2e.feats-srd.jM72TjJ965jocBV8"
 }
 ```
-You can also use predicates to grant an item only to certain characters. This works like other predicates, and is useful for abilities and options granted depending on the character. Here, the Perpetual Infusion class feature grants a specific item depending on subclass. However, due to how Grant Item works, if a character is updated to meet the predicate after the rule has been added, the item still will not be granted.
+You can also use predicates to grant an item only to certain characters. This works like other predicates, and is useful for abilities and options granted depending on the character. Here, the Perpetual Infusion class feature grants a specific item depending on subclass. 
 ```json
 {
 	"key": "GrantItem",
@@ -803,6 +805,8 @@ You can also use predicates to grant an item only to certain characters. This wo
 }
 ```
 "replaceSelf" is used here to delete the original item once the Rule Element item is granted.
+
+However, due to how Grant Item works, if a character is updated to meet the predicate after the rule has been added, the item still will not be granted. You can add `"reevaluateOnUpdate":true` to cause the Rule Element to check if the character meets the prerequisites at any point, at which point the GrantItem will execute. This is useful for features that grant you additional abilities if you meet their prerequisites at any point, such as Intimidating Prowess.
 
 You can also use Grant Item with Choice Set, to allow the character to choose an item from a list, and grant it to themselves. This can be seen on the Rule Elements for subclass selection, such as the Druid's Order.
 ```json
