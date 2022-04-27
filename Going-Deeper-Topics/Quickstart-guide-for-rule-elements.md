@@ -728,6 +728,8 @@ The choices are defined here. A label isn't needed if a uuid is supplied, as it 
 ```
 "allowedDrops" allows for other items to be dropped in, and defines which items are valid to be added. The "label" here is used to indicate what items can be dragged in.
 
+You can also use a `"RollOption"` field, to store the choice on the actor as a flag. This adds a prefix to the Choice, so `"RollOption":"prefix"` would create a flag of `"prefix:choice"` on the actor. This is valuable when you wish to store the choice made, for reference on other items.
+
 For an example, Canny Acumen uses a Choice Set to pick either one of the three saves, or Perception, and then an AELike to upgrade our proficiency in that choice.
 ```json
 {
