@@ -191,21 +191,6 @@ LifeBoost
 }
 ```
 
-### Toggle Property (Deprecated as of PF2e version 3.8)
-
-Toggle property has been removed from the system. If you are on an older version of the system it will automatically change to the new rule element: RollOption.  RollOption is taking over the function because it is more data safe in how it functions.
-
-A Toggle Property adds a checkbox to the Character's action sheet. The path in the property follows the schema "flags.pf2e.rollOptions.<selector>.<name>" where <selector> corresponds to the selector of another Rule Element that gets activated or deactivated with the toggle and <name> is a unique name for the toggle that is used in the predicate of the other Rule Element.
-
-ToggleProperty
-```json
-{
-    "key": "ToggleProperty",
-    "property": "flags.pf2e.rollOptions.damage-roll.power-attack"
-}
-```
-A toggle Property may also have a label to change the text beside the checkbox from the item's name to a more fitting one. For Power Attack, the label is the name of the feat and doesn't need to be changed.
-
 ### Damage Dice
 
 A Damage Dice Rule element adds additional Dice to damage or critical damage rolls. The example adds 3d6 piercing damage to a critical strike with an improvised weapon.
