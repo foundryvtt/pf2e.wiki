@@ -497,7 +497,7 @@ The AdjustModifer searches for the bonus with the same selector with the same sl
 
 ### Token Light
 
-The TokenLight rule element can be used to add light to a token with an effect. It should contain all the needed Foundry data for a light source, so any additional data you want to pass can be done. We suggest using a sample token to get the light looking goof for you then take the values from that token to fill in the needed data for the rule element.
+The TokenLight rule element can be used to add light to a token with an effect. It should contain all the needed Foundry data for a light source, so any additional data you want to pass can be done. We suggest using a sample token to get the light looking good for you then take the values from that token to fill in the needed data for the rule element. The properties of the value object correspond with the Foundry API's [LightData](https://foundryvtt.com/api/data.LightData.html) definition. The `dim` and `bright` properties can be bracketed.
 
 ```json
 {
