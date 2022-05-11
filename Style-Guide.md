@@ -12,14 +12,16 @@ The first time that a spell, feat, condition, item (or basically anything that's
 
 If the same item is referenced again, it shouldn't be linked. The exception is for conditions with numerical values, where you should cross-link every unique numerical value.
 
-The exception is for the most basic actions like Strike, Stride, Step and so on. Ever cross-link makes the text slightly less readable. We have to assume a certain baseline level of knowledge about the most common actions. Specific actions (e.g. Trip, Grapple) should be linked, as most people probably won't remember offhand what the critical success damage from a trip is. 
+The exception is for the most basic actions like Strike, Stride, Step and so on. Every cross-link makes the text slightly less readable. We have to assume a certain baseline level of knowledge about the most common actions. Specific actions (e.g. Trip, Grapple) should be linked, as most people probably won't remember offhand what the critical success damage from a trip is.
+
+When doing new data entry linking needs to be the last step done. This is because the link needs to be made to the item in compendium, not in your world.
 
 ### In-line Rollable Buttons
 
 Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recharges in 1d4 rounds') or value that's handy to output to chat (e.g. 'the monster heals 10 hit points after using this ability'). 
 
 The correct syntax is: `[[/r {1d6}[fire]]]{1d6 Fire Damage}` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]]{1d6 damage}`.
-If the number isn't a damage value, use something like `[[/br 1d4 #Breath Weapon Cooldown]]{1d4 rounds}` or equivalent, for monster cooldowns we use blind rolls instead of normal rolls.
+If the number isn't a damage value, use something like `[[/br 1d4 #Breath Weapon Recharge]]{1d4 rounds}` or equivalent, for monster cooldowns we use blind rolls (`/br`) instead of normal rolls.
 
 ### DC Rollable Buttons
 
@@ -50,7 +52,7 @@ The full list of applicable fields is as follows. For the purposes of data entry
 
 `name` - The name of the check in the rolled chat card. This will default to {itemName} DC if no name parameter is given.
 
-`traits` - Any additional traits that the roll should have. If no traits parameter is given the roll traits will default to the  item traits. The final traits will be a deduplicated list of item traits and parameter traits. Any check with the **secret** trait will be rolled as a blind roll by the system.
+`traits` - Any additional traits that the roll should have. If no traits parameter is given the roll traits will default to the  item traits. The final traits will be a deduplicated list of item traits, actor traits, action name, and parameter traits. Any check with the **secret** trait will be rolled as a blind roll by the system.
 
 `overrideTraits:true` - The roll traits will omit the item traits.
 
@@ -59,17 +61,22 @@ The full list of applicable fields is as follows. For the purposes of data entry
 
 Buttons can be made to create pre set templates.  These use the PF2e names for the templates, not the Foundry names.  You only need to specify the shape and distance, by default it uses the user's assigned color.
 
-`@Template[type:emanation|distance:x|traits:x]{button label}`
+`@Template[type:emanation|distance:x]`
 
-`@Template[type:burst|distance:x|traits:x]{x-foot burst}`
+`@Template[type:burst|distance:x]`
 
-`@Template[type:cone|distance:x|traits:x]{x-foot cone}`
+`@Template[type:cone|distance:x]`
 
-`@Template[type:line|distance:x|traits:x|width:x]{x-foot line}`
+`@Template[type:line|distance:x]`
 
-- The `traits` field is optional, and should be ommitted if left blank. By default the command will provide the traits from item data.
-- The `width` field is optional, and should be ommitted left blank. It can be used to create a line template with a width larger than 5 feet (default if omitted).
-- The button label can be omitted in most cases. The `@Template` command will create a default label instead (e.g. 10-Foot Burst for `@Template[type:burst|distance:10]`)
+The labels for these buttons will automatically be generated as `X-foot Type`, but a label can be specified. For cases where a label is needed, for example in an aura where the word emanation is dropped we can manually specify. `@Template[type:emanation|distance:90]{90 Feet}`.
+
+There are also optional fields.
+
+- The `traits` field is optional, and should be ommitted if left blank. By default the command will provide the traits from item data. Traits are picked up by certain modules and should not be included in any system data entry.
+- The `width` field is optional, and should be ommitted left blank. It can be used to create a line template with a width larger than 5 feet (default if omitted). A Wand of Crackling Lightning for example would use an inline that looks like `@Template[type:line|distance:120|width:10]{120- by 10-Foot Line}`
+
+`width` shoud be used to make square or rectangular templates: `@Template[type:line|distance:20|width:20]{20-Foot Square}`. While it is possible to use the Foundry `rect` template type as an inline doing so is not advisable as the same results are more easily obtained by using `line` with a width. `rect` can only be used with the old `<span ...>` tag method.
 
 If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  These should not be used in the system but are provided here for user reference.
 
@@ -77,22 +84,13 @@ If you need to make a very specific template the shape can be passed and the tem
 
 ### Secret GM Text
 
+Secret GM text is no longer used in the system style. It is presented here for reference but future data entry should not use it.
+
 You can make text visible to GMs only by using `<p data-visibility="gm">GM-Only Text Here</p>` or wrap multiple `<p>` in one `<div data-visibility"gm"> <p>Text 1</p> <p>Text 2</p> </div>` This feature is included with the DC button above (the showDC="gm" portion).
 
 A saving throw roll with a GM only DC looks like this to a player:
 
 ![image](uploads/55883b9a3cbba1aa471c04b282bae059/image.png)
-
-In this case, all the information about the recharge timer has gone into another hidden span. The recharge roll itself should be set to `/br` so that the result is also hidden from players.
-
-`<p data-visibility="gm">It can't use Breath Weapon again for [[/br 1d4 #Recharge Breath Weapon]]{1d4 rounds}.</p>`
-
-The following parts of an ability description should get hidden using gm visibility:
-- Requirements
-- Triggers
-- Frequency
-- Recharges
-- Clearly separated degree of success sections
 
 ### Formatting
 
@@ -129,13 +127,15 @@ Here's the correct format for linking conditions, which should happen automatica
 
 ### Abbreviated Abilities
 
-Paizo sometimes saves space by saying an ability is identical to that of another monster. We don't have to worry as much about space, and so always copy and paste the full text in (remember to update DCs and damage values!).
+Paizo sometimes saves space by saying an ability is identical to that of another monster. We don't have to worry as much about space, and so always copy and paste the full text in and replace references to the creature type as well as any necessary updates to DCs or damage values.
+
+For example if a generic NPC had an ability with the text `The ruffian brandishes his sword while striking with it. He attempts to demoralize then makes a scimitar strike against the same target`. If a female NPC named `Lucy` had this ability and simply had the text `As ruffian` you should edit the text to `Lucy brandishes her sword while striking with it. She attempts to demoralize then makes a scimitar strike against the same target`. This changes the references to the specific NPC and alters the gendered language to match the stated gender of the NPC.
 
 ### Bestiary Ability Glossary
 
 There's a compendium with this name which contains commonly-used monster abilities. If you're editing the monster with an ability from here, add a fresh copy onto the monster. 
 
-For effects like telepathy, scent and so on, add the extra info about the range or degree of precision into the ability title (e.g. "Telepathy 100 Feet" or "Scent (Imprecise) 60 Feet)"). If there's a lot of information here, it may be better off in the first line of the ability (e.g. "Telepathy 100 Feet" as the title, with "Other myconids and those affected by purple poison only" in the main ability body. 
+For effects like telepathy, scent and so on, add the extra info about the range or degree of precision into the ability title (e.g. "Telepathy 100 feet" or "Scent (Imprecise) 60 feet)"). If there's a lot of information here, it may be better off in the first line of the ability (e.g. "Telepathy 100 feet" as the title, with "Other myconids and those affected by purple poison only" in the main ability body. Not the capitalization of `Imprecise`, but the lack of capitalization on `feet`.
 
 ### Bestiary Monster Lore 
 
@@ -175,9 +175,23 @@ Once the dialogue is open, go to the 'Details' tab. The label is what will appea
 
 ![image](uploads/b6b434c3b5de48889697214f56bb0a99/image.png)
 
-Typical options for roll modifiers are `terrain:X`, `target:X` for a condition on the target, and so-on (to be expanded when I remember more examples).
+Typical options for roll modifiers are `terrain:X`, `action:X`, `target:X` for a condition on the target. For example a bonus to athletics to trip would use `action:trip` or a bonus to lie to humanoids would use both `action:lie` and `target:trait:humanoid`.
 
-You can also add a rules element to the rules tab to fully automate this. See the rules element page on how to write this; you want a flat modifier type of element.
+You also need to add a rules element to the rules tab to fully automate this. See the rules element page on how to write this; you want a flat modifier type of element.
+
+```json
+{
+    "key": "FlatModifier",
+    "predicate": {
+        "any": ["terrain:forest"]
+    },
+    "selector": "stealth",
+    "value": 2,
+    "label": "PF2E.SkillVariant.Forest"
+}
+```
+
+Note the localization of the label. Labels should not be left unlocalized, you can see or add to the localization text for these strings in `static/lang/re-en.json`
 
 ### Monster Spells
 
@@ -225,7 +239,7 @@ You can put a horizontal line between the spell introduction and the saving thro
 
 ### details.source.value
 
-each item and actor has a source value, usually close to the top. these should be filled according to the book the creature or item is from. It's only necessary for the base sheet, not embedded items like NPC-strikes
+each item and actor has a source value, usually close to the top. These should be filled according to the book the creature or item is from. It's only necessary for the base sheet, not embedded items like NPC-strikes
 ```json
         "details": {
             "alignment": {
@@ -240,4 +254,4 @@ each item and actor has a source value, usually close to the top. these should b
 
 ```
 
-For NPC actors, this field can now be set on the `Notes` tab of the default NPC sheet. For all other entities, this field must still be changed by manual json editing.
+For NPC actors, this field can now be set on the `Notes` tab of the default NPC sheet. For most items this can be edited on the details tab. For other entities, this field must still be changed by manual json editing.
