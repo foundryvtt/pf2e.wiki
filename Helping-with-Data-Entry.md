@@ -104,10 +104,25 @@ To keep your fork up to date you will need to pull down changes from the main re
 this will tell you what the names of each repo are. Typically these will be `origin` and `upstream` but some installs may differ.  To update your fork run these:
 
 `git checkout master`
+
 `git pull upstream master`
+
 `git rebase upstream/master`
 
 Then push the branch (you should not need to make a commit, just push). If you are using Gitlab mirroring (premium feature or grandfathered account) this step can be reduced to simply `git checkout master` followed by `git pull`.
+
+## Git troubles
+If you are having problems with git, or your master branch had something pushed to it that is breaking all attempts to fix it you can rescue your branch by forcing it to be identical to the current fork.
+
+```
+git checkout master
+git reset --hard HEAD~1000
+git pull --ff-only https://gitlab.com/hooking/foundry-vtt---pathfinder-2e.git master
+git push --force origin master
+```
+
+This is a hard reset from the main repo. It shouldn't be necessary often, only when your fork is having issues. It will clear any changes you have made to your master branch and overwrite them.
+
 
 ## Reminder List
 Once you're familiar with the above, here's a quick summary of the steps you need to do with git and foundry to make a new branch:
