@@ -96,6 +96,19 @@ When you stopped working in git, you were still messing around in your local lit
 
 Sometimes, git will complain about you having local files that will be lost. To shut it up, type `git stash save` and then `git stash drop` - this saves any left-over files, and then puts them in the bin. This probably isn't very good practise if you're using git properly, but it works for this dummy's guide version :).
 
+## Keeping your fork up to date
+To keep your fork up to date you will need to pull down changes from the main repo, which we will refer to as the `upstream` repo here. To see what you have called it on your local git install run `git remote -v` and you should see something like this
+
+![image](uploads/8f7e49248c1f93c00df9f3ae027cbb57/image.png)
+
+this will tell you what the names of each repo are. Typically these will be `origin` and `upstream` but some installs may differ.  To update your fork run these:
+
+`git checkout master`
+`git pull upstream master`
+`git rebase upstream/master`
+
+Then push the branch (you should not need to make a commit, just push). If you are using Gitlab mirroring (premium feature or grandfathered account) this step can be reduced to simply `git checkout master` followed by `git pull`.
+
 ## Reminder List
 Once you're familiar with the above, here's a quick summary of the steps you need to do with git and foundry to make a new branch:
 * git checkout -b new_branch 
