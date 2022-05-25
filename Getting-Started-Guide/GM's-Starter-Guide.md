@@ -85,7 +85,9 @@ For NPCs, click here:
 ![image](uploads/958f86460dad5f8e5d53509538f3a54f/image.png)
 
 ### Flanking
-Flanking is detected automatically, taking into account position, reach and abilities that prevent being flanked. It only applies to creatures on the same 'team', e.g. two player-owned tokens can flank a GM-owned token, or two GM-owned tokens can flank a player-owned token. There's no way to indicate temporary allies for the purposes of flanking.
+Flanking is detected automatically, taking into account position, reach and abilities that prevent being flanked. By default, it only applies to creatures on the same 'team', e.g. two player-owned tokens can flank a GM-owned token, or two GM-owned tokens can flank a player-owned token. You can set an NPC as an ally, or as neutral, by using the Configuration menu on their sheet, to change their 'team'.
+
+![SetAlliance](uploads/e1eae120c557b6bec3b9f0ffc43e660a/SetAlliance.png)
 
 ### Targeting
 If you target a creature with a specific condition (like flat-footed), situational effects (like a rogue's sneak attack) will automatically activate. 
