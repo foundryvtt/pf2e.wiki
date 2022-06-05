@@ -5,5 +5,5 @@ If you are new to FVTT we encourage you to start with [FVTT Knowledge Base](http
 Don't forget to join us on the Official [FVTT Discord server](https://discordapp.com/invite/DDBZUDf) in the PF2E channel!
 
 ## PF2e System Guides ##
-- [GM's Starter Guide](Getting-Started-Guide/GM's-Starter-Guide)
-- [Making a PC](Getting-Started-Guide/Making-a-PC)
+- [GM's Starter Guide](GM's-Starter-Guide)
+- [Making a PC](Making-a-PC)
