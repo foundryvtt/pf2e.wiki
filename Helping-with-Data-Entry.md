@@ -10,7 +10,7 @@ If you're familiar with git, go read contributing.md, as that has the short vers
 
 ## Making a Fork
 
-Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitLab account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or GitHub or whatnot just go into your Gitlab account settings and change the password.
+Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitLab account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or Gitlab or whatnot just go into your GitHub account settings and change the password.
 
 You will likely want to set your repository to public, on your fork go to settings -> general -> visibility, and set the fork to be public.  If you cannot set up repository mirroring this is the most likely culprit.
 
@@ -19,7 +19,7 @@ You need to install some software first, which will let you download the Pathfin
 * [Node.js](https://nodejs.org/en/download/) (Use Node version 16)
 * [Git](https://git-scm.com/download/win)
 
-The next step is to use these bits of software to create your own local version. Start up "git cmd" - if you're on Windows, it should start up in your local user folder, which is fine. Replace the <yourName> in the following text, type it into the command line, and press enter `git clone https://gitlab.com/<yourName>/foundry-vtt---pathfinder-2e.git master` 
+The next step is to use these bits of software to create your own local version. Start up "git cmd" - if you're on Windows, it should start up in your local user folder, which is fine. Replace the <yourName> in the following text, type it into the command line, and press enter `git clone https://github.com/<yourName>/pf2e.git master` 
 This tells git to go and find the Pathfinder 2e system, and put a copy of it into a folder called 'master'. 
 
 You next need to navigate into the newly created folder by typing `cd master` into git cmd. Once you're in there, type `npm ci`. This tells the computer to install node package manager, which will be used for the actual editing steps.
@@ -42,7 +42,7 @@ Tip: if you start getting weird error messages later on, a good first step is to
 ## Using Git to Edit Foundry
 Hurrah, you now have a local version of the Pathfinder 2 system that you can edit! Open up git cmd again, and navigate into the master folder.
 
-The Pathfinder 2 system is updated a lot. You need to make sure that your local copy is up-to-date with the 'master' version on the gitlab website. You do this by typing `git pull`, which means 'go get the new version from the website'. You almost can't do this step too often!
+The Pathfinder 2 system is updated a lot. You need to make sure that your local copy is up-to-date with the 'master' version on the github website. You do this by typing `git pull`, which means 'go get the new version from the website'. You almost can't do this step too often!
 
 Once you're up-to-date, you need to get the the files set up properly. Do that by typing `npm run build` into the git cmd program (make sure you're in the master folder).  This process can take several seconds.
 
@@ -66,7 +66,7 @@ Here's an example of a successful extractPacks on the feats.db:
 ![image](uploads/3760abf86ad091e1dabd4d6892e551c1/image.png)
 
 ## More Fun with Git
-Now comes the final stages to 'push' your changes to the main gitlab website. 
+Now comes the final stages to 'push' your changes to the main github website. 
 
 Open up git cmd and navigate back to your master folder. You need to tell git to make a 'branch', which is a version of Pathfinder 2 with your changes. Type in `git checkout -b [branchname]` where [branchname] is whatever you want. Choose something not too long, like "Corrected_Dragons", as you'll need to type it a few more times.
 
@@ -74,7 +74,7 @@ Then you type `git add packs/data/*` This tells git to put all the edits you've 
 
 At this point, I normally open up git gui, which is another bit of software that git installed. You'll see a lot of files on the right hand side, which are called 'Staged Changes'. These are the documents you'll be uploaded in a few moments. Check them over in case Foundry has decided that you've edited some files that you haven't touched. Press Control-T when you're highlighting a file to 'unstage' it - this gets it out of the way for the next steps.
 
-Here's what gitgui looks like with a load of 'staged changes'.  You can also use this programme to select each file and see what's changed in the yellow panel - deleted info is in red, and added info is in greeen:
+Here's what gitgui looks like with a load of 'staged changes'.  You can also use this program to select each file and see what's changed in the yellow panel - deleted info is in red, and added info is in green:
 
 ![image](uploads/7e2f65fa3dc07787afcbea65aa884a79/image.png)
 
@@ -82,11 +82,9 @@ You need to commit your staged changes next. Type a brief description into the c
 
 ![image](uploads/b71f662ae76b9a92aa619e0ca86315fc/image.png)
 
-Once you have the commit set you can click the push button to push your changes from your computer locally to your fork on gitlab.
+Once you have the commit set you can click the push button to push your changes from your computer locally to your fork on github.
 
-Finally, go to the gitlab website and log in, and go to the Pathfinder 2 page. You should see a button near the top, asking you if you want to create merge request - press it!  On the next page, create a short title ("Fixing errors in dragons") and a longer description ("Correcting errors in all dragons from Bestiaries 1 and 2"). Press 'Create Merge Request' and you're done.
-
-If your Gitlab account was created after May 2021 you will need to go through additional account verification in order to run the "pipeline", which verifies that the files you are merging is compatible.  This process was restricted to require accounts be verified with a credit card (no charge) in order to prevent abuse by bitcoin miners.  We, and many other projects on gitlab, have asked for this practice to end.
+Finally, go to the github website and log in, and go to the Pathfinder 2 page. You should see a button near the top, asking you if you want to create pull request - press it!  On the next page, create a short title ("Fixing errors in dragons") and a longer description ("Correcting errors in all dragons from Bestiaries 1 and 2"). Press 'Create Pull Request' and you're done.
 
 ## Sanity Checking and Merging
 Adding your changes to the main system is called merging. Before that happens, someone will sanity check your changes. You should get emails about this - sometimes the sanity checker will notice mistakes, or have questions about what you've done. Once those points are addressed, they'll merge your changes - and you'll see them in the next version of the system that gets published!
@@ -94,7 +92,7 @@ Adding your changes to the main system is called merging. Before that happens, s
 ## Making Your Next Changes
 When you stopped working in git, you were still messing around in your local little version or branch. Next time you want to work, go to the master folder and do `git checkout master`. This tells git to leave your local sub-version, and go back to the main folder. You'll want to do `git pull` next and start over from the `npm run build` step above. 
 
-Sometimes, git will complain about you having local files that will be lost. To shut it up, type `git stash save` and then `git stash drop` - this saves any left-over files, and then puts them in the bin. This probably isn't very good practise if you're using git properly, but it works for this dummy's guide version :).
+Sometimes, git will complain about you having local files that will be lost. To shut it up, type `git stash save` and then `git stash drop` - this saves any left-over files, and then puts them in the bin. This probably isn't very good practice if you're using git properly, but it works for this dummy's guide version :).
 
 ## Keeping your fork up to date
 To keep your fork up to date you will need to pull down changes from the main repo, which we will refer to as the `upstream` repo here. To see what you have called it on your local git install run `git remote -v` and you should see something like this
@@ -109,7 +107,7 @@ this will tell you what the names of each repo are. Typically these will be `ori
 
 `git rebase upstream/master`
 
-Then push the branch (you should not need to make a commit, just push). If you are using Gitlab mirroring (premium feature or grandfathered account) this step can be reduced to simply `git checkout master` followed by `git pull`.
+Then push the branch (you should not need to make a commit, just push). If you are using github mirroring (premium feature or grandfathered account) this step can be reduced to simply `git checkout master` followed by `git pull`.
 
 ## Git troubles
 If you are having problems with git, or your master branch had something pushed to it that is breaking all attempts to fix it you can rescue your branch by forcing it to be identical to the current fork.
@@ -117,7 +115,7 @@ If you are having problems with git, or your master branch had something pushed 
 ```
 git checkout master
 git reset --hard HEAD~1000
-git pull --ff-only https://gitlab.com/hooking/foundry-vtt---pathfinder-2e.git master
+git pull --ff-only https://github.com/foundryvtt/pf2e.git master
 git push --force origin master
 ```
 
