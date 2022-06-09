@@ -10,7 +10,7 @@ If you're familiar with git, go read contributing.md, as that has the short vers
 
 ## Making a Fork
 
-Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitLab account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or Gitlab or whatnot just go into your GitHub account settings and change the password.
+Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitHub account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or GitHub or whatnot just go into your GitHub account settings and change the password.
 
 You will likely want to set your repository to public, on your fork go to settings -> general -> visibility, and set the fork to be public.  If you cannot set up repository mirroring this is the most likely culprit.
 
