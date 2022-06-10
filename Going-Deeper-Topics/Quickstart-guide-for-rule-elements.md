@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 ## Introduction
 
 A short guide to using rule elements:
