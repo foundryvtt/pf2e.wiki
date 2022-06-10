@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 ## Modules
 There's a load of modules for PF2e, but the best advice is to start without **any** of them and only add them if you think you need them - the system is designed to be complete without using modules! 
 
