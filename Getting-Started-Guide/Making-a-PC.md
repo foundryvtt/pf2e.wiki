@@ -256,9 +256,33 @@ Once you've selected your Way, you need to add the actions it grants manually.
 
 ### Inventor
 
-**Innovation**
+Inventors are hard to automate at present, as you can't modify items in the required way. For now, here's some advice on how to automate them. You can use [rules elements](https://github.com/foundryvtt/pf2e/wiki/Quickstart-guide-for-rule-elements) to do more automation - please come and ask in the Community Discord if you need help with this!
 
-Innovations aren't automated. You'll need to create the relevant item manually. You can add any automatic effects (e.g. the bonuses from Muscular Exoskeleton) using rules elements. 
+**Overdrive**
+
+There is a [macro to automate the rolls and apply effects for Overdrive](https://gitlab.com/symonsch/my-foundryvtt-macros/-/blob/main/PF2e/Contributions%20by%20others/Overdrive.js). It is also included in pf2e workbench under Symon-provided macros.
+
+**Innovation Malfunctions (Unstable action failures)**
+
+There is no automated way to track when your innovation malfunctions. An easy way to track it is to create an effect you can drag on or toggle when you fail the Unstable roll. You can use the Overdrive icon for it as it is not really used for anything else and looks cool (systems/pf2e/icons/features/classes/overdrive.webp).
+
+**Innovations**
+
+Innovations aren't automated. You'll need to create the relevant item manually. You can add many automatic effects (e.g. the bonuses from Muscular Exoskeleton) using rules elements, or add traits to help remind you of an ability (e.g. versatile).
+
+**Armor Innovation**
+
+This needs to be created manually. Start with Chain Mail (if you have Power Suit) or Leather Armor (if you have Subterfuge Suit). Rename the item, remove the Flexible and Noisy traits, and change the group to Composite. 
+
+If you take the Heavy Armor modification you will need to change the stats appropriately and add the Bulwark trait.
+
+**Weapon Innovation**
+
+For weapon innovations, pick the weapon as your base weapon. Modifications will have to be applied manually either by modifying the weapon stats (e.g. damage dice), or traits (e.g. versatile). You may need to have multiple weapons to track modular type modifications or Dual-Form Weapon.
+
+**Construct Innovation**
+
+Construct modifications will need to be tracked manually, see notes in Armor and Weapon Innovation above for ideas. See the section below for more details on [how to handle companions](https://github.com/foundryvtt/pf2e/wiki/Making-a-PC#animals-companions-and-familiars).
 
 ### Investigator
 
