@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 ## Abilities
 You can find the ability scores at the bottom of the character sheet. You need to enter the value by typing in the circled box:
 
@@ -54,7 +52,7 @@ Create a spellcasting entry for each type of spellcasting you have. For example,
 
 When you create a spellcasting entry, you have to pick the spellcasting type (prepared, spontaneous, innate, focus, or ritual), the magic tradition (arcane, divine, occult or primal), and the spell ability. If you select prepared, you can also choose to be a flexible prepared caster.
 
-All spellcasting entries will start empty. To add spells to a spellcasting entry, click on the magnifying glass and drag the spell you want onto the sheet into the appropriately leveled slot:
+All spellcasting entries will start empty. To add spells to a spellcasting entry, click on the magnifying glass and drag the spell you want onto the sheet into the appropriately levelled slot:
 
 ![image](uploads/a7c60b5d1fe6786a7d6ab7edfa15236e/image.png)
 
@@ -74,15 +72,16 @@ To increase the uses per day of an innate spell, type into the right-most tiny b
 
 **Prepared Casting**
 
+Prepared casters put their known spells into a spellbook. To open the spellbook, click here:
+<img width="375" alt="image" src="https://user-images.githubusercontent.com/63457907/173350763-9ea4c274-1412-4d8d-b336-3a218e2f5425.png">
+
+To add spells to the spellbook, click on "Open Spell Browser" and drag and drop the spells you know into the spellbook. 
+
 As well as adding spells to your preparation shortlist, you need to set your spell slots for each spell level:
 
-![image](uploads/5ef410078b6993feb93b9cfe1a94ed35/image.png)
+<img width="370" alt="image" src="https://user-images.githubusercontent.com/63457907/173351311-5b354a8e-d8fc-4283-875b-4c1bd25de081.png">
 
-Once you have some spell slots, you can drag spells from the preparation shortlist into the relevant slot. To heighten a spell, simply drag it onto a higher level slot:
-
-![image](uploads/842e7e7e8924b8f825d482b4f180d092/image.png)
-
-You can click the book icon to hide the preparation shortlist for that level of spells.
+To prepare your spells, drag from the spellbook into the relevant slot. To heighten a spell, drag it from the spellbook into a higher level slot.
 
 **Spontaneous Casting**
 
