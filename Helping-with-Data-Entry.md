@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 This page describes how to help out with the glamourous task of data entry and updating.
 
 The basic principle is simple: you create a local copy of the Pathfinder 2 system, make your edits in Foundry, and then submit your changes. The changes get sanity checked by someone else, and then added into the next release of the system!
@@ -10,7 +8,7 @@ If you're familiar with git, go read contributing.md, as that has the short vers
 
 ## Making a Fork
 
-Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitHub account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or GitHub or whatnot just go into your GitHub account settings and change the password.
+Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitHub account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or whatnot just go into your GitHub account settings and change the password.
 
 You will likely want to set your repository to public, on your fork go to settings -> general -> visibility, and set the fork to be public.  If you cannot set up repository mirroring this is the most likely culprit.
 
@@ -42,9 +40,13 @@ Tip: if you start getting weird error messages later on, a good first step is to
 ## Using Git to Edit Foundry
 Hurrah, you now have a local version of the Pathfinder 2 system that you can edit! Open up git cmd again, and navigate into the master folder.
 
-The Pathfinder 2 system is updated a lot. You need to make sure that your local copy is up-to-date with the 'master' version on the github website. You do this by typing `git pull`, which means 'go get the new version from the website'. You almost can't do this step too often!
+The Pathfinder 2 system is updated a lot. You need to keep your fork up to date with the official version of the system, and keep your local copy up to date with your fork. To keep your fork up to date, go to the GitHub website, and click here:
 
-Once you're up-to-date, you need to get the the files set up properly. Do that by typing `npm run build` into the git cmd program (make sure you're in the master folder).  This process can take several seconds.
+<img width="667" alt="image" src="https://user-images.githubusercontent.com/63457907/173581867-ffab16e2-d7ef-41d1-a2a0-83bd8baeb72e.png">
+
+To keep your local copy up to date with your fork, type `git pull`, which means 'go get the new version from the website'. 
+
+Once you're up-to-date, you need to get the the files set up properly. Do that by typing `npm run build` into the git cmd program (make sure you're in the master folder).  This process will take several seconds.
 
 ## Work in Foundry
 Now you can open up Foundry! You'll know if the previous steps have worked if you check the version number of the Pathfinder 2 system - it should be something like 1.11.13, while the normal versions will be 1.11.13.12345.
@@ -53,10 +55,15 @@ Here's what it should look like:
 
 ![image](uploads/1e4ac0c3eb62e4d96a71e149443b4090/image.png)
 
-Go find the compendium you want to edit, and unlock it by right clicking.  Then open the compendium and edit the item you want to make changes to directly in the compendium.
+### Editing Existing Items
+Go find the compendium you want to edit, and unlock it by right clicking.  You can either edit the item directly within the compendium, or import the item to edit it. If you import the item, it's easier to test. If you do import, you need to export back into the compendium when you're done. To do that, put the edited item into the folder, right click, and select 'export to compendium'. You want to make sure that both tick boxes are ticked, so that your edited copy replaces the original version in the compendium.
 
-If you are adding new items to a compendium create a folder in the items or actors sidebar and create the new item(s) or actor(s)
+<img width="538" alt="image" src="https://user-images.githubusercontent.com/63457907/173582440-d928e657-4049-4400-8912-3a7691ac4f07.png">
 
+### Adding a New Item
+Create the item locally, and then drag it into the appropriate (unlocked!) compendium.
+
+### Getting the Changes Out of Foundry
 To save your changes properly, you need to use git cmd. Get back to the master folder, and type in `npm run extractPacks spell-effects.db C:\Users\YourUserName\AppData\Local\FoundryVTT\Config\options.json`.  
 
 "spell-effects.db" should be replaced by the compendium you exported to within Foundry; if the compendium has more than one word in its name, they'll be separate with - instead of spaces. If you've edited more than one compendium, enter the command multiple times, changing the ".db" each time.  If your local version of Foundry has a different User Data Path than my example, you'll need to change this text to use your Foundry's location. 
