@@ -91,7 +91,7 @@ You need to commit your staged changes next. Type a brief description into the c
 
 Once you have the commit set you can click the push button to push your changes from your computer locally to your fork on github.
 
-Finally, go to the github website and log in, and go to the Pathfinder 2 page. You should see a button near the top, asking you if you want to create pull request - press it!  On the next page, create a short title ("Fixing errors in dragons") and a longer description ("Correcting errors in all dragons from Bestiaries 1 and 2"). Press 'Create Pull Request' and you're done.
+Finally, go to the github website and log in, and go to the Pathfinder 2 page. You should see a button near the top, asking you if you want to create pull request - press it!  On the next page, create a title that finishes the sentance "If this is merged, it will..." (eg "Automate kobold feats"). You can add a longer description ("Correcting errors in all dragons from Bestiaries 1 and 2"). Press 'Create Pull Request' and you're done.
 
 ## Sanity Checking and Merging
 Adding your changes to the main system is called merging. Before that happens, someone will sanity check your changes. You should get emails about this - sometimes the sanity checker will notice mistakes, or have questions about what you've done. Once those points are addressed, they'll merge your changes - and you'll see them in the next version of the system that gets published!
