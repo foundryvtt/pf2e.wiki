@@ -288,14 +288,15 @@ If necessary an "ability": "int"-entry could be used for a strike that scales it
 
 ### Note
 
-The Note Rule Element adds additional text to the chat output of a roll. The Example (taken from the Alchemist's Evasion Feat) adds a reminder to all reflex saves about the feat.
+The Note Rule Element adds additional text to the chat output of a roll. The Example (taken from the Alchemist's Evasion Feat) adds a reminder to all reflex saves about the feat. The text in the title field will be put into `<strong>` tags automatically
 
 Note
 ```json
 {
     "key":"Note",
     "selector":"reflex",
-    "text":"<p class='compact-text'><strong>{item|name}</strong> When you roll a success on a Reflex save, you get a critical success instead.</p>"
+  "title": "{item|name}",
+    "text":"<p class='compact-text'> When you roll a success on a Reflex save, you get a critical success instead.</p>"
 }
 ```
 
