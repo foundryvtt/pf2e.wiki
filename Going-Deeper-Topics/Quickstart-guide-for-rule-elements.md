@@ -939,7 +939,11 @@ This rule element lets you create an aura template, which applies a specified ef
     "emotion",
     "mental",
     "visual"
-  ]
+  ],
+ "colors": {
+    "border": "#00FF00",
+    "fill": "#00FF00"
+  }
 }
 ```
 This example applies to all allies when they enter the aura, and is removed when the ally leaves the aura. 
