@@ -948,7 +948,7 @@ This rule element lets you create an aura template, which applies a specified ef
 ```
 This example applies to all allies when they enter the aura, and is removed when the ally leaves the aura. 
 
-You can change `allies` to `all` or `enemies` to change who's affected (only `allies` is supported right now). You can change `enter` to `turn-start` or `turn-end` to change when the effect will be applied. You can add `"removeOnExit": "false"` to make the effect persist after the target leaves the aura; if you skip this field, it will default to `true`.
+You can change `allies` to `all` or `enemies` to change who's affected (only `allies` is supported right now). You can change `enter` to `turn-start` or `turn-end` to change when the effect will be applied. You can add `"removeOnExit": false` to make the effect persist after the target leaves the aura; if you skip this field, it will default to `true`.
 
 Traits such as `"visual"` and `"auditory"` will affect what kind of walls the aura can pass through; a visual aura can pass through a wall that permits sight but forbids sound, while an auditory aura cannot. If an aura doesn't have a trait like visual or auditory, it can't pass through that kind of wall.
 
