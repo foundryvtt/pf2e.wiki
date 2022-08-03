@@ -337,9 +337,7 @@ There's no specific sheet for an eidolon (yet!). The best solution is to use the
 ### Swashbuckler
 **Panache**
 
-There are two ways you can use to track Panache. Firstly, there's a toggle on the character sheet. If you'd also like to have an icon on your character to help remember, you can use the Effect: Panache that's linked in the Panache class feature. You may want to drag the effect onto the hotbar to create a button.  When you add or remove the effect, it's the same as ticking or unticking the toggle box.
-
-When you have panache, all the relevant bonuses should be automatically applied.
+You can track panache using the Effect: Panache that's linked in the Panache class feature. You may want to drag the effect onto the hotbar to create a button.  When you have panache, all the relevant bonuses should be automatically applied.
 
 **Finisher**
 
