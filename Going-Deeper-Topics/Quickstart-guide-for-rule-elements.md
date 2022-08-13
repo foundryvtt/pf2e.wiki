@@ -515,6 +515,64 @@ The TokenLight rule element can be used to add light to a token with an effect. 
 }
 ```
 
+### Critical Specialization
+
+You can define critical specialization conditions for abilities using the CriticalSpecialization rule element. Set a predicate for the conditions they get critical specialization. Barbarian Brutality for example:
+
+```json
+{
+    "key": "CriticalSpecialization",
+    "predicate": {
+        "all": ["self:effect:rage", "weapon:melee"]
+    }
+}
+```
+
+By default these pull the critical specialization from the weapon group of the weapon, but these can be override. Spike Launcher, for example, is a firearm but uses the bow critical specialization. So this same rule element is used to tell the system that if you meet the requirements for critical specialization the text should be that of the bow.
+
+```json
+{
+    "alternate": true,
+    "key": "CriticalSpecialization",
+    "predicate": {
+        "all": ["weapon:id:{item|_id}"]
+    },
+    "text": "PF2E.Item.Weapon.CriticalSpecialization.bow"
+}
+```
+
+This is just a call to the localization path for the bow weapon specialization. You can type any text in this to define your own.
+
+### Substitute Roll
+
+The SubstituteRoll rule element allows you to manually set the result of a roll. This is mostly useful for assurance, but may be expanded to be how the system handles abilities like Devise a Stratagem, or Perfected Form.
+
+Assurance is done in two parts, one is the SubstituteRoll and the other is an AdjustModifier to remove all non proficiency modifiers.
+
+```json
+{
+    "key": "SubstituteRoll",
+    "label": "PF2E.SpecificRule.SubstituteRoll.Assurance",
+    "selector": "{item|flags.pf2e.rulesSelections.assurance}",
+    "slug": "assurance",
+    "value": 10
+}
+```
+
+```json
+{
+    "key": "AdjustModifier",
+    "predicate": {
+        "all": ["substitute:assurance"],
+        "not": ["bonus:type:proficiency"]
+    },
+    "selector": "{item|flags.pf2e.rulesSelections.assurance}",
+    "suppress": true
+}
+```
+
+The flags are set by the ChoiceSet rule element on the Assurance feat.
+
 ### Martial Proficiency
 
 The MartialProficiency rule element defines a new martial proficiency group.  This RE from the Gunslinger class for example
@@ -908,13 +966,27 @@ EffectTarget
 }
 ```
 
-### Adding Traits
-```
+### Adding Actor Traits
+```json
 {
   "key": "ActorTraits",
   "add": ["humanoid", "human", "elf"]
 }
 ```
+
+### Roll Twice (Fortune or Misfortune)
+
+You can use the RollTwice rule element to automatically set fortune or misfortune effects.
+
+```json
+{
+    "key": "RollTwice",
+    "keep":"higher",
+    "selector":"attack-roll"
+}
+```
+
+By default if the source is an effect item then the effect will auto expire after a single roll is made. This behavior can be overriden by setting `"removeAfterRoll": false` in the rule element.
 
 ## Advanced Rule Element Controls
 
