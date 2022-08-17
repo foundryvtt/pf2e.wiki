@@ -335,10 +335,10 @@ Sense
 ```
 ```json
 {
-    "acuity":"imprecise",
-    "key":"Sense",
-    "range":30,
-    "selector":"scent"
+    "acuity": "imprecise",
+    "key": "Sense",
+    "range": 30,
+    "selector": "scent"
 }
 ```
 For these Rules, the Label is queried from the language database.
@@ -601,7 +601,7 @@ This defines all martial firearms and crossbows into one group and sets the prof
 {
     "key": "ActiveEffectLike",
     "mode": "upgrade",
-    "path": "data.martial.martial-firearms-crossbows.rank",
+    "path": "system.martial.martial-firearms-crossbows.rank",
     "value": 3
 }
 ```
@@ -628,7 +628,7 @@ We can also store custom modifiers.  Each feat in the barbarian dedication has t
 {
 	"key": "ActiveEffectLike",
 	"mode": "add",
-	"path": "data.custom.modifiers.barbarian-dedication-count",
+	"path": "flags.pf2e.barbarianArchetype.featCount",
 	"value": 1
 }
 ```
@@ -639,7 +639,7 @@ This is paired with a flat modifier rule element on the Barbarian Resiliency fea
 {
 	"key": "FlatModifier",
 	"selector": "hp",
-	"value": "3*@actor.data.data.custom.modifiers.barbarian-dedication-count"
+	"value": "3 * @actor.flags.pf2e.barbarianArchetype.featCount"
 }
 ```
 
@@ -649,7 +649,7 @@ The upgrade mode can also be used to increase ranks like so
 {
 	"key": "ActiveEffectLike",
 	"mode": "upgrade",
-	"path": "data.skills.rel.rank",
+	"path": "system.skills.rel.rank",
 	"value": 1
 }
 ```
@@ -660,7 +660,7 @@ Lastly this rule element is able to use brackets, like this rule element from Ac
 {
 	"key": "ActiveEffectLike",
 	"mode": "upgrade",
-	"path": "data.skills.acr.rank",
+	"path": "system.skills.acr.rank",
 	"value": {
 		"brackets": [{
 			"end": 6,
@@ -759,14 +759,14 @@ The choices are defined here. A label isn't needed if a uuid is supplied, as it 
 ```
 "flag" manually sets the flag's name for the rulesSelections data path. This is useful if you do not want it to use the item's name.
 ```json
-	"allowedDrops":{
-		"all":[
-	"item:level:0",
-	"item:trait:dwarf",
-	"item:type:weapon"
-	],
-		"label":"level-0 dwarf weapon"}
-}
+	"allowedDrops": {
+	    "all": [
+	        "item:level:0",
+	        "item:trait:dwarf",
+	        "item:type:weapon"
+	    ],
+	    "label":"level-0 dwarf weapon"}
+        }
 ```
 "allowedDrops" allows for other items to be dropped in, and defines which items are valid to be added. The "label" here is used to indicate what items can be dragged in.
 
@@ -778,37 +778,37 @@ For an example, Canny Acumen uses a Choice Set to pick either one of the three s
 	"key":"ChoiceSet",
 	"choices":[{
 		"label":"PF2E.SavesFortitude",
-		"value":"data.saves.fortitude.rank"
+		"value":"system.saves.fortitude.rank"
 	},{
 		"label":"PF2E.SavesReflex",
-		"value":"data.saves.reflex.rank"
+		"value":"system.saves.reflex.rank"
 	},{
 		"label":"PF2E.SavesWill",
-		"value":"data.saves.will.rank"
+		"value":"system.saves.will.rank"
 	},{
 		"label":"PF2E.PerceptionLabel",
-		"value":"data.attributes.perception.rank"
+		"value":"system.attributes.perception.rank"
 	}]
 }
 ```
 ```json
 {
-	"key":"ActiveEffectLike",
-	"mode":"upgrade",
-	"path":"{item|flags.pf2e.rulesSelections.cannyAcumen}",
-	"value":{
-		"brackets":[
-			{
-				"end":16,
-				"start":1,
-				"value":2
-			},
-			{
-				"start":17,
-				"value":3
-			}
-		]
-	}
+    "key": "ActiveEffectLike",
+    "mode": "upgrade",
+    "path": "{item|flags.pf2e.rulesSelections.cannyAcumen}",
+    "value": {
+        "brackets": [
+            {
+                "end": 16,
+                "start": 1,
+                "value": 2
+            },
+            {
+                "start": 17,
+                "value": 3
+            }
+        ]
+    }
 }
 ```
 
@@ -819,33 +819,33 @@ The Grant Item Rule Element allows an item to be granted to a character by anoth
 The example here is the Shield Block feature for Fighter, to grant then the Shield Block general feat.
 ```json
 {
-	"key":"GrantItem",
-	"uuid":"Compendium.pf2e.feats-srd.jM72TjJ965jocBV8"
+    "key": "GrantItem",
+    "uuid": "Compendium.pf2e.feats-srd.jM72TjJ965jocBV8"
 }
 ```
 You can also use predicates to grant an item only to certain characters. This works like other predicates, and is useful for abilities and options granted depending on the character. Here, the Perpetual Infusion class feature grants a specific item depending on subclass. 
 ```json
 {
-	"key": "GrantItem",
-	"replaceSelf":true,
-	"uuid": "Compendium.pf2e.feats-srd.7LB00jkh6JaJr3vS",
-	"predicate":{
-		"all":[
-			"self:feature:bomber"
-		]
-	}
+    "key": "GrantItem",
+    "replaceSelf": true,
+    "uuid": "Compendium.pf2e.feats-srd.7LB00jkh6JaJr3vS",
+    "predicate": {
+        "all": [
+            "self:feature:bomber"
+        ]
+    }
 }
 ```
 ```json
 {
-	"key": "GrantItem",
-	"replaceSelf":true,
-	"uuid": "Compendium.pf2e.feats-srd.fzvIe6FwwCuIdnjX",
-	"predicate":{
-		"all":[
-			"self:feature:chirurgeon"
-		]
-	}
+    "key": "GrantItem",
+    "replaceSelf": true,
+    "uuid": "Compendium.pf2e.feats-srd.fzvIe6FwwCuIdnjX",
+    "predicate": {
+        "all": [
+            "feature:chirurgeon"
+        ]
+    }
 }
 ```
 "replaceSelf" is used here to delete the original item once the Rule Element item is granted.
@@ -855,37 +855,45 @@ However, due to how Grant Item works, if a character is updated to meet the pred
 You can also use Grant Item with Choice Set, to allow the character to choose an item from a list, and grant it to themselves. This can be seen on the Rule Elements for subclass selection, such as the Druid's Order.
 ```json
 {
-	"key":"ChoiceSet",
-	"adjustName":false,
-	"prompt":"Select a Druidic Order."
-	"choices":[{
-		"value":"Compendium.pf2e.classfeatures.POBvoXifa9HaejAg"
-	},{
-		"value":"Compendium.pf2e.classfeatures.NdeFvIXdHwKYLiUj"
-	},{
-		"value":"Compendium.pf2e.classfeatures.u4nlOzPj2WHkIj9l"
-	},{
-		"value":"Compendium.pf2e.classfeatures.fKTewWlYgFuhl4KA"
-	},{
-		"value":"Compendium.pf2e.classfeatures.acqqlYmti8D9QJi0"
-	},{
-		"value":"Compendium.pf2e.classfeatures.FuUXyv2yBs7zRgqT"
-	},{
-		"value":"Compendium.pf2e.classfeatures.v0EjtiwdeMj8ykI0"
-		}],
-	"allowedDrops":{
-		"all":[
-	"item:level:1",
-	"item:trait:druid",
-	"item:type:feature"
-	],
-		"label":"level 1 druid class feature"}
+    "key": "ChoiceSet",
+    "adjustName": false,
+    "prompt": "Select a Druidic Order."
+        "choices":[{
+            "value": "Compendium.pf2e.classfeatures.POBvoXifa9HaejAg"
+	},
+        {
+            "value": "Compendium.pf2e.classfeatures.NdeFvIXdHwKYLiUj"
+        },
+        {
+	    "value": "Compendium.pf2e.classfeatures.u4nlOzPj2WHkIj9l"
+        },
+        {
+            "value": "Compendium.pf2e.classfeatures.fKTewWlYgFuhl4KA"
+        },
+        {
+            "value": "Compendium.pf2e.classfeatures.acqqlYmti8D9QJi0"
+	},
+        {
+            "value": "Compendium.pf2e.classfeatures.FuUXyv2yBs7zRgqT"
+        },
+        {
+            "value":"Compendium.pf2e.classfeatures.v0EjtiwdeMj8ykI0"
+        }
+    ],
+    "allowedDrops": {
+        "all": [
+            "item:level:1",
+	    "item:trait:druid",
+	    "item:type:feature"
+        ],
+        "label":"level 1 druid class feature"
+    }
 }
 ```
 ```json
 {
-	"key":"GrantItem",
-	"uuid":"{item|flags.pf2e.rulesSelections.druidicOrder}"
+    "key":"GrantItem",
+    "uuid":"{item|flags.pf2e.rulesSelections.druidicOrder}"
 }
 ```
 
@@ -918,15 +926,15 @@ This will apply an effect icon to the token it is applied to.
 TokenEffectIcon
 ```json
 {
-    "key":"TokenEffectIcon"
+    "key": "TokenEffectIcon"
 }
 ```
 
 By Default the Effect Icon is the Icon of the Item/feat/Effect that carries the Rule element, to change that an additional field can be used.
 ```json
 {
-    "key":"TokenEffectIcon",
-    "value":"systems/pf2e/icons/spells/all-is-one-one-is-all.jpg"
+    "key": "TokenEffectIcon",
+    "value": "systems/pf2e/icons/spells/all-is-one-one-is-all.jpg"
 }
 ```
 
@@ -937,8 +945,8 @@ This rule element will change the token of an actor to the boar token that is in
 TokenImage
 ```json
 {
-    "key":"TokenImage",
-    "value":"systems/pf2e/icons/bestiary-1/boar.webp"
+    "key": "TokenImage",
+    "value": "systems/pf2e/icons/bestiary-1/boar.webp"
 }
 ```
 
@@ -981,8 +989,8 @@ You can use the RollTwice rule element to automatically set fortune or misfortun
 ```json
 {
     "key": "RollTwice",
-    "keep":"higher",
-    "selector":"attack-roll"
+    "keep": "higher",
+    "selector": "attack-roll"
 }
 ```
 
@@ -1029,12 +1037,12 @@ Traits such as `"visual"` and `"auditory"` will affect what kind of walls the au
 This Rule Element uses brackets that do not depend on the players level but on the carrier items level instead (In this case the Spell Effect for Heroism)
 ```json
 {
-    "key":"FlatModifier",
-    "label":"Heroism",
-    "selector":"saving-throw",
-    "type":"status",
-    "value":{
-        "brackets":[
+    "key": "FlatModifier",
+    "label": "Heroism",
+    "selector": "saving-throw",
+    "type": "status",
+    "value": {
+        "brackets": [
             {
                 "end":5,
                 "start":3,
@@ -1050,14 +1058,14 @@ This Rule Element uses brackets that do not depend on the players level but on t
                 "value":3
             }
         ],
-        "field":"item|data.level.value"
+        "field": "item|system.level.value"
     }
 }
 ```
 
 ### Character stats in value formula
 
-in a value, the @ notation can be used to query anything under the actor.data path.
+in a value, the @ notation can be used to query anything in an Actor or Item.
 ```json
 {
     "key": "TempHP",
@@ -1067,7 +1075,7 @@ in a value, the @ notation can be used to query anything under the actor.data pa
 
 ### Bracketed Properties
 
-"value":{"brackets":[]} can be used to edit properties that are not the value property by declaring the properties in an object under "value". This example acts as a diceNumber Property on the lowest level of the Rule ELement.
+"value": {"brackets":[]} can be used to edit properties that are not the value property by declaring the properties in an object under "value". This example acts as a diceNumber Property on the lowest level of the Rule ELement.
 ```json
 {
     "key": "DamageDice",
@@ -1161,7 +1169,7 @@ Another way to prepend the selector is to use the "slugified" name of the weapon
 
 ### Predicate by proficiency
 
-Some Rule Elements should only work if the character uses a specific proficiency, this can be done with brackets over "actor.data.skills.at.rank" or with predicates. An Example is the Rangers Masterful Hunter Feature.
+Some Rule Elements should only work if the character uses a specific proficiency, this can be done with brackets over "actor.system.skills.at.rank" or with predicates. An Example is the Rangers Masterful Hunter Feature.
 ```json
 {
     "key":"MultipleAttackPenalty",
@@ -1250,7 +1258,7 @@ Activate a Predicate using a Rule element. As written this macro and Effect will
 
 ```js
 const options = [...actor.getRollOptions(["attack"]), "trait:sweep"];
-const strikeItem = (actor.data.data.actions ?? [])
+const strikeItem = (actor.system.actions ?? [])
   .filter((action) => action.type === "strike")
   .find((strike) => strike.baseItem === "greataxe");
 strikeItem?.variants?.[1]?.roll(event, options);
@@ -1278,12 +1286,12 @@ options.push(...traits);
 options.push('action:recall-knowledge');
 
 PF2Check.roll(
-  new PF2CheckModifier('Recall Knowledge: Arcana', a.data.data.skills.arc),
+  new PF2CheckModifier('Recall Knowledge: Arcana', a.system.skills.arc),
   {
     actor: a,
     type: 'skill-check',
     options,
-    notes: a.data.data.skills.arc.notes,
+    notes: a.system.skills.arc.notes,
     traits,
   },
   event
