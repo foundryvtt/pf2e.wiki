@@ -575,7 +575,7 @@ The flags are set by the ChoiceSet rule element on the Assurance feat.
 
 ### Martial Proficiency
 
-The MartialProficiency rule element defines a new martial proficiency group.  This RE from the Gunslinger class for example
+The MartialProficiency rule element creates a proficiency in a definable set of weapons.  This RE from the Gunslinger class for example
 
 ```json
 {
@@ -595,7 +595,7 @@ The MartialProficiency rule element defines a new martial proficiency group.  Th
 }
 ```
 
-This defines all martial firearms and crossbows into one group and sets the proficiency to 2 (expert). A separate AE-Like rule can then modify the proficiency by referencing the slug provided by this RE like so:
+This creates an expert (2) proficiency in all martial firearms and crossbows. A separate AE-Like rule can then increase the proficiency to master (3) by referencing the slug provided by this RE like so:
 
 ```json
 {
