@@ -14,7 +14,7 @@ Three modules in particular will be quite helpful in speeding things up for you:
 
 You will in all likelihood want a better text editor than notepad. Heavy duty editors like Word won't work for this task as they are set up to write human readable documents and we want to make things readable by a computer instead. Developers will all have their favorite editor for this task, I personally use Sublime Text but it is likely overkill for this purpose, but Notepad++ will serve most users perfectly (both can be downloaded for free, Sublime has a free trial of unlimited length. Sublime text is notably more complex because it can do more). No matter what editor you decide on it will be helpful to have a json linter in them. These typically are available as add-ons. For Sublime text this add on is JsFormat, and for Notepad++ the JSTool plug in is what you want.
 
-Next, we maintain a script to aid with data entry. Using that script is explained later but it is written in python, and the optimal way to run it is locally using something like Spyder. You can run the script remotely through Binder (explained later) but this doesn't handle some parts of the script the same. If you want to install Spyder and a python environment in one go Anaconda is a single install that will set you up with plenty of python tools and the only thing you will want to do in addition is install pyperclip.
+Next, we maintain a script to aid with data entry. This has a section dedicated to its use further down.
 
 Two monitors. Not a joke, flipping from window to window can eat up a ton of time, might be worth a $10 cable to connect that old monitor to your laptop to have the extra screen space.
 
@@ -125,6 +125,8 @@ Here I've included examples of packs of several different types. Packs can only 
 
 As of PF2e 2.20.0 you can pre-register traits in the system inside your `module.json` by adding a structure for flags.  If you will be heavily relying on custom traits this will prevent you from having to shove multiple traits into the custom field on items, it will also make the items work nicely and give fancy descriptions.
 
+**Be sure to change "pf2e-expansion-pack" to your module name**
+
 ```json
 "flags": {
   "pf2e-expansion-pack": {
@@ -228,17 +230,17 @@ This diagram shows the 3 regions of the NPC sheet, and how the actions on them a
 
 <https://github.com/TikaelSol/PF2e-Foundry-Data-Entry>
 
-To speed up our lives we have a script to do the heavy lifting for us. This does not copy an entire actor into Foundry, rather it takes the raw text from their abilities and makes the formatting nicer to be displayed. There are three ways to run this script: The standalone program, using the python script, or a Jupyter notebook (like Binder). The standalone program requires no installation and is simply the python version of the script with a UI applied and wrapped in an exe file using pyinstaller. Simply download dataEntry.exe from the github link above and run it.
+To speed up our lives we have a script to do the heavy lifting for us. This does not copy an entire actor into Foundry, rather it takes the raw text from their abilities and makes the formatting nicer to be displayed. There are three ways to run this script: The standalone program, using the python script, or a Jupyter notebook (Jupyter or Binder). The standalone program requires no installation and is simply the python version of the script with a UI applied and wrapped in an exe file using pyinstaller. Simply download dataEntry.exe from the github link above and run it.
 
 ![image](uploads/412e882f9f1971b4d2521f014c8b1991/image.png)
 
-Pastr the text on the left side and click reformat text. The input text can be cleaned up or altered as you want before reformatting it. There are options to handle more specific content, such as some font elements used in certain third party PDFs, animal companion or eidolon stat blocks, or ancestry descriptions (for detecting the "You might..." and similar text). These may not work on every PDF and can stay unchecked if you aren't sure or are getting bad results from them.
+Paste the text on the left side and click reformat text. The input text can be cleaned up or altered as you want before reformatting it. There are options to handle more specific content, such as some font elements used in certain third party PDFs, animal companion or eidolon stat blocks, or ancestry descriptions (for detecting the "You might..." and similar text). These may not work on every PDF and can stay unchecked if you aren't sure or are getting bad results from them.
 
 If you want to modify the script to handle your specific content faster the .py file is available and can be run in any python environment, however because the script uses new line characters to do some detection and many python IDEs strip those characters out when pasting the preferred IDE for the python script is Spyder.
 
 #### Spyder
 
-It will help immensely to use pyperclip, after installing Spyder install the pyperclip library (Assuming you installed Spyder through Anaconda, open anaconda prompt and run `conda install -c conda-forge pyperclip`. If you installed python manually it can be installed through pip as normal for a python package). Pyperclip lets you automatically place the processed text on your clipboard after the script finishes. If you do not want to install pyperclip then omment out the two lines calling pyperclip (add a `#` at the start of the line), the lines are the `import pyperclip as cl` at the top and the `cl.copy(string)` near the bottom.
+For those who opt to run the data entry application directly in a python environment it will help immensely to use pyperclip, after installing Spyder install the pyperclip library (Assuming you installed Spyder through Anaconda, open anaconda prompt and run `conda install -c conda-forge pyperclip`. If you installed python manually it can be installed through pip as normal for a python package). Pyperclip lets you automatically place the processed text on your clipboard after the script finishes. If you do not want to install pyperclip then omment out the two lines calling pyperclip (add a `#` at the start of the line), the lines are the `import pyperclip as cl` at the top and the `cl.copy(string)` near the bottom.
 
 Running the script on spyder means downloading the latest `pf2e_data` folder from the repo (both files in there, the folder name should stay the same). Open the file `DataEntry.py` file in Spyder and run it (F5, or press run at the top of the UI). In the console in the lower right it will be waiting for input. In the PDF or text source for your data highlight the entire text of the ability (from just after traits for an action or pre-requisistes for a feat, all the way down to the end of the block including any heightening or special text), copy it and paste it into the waiting console in Spyder. The console will send back the formatted text.
 
@@ -248,7 +250,7 @@ If enabled pyperclip will send this directly to your clipboard so you can immedi
 
 ### Binder
 
-Binder is a free service that lets you run ipython notebook files online in your browser. On the main github page you'll see a button that says `launch binder`, click that and a new tab will open and begin launching the notebook environment. Depending on if the environment has been built lately this could take a couple minutes just be patient on launch. On the left you will see `DataEntry.i...` (the name will likely be cut off but it should be the file at the top). Double click this file to open the script in the notebook file.
+If you want to run the data entry script without installing anything I have set up a Binder notebook for the script. Binder is a free service that lets you run ipython notebook files online in your browser. On the main github page you'll see a button that says `launch binder`, click that and a new tab will open and begin launching the notebook environment. Depending on if the environment has been built lately this could take a couple minutes just be patient on launch. On the left you will see `DataEntry.i...` (the name will likely be cut off but it should be the file at the top). Double click this file to open the script in the notebook file.
 
 ![module_5](uploads/282ab6bc5fe35ac36fc3e2c8021cc649/module_5.PNG)
 
