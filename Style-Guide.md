@@ -23,30 +23,27 @@ Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recha
 The correct syntax is: `[[/r {1d6}[fire]]]{1d6 Fire Damage}` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]]{1d6 damage}`.
 If the number isn't a damage value, use something like `[[/br 1d4 #Breath Weapon Recharge]]{1d4 rounds}` or equivalent, for monster cooldowns we use blind rolls (`/br`) instead of normal rolls.
 
-### DC Rollable Buttons
+### Inline Check Buttons
 
-You can make a rollable button for a DC, and set the type of save and also traits. This puts up a button for the players to click on which will apply all the correct bonuses and penalties.
+You can make an inline rollable button for different checks, including setting a DC to output the degree of success, traits and other roll options can be pushed to the roll to make the buttons activate automation stored in rule elements and elsewhere.
+
 `@Check[type:fortitude|dc:20|basic:true]`
-The button will inherit the traits from the ability. Remember to add `damaging-effect` to make Bulwark work properly. If a save is marked as a "basic" save, the `damaging-effect` trait is passed automatically. 
 
-Skill rolls can also be made using the following syntax: `@Check[type:athletics|dc:20]` as well as Perception rolls: `@Check[type:perception|dc:20]` or `@Check[type:perception|dc:24|traits:action:search,secret]` to have a blind rolled search check.
+The button will inherit the traits from the item and actor it is on. For example, placing the above button on a breath weapon for a large dragon and giving the action the poison trait will automatically pass the `origin:trait:dragon`, `action:breath-weapon`, `origin:size:large`, and `poison` roll options. It would also have `damaging-effect` added automatically by being marked as a basic save. For simplicity sake this syntax calls all the roll options `traits` as part of the input, anything can be passed in them and they will enable automation of specific . For saves against daamge that are not basic save, remember to add `damaging-effect` to make Bulwark or other automation work properly. 
 
-you can also do flat checks: `@Check[type:flat|dc:4]`
+Skill rolls can also be made using the following syntax: `@Check[type:athletics|dc:20|traits:action:long-jump]` as well as Perception rolls: `@Check[type:perception|dc:20|traits:auditory]` or `@Check[type:perception|dc:24|traits:action:search,secret]` to have a blind rolled search check. Flat rolls can also be done with this syntax: `@Check[type:flat|dc:4]`
 
-The full list of applicable fields is as follows. For the purposes of data entry into the system, the attributes should be order in the the order presented below:
+The full list of applicable fields is as follows. For the purposes of data entry into the system, the attributes should be in the order presented below:
 
-`type` - Supported type values are: flat, perception, fortitude, reflex, will, a skill slug in short or long form e.g. med  or medicine, or a lore slug.
-              Everything except lores will have a default localized inline link label that can be overwritten by adding `{Some Label}` to the check.
-              This is the only mandatory parameter.
+`type` - Supported type values are: flat, perception, fortitude, reflex, will, a skill slug in short or long form e.g. med  or medicine, or a lore slug. Everything except lores will have a default localized inline link label that can be overwritten by adding `{Some Label}` to the check. This is the only mandatory parameter.
 
-`dc` - A numeric value, @self.level for a level based DC of the roller from the DC by level chart, resolve(@actor.attributes.classDC.value) or resolve(max(1,5,@actor.level)).
-         resolve() will try to resolve any value on the item (@item.data.data...value) or the actor (@actor.data.data...value). For example, a button resolving the class DC would be `@Check[type:reflex|dc:resolve(@actor.attributes.classDC.value)]`, or a button to resolve the higher of class or spell DC would be `@Check[type:will|dc:resolve(@actor.attributes.classOrSpellDC.value)]`. 
+`dc` - A numeric value that sets the DC. You can also use `@self.level` for a level based DC of the roller from the DC by level chart. There is no current way to include target data in these rolls. You can resolve data from the item the check is embedded in or the actor the item is on using `resolve(...)` as an input. `resolve(@actor.attributes.classDC.value)` or `resolve(max(1,5,@actor.level))`. `resolve()` will try to resolve any value on the item (@item.data.data...value) or the actor (@actor...value). For example, a button resolving the class DC would be `@Check[type:reflex|dc:resolve(@actor.attributes.classDC.value)]`, or a button to resolve the higher of class or spell DC would be `@Check[type:will|dc:resolve(@actor.attributes.classOrSpellDC.value)]`. This actor data can be found in the Foundry console, and is subject to change as system data structure changes. Changes to the structure are normally migrated, so little maintenance should be needed for these inline buttons in this regard.
 
-`basic:true` -  Only works with save checks. The inline roll label will be Basic {checkName} e.g. Basic Reflex Save.
+`basic:true` -  Only works with save checks. The inline roll label will be `Basic {checkName}` e.g. Basic Reflex.
 
-`showDC` - Defaults to `owner` visible only. Can be changed to `gm` to only show the GM or `all` to show DCs to all players
+`showDC` - Defaults to `owner` visible only. Can be changed to `gm` to only show the GM or `all` to show DCs to all players, or `none` to show the DC to no one.
 
-`adjustment` - Increases or decreases the dc field based on the value passed when used alongside `dc:@self.level` to replicate "Very Hard" or other adjusted DCs by level. For example `@Check[type:performance|dc:@self.level|adjustment:2|traits:action:perform]` Would be a button to roll a perform check at a hard DC for the roller's level, useful for things like Lingering Composition or One for All.
+`adjustment` - Increases or decreases the dc field based on the value passed when used alongside `dc:@self.level` to replicate "Very Hard" or other adjusted DCs by level. For example `@Check[type:performance|dc:@self.level|adjustment:2|traits:action:perform]` would be a button to roll a perform check at a hard DC for the roller's level, useful for things like Lingering Composition or One for All.
 
 `immutable:true` - The DC is static and will not be changed by modifiers like frightened, elite, or weak.
 
