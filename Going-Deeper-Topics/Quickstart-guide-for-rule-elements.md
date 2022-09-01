@@ -12,11 +12,11 @@ Note: This document is not exhaustive
 
 What are they?
 
-A series of instructions applied to an item that modifies the character sheet in some way.  It another way to create change without coding!
+A series of instructions applied to an item that modifies the character sheet in some way.  It's another way to automation without coding!
 
 When would I use them?
 
-For setting up modifiers, conditions that apply to a character for example a barbarians Rage, bless/ inspire courage, etc.
+For setting up modifiers, effects that apply to a character for example a barbarians Rage, bless/ inspire courage, etc.
 
 How do they work
 
