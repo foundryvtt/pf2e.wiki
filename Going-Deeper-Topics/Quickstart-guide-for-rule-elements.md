@@ -6,7 +6,7 @@ Note: This document refers to items, items are feats/ class features, spell effe
 Note: This interface is currently being developed and subject to change
 Note: Take care when adding rule elements, make sure to do any troubleshooting/experimenting on a spare/blank token/actor
 Note: People love to talk rule elements on the discord!  Ask for help or questions
-Note: This is document is not exhaustive
+Note: This document is not exhaustive
 
 
 
