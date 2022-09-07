@@ -1334,7 +1334,8 @@ will
 
 initiative\
 perception\
-class (still subject to change)
+class (still subject to change)\
+inline-dc
 
 ac
 
@@ -1364,7 +1365,8 @@ religion\
 society\
 stealth\
 survival\
-thievery
+thievery\
+lore-skill-check
 
 spell dcs\
 ${tradition}-spell-dc\
