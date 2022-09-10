@@ -40,9 +40,9 @@ Tip: if you start getting weird error messages later on, a good first step is to
 ## Using Git to Edit Foundry
 Hurrah, you now have a local version of the Pathfinder 2 system that you can edit! Open up git cmd again, and navigate into the master folder.
 
-The Pathfinder 2 system is updated a lot. You need to keep your fork up to date with the official version of the system, and keep your local copy up to date with your fork. To keep your fork up to date, go to the GitHub website, and click here:
+The Pathfinder 2 system is updated a lot. You need to keep your fork up to date with the official version of the system, and keep your local copy up to date with your fork. To keep your fork up to date, go to your fork on the the GitHub website, and click here:
 
-<img width="667" alt="image" src="https://user-images.githubusercontent.com/63457907/173581867-ffab16e2-d7ef-41d1-a2a0-83bd8baeb72e.png">
+![image](https://user-images.githubusercontent.com/63457907/189489038-744d7a9e-d512-4828-ae35-62a874a79220.png)
 
 To keep your local copy up to date with your fork, type `git pull`, which means 'go get the new version from the website'. 
 
