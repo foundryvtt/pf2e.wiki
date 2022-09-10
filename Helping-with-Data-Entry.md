@@ -17,7 +17,7 @@ You need to install some software first, which will let you download the Pathfin
 * [Node.js](https://nodejs.org/en/download/) (Use Node version 16)
 * [Git](https://git-scm.com/download/win)
 
-The next step is to use these bits of software to create your own local version. Start up "git cmd" - if you're on Windows, it should start up in your local user folder, which is fine. Replace the <yourName> in the following text, type it into the command line, and press enter `git clone https://github.com/<yourName>/pf2e.git master` 
+The next step is to use these bits of software to create your own local version. Start up "git cmd" - if you're on Windows, it should start up in your local user folder, which is fine. Replace the `<yourName>` in the following text, type it into the command line, and press enter `git clone https://github.com/<yourName>/pf2e.git master` 
 This tells git to go and find the Pathfinder 2e system, and put a copy of it into a folder called 'master'. 
 
 You next need to navigate into the newly created folder by typing `cd master` into git cmd. Once you're in there, type `npm ci`. This tells the computer to install node package manager, which will be used for the actual editing steps.
@@ -95,6 +95,9 @@ Finally, go to the github website and log in, and go to the Pathfinder 2 page. Y
 
 ## Sanity Checking and Merging
 Adding your changes to the main system is called merging. Before that happens, someone will sanity check your changes. You should get emails about this - sometimes the sanity checker will notice mistakes, or have questions about what you've done. Once those points are addressed, they'll merge your changes - and you'll see them in the next version of the system that gets published!
+
+## Tips for your First PR
+Make your first data entry update very small, just one or two feats or items. Git isn't very straightfoward to use, and this will make it easier to deal with any problems (including potentially having to restart in git) than if you try to update every monster in Bestiary 1 at once! 
 
 ## Making Your Next Changes
 When you stopped working in git, you were still messing around in your local little version or branch. Next time you want to work, go to the master folder and do `git checkout master`. This tells git to leave your local sub-version, and go back to the main folder. You'll want to do `git pull` next and start over from the `npm run build` step above. 
