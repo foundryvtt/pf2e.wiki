@@ -44,6 +44,9 @@ The Pathfinder 2 system is updated a lot. You need to keep your fork up to date 
 
 ![image](https://user-images.githubusercontent.com/63457907/189489038-744d7a9e-d512-4828-ae35-62a874a79220.png)
 
+This [page](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork)
+has more details on syncing forks if you're having any trouble with this step.
+
 To keep your local copy up to date with your fork, type `git pull`, which means 'go get the new version from the website'. 
 
 Once you're up-to-date, you need to get the the files set up properly. Do that by typing `npm run build` into the git cmd program (make sure you're in the master folder).  This process will take several seconds.
