@@ -456,7 +456,7 @@ AdjustStrike allows you to modify the properties of an existing strike by adding
     "predicate": {
         "all": ["self:flanking"]
     },
-    "property": "traits",
+    "property": "weapon-traits",
     "value": "trip"
 }
 ```
