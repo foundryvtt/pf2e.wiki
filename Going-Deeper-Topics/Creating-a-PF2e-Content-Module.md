@@ -42,22 +42,34 @@ This **must** be there to be seen by Foundry. It is what tells Foundry what the 
 
 ```json
 {
-  "name": "pf2e-example",
+  "id": "pf2e-example",
   "title": "PF2e Example",
   "description": "An example module.",
-  "author": "Tikael",
+  "url": "https://github.com/ExampleRepo/PF2e-Example",
   "version": "1.0",
-  "minimumCoreVersion": "0.8.9",
-  "compatibleCoreVersion": "0.8.9",
-  "packs": [],
-  "system": [
-    "pf2e"
+  "authors": [
+    {"name": "Author 1"},
+    {"name": "Author 2"}
   ],
-  "minimumSystemVersion": "2.16"
+  "compatibility": {
+    "minimum": "10.285",
+    "verified": "10.285"
+  },
+  "relationships": {
+    "systems": [{
+      "id": "pf2e",
+      "type": "system",
+      "manifest": "https://github.com/foundryvtt/pf2e/releases/latest/download/system.json",
+      "compatibility": {
+        "minimum": "4.0.6"
+      }
+    }]
+  },
+  "packs": [],
 }
 ```
 
-If you are not familiar with JSON format this serves as a way to see how they work before using them to provide some of the automation for the module. Change the author name to your name and the minimumSystemVersion to the current PF2e version. While you do not have to set minimum system or core versions it is a good idea to set them to the version you built the module on. This is because the actors and items will be using the schema of that version and are not guaranteed to be backwards compatible. There's a lot of other attributes to the `module.json` that we are not including. Most notably there is no manifest, url, or download attribute. These can be added later to allow the module to be dowloaded through the Foundry interface and updated from a repo. For now let's just concern ourselves with making sure the module appears in Foundry. Launch (or relaunch, not refresh) Foundry and you should see the module in your installed modules list.
+If you are not familiar with JSON format this serves as a way to see how they work before using them to provide some of the automation for the module. Change the author name to your name, removing the second author if needed. You will also want to set the PF2e system compatibility under relationships to the version of PF2e you made the module on, samefor the core Foundry ccompatibility under the compatibility section. While you do not have to set minimum system or core versions it is a good idea to set them to the version you built the module on. This is because the actors and items will be using the schema of that version and are not guaranteed to be backwards compatible. There's a lot of other attributes to the `module.json` that we are not including. Most notably there is no manifest, url, or download attribute. These can be added later to allow the module to be dowloaded through the Foundry interface and updated from a repo. For now let's just concern ourselves with making sure the module appears in Foundry. Launch (or relaunch, not refresh) Foundry and you should see the module in your installed modules list.
 
 <span dir="">Now that our module is registering with Foundry let's add some packs so we can start filling them. Make some new files in the </span>`packs`<span dir=""> folder, one for each compendium you want to include. These will all be </span>`.db`<span dir=""> files, and can be made by just making a new (empty) text file and renaming it including the file extension.</span>
 
@@ -194,7 +206,59 @@ The full list of registerable traits and items are as follows:
 ]
 ```
 
-For a full example of how this is used see the module.json of the PF2e Expansion Pack module version 2.0 (coming soon).
+For a full example of how this is used see the module.json of the PF2e Expansion Pack module.json file.
+
+### Mapping Compendium Art
+
+If your module contains art to map to the *system* compendiums, such as a pack of top down tokens for monster art, you can use the module.json to tell the system where to find your mapping file, and the mapping file contains the explicit mapping by id and comnpendium for each creature yopu want to add art to. This will allow the system to auto map art to those creatures even after system updates wipe the system compendiums. This is how the premium modules map their art since it is a stable system maintained method that requires no additional coding on the part of your module. To do this you will add a new section to the flags of your module (see above for a discussion of using flags to mark homebrew traits).
+
+Note that this is not needed to map art to your own module actors, only system actors.
+
+```json
+"flags": {
+  "pf2e-example": {
+    "pf2e-art": "modules/pf2e-example/art-mapping.json"
+  }
+}
+```
+
+This tells the PF2e system where the art mapping file is, namely a file called `art-mapping.json` in your main directory for the module. This art mapping file then has a JSON structure.
+
+```json
+{
+    "lost-omens-impossible-lands-bestiary": {
+        "jaJxIGaNxmcLZ0jK": {
+            "actor": "modules/pf2e-example/assets/art/critter_1_full_art.webp",
+            "token": "modules/pf2e-example/assets/tokens/critter_1_token.webp"
+        },
+        "VfFt5YAVe7d9fonE": {
+            "actor": "modules/pf2e-example/assets/art/critter_2_full_art.webp",
+            "token": "modules/pf2e-example/assets/tokens/critter_2_token.webp"
+        }
+    }
+}
+```
+
+You can also set the token scale for a token, if you are making tokens that require a certain scale to appear properly.
+
+```json
+
+{
+    "lost-omens-impossible-lands-bestiary": {
+        "jaJxIGaNxmcLZ0jK": {
+            "actor": "modules/pf2e-example/assets/art/critter_1_full_art.webp",
+            "token": "modules/pf2e-example/assets/tokens/critter_1_token.webp"
+        },
+        "VfFt5YAVe7d9fonE": {
+            "actor": "modules/pf2e-example/assets/art/critter_2_full_art.webp",
+            "token": {
+              "img": "modules/pf2e-example/assets/tokens/critter_2_token.webp",
+              "scale": 1.5
+            }
+        }
+    }
+}
+```
 
 ## Step 2: Inputting the content
 
@@ -236,29 +300,7 @@ To speed up our lives we have a script to do the heavy lifting for us. This does
 
 Paste the text on the left side and click reformat text. The input text can be cleaned up or altered as you want before reformatting it. There are options to handle more specific content, such as some font elements used in certain third party PDFs, animal companion or eidolon stat blocks, or ancestry descriptions (for detecting the "You might..." and similar text). These may not work on every PDF and can stay unchecked if you aren't sure or are getting bad results from them.
 
-If you want to modify the script to handle your specific content faster the .py file is available and can be run in any python environment, however because the script uses new line characters to do some detection and many python IDEs strip those characters out when pasting the preferred IDE for the python script is Spyder.
-
-#### Spyder
-
-For those who opt to run the data entry application directly in a python environment it will help immensely to use pyperclip, after installing Spyder install the pyperclip library (Assuming you installed Spyder through Anaconda, open anaconda prompt and run `conda install -c conda-forge pyperclip`. If you installed python manually it can be installed through pip as normal for a python package). Pyperclip lets you automatically place the processed text on your clipboard after the script finishes. If you do not want to install pyperclip then omment out the two lines calling pyperclip (add a `#` at the start of the line), the lines are the `import pyperclip as cl` at the top and the `cl.copy(string)` near the bottom.
-
-Running the script on spyder means downloading the latest `pf2e_data` folder from the repo (both files in there, the folder name should stay the same). Open the file `DataEntry.py` file in Spyder and run it (F5, or press run at the top of the UI). In the console in the lower right it will be waiting for input. In the PDF or text source for your data highlight the entire text of the ability (from just after traits for an action or pre-requisistes for a feat, all the way down to the end of the block including any heightening or special text), copy it and paste it into the waiting console in Spyder. The console will send back the formatted text.
-
-![image](uploads/320d734914d20782fc7ff924a24fe988/image.png)
-
-If enabled pyperclip will send this directly to your clipboard so you can immediately paste it into Foundry.
-
-### Binder
-
-If you want to run the data entry script without installing anything I have set up a Binder notebook for the script. Binder is a free service that lets you run ipython notebook files online in your browser. On the main github page you'll see a button that says `launch binder`, click that and a new tab will open and begin launching the notebook environment. Depending on if the environment has been built lately this could take a couple minutes just be patient on launch. On the left you will see `DataEntry.i...` (the name will likely be cut off but it should be the file at the top). Double click this file to open the script in the notebook file.
-
-![module_5](uploads/282ab6bc5fe35ac36fc3e2c8021cc649/module_5.PNG)
-
-Run the script (play button at the top or click in the block of code and use shift-enter). An input box will appear. In the PDF or text source for your data highlight the entire text of the ability (from just after traits for an action or pre-requisistes for a feat, all the way down to the end of the block including any heightening or special text), copy it and paste it into the waiting input box. The formatted text will appear and you can select it and copy it.
-
-![module_6](uploads/d29d3a526d3e7f5b39100ce0b0166173/module_6.PNG)
-
-The downsides of using Binder is that it cannot run pyperclip (even telling Binder to include the package will not work, Binder's servers simply will not cooperate with it). Second, Binder (and bafflingly every Python environment I've tried except Spyder), strips out newlines. The newlines are a pain when copy and pasting but we can use them as cues in the script for the context of some words to improve accuracy. These two reasons alone are enough to recommend using the standalone program or a local install of Spyder, but Binder also has the issue of the kernel that runs it shutting down after several minutes of inactivity. Binder is a good choice if you do not wish to (or cannot) install or download an executable file however, as it runs entirely online.
+If you want to modify the script to handle your specific content faster the .py file is available and can be run in any python environment.
 
 ### Using the formatted text
 
