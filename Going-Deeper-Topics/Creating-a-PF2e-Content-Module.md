@@ -65,7 +65,7 @@ This **must** be there to be seen by Foundry. It is what tells Foundry what the 
       }
     }]
   },
-  "packs": [],
+  "packs": []
 }
 ```
 
