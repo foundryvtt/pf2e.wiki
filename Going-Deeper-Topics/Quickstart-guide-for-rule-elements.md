@@ -8,17 +8,15 @@ Note: Take care when adding rule elements, make sure to do any troubleshooting/e
 Note: People love to talk rule elements on the discord!  Ask for help or questions
 Note: This document is not exhaustive
 
-
-
-What are they?
+* What are they?
 
 A series of instructions applied to an item that modifies the character sheet in some way.  It's another way to automation without coding!
 
-When would I use them?
+* When would I use them?
 
 For setting up modifiers, effects that apply to a character for example a barbarians Rage, bless/ inspire courage, etc.
 
-How do they work
+* How do they work?
 
 1. Enable the rules elements in-game settings -> configure settings -> system settings -> Advanced Rule Element UI
 2. Check that they have been activated:
