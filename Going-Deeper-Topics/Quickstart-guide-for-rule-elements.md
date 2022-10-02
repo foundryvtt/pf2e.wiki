@@ -1225,65 +1225,6 @@ Example (Risky Surgery Feat):
 }
 ```
 
-### Rule Elements and Macros
-
-Macros can fill many purposes in conjunction with Rule Elements. three of these uses are included in this guide:
-
-Activate a Predicate using a Rule element. As written this macro and Effect will only work if the Effect is on a weapon with a base type of "greataxe".
-
-```json
-{
-  "key":"FlatModifier",
-  "label":"Sweep",
-  "selector":"{item|_id}-attack",
-  "type":"circumstance",
-  "value":1,
-  "predicate":{"all":["trait:sweep"]}
-}
-```
-
-```js
-const options = [...actor.getRollOptions(["attack"]), "trait:sweep"];
-const strikeItem = (actor.system.actions ?? [])
-  .filter((action) => action.type === "strike")
-  .find((strike) => strike.baseItem === "greataxe");
-strikeItem?.variants?.[1]?.roll(event, options);
-```
-
-A full example of how to create a fully automation integrated action macro.
-
-The system is currently in the process of getting full action support. A supported action can be called in a macro like this:
-```js
-game.pf2e.actions.feint({ event });
-```
-
-Actions that have not yet gotten support or that you want to modify slightly for your game can be automated like this:
-
-```js
-const a = token.actor ?? game.user.character;
-const traits = ['concentrate', 'secret'];
-const options = a.getRollOptions([
-  'all',
-  'skill-check',
-  'arcana',
-  'action:recall-knowledge'
-]);
-options.push(...traits);
-options.push('action:recall-knowledge');
-
-PF2Check.roll(
-  new PF2CheckModifier('Recall Knowledge: Arcana', a.system.skills.arc),
-  {
-    actor: a,
-    type: 'skill-check',
-    options,
-    notes: a.system.skills.arc.notes,
-    traits,
-  },
-  event
-);
-```
-
 ## List of valid selectors
 
 <details id="Selector-List">
