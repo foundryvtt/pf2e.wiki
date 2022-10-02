@@ -1,10 +1,6 @@
-A style guide to help with data entry.
-
-[[_TOC_]]
-
 ## General Principles 
 
-When this page talks about items, it's using the Foundry definition - so equipment, spells, feats, effects, individual monster abilities are all items.
+This is a style guide for entering actor, item, and journal data. When this page talks about items, it's using the Foundry definition - so equipment, spells, feats, effects, individual monster abilities are all items.
 
 ### Cross-linking
 
