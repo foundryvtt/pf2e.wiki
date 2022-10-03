@@ -282,7 +282,7 @@ For weapon innovations, pick the weapon as your base weapon. Modifications will 
 
 **Construct Innovation**
 
-Construct modifications will need to be tracked manually, see notes in Armor and Weapon Innovation above for ideas. See the section below for more details on [how to handle companions](https://github.com/foundryvtt/pf2e/wiki/Making-a-PC#animals-companions-and-familiars).
+Construct modifications will need to be tracked manually, see notes in Armor and Weapon Innovation above for ideas. For Construct companions use the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) module.
 
 ### Investigator
 
@@ -332,7 +332,7 @@ There are links to blood magic effects in the class feature.
 ### Summoner
 **Eidolon**
 
-There's no specific sheet for an eidolon (yet!). The best solution is to use the PF2 Animal Companion Compendia module. Set the eidolon's HP to zero, and apply all damage taken by the summoner or eidolon to the summoner's HP.
+There's no specific sheet for an eidolon (yet!). The best solution is to use the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) module. Set the eidolon's HP to zero, and apply all damage taken by the summoner or eidolon to the summoner's HP.
 
 ### Swashbuckler
 **Panache**
@@ -353,14 +353,14 @@ There's no way in the system to track this ability at present.
 ## Animals Companions and Familiars
 
 ### Animal companions
-For now, create a PC sheet. This will be updated when the animal companion sheet is added.
+For now, create a PC sheet and the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) module.
 
 Alternatively, there's a module called PF2 Animal Companion Compendia, which works really nicely. This adds new compendia with ancestries and features, which you can add to a PC sheet to create your animal companion.
 
 ### Familiars
 Use the familiar character sheet, and set the familiar's master from that sheet.
 
-There's a compendium called "familiar abilities" which has all of the familiar-only abilities. Drag and drop these onto the familiar sheet. The master abilities aren't automated yet, and you'll need to track those manually.
+There's a compendium called "familiar abilities" which has all of the familiar and master abilities. Drag and drop these onto the familiar sheet.
 
 ## Actions
 
