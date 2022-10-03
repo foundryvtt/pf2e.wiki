@@ -81,7 +81,8 @@ This and the following section will present basic variations of all Rule Element
 
 FlatModifier was featured in the introduction already, and this is one of the rule elements that has a UI but we can use this to highlight some other features available to many rule elements: brackets, special values, and compound predicates. Here you can see the same rule element in the UI and in the full JSON format.
 
-![image](https://user-images.githubusercontent.com/80183198/193498421-a75338a1-780b-4d7a-a957-85878bf15d0f.png)
+![image](https://user-images.githubusercontent.com/80183198/193498532-a732f5d6-e7c5-4cee-ab91-83ab173c97e5.png)
+
 
 
 ```json
