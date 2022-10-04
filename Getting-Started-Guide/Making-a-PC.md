@@ -272,7 +272,63 @@ Innovations aren't automated. You'll need to create the relevant item manually. 
 
 **Armor Innovation**
 
-This needs to be created manually. Start with Chain Mail (if you have Power Suit) or Leather Armor (if you have Subterfuge Suit). Rename the item, remove the Flexible and Noisy traits, and change the group to Composite. 
+This needs to be created manually. Start with Chain Mail (if you have Power Suit) or Leather Armor (if you have Subterfuge Suit). Rename the item, remove the Flexible and Noisy traits, and change the group to Composite.
+
+Here's an example rule element to automate Otherworldly Protection (replace the type with the correct damage type):
+`{
+  "key": "Resistance",
+  "type": "evil",
+  "value": "3 + max(1,floor(@actor.level/2))"
+}`
+
+For Speed Boosters, you need to add both of these rule elements:
+`{
+  "key": "FlatModifier",
+  "selector": "speed",
+  "type": "status",
+  "value": 5
+}`
+and
+`{
+  "key": "FlatModifier",
+  "label": "Speed Boosters",
+  "selector": "speed",
+  "type": "status",
+  "value": 10,
+  "predicate": {
+    "any": [
+      "self:effect:overdrive-success",
+      "self:effect:overdrive-critical-success"
+    ]
+  }
+}`
+
+And for Subtle Dampeners, you need to add these rule elements:
+`{
+    "key": "AdjustModifier",
+    "mode": "override",
+    "selector": "stealth",
+    "slug": "subtle-dampeners",
+    "value": 2,
+    "predicate": {
+        "all": [{
+            "gte": ["skill:ste:rank", 3]
+        }]
+    }
+}`
+and
+`{
+    "key": "AdjustModifier",
+    "mode": "override",
+    "selector": "stealth",
+    "slug": "subtle-dampeners",
+    "value": 2,
+    "predicate": {
+        "all": [{
+            "gte": ["skill:ste:rank", 3]
+        }]
+    }
+}`
 
 If you take the Heavy Armor modification you will need to change the stats appropriately and add the Bulwark trait.
 
