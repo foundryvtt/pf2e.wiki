@@ -735,7 +735,17 @@ RollOption is an new extension of the AE-like rule element, but made to be easie
 }
 ```
 
-This would set the roll option `afraid-of-dragons`.
+This would set the roll option `afraid-of-dragons`, which another RE could pick up on.
+
+```json
+{
+    "key": "FlatModifier",
+    "selector": "will",
+    "value": -2,
+    "type": "circumstance",
+    "predicate": ["afraid-of-dragons"]
+}
+```
 
 You can use any domain or option, but not all types of rolls check all domains for options.  For example an Athletics roll does not check the `damage-roll` or `ac` domains.  All rolls check the `all` domain, however we want to avoid overstuffing one domain. As a general rule use `all` if unsure or if multiple types of roll will predicate off this option.  Other rule elements can be told to check non-standard domains by adding the line `"roll-options":["domain1"]".  Notice that the brackets indicate an array, so you can include multiple domains to check, but you must have the brackets there.
 
