@@ -10,7 +10,7 @@ A series of instructions in JavaScript Object Notation (JSON) that can be applie
 
 #### How do they work?
 
-1. Enable the rules elements in-game settings -> configure settings -> system settings -> Advanced Rule Element UI
+1. Enable the rules elements in-game settings -> configure settings -> Pathfinder 2nd Edition -> Advanced Rule Element UI
 2. Check that they have been activated:
     - Open any item and check that the "rules" tab is revealed
 3. Try some out, head to the compendia, and find spell effects, pick one and drag it to your character.
