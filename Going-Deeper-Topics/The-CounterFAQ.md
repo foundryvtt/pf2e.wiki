@@ -6,6 +6,30 @@ This page attempts to document areas in the 2nd Edition rules that made us feel 
 
 ## Focus Pool Increases
 
+### Why do some bardic muses and druidic orders start with more focus points than others?
+
+All bards start with a pool of one focus point (CRB pg. 97):
+
+> Composition spells are a type of focus spell. It costs 1 Focus Point to cast a focus spell, and you start with a focus pool of 1 Focus Point.
+
+The Maestro muse grants the Lingering Composition feat, which in turn grants an additional focus point (ibid., pg. 99):
+
+> By adding a flourish, you make your compositions last longer. You learn the lingering composition focus spell (page 387). Increase the number of Focus Points in your focus pool by 1.
+
+Similarly, all druids start with a pool of one point (ibid., pg. 131):
+
+> Order spells are a type of focus spell. It costs 1 Focus Point to cast a focus spell, and you start with a focus pool of 1 Focus Point.
+
+Two orders grant an additional point.
+
+Leaf (ibid.):
+
+> You gain the _goodberry_ order spell, and you increase the number of Focus Points in your focus pool by 1.
+
+Storm (ibid., pg. 132):
+
+> You gain the _tempest surge_ order spell, and you increase the number of Focus Points in your focus pool by 1.
+
 ### Why did the Healing Touch feat increase my already-existing focus pool by one point despite the feat description reading, "If you don’t already have one, you gain a focus pool of 1 Focus Point?"
 
 The rules for adding to a character's focus pool in lieu of granting one are as follows (CRB pg. 301):
