@@ -4,7 +4,7 @@ This page attempts to document areas in the 2nd Edition rules that made us feel 
 
 ---
 
-## Focus Pool Increases
+## Focus Pools and Points
 
 ### Why do some bardic muses and druidic orders start with more focus points than others?
 
