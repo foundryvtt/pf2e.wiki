@@ -576,6 +576,30 @@ The TokenLight rule element can be used to add light to a token with an effect. 
 }
 ```
 
+```json
+{
+    "key": "TokenLight",
+    "value": {
+        "animation": {
+            "intensity": 1,
+            "speed": 1,
+            "type": "lightdome"
+        },
+        "bright": 30,
+        "color": "#9b7337",
+        "dim": 0,
+        "shadows": 0,
+        "luminosity": 0.5,
+        "gradual": false,
+        "contrast": 0.5,
+        "saturation": 0,
+        "coloration": 1,
+        "angle": 360,
+        "alpha": 0.1
+    }
+}
+```
+
 ### Critical Specialization
 
 You can define critical specialization conditions for abilities using the CriticalSpecialization rule element. Set a predicate for the conditions they get critical specialization. Barbarian Brutality for example:
