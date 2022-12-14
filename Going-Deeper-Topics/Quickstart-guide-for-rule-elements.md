@@ -41,12 +41,12 @@ Let's break these down:
 3. Selector: Specifies, or selects, what to apply your modifier to.
     - There is a list at the bottom of the document.
     - An incorrect selector will make your rule do nothing
-    - Add the _id/ of an item to the selector to target a specific item or item type
+    - Add the `_id` of an item to the selector to target a specific item or item type
+    - Selectors for some rule elements can be arrays
 4. Slug: If more than one rule element has the same selector and label, all but the first will be dropped. A slug allows one to work around this limitation. It is not usually needed, however, since rarely will the selector/label combination have any collisions to worry about.
-4. Type: This is the modifier type,
+5. Type: This is the modifier type
     - With this set appropriately the modifier will be taken into account for bonus stacking rules
-5. Value: the value can be minus if you are applying a penalty
-
+6. Value: the value can be minus if you are applying a penalty
 
 A slightly more advanced case appears in inspire courage, only one of these contains the new element, so this guide will keep the other two "minified"
 ```json
@@ -66,12 +66,13 @@ A slightly more advanced case appears in inspire courage, only one of these cont
 }
 ```
 6. Predicate:  If you want your bonus to apply only at certain times, like only vs. fear.
-	- Predicates are an "array", which means they need to have `[]`around them. You can separate multiple items with `,`. Every item in the array must be satisfied to enable the rule element.
+	- Predicates are an "array", which means they need to have `[]` around them. You can separate multiple items with `,`. Every item in the array must be satisfied to enable the rule element.
 		- For example, if you had a bonus that should kick in against fear effects from dragons you could use `"predicate": ["fear", "origin:trait:dragon"]` to automate the bonus properly.
 	- The things you predicate on are called "Roll Options". There are a lot of roll options to predicate off of, the quickest way to see what kinds of thing you can predicate on is to make an attack roll, save, or skill check then right click the roll in chat and choose "Inspect Roll", this will list all of the roll options.
 	- Think of each roll option as a statement about the state of the game or the actor, and predicates are tests of those statements to determine if the rule element should be active.
     - An incorrect predicate will make your rule act unexpectedly, these are case sensitive.
     - Predicates currently enjoy automation from the spell save button and weapon attacks/damage by querying all their traits. They can also be set in macros or using inline check buttons (see our [style guide](https://github.com/foundryvtt/pf2e/wiki/Style-Guide#inline-check-buttons))
+    - You can use any of the basic logical tests as part of a predicate: `or`, `nor`, `and`, `nand`, `not`, as well as comparisons `lt` (less than), `lte` (less than or equal to), `gt` (greater than), `gte` (greater than or equal to).
 
 ## Basic Rule Elements
 
@@ -82,8 +83,6 @@ This and the following section will present basic variations of all Rule Element
 FlatModifier was featured in the introduction already, and this is one of the rule elements that has a UI but we can use this to highlight some other features available to many rule elements: brackets, special values, and compound predicates. Here you can see the same rule element in the UI and in the full JSON format.
 
 ![image](https://user-images.githubusercontent.com/80183198/193498532-a732f5d6-e7c5-4cee-ab91-83ab173c97e5.png)
-
-
 
 ```json
 {
@@ -164,6 +163,21 @@ These can be combined or further nested, to provide a large amount of customizat
 }
 ```
 
+You can also store the selectors of a FlatModifier as an array, this has the benefit of letting you compact several rule elements into one, like this example from Inspire Courage
+```json
+{
+    "key": "FlatModifier",
+    "selector": [
+        "attack",
+        "damage"
+    ],
+    "type": "status",
+    "value": 1
+}
+```
+
+Since both attack and damage get the same bonus we can combine them to the same RE. We can't include Inspire Courage's bonus to saves though as that is predicated on fear effects, while the attack and damage bonuses are not. Predicates would apply to all selectors.
+
 For one last example let's come up with a bonus that applies in one of two situations. Let's say a feat gives a +1 bonus against the frightful presence of a dragon and the spells of a devil. This arbitrary example could be handled as two separate rule elements easily but we can also build a predicate that let us compact the entire thing into one.
 ```json
 {
@@ -193,7 +207,7 @@ Some final notes on flat modifiers: First is that if you have multiple flat modi
 ```
 
 Note however that `precision` is not a damage type, it is a `damageCategory`, per the PF2e rules precision damage becomes the damage type of the base weapon before applying damage.
-```
+```json
 {
     "key": "FlatModifier",
     "selector": "strike-damage",
@@ -320,7 +334,6 @@ The Fixed Proficiency Rule supports a label and a name if the label is not uniqu
 
 This rule element is a bit trickier in that there are a lot of necessary fields. The easiest way to create your own custom strike would be to start from a finished strike like the monk's Tiger Claw strike here.
 
-Strike
 ```json
 {
     "key": "Strike",
@@ -349,7 +362,6 @@ If necessary an `"ability": "int"` entry could be used for a strike that scales 
 
 The Note Rule Element adds additional text to the chat output of a roll. The note rule element has a UI, but full JSONs are shown here to demonstrate the underlying structure. This example adds a reminder to all reflex saves. The text in the title field will be put into `<strong>` tags automatically
 
-Note
 ```json
 {
     "key":"Note",
@@ -456,7 +468,6 @@ While handwraps are automated by the system now if you had a similar item that g
 }
 ```
 
-Striking
 ```json
 {
     "key": "Striking",
@@ -472,7 +483,6 @@ Striking
 
 The Multiple Attack Penalty rule element can change the MAP Progression of specific strikes, or the character as a whole. The two sample Rule Elements implement a flurry ranger, put them on an Effect item and they'll make you hit very often
 
-MultipleAttackPenalty
 ```json
 {
     "key": "MultipleAttackPenalty",
@@ -513,7 +523,7 @@ AdjustStrike allows you to modify the properties of an existing strike by adding
 
 ```json
 {
-    "definition": ["weapon:wolf-jaws"],
+    "definition": ["weapon:slug:wolf-jaws"],
     "key": "AdjustStrike",
     "mode": "add",
     "predicate": ["self:flanking"],
@@ -576,6 +586,8 @@ The TokenLight rule element can be used to add light to a token with an effect. 
 }
 ```
 
+Here is an example that contains all of the core Foundry light data fields
+
 ```json
 {
     "key": "TokenLight",
@@ -600,10 +612,19 @@ The TokenLight rule element can be used to add light to a token with an effect. 
 }
 ```
 
+### Token Name
+
+TokenName is a simple rule element that overrides a token's name. This is useful if you have a disguise effect.
+```json
+{
+    "key": "TokenName",
+    "value": "Guy Incognito"
+}
+```
+
 ### Critical Specialization
 
 You can define critical specialization conditions for abilities using the CriticalSpecialization rule element. Set a predicate for the conditions they get critical specialization. Barbarian Brutality for example:
-
 ```json
 {
     "key": "CriticalSpecialization",
@@ -674,13 +695,34 @@ The MartialProficiency rule element creates a proficiency in a definable set of 
 ```
 
 This creates an expert (2) proficiency in all simple firearms and crossbows. A separate AE-Like rule can then increase the proficiency to master (3) by referencing the slug provided by this RE like so:
-
 ```json
 {
     "key": "ActiveEffectLike",
     "mode": "upgrade",
     "path": "system.martial.simple-firearms-crossbows.rank",
     "value": 3
+}
+```
+
+### Mark Token
+
+MarkToken allows you to mark a token. When it is applied it will mark your target. An effect with this would mark the target
+```json
+{
+  "key": "MarkToken",
+  "slug": "hit-hard"
+}
+```
+
+This then stores what token was marked and adds the roll option for other rule elements to predicate on, this for example would add an additional 1 damage when targeting the marked token
+```json
+{
+  "key": "FlatModifier",
+  "selector": "damage",
+  "value": 1,
+  "predicate": [
+    "target:mark:hit-hard"
+  ]
 }
 ```
 
@@ -771,7 +813,7 @@ This would set the roll option `afraid-of-dragons`, which another RE could pick 
 }
 ```
 
-You can use any domain or option, but not all types of rolls check all domains for options.  For example an Athletics roll does not check the `damage-roll` or `ac` domains.  All rolls check the `all` domain, however we want to avoid overstuffing one domain. As a general rule use `all` if unsure or if multiple types of roll will predicate off this option.  Other rule elements can be told to check non-standard domains by adding the line `"roll-options":["domain1"]".  Notice that the brackets indicate an array, so you can include multiple domains to check, but you must have the brackets there.
+You can use any domain or option, but not all types of rolls check all domains for options.  For example an Athletics roll does not check the `damage-roll` or `ac` domains.  All rolls check the `all` domain, however we want to avoid overstuffing one domain. As a general rule use `all` if unsure or if multiple types of roll will predicate off this option.  Other rule elements can be told to check non-standard domains by adding the line `"roll-options":["domain1"]"`.  Notice that the brackets indicate an array, so you can include multiple domains to check, but you must have the brackets there.
 
 You can also use RollOption to create toggleable checkboxes, as of PF2e 3.8 this takes over for the ToggleProperty rule element.
 
@@ -1038,13 +1080,26 @@ You can also use Grant Item with Choice Set, to allow the character to choose an
 }
 ```
 
+If you are granting an item that has a ChoiceSet on it you can pre-select the choice to skip the dialog, for example if a feature granted you Assurance (Performance) you could use
+```json
+{
+    "key": "GrantItem",
+    "preselectChoices": {
+        "assurance": "performance"
+    },
+    "uuid": "Compendium.pf2e.feats-srd.Assurance"
+}
+```
+
+Where the key `assurance` matches the flag of the ChoiceSet on the Assurance feat. If an item has multiple ChoiceSets you can specify all or some of the choices this way by adding to the `preselectChoices` object.
+
 ## Effect Rule Elements
 
-While these Rule Elements can be used anywhere, just like the rest, they are usually used for temporary Effects and for technical reasons work better when used on an Effect item than with a Toggle Property.
+While these Rule Elements can be used anywhere, just like the rest, they are usually used for temporary Effects and for technical reasons work better when used on an Effect item than with a toggleable RollOption.
 
 ### Temp HP
 
-Just as the name implies this Rule element adds Temporary HP to a character the moment it is added. Many Temp HP Effects derive their value from player stats, the Rage Element is a prime example of how this can be done with the system. The first example is from the Aeon Stone (Pink Rhomboid).
+Just as the name implies this Rule element adds Temporary HP to a character the moment the effect is added. Many Temp HP Effects derive their value from player stats, the Rage Element is a prime example of how this can be done with the system. The first example is from the Aeon Stone (Pink Rhomboid).
 
 TempHP
 ```json
@@ -1090,6 +1145,15 @@ You can also predicate the image change
     "key": "TokenImage",
     "value": "images/doggo_form.webp",
     "predicate": ["self:effect:animal-form-canine"]
+}
+```
+
+You can also specify a token scale in this rule element, this is useful for token art that breaks the borders of the square.
+```json
+{
+    "key": "TokenImage",
+    "value": "images/tokens/big-wings.webp",
+    "scale": 2.5
 }
 ```
 
