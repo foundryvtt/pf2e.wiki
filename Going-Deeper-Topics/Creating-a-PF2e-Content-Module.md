@@ -10,9 +10,9 @@ This guide can also be useful for those wanting to do data entry for the system.
 
 This guide can be followed without installing anything extra and just using notepad, Foundry, and your browser. However, that doesn't mean that it is ideal to only use those things.
 
-Three modules in particular will be quite helpful in speeding things up for you: The PF2e Rule Element Generator by Bolt, PF2e Persistent Damage, and Quick Insert. The first adds a convenient way to make rule elements inside Foundry. The second is how we handle automating persistent damage and changes persistent damage inline rolls into draggable links, enabling it allows you to verify that your roll formats will work for people using the module (they will work for people not using it as long as the module can parse the roll). The last allows you to control-f search every compendium (The default keybind is control-space but this can be changed in module settings).
+The Quick Insert module in particular will be quite helpful in speeding things up for you. It allows you to quickly search or replace text with a link search every compendium (The default keybind is control-space but this can be changed in module settings).
 
-You will in all likelihood want a better text editor than notepad. Heavy duty editors like Word won't work for this task as they are set up to write human readable documents and we want to make things readable by a computer instead. Developers will all have their favorite editor for this task, I personally use Sublime Text but it is likely overkill for this purpose, but Notepad++ will serve most users perfectly (both can be downloaded for free, Sublime has a free trial of unlimited length. Sublime text is notably more complex because it can do more). No matter what editor you decide on it will be helpful to have a json linter in them. These typically are available as add-ons. For Sublime text this add on is JsFormat, and for Notepad++ the JSTool plug in is what you want.
+You will in all likelihood want a better text editor than notepad. Heavy duty editors like Word won't work for this task as they are set up to write human readable documents and we want to make things readable by a computer instead. Developers will all have their favorite editor for this task, I personally use Sublime Text but it is likely overkill for this purpose, but Notepad++ will serve most users perfectly (both can be downloaded for free, Sublime has a free trial of unlimited length. Sublime text is notably more complex because it can do more). No matter what editor you decide on it will be helpful to have a json linter in them. These typically are available as add-ons. For Sublime text this add on is JsFormat, and for Notepad++ the JSTool plug in is what you want. The system's rule element UI has a built in editor that will verify JSON as well, if you don't want to download any additional software.
 
 Next, we maintain a script to aid with data entry. This has a section dedicated to its use further down.
 
@@ -71,13 +71,7 @@ This **must** be there to be seen by Foundry. It is what tells Foundry what the 
 
 If you are not familiar with JSON format this serves as a way to see how they work before using them to provide some of the automation for the module. Change the author name to your name, removing the second author if needed. You will also want to set the PF2e system compatibility under relationships to the version of PF2e you made the module on, same for the core Foundry compatibility under the compatibility section. While you do not have to set minimum system or core versions it is a good idea to set them to the version you built the module on. This is because the actors and items will be using the schema of that version and are not guaranteed to be backwards compatible. There's a lot of other attributes to the `module.json` that we are not including. Most notably there is no manifest, url, or download attribute. These can be added later to allow the module to be downloaded through the Foundry interface and updated from a repo. For now let's just concern ourselves with making sure the module appears in Foundry. Launch (or relaunch, not refresh) Foundry and you should see the module in your installed modules list.
 
-Now that our module is registering with Foundry let's add some packs so we can start filling them. Make some new files in the `packs` folder, one for each compendium you want to include. These will all be `.db` files, and can be made by just making a new (empty) text file and renaming it including the file extension.</span>
-
-![module_3](uploads/6eee59074f622cc3806558d3c663a6cf/module_3.PNG)
-
-<span dir="">The file names should be descriptive of what is in them. How many you need will depend on your module. If your module is a single ancestry then one compendium that has all the ancestry, heritages, and feats in it is probably prefereable to a compendium for each of those types since the total number of items is not likely to be large in any of them individually. If your module contains dozens of pieces of equipment, new feats, etc then you will likely want to split them up. Look at the how the Expansion Pack and Wayfinder modules have been organized. Note that if your OS hides the file extensions from you you will need to enable them to change these empty files to </span>`.db`<span dir="">. Once these db files have content in them you will not want to edit them directly, make all changes inside Foundry to avoid the db files becoming damaged.</span>
-
-Once the database files are made we can tell `module.json` where they are.
+Now that our module is registering with Foundry let's add some packs so we can start filling them.
 
 Edit `module.json` and find the line `"packs": [],`. We are going to fill that in with all the details of each pack
 
@@ -131,11 +125,15 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
 ]
 ```
 
-Here I've included examples of packs of several different types. Packs can only contain one type of thing, an `Actor` compendium cannot contain items for example. It is worth noting that in Foundry terms an item is something that goes onto an actor. So equipment, feats, spells, ancestries, classes, effect, etc are all types of "item". This list would add a compendium that contains actors, two different item compendiums (feats and spells), maps, and journal entries for an adventure. Now that the compendiums are made and linked in the module.json we can verify that the compendiums appear in Foundry (make sure to enable the example module in your world).
+When you launch Foundry as long as the module.json is properly formatted Foundry will auto generate missing compendium files in the module directory.
+
+Here I've included examples of packs of several different types. Packs can only contain one type of thing, an `Actor` compendium cannot contain items for example. It is worth noting that in Foundry terms an item is something that goes onto an actor. So equipment, feats, spells, ancestries, classes, effect, etc are all types of "item". This list would add a compendium that contains actors, two different item compendiums (feats and spells), maps, and journal entries. Now that the compendiums are made and linked in the module.json we can verify that the compendiums appear in Foundry (make sure to enable the example module in your world).
+
+In order for the system to list content in the compendium browser it first looks at what kind of item is in that compendium. Since it only checks the first item in the compendium you will want to ensure that feats are in a different compendium than your equipment or spells. Look at the how the PF2e Expansion Pack (https://github.com/TikaelSol/PF2e-Expansion-Pack) and PF2e Wayfinder (https://github.com/TikaelSol/PF2e-Wayfinder) modules have been organized.
 
 ### Setting up Traits
 
-As of PF2e 2.20.0 you can pre-register traits in the system inside your `module.json` by adding a structure for flags.  If you will be heavily relying on custom traits this will prevent you from having to shove multiple traits into the custom field on items, it will also make the items work nicely and give fancy descriptions.
+You can pre-register traits in the system inside your `module.json` by adding a structure for flags.  If you will be heavily relying on custom traits this will prevent you from having to shove multiple traits into the custom field on items, it will also make the items work nicely and give fancy descriptions.
 
 **Be sure to change "pf2e-expansion-pack" to your module name**
 
@@ -183,11 +181,11 @@ As of PF2e 2.20.0 you can pre-register traits in the system inside your `module.
 }
 ```
 
-Notice that you can simply use `"trait-slug": "Trait Name"` to register the trait, but you can also use an object structure to provide a description.  These descriptions show up on strikes, items, feats, etc when moused over on a sheet.  This lets you give descriptions to new traits inside the system in a very sleek way.
+Notice that you can simply use `"trait-slug": "Trait Name"` to register the trait, but you can also use an object structure to provide a description.  These descriptions show up on strikes, items, feats, etc when hovered over on a sheet.  This lets you give descriptions to new traits inside the system in a very sleek way.
 
 ![image](uploads/467097e7937ae013a2af1c7bc33ee57a/image.png)
 
-Notice that you can use the system translation keys (or even your own if your module supports that, though that is outside the scope of this document). The above example registers capacity 2 to use the system's capacity trait description at a number that doesn't exist in the system. These traits will not have automatic function however, for example you could register `Fatal d20` but this will not automatically add a d20 on critical hits.  For things like that rule elements would be needed on the items to mimic a working trait.
+You can use the system translation keys (or even your own if your module supports that, though that is outside the scope of this document). The above example registers capacity 2 to use the system's capacity trait description at a number that doesn't exist in the system. These traits will not have automatic function however, for example you could register `Fatal d20` but this will not automatically add a d20 on critical hits.  For things like that rule elements would be needed on the items to mimic a working trait.
 
 The full list of registerable traits and items are as follows:
 
@@ -259,6 +257,10 @@ You can also set the token scale for a token, if you are making tokens that requ
     }
 }
 ```
+
+### Customizing journal CSS
+
+It's possible to create a custom CSS style for your journals. The actual how-to of CSS is far beyond the scope of this wiki, however custom journals with a very light styling touch were included as an example in the Hopefinder module (https://github.com/TikaelSol/hopefinder) for others to copy from and learn. The actual code for injecting the styling is small enough that most motivated module makers, even ones not familiar with JS can get it working. Good luck with the CSS though.
 
 ## Step 2: Inputting the content
 
