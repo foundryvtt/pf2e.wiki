@@ -13,7 +13,7 @@ Artwork isn't included, as we're not allowed to share that. You can get the artw
 
 The best way to do this is by hand - start typing! 
 
-If an NPC has a button for a saving throw (like a dragon's breath weapon) you need to edit the text according to the [Style Guide](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Style-Guide)
+If an NPC has a button for a saving throw (like a dragon's breath weapon) you need to edit the text according to the [Style Guide](https://github.com/foundryvtt/pf2e/wiki/Style-Guide)
 
 ### NPCs and Items
 
