@@ -66,10 +66,10 @@ A slightly more advanced case appears in inspire courage, only one of these cont
 }
 ```
 6. Predicate:  If you want your bonus to apply only at certain times, like only vs. fear.
-	- Predicates are an "array", which means they need to have `[]` around them. You can separate multiple items with `,`. Every item in the array must be satisfied to enable the rule element.
-		- For example, if you had a bonus that should kick in against fear effects from dragons you could use `"predicate": ["fear", "origin:trait:dragon"]` to automate the bonus properly.
-	- The things you predicate on are called "Roll Options". There are a lot of roll options to predicate off of, the quickest way to see what kinds of thing you can predicate on is to make an attack roll, save, or skill check then right click the roll in chat and choose "Inspect Roll", this will list all of the roll options.
-	- Think of each roll option as a statement about the state of the game or the actor, and predicates are tests of those statements to determine if the rule element should be active.
+    - Predicates are an "array", which means they need to have `[]` around them. You can separate multiple items with `,`. Every item in the array must be satisfied to enable the rule element.
+        - For example, if you had a bonus that should kick in against fear effects from dragons you could use `"predicate": ["fear", "origin:trait:dragon"]` to automate the bonus properly.
+    - The things you predicate on are called "Roll Options". There are a lot of roll options to predicate off of, the quickest way to see what kinds of thing you can predicate on is to make an attack roll, save, or skill check then right click the roll in chat and choose "Inspect Roll", this will list all of the roll options.
+    - Think of each roll option as a statement about the state of the game or the actor, and predicates are tests of those statements to determine if the rule element should be active.
     - An incorrect predicate will make your rule act unexpectedly, these are case sensitive.
     - Predicates currently enjoy automation from the spell save button and weapon attacks/damage by querying all their traits. They can also be set in macros or using inline check buttons (see our [style guide](https://github.com/foundryvtt/pf2e/wiki/Style-Guide#inline-check-buttons))
     - You can use any of the basic logical tests as part of a predicate: `or`, `nor`, `and`, `nand`, `not`, as well as comparisons `lt` (less than), `lte` (less than or equal to), `gt` (greater than), `gte` (greater than or equal to).
@@ -112,7 +112,7 @@ Let's start by looking at the brackets. Brackets are a way of changing the value
     "type": "status",
     "value": {
         "brackets": [{
-	        "start": 3,
+            "start": 3,
             "end": 6,
             "value":  1
         }, {
@@ -143,7 +143,7 @@ But what if you want a predicated bonus that should apply when some roll option 
     "key": "FlatModifier",
     "selector": "damage",
     "predicate": [
-        {"nor": ["weapon:trait:agile"]}
+        {"nor": ["item:trait:agile"]}
     ],
     "value": 2
 }
@@ -183,10 +183,10 @@ For one last example let's come up with a bonus that applies in one of two situa
 {
   "key": "FlatModifier",
   "predicate": [
-	  { "or": [
-		  { "and": ["action:frightful-presence", "origin:trait:dragon"] },
-	  	  { "and": ["spell", "origin:trait:devil"] }
-	  	  ] }
+      { "or": [
+          { "and": ["action:frightful-presence", "origin:trait:dragon"] },
+          { "and": ["spell", "origin:trait:devil"] }
+          ] }
   ],
   "selector": "saving-throw",
   "type": "circumstance",
@@ -290,7 +290,7 @@ DamageDice
     "dieSize": "d6",
     "damageType": "piercing",
     "predicate": [
-            "weapon:tag:improvised"
+            "item:tag:improvised"
         ],
     "label": "Shattering Strike"
 }
@@ -523,7 +523,7 @@ AdjustStrike allows you to modify the properties of an existing strike by adding
 
 ```json
 {
-    "definition": ["weapon:slug:wolf-jaws"],
+    "definition": ["item:slug:wolf-jaws"],
     "key": "AdjustStrike",
     "mode": "add",
     "predicate": ["self:flanking"],
@@ -532,7 +532,7 @@ AdjustStrike allows you to modify the properties of an existing strike by adding
 }
 ```
 
-Any roll option can be used in the definition, so a rule element to add sweep to all finesse weapons can be done. Note that you want to provide the full roll option in the definition. `weapon:trait:finesse` instead of just `finesse`.
+Any roll option can be used in the definition, so a rule element to add sweep to all finesse weapons can be done. Note that you want to provide the full roll option in the definition. `item:trait:finesse` instead of just `finesse`.
 
 Currently, only the `add` mode is supported. In the future other modes are planned to be added to allow for the removal or overriding of traits.
 
@@ -628,7 +628,7 @@ You can define critical specialization conditions for abilities using the Critic
 ```json
 {
     "key": "CriticalSpecialization",
-    "predicate": ["self:effect:rage", "weapon:melee"]
+    "predicate": ["self:effect:rage", "item:melee"]
 }
 ```
 
@@ -638,7 +638,7 @@ By default these pull the critical specialization from the weapon group of the w
 {
     "alternate": true,
     "key": "CriticalSpecialization",
-    "predicate": ["weapon:id:{item|_id}"],
+    "predicate": ["item:id:{item|_id}"],
     "text": "PF2E.Item.Weapon.CriticalSpecialization.bow"
 }
 ```
@@ -682,9 +682,9 @@ The MartialProficiency rule element creates a proficiency in a definable set of 
 ```json
 {
     "definition": [
-        "weapon:category:simple",
+        "item:category:simple",
         { "or": [
-            "weapon:group:firearm", "weapon:tag:crossbow"
+            "item:group:firearm", "item:tag:crossbow"
         ] }
     ],
     "key": "MartialProficiency",
@@ -732,19 +732,19 @@ The ActiveEffect-Like Rule Element is incredibly powerful. It is more performant
 
 ```json
 {
-	"key": "ActiveEffectLike",
-	"mode": "add",
-	"path": "system.barbarianArchetype.featCount",
-	"value": 1
+    "key": "ActiveEffectLike",
+    "mode": "add",
+    "path": "system.barbarianArchetype.featCount",
+    "value": 1
 }
 ```
 
 This is paired with a flat modifier rule element on the Barbarian Resiliency feat to add 3 HP for every taken feat.
 ```json
 {
-	"key": "FlatModifier",
-	"selector": "hp",
-	"value": "3 * @actor.system.barbarianArchetype.featCount"
+    "key": "FlatModifier",
+    "selector": "hp",
+    "value": "3 * @actor.system.barbarianArchetype.featCount"
 }
 ```
 
@@ -752,10 +752,10 @@ The upgrade mode can also be used to increase ranks like so
 
 ```json
 {
-	"key": "ActiveEffectLike",
-	"mode": "upgrade",
-	"path": "system.skills.rel.rank",
-	"value": 1
+    "key": "ActiveEffectLike",
+    "mode": "upgrade",
+    "path": "system.skills.rel.rank",
+    "value": 1
 }
 ```
 
@@ -763,23 +763,23 @@ Lastly this rule element is able to use brackets, like this rule element from Ac
 
 ```json
 {
-	"key": "ActiveEffectLike",
-	"mode": "upgrade",
-	"path": "system.skills.acr.rank",
-	"value": {
-		"brackets": [{
-			"end": 6,
-			"start": 1,
-			"value": 2
-		}, {
-			"end": 14,
-			"start": 7,
-			"value": 3
-		}, {
-			"start": 15,
-			"value": 4
-		}]
-	}
+    "key": "ActiveEffectLike",
+    "mode": "upgrade",
+    "path": "system.skills.acr.rank",
+    "value": {
+        "brackets": [{
+            "end": 6,
+            "start": 1,
+            "value": 2
+        }, {
+            "end": 14,
+            "start": 7,
+            "value": 3
+        }, {
+            "start": 15,
+            "value": 4
+        }]
+    }
 }
 ```
 
@@ -856,7 +856,7 @@ The Choice Set Rule Element is a highly flexible Rule Element, prompting a chara
 ChoiceSet 
 ```json
 {
-	"key": "ChoiceSet",
+    "key": "ChoiceSet",
     "choices": [{
         "label": "PF2E.TraitFire",
         "value": "fire"
@@ -908,20 +908,20 @@ You can also use a `"RollOption"` field, to store the choice on the actor as a f
 For an example, Canny Acumen uses a Choice Set to pick either one of the three saves, or Perception, and then an AELike to upgrade our proficiency in that choice.
 ```json
 {
-	"key":"ChoiceSet",
-	"choices":[{
-		"label":"PF2E.SavesFortitude",
-		"value":"system.saves.fortitude.rank"
-	},{
-		"label":"PF2E.SavesReflex",
-		"value":"system.saves.reflex.rank"
-	},{
-		"label":"PF2E.SavesWill",
-		"value":"system.saves.will.rank"
-	},{
-		"label":"PF2E.PerceptionLabel",
-		"value":"system.attributes.perception.rank"
-	}]
+    "key":"ChoiceSet",
+    "choices":[{
+        "label":"PF2E.SavesFortitude",
+        "value":"system.saves.fortitude.rank"
+    },{
+        "label":"PF2E.SavesReflex",
+        "value":"system.saves.reflex.rank"
+    },{
+        "label":"PF2E.SavesWill",
+        "value":"system.saves.will.rank"
+    },{
+        "label":"PF2E.PerceptionLabel",
+        "value":"system.attributes.perception.rank"
+    }]
 }
 ```
 
@@ -1379,7 +1379,7 @@ Some Rule Elements should only work if the character uses a specific proficiency
     "key": "RollOption",
     "option": "ignore-range-penalty:3",
     "predicate": ["hunted-prey", {
-        "gte": ["weapon:proficiency:rank", 3]
+        "gte": ["item:proficiency:rank", 3]
     }]
 }
 ```
