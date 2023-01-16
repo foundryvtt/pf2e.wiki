@@ -8,7 +8,7 @@ The first time that a spell, feat, condition, item (or basically anything that's
 
 If the same item is referenced again, it shouldn't be linked. The exception is for conditions with numerical values, where you should cross-link every unique numerical value.
 
-The exception is for the most basic actions like Strike, Stride, Step and so on. Every cross-link makes the text slightly less readable. We have to assume a certain baseline level of knowledge about the most common actions. Specific actions (e.g. Trip, Grapple) should be linked, as most people probably won't remember offhand what the critical success damage from a trip is.
+The exception is for the most basic actions like Strike, Stride, Step and so on. Every cross-link makes the text slightly less readable. We have to assume a certain baseline level of knowledge about the most common actions. Specific actions (e.g. Trip, Grapple) should be linked, as most people probably won't remember offhand what the critical success damage from a trip is and these actions provide quick access to the action macro.
 
 When doing new data entry linking needs to be the last step done. This is because the link needs to be made to the item in compendium, not in your world.
 
@@ -16,7 +16,7 @@ When doing new data entry linking needs to be the last step done. This is becaus
 
 Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recharges in 1d4 rounds') or value that's handy to output to chat (e.g. 'the monster heals 10 hit points after using this ability'). 
 
-The correct syntax is: `[[/r 1d6[fire]]]` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]]{1d6 damage}`. For more complicated damage formulas we build separate pools of dice in the same roll like `[[/r {5d6[acid],5d6[cold],5d6[electricity],5d6[fire],5d6[poison]}]]{5d6 acid, 5d6 cold, 5d6 electricity, 5d6 fire, and 5d6 poison damage}` The label can be built automatically, however typical wording of abilities like this uses plain language which the system doesn't generate. We can also add other damage categories to a damage pool `[[/r (2d6 + 4 + 2d6[precision])[slashing]]]` this would deal 2d6+4 slashing plus 2d6 precision slashing damage.
+The correct syntax is: `[[/r 1d6[fire]]]` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]]{1d6 damage}`. For more complicated damage formulas we build separate pools of dice in the same roll like `[[/r {5d6[acid],5d6[cold],5d6[electricity],5d6[fire],5d6[poison]}]]{5d6 acid, 5d6 cold, 5d6 electricity, 5d6 fire, and 5d6 poison damage}` The label can be built automatically, however typical wording of abilities like this uses plain language which the system doesn't generate. We can also add other damage categories to a damage pool `[[/r (2d6 + 4 + 2d6[precision])[slashing]]]` this would deal 2d6+4 slashing plus 2d6 precision slashing damage. Persistent damage can also be added `[[/r 1d6[persistent,fire]]]` however for strikes we can use the weapon details or rule elements to add the persistent damage directly to the roll, which is preferred.
 
 If the number isn't a damage value, use something like `[[/br 1d4 #Breath Weapon Recharge]]{1d4 rounds}` or equivalent, for monster cooldowns we use blind rolls (`/br`) instead of normal rolls.
 
@@ -34,7 +34,7 @@ The full list of applicable fields is as follows. For the purposes of data entry
 
 `type` - Supported type values are: flat, perception, fortitude, reflex, will, a skill slug in short or long form e.g. med  or medicine, or a lore slug. Everything except lores will have a default localized inline link label that can be overwritten by adding `{Some Label}` to the check. This is the only mandatory parameter.
 
-`dc` - A numeric value that sets the DC. You can also use `@self.level` for a level based DC of the roller from the DC by level chart. There is no current way to include target data in these rolls. You can resolve data from the item the check is embedded in or the actor the item is on using `resolve(...)` as an input. `resolve(@actor.attributes.classDC.value)` or `resolve(max(1,5,@actor.level))`. `resolve()` will try to resolve any value on the item (@item.data.data...value) or the actor (@actor...value). For example, a button resolving the class DC would be `@Check[type:reflex|dc:resolve(@actor.attributes.classDC.value)]`, or a button to resolve the higher of class or spell DC would be `@Check[type:will|dc:resolve(@actor.attributes.classOrSpellDC.value)]`. This actor data can be found in the Foundry console, and is subject to change as system data structure changes. Changes to the structure are normally migrated, so little maintenance should be needed for these inline buttons in this regard.
+`dc` - A numeric value that sets the DC. You can also use `@self.level` for a level based DC of the roller from the DC by level chart, not that this is not the owning actor's level based DC, but the actor making the roll. There is no current way to include target data in these rolls. You can resolve data from the item the check is embedded in or the actor the item is on using `resolve(...)` as an input. `resolve(@actor.attributes.classDC.value)` or `resolve(max(1,5,@actor.level))`. `resolve()` will try to resolve any value on the item (@item.data.data...value) or the actor (@actor...value). For example, a button resolving the class DC would be `@Check[type:reflex|dc:resolve(@actor.attributes.classDC.value)]`, or a button to resolve the higher of class or spell DC would be `@Check[type:will|dc:resolve(@actor.attributes.classOrSpellDC.value)]`. This actor data can be found in the Foundry console, and is subject to change as system data structure changes. Changes to the structure are normally migrated, so little maintenance should be needed for these inline buttons in this regard.
 
 `basic:true` -  Only works with save checks. The inline roll label will be `Basic {checkName}` e.g. Basic Reflex.
 
@@ -72,7 +72,7 @@ There are also optional fields.
 
 `width` shoud be used to make square or rectangular templates: `@Template[type:line|distance:20|width:20]{20-Foot Square}`. While it is possible to use the Foundry `rect` template type as an inline doing so is not advisable as the same results are more easily obtained by using `line` with a width. `rect` can only be used with the old `<span ...>` tag method.
 
-If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  These should not be used in the system but are provided here for user reference.
+If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object directly in the HTML form of these using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  These should not be used in the system but are provided here only for user reference.
 
 `<span data-pf2-effect-area="cone" data-pf2-template-data='{"fillColor": "#15B39D", "distance": 15, "angle": 90}'>15 foot cone</span>`
 
@@ -150,10 +150,6 @@ Add a link to the ability glossary 'aura' after the brief description of the aur
 If an attack has a secondary effect (e.g. Grab), it should be linked into the attack. Make sure to add a copy of the ability to the monster, and then it'll turn up in the chatlog when the GM uses that attack!
 
 ![image](uploads/8a955819cefc3d45a956e1a76f8c97f8/image.png)
-
-### Persistent Damage
-
-Add any persistent damage into the attack's description, as Foundry doesn't 'do' persistent damage properly right now. Make the damage value rollable, and cross-link to the condition (e.g. `[[/r {1d6}[persistent,bleed]]] @Compendium[pf2e.conditionitems.Persistent Damage]{Persistent Bleed Damage}`.
 
 ### Rules Effects
 
@@ -248,4 +244,4 @@ each item and actor has a source value, usually close to the top. These should b
 
 ```
 
-For NPC actors, this field can now be set on the `Notes` tab of the default NPC sheet. For most items this can be edited on the details tab. For other entities, this field must still be changed by manual json editing.
+For NPC and hazard actors, this field can now be set on the `Notes` tab of the default NPC sheet. For most items this can be edited on the details tab. For other entities, this field must still be changed by manual json editing.
