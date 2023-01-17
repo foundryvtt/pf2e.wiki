@@ -256,7 +256,7 @@ example (resist all except force)
 ```json
 {
     "key": "Resistance",
-    "type": "all",
+    "type": "all-damage",
     "value": 5,
     "except": "force"
 }
