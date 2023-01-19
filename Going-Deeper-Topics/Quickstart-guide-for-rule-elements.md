@@ -706,6 +706,8 @@ This creates an expert (2) proficiency in all simple firearms and crossbows. A s
 
 ### Mark Token
 
+MarkToken is an experimental rule element. It is not used in the system and is still subject to change in the future.
+
 MarkToken allows you to mark a token. When it is applied it will mark your target. An effect with this would mark the target
 ```json
 {
