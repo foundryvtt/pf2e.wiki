@@ -791,6 +791,43 @@ The modes available for use are 'multiply', 'add', 'downgrade', 'upgrade', and '
 
 you can add a field "priority" to control the order of application of the AE-likes. The lower the value the earlier the AE like gets applied during data preparation. without specifying they will default to 10 for multiply, 20 for add, 30 for downgrade, 40 for upgrade and 50 for override, making override usually effectively ignore all other AElikes.
 
+##Interacting with system functions##
+
+AE like REs can also be used to set or alter actor data used by the system for our more dynamic automation. One example of this is the automation present in feats such as such as Gang Up and Side by Side. It's not currently possible to have a RE predicate on allies being adjacent to or in melee range of a target in a generic way. The system is limited to using ally presence to add Flanking to an attack or damage roll. I.e., it can't add a circumstance bonus to the attack roll or an extra die of damage.
+
+```json
+{
+  "key": "ActiveEffectLike",
+  "mode": "add",
+  "path": "system.attributes.flanking.canGangUp",
+  "value": 1
+}
+```
+
+This RE enables the actor to be considered flanking if any ally is adjacent to their target. The field `system.attributes.flanking.canGangUp` is read by the system when determining flanking. The value can either be an integer, which is the minimum number of allies in melee range needed to gain Flanking, or the string "animal-companion", which provides flanking if any Animal Companion is adjacent to the target. Note that this follows the RAW: the former uses melee range while the latter uses adjacent, which is not the same if the potential flanker has Reach. In this case add does not numerically sum the values, as it usually does, but appends to a list of ways to gain ally-based Flanking. The detail that some of these abilities add Flanking, some make the target Flat-footed, and some do both, is not currently accounted for.
+
+Other examples of this type of interaction is in the Deny Advantage feature, or on the Fetchling heritage
+
+```json
+{
+  "key": "ActiveEffectLike",
+  "mode": "override",
+  "path": "system.attributes.flanking.flatFootable",
+  "value": "@actor.level"
+}
+```
+
+```json
+{
+  "key": "ActiveEffectLike",
+  "mode": "override",
+  "path": "flags.pf2e.colorDarkvision",
+  "value": true
+}
+```
+
+We do not have full documentation of all the system functions that read actor data like this.
+
 ### RollOption
 
 RollOption is an new extension of the AE-like rule element, but made to be easier to use for setting roll options.  It should be seen as the successor to the now depreciated SetProperty RE.  A RollOption RE has two mandatory fields: `domain` and `option`. These correspond to the place under `pf2e.flags.roll-options` that the property is set.  The option is the thing that gets predicated on in other rule elements. 
