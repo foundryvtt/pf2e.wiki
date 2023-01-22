@@ -706,9 +706,10 @@ This creates an expert (2) proficiency in all simple firearms and crossbows. A s
 
 ### Mark Token
 
-MarkToken is an experimental rule element. It is not used in the system and is still subject to change in the future.
+**MarkToken is an experimental rule element. It is not currently used in the system and is still subject to change in the future.**
 
-MarkToken allows you to mark a token. When it is applied it will mark your target. An effect with this would mark the target
+MarkToken allows you to mark a token. When it is applied it will mark your target. An effect with this would mark the target when you place the effect on the actor doing the marking.
+
 ```json
 {
   "key": "MarkToken",
@@ -716,7 +717,10 @@ MarkToken allows you to mark a token. When it is applied it will mark your targe
 }
 ```
 
-This then stores what token was marked and adds the roll option for other rule elements to predicate on, this for example would add an additional 1 damage when targeting the marked token
+The MarkToken RE will gain a tokenUUID field when the Effect it is on is gained, which stores what token was marked in the RE. This field could be added to the RE when it's created, if the RE should always mark the same specific token.
+
+A roll that targets the marked token will gain a roll option for other rule elements to predicate on. The roll option will be target:mark:slug, where slug was specified in the MarkToken RE. Note that there is no visual indication of the mark on the token. For example, this would add an additional 1 damage when targeting the marked token
+
 ```json
 {
   "key": "FlatModifier",
@@ -727,6 +731,12 @@ This then stores what token was marked and adds the roll option for other rule e
   ]
 }
 ```
+
+MarkToken only works placed on Effects, not Feats or Weapons. If the player has exactly one token targetted when the effect is applied, it will be automatically marked. Otherwise the UI will ask the player to select a token. It's not possible to mark multiple tokens at once with a single RE.
+
+This is useful for allowing players to mark targets and for marking targets when multiple party members may have the same feature, for example a party with two rangers may not use hunt prey on the same target, which would otherwise prevent using effects placed by the GM to be a way to track the status and provide automation.
+
+Since this is an experimental rule element we can't guarantee that the same workflow or format will be stable in the future.
 
 ### ActiveEffect-Like
 
