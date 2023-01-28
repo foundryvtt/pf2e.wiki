@@ -30,7 +30,7 @@ return
 
 ## Step 1: Preparing the module
 
-We want to set up the skeleton of the module first, so that we can add content to the module and link items as we go. To start we will make a new folder to hold the module. We'll call our example module `PF2e Example` and name the folder `pf2e-example`, put this folder directly in the Foundry module folder as shown below.
+We want to set up the skeleton of the module first, so that we can add content to the module and link items as we go. mxzf on the Foundry discord has created a webtool that will auto generate a module skeleton for you to start with (https://fgen.lffg.org/module/create). If you want to make it manually or just want to see what each of the fields do then follow these steps: To start we will make a new folder to hold the module. We'll call our example module `PF2e Example` and name the folder `pf2e-example`, put this folder directly in the Foundry module folder as shown below.
 
 ![module_1](uploads/a8ffebfe15621b7cfd296a280b5649c1/module_1.PNG)
 
