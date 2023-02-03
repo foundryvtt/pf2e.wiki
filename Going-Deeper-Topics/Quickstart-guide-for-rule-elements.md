@@ -1218,18 +1218,6 @@ CreatureSize
 }
 ```
 
-### Effect Target
-
-The effect target rule element will add a dropdown to the effect sheet, so you can make a selection - for example for a weapon. You can then use that for creating a dynamic selector to target an effect to a single weapon.
-
-EffectTarget
-```json
-{
-    "key": "EffectTarget",
-    "scope": "weapon"
-}
-```
-
 ### Adding Actor Traits
 ```json
 {
