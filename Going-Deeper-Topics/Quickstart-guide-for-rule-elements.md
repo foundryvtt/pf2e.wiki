@@ -252,7 +252,7 @@ example (bleed immunity)
 
 You can also set exceptions.
 
-example (resist all except force)
+example (resist all except force, ghost touch, and positive)
 ```json
 {
     "key": "Resistance",
