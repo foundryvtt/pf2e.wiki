@@ -258,7 +258,11 @@ example (resist all except force)
     "key": "Resistance",
     "type": "all-damage",
     "value": 5,
-    "except": "force"
+    "exceptions": [
+      "force",
+      "ghost-touch",
+      "positive"
+    ]
 }
 ```
 
