@@ -874,7 +874,7 @@ This rule creates an object with two sub arrays, to work with the two levels of 
 }
 ```
 
-This adds an entry to the array under the actor flags so that `flags.pf2e.deviantAbilities.awakenedChoices.lesser` returns `[{value1},{value2}]` where `{value}` are the value objects above. Adding a second Then a ChoiceSet rule element can read this entire array to fill in its choices
+This adds an entry to the array under the actor flags so that `flags.pf2e.deviantAbilities.awakenedChoices.lesser` returns `[{value1},{value2}]` where `{value}` are the value objects above. Then a ChoiceSet rule element can read this entire array to fill in its choices
 
 ```json
 {
