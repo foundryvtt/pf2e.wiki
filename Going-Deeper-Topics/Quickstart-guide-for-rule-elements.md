@@ -818,7 +818,7 @@ You can also append to an array, such as adding a language to an actor like this
 }
 ```
 
-##Interacting with system functions##
+## Interacting with system functions ##
 
 AE like REs can also be used to set or alter actor data used by the system for our more dynamic automation. One example of this is the automation present in feats such as such as Gang Up and Side by Side. It's not currently possible to have a RE predicate on allies being adjacent to or in melee range of a target in a generic way. The system is limited to using ally presence to add Flanking to an attack or damage roll. I.e., it can't add a circumstance bonus to the attack roll or an extra die of damage.
 
