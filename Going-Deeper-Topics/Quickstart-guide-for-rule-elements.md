@@ -744,7 +744,9 @@ Since this is an experimental rule element we can't guarantee that the same work
 
 ### ActiveEffect-Like
 
-The ActiveEffect-Like Rule Element is incredibly powerful. It is more performant, flexible, and reliable than core Foundry active effects.  The values it writes are done before many of the other steps of data preparation, making it safe to set data that other rule elements can read from. Each feat in the barbarian dedication has this rule element on it using the `add` mode to count the number of feats taken from the dedication.
+The ActiveEffect-Like Rule Element is incredibly powerful. It is more performant, flexible, and reliable than core Foundry active effects. The values it writes are done before many of the other steps of data preparation, making it safe to set data that other rule elements can read from, however this also means that you need to consider the order of data preparation for some modifications.
+
+Some simple examples: Each feat in the barbarian dedication has this rule element on it using the `add` mode to count the number of feats taken from the dedication.
 
 ```json
 {
@@ -775,7 +777,7 @@ The upgrade mode can also be used to increase ranks like so
 }
 ```
 
-Lastly this rule element is able to use brackets, like this rule element from Acrobat Dedication
+This rule element is able to use brackets, like this rule element from Acrobat Dedication
 
 ```json
 {
@@ -804,6 +806,17 @@ The brackets used in this are the same as any other rule element, however care s
 The modes available for use are 'multiply', 'add', 'downgrade', 'upgrade', and 'override'.  It can write numbers, strings, and booleans and the value field accepts roll syntax similar to other rule elements.
 
 you can add a field "priority" to control the order of application of the AE-likes. The lower the value the earlier the AE like gets applied during data preparation. without specifying they will default to 10 for multiply, 20 for add, 30 for downgrade, 40 for upgrade and 50 for override, making override usually effectively ignore all other AElikes.
+
+You can also append to an array, such as adding a language to an actor like this example from the Basic Undead Benefits
+
+```json
+{
+  "key": "ActiveEffectLike",
+  "mode": "add",
+  "path": "system.traits.languages.value",
+  "value": "necril"
+}
+```
 
 ##Interacting with system functions##
 
@@ -841,6 +854,73 @@ Other examples of this type of interaction is in the Deny Advantage feature, or 
 ```
 
 We do not have full documentation of all the system functions that read actor data like this.
+
+## More Complex AE Likes ##
+
+More complicated examples of AE like rule elements can be seen in deviant abilities. These abilities work by having "awakening" feats enhance already taken feats. So we need to know now only what feats have been taken but also which are still eligible to be awakened.
+
+```json
+{
+  "key": "ActiveEffectLike",
+  "mode": "override",
+  "path": "flags.pf2e.deviantAbilities.awakenedChoices",
+  "priority": 10,
+  "value": {
+    "greater": [],
+    "lesser": []
+  }
+}
+```
+
+This rule creates an object with two sub arrays, to work with the two levels of awakening feat. `flags.pf2e.deviantAbilities.awakenedChoices.lesser` would return `[]` in the console now. These arrays are then appended to by rules.
+
+```json
+{
+  "key": "ActiveEffectLike",
+  "mode": "add",
+  "path": "flags.pf2e.deviantAbilities.awakenedChoices.lesser",
+  "value": {
+    "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.BoneSpikesReach",
+    "predicate": [
+      {
+        "not": "awakening:bone-spikes:reach"
+      }
+    ],
+    "value": "bone-spikes:reach"
+  }
+}
+```
+
+```json
+{
+  "key": "ActiveEffectLike",
+  "mode": "add",
+  "path": "flags.pf2e.deviantAbilities.awakenedChoices.lesser",
+  "value": {
+    "label": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.BoneSpikesPoison",
+    "predicate": [
+      {
+        "not": "awakening:bone-spikes:poison"
+      }
+    ],
+    "value": "bone-spikes:poison"
+  }
+}
+```
+
+This adds an entry to the array under the actor flags so that `flags.pf2e.deviantAbilities.awakenedChoices.lesser` returns `[{value1},{value2}]` where `{value}` are the value objects above. Adding a second Then a ChoiceSet rule element can read this entire array to fill in its choices
+
+```json
+{
+  "choices": "flags.pf2e.deviantAbilities.awakenedChoices.lesser",
+  "key": "ChoiceSet",
+  "prompt": "PF2E.SpecificRule.DeviantAbilities.AwakenedPower.Prompt",
+  "rollOption": "awakening"
+}
+```
+
+This would then give two choices, the poison or the reach awakenings for the Bone Spikes feat. For more examples of using AE likes to store objects or arrays see the alchemist class' research fields, or automaton enhancements.
+
 
 ### RollOption
 
@@ -1146,6 +1226,35 @@ If you are granting an item that has a ChoiceSet on it you can pre-select the ch
 
 Where the key `assurance` matches the flag of the ChoiceSet on the Assurance feat. If an item has multiple ChoiceSets you can specify all or some of the choices this way by adding to the `preselectChoices` object.
 
+You can also grant conditions, and set the badge value during the grant, this for example grants the Stupefied 2 condition when either major or extreme are set as the oracle curse stage.
+
+```json
+{
+  "alterations": [
+    {
+      "mode": "override",
+      "property": "badge-value",
+      "value": 2
+    }
+  ],
+  "key": "GrantItem",
+  "onDeleteActions": {
+    "grantee": "restrict"
+  },
+  "predicate": [
+    {
+      "or": [
+        "oracular-curse:stage:major",
+        "oracular-curse:stage:extreme"
+      ]
+    }
+  ],
+  "uuid": "Compendium.pf2e.conditionitems.e1XGnhKNSQIm5IXg"
+}
+```
+
+The `onDeleteActions` object controls the behavior on deletion of the `granter` and `grantee`. `grantee` allows you to set the behavior of the granted item, while `granter` lets you control the behavior of the granting item, in most cases `grantee` will be the property to modifiy. In this case `restrict` locks the condition in place as long as the effect granting the condition is active. Other options here are `cascade` which will delete both the granted condition and the parent effect if either are removed, `detach` which will leave the condition in place if the parent effect is removed. The default case allows for the deletion of the granted effect without affecting the parent, but removing the parent removes the granted item.
+
 ## Effect Rule Elements
 
 While these Rule Elements can be used anywhere, just like the rest, they are usually used for temporary Effects and for technical reasons work better when used on an Effect item than with a toggleable RollOption.
@@ -1276,7 +1385,36 @@ This rule element lets you create an aura template, which applies a specified ef
 ```
 This example applies to all allies when they enter the aura, and is removed when the ally leaves the aura. 
 
-You can change `allies` to `all` or `enemies` to change who's affected (only `allies` is supported right now). You can change `enter` to `turn-start` or `turn-end` to change when the effect will be applied. You can add `"removeOnExit": false` to make the effect persist after the target leaves the aura; if you skip this field, it will default to `true`.
+You can change `allies` to `all` or `enemies` to change who's affected. Currently only `enter` is supported, but in the future you be able to use `turn-start` or `turn-end` to change when the effect will be applied. You can add `"removeOnExit": false` to make the effect persist after the target leaves the aura; if you skip this field, it will default to `true`. Currently there is no way to require a save before application.
+
+Auras that directly grant conditions need an effect to contain the condition grant currently. This is an area the system will be improving on as GrantItem support is expanded.
+
+You may also predicate who the aura is granted to, as well as determine if the originating actor is affected by the aura, such as this example from Commanding Aura that only afffects allied drow
+
+```json
+{
+  "effects": [
+    {
+      "affects": "allies",
+      "events": [
+        "enter"
+      ],
+      "includesSelf": false,
+      "predicate": [
+        "target:trait:drow"
+      ],
+      "uuid": "Compendium.pf2e.bestiary-effects.iDLu83vhWoNIE7xt"
+    }
+  ],
+  "key": "Aura",
+  "radius": 30,
+  "slug": "commanding-aura",
+  "traits": [
+    "emotion",
+    "mental"
+  ]
+}
+```
 
 Traits such as `"visual"` and `"auditory"` will affect what kind of walls the aura can pass through; a visual aura can pass through a wall that permits sight but forbids sound, while an auditory aura cannot. If an aura doesn't have a trait like visual or auditory, it can't pass through that kind of wall.
 
