@@ -2,7 +2,7 @@ This page describes how to help out with the glamourous task of data entry and u
 
 The basic principle is simple: you create a local copy of the Pathfinder 2 system, make your edits in Foundry, and then submit your changes. The changes get sanity checked by someone else, and then added into the next release of the system!
 
-The rest of the page describes these steps in more detail, and assume that you have very little technical knowledge, and are using Windows 10. 
+The rest of the page describes these steps in more detail, and assumes that you have very little technical knowledge, and are using Windows 10. 
 
 If you're familiar with git, go read contributing.md, as that has the short version of this page ;).
 
@@ -10,7 +10,7 @@ If you're familiar with git, go read contributing.md, as that has the short vers
 
 Forking is as easy as clicking the fork button on the main Foundry page and signing up with a GitHub account if you don't have one. You want to have an actual account, not one you sign in from another service with because you're going to need a password. If you already made one with another service like sign in with Google or whatnot just go into your GitHub account settings and change the password.
 
-You will likely want to set your repository to public, on your fork go to settings -> general -> visibility, and set the fork to be public.  If you cannot set up repository mirroring this is the most likely culprit.
+You will need to set your forked repository to public.
 
 ## Making a Local Version
 You need to install some software first, which will let you download the Pathfinder 2 system and edit it. Download and install these programs:
