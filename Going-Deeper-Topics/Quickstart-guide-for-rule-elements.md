@@ -1077,7 +1077,7 @@ This pair of rule elements would let you choose a skill then train you in that s
 {
     "key": "ActiveEffectLike",
     "mode": "upgrade",
-    "path": "data.skills.{item|flags.pf2e.rulesSelections.skill}.rank",
+    "path": "system.skills.{item|flags.pf2e.rulesSelections.skill}.rank",
     "value": 1
 }
 ```
