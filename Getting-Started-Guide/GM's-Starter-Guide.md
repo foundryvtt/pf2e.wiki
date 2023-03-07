@@ -1,7 +1,54 @@
 ## Modules
-There's a load of modules for PF2e, but the best advice is to start without **any** of them and only add them if you think you need them - the system is designed to be complete without using modules! 
+There's a load of modules for PF2e, but the best advice is to start without **any** of them and only add them if you think you need them - the system is designed to be complete without using modules! The one exception is potentially the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) module, which makes building animal companions, construct companions, and eidolons easier. If you have a character who uses a companion this module is worth installing right away to enable making the companion easily. It is made by one of our system devs and is kept up to date reliably.
 
-There's a list of currently recommended modules in the [FAQ](https://discord.com/channels/880968862240239708/880968862961655819/926307091688333354/) on the Community Discord.
+You may find lists of modules from other people online, but don't install things from lists blindly. It's quite common for people online to use old modules that are no longer compatible, or even to list modules that simply will not work with the PF2e system at all and ones that could potentially cause issues with actors or the game world. Our project manager, TMun, has a [video of modules he uses](https://www.youtube.com/watch?v=4NYuxKx4lyo), and here we have a list of modules that we will update and mark the last update to the list. Remember that the more modules you have the higher chance of an issue arising, and all the system devs run relatively module light for a reason.
+
+(Updated March 7th 2023)
+There are modules that lots of people will recommend, add them as you become more comfortable:
+- [Token Action Hud](https://foundryvtt.com/packages/token-action-hud) (makes a new HUD for actions so you don't have to open your character sheet all the time)
+- [PDF to Foundry](https://foundryvtt.com/packages/pdftofoundry) (Takes watermarked official adventure PDFs from Paizo and sets up 90% of them for you.)
+- [Deidril's PDF Importer](https://foundryvtt.com/packages/pf2-pdf-en-import) (PDF to Foundry is no longer having content added to it, this importer works similarly for some newer books)
+- [Quick Insert](https://foundryvtt.com/packages/quick-insert) (Quick search, you can change the default keybind since control - space is unusual for many)
+- [PF2e Keybind Menagerie](https://foundryvtt.com/packages/pf2e-f-is-for-flatfooted) (Adds over 100 configurable keybinds to speed up gameplay)
+- [PF2e Workbench](https://foundryvtt.com/packages/xdy-pf2e-workbench) (Adds a bunch of miscellaneous features)
+- [PF2e Target Damage](https://foundryvtt.com/packages/pf2e-target-damage) (Adds buttons for the GM to easily see targets and apply damage to them)
+- [PF2e Staves](https://foundryvtt.com/packages/pf2e-staves) (Creates spellcasting entries to better handle magical staves)
+- [PF2e Dailies](https://foundryvtt.com/packages/pf2e-dailies) (Helps track daily abilities, or daily tasks list reducing rations, selecting flexible feats, etc)
+- [PF2e Extempore Effects](https://foundryvtt.com/packages/pf2e-extempore-effects) (Creates quick effects to help track dynamic things not handled by the system on the fly)
+
+There are also different UI modules for PF2e if you want a different look for the UI. Remember that UI modules stand a strong chance of conflicting with other UI changes so other modules may behave strangely when using these. These modules don't play well with the premium content modules.
+
+- [PF2e Dorako UI](https://foundryvtt.com/packages/pf2e-dorako-ui)
+- [Pathfinder UI](https://foundryvtt.com/packages/pathfinder-ui)
+
+If you are wanting animations in your game it will require multiple modules and some setup, but the place to start is [PF2e Animations](https://foundryvtt.com/packages/pf2e-jb2a-macros).
+
+Content modules with both Paizo and third party material are also available:
+
+[Official Premium Modules](https://paizo.com/store/gaming/accessories/virtualTableTop/foundryVirtualTabletop):
+- Pathfinder Tokens: Bestiaries (Art and tokens for 1,200+ creatures, automatically maps to the compendiums https://paizo.com/products/btq02eat)
+- Pathfinder Beginner Box (Official Paizo module)
+- Pathfinder Outlaws of Alkenstar (Official Paizo module, available in 3 parts)
+- Pathfinder Adventure Path Abomination Vaults (Official Paizo module)
+- Pathfinder Blood Lords (Official Paizo module, available in six parts)
+- Pathfinder Gatewalkers (Official Paizo module, available in 3 parts)
+
+Third Party Premium Modules:
+- [Battlezoo Bestiary](https://battlezoo.com/products/battlezoo-bestiary-for-foundry-vtt) (New Bestiary by Roll for Combat)
+- [Battlezoo Ancestries: Dragons](https://battlezoo.com/products/battlezoo-ancestries-dragons-for-foundry-vtt) (Dragon ancestry by Roll for Combat)
+- [Battlezoo Ancestries: Year of Monsters](https://battlezoo.com/products/year-of-monsters-pdf) (A new monstrous ancestry added each month for all of 2023, by Roll for Combat)
+- [Indigo Isles Character Guide](https://battlezoo.com/products/copy-of-indigo-isles-character-guide-foundry-vtt) (Character Guide featuring new ancestries by Roll for Combat)
+- [Jewel of the Indigo Isles Adventure Path](https://battlezoo.com/products/jewel-of-the-indigo-isles-for-foundry-vtt) (A new adventure path set in the Indigo Isles setting, by Roll for Combat. Available soon)
+- [PF2e Mercenary Marketplace Volume 1](https://velara.itch.io/mercenary-marketplace-v1) (350+ new NPCs, template, a new 'squad' creature type, and macros to auto generate spell lists)
+
+Third party modules are also often available on pathfinder infinite, such as the modules that come with the Teams+ books (Oracles+, Witches+, etc). These will have a manifest URL in the PDF you buy.
+
+Free third party content Modules:
+- [PF2e Expansion Pack](https://foundryvtt.com/packages/pf2e-expansion-pack) (Content from 3rd party designers and Paizo employees, like Pnoll and dragonkin.)
+- [PF2e Kitsune of Golarion](https://foundryvtt.com/packages/pf2e-kitsune) (Content from Everybody Games Kitsune of Golarion book series)
+- [PF2e Kitsune of Golarion: Starspinners](https://foundryvtt.com/packages/pf2e-starspinners) (Content from the Kitsune of Golarion: Starspinners book)
+- [PF2e Spell Tricksters](https://foundryvtt.com/packages/pf2e-spelltricksters) (Content from Infiknight Archetypes: Spell Trickster by Dustin Knight)
+- [Battlezoo Ancestries: Dungeons](https://foundryvtt.com/packages/battlezoo-ancestries-dungeons-pf2e) (Dungeon ancestry by Roll for Combat. Yes, you read that right)
 
 ## NPCs
 
