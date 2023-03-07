@@ -26,12 +26,14 @@ If you are wanting animations in your game it will require multiple modules and 
 Content modules with both Paizo and third party material are also available:
 
 [Official Premium Modules](https://paizo.com/store/gaming/accessories/virtualTableTop/foundryVirtualTabletop):
-- Pathfinder Tokens: Bestiaries (Art and tokens for 1,200+ creatures, automatically maps to the compendiums https://paizo.com/products/btq02eat)
+- Pathfinder Tokens: Bestiaries (Art and tokens for 1,200+ creatures, automatically maps to the compendiums)
 - Pathfinder Beginner Box (Official Paizo module)
 - Pathfinder Outlaws of Alkenstar (Official Paizo module, available in 3 parts)
 - Pathfinder Adventure Path Abomination Vaults (Official Paizo module)
 - Pathfinder Blood Lords (Official Paizo module, available in six parts)
 - Pathfinder Gatewalkers (Official Paizo module, available in 3 parts)
+
+Note that with the official modules if you own the appropriate PDF you will be able to purchase the module at a discounted price, see the description of each module for details. Modules with no single associated PDF such as the token pack do not have a discount available, and the premium Abomination Vaults module is associated with the single PDF hardcover release of the adventure path, not the earlier 3 book release.
 
 Third Party Premium Modules:
 - [Battlezoo Bestiary](https://battlezoo.com/products/battlezoo-bestiary-for-foundry-vtt) (New Bestiary by Roll for Combat)
