@@ -65,7 +65,8 @@ A slightly more advanced case appears in inspire courage, only one of these cont
     "value":1
 }
 ```
-6. Predicate:  If you want your bonus to apply only at certain times, like only vs. fear.
+
+7. Predicate:  If you want your bonus to apply only at certain times, like only vs. fear.
     - Predicates are an "array", which means they need to have `[]` around them. You can separate multiple items with `,`. Every item in the array must be satisfied to enable the rule element.
         - For example, if you had a bonus that should kick in against fear effects from dragons you could use `"predicate": ["fear", "origin:trait:dragon"]` to automate the bonus properly.
     - The things you predicate on are called "Roll Options". There are a lot of roll options to predicate off of, the quickest way to see what kinds of thing you can predicate on is to make an attack roll, save, or skill check then right click the roll in chat and choose "Inspect Roll", this will list all of the roll options.
@@ -215,6 +216,22 @@ Note however that `precision` is not a damage type, it is a `damageCategory`, pe
     "value": 3
 }
 ```
+
+You can also interact with the badge value of an effect in a couple ways. First is directly referencing the value, for example this is the rule element on the Frightened condition
+```json
+{
+  "key": "FlatModifier",
+  "selector": "all",
+  "slug": "frightened",
+  "type": "status",
+  "value": "-@item.badge.value"
+}
+```
+`@item.badge.value` references the "item badge", or "counter", which can be added to an effect on the sidebar of the effect. But a numeric counter is not the only badge type available. You can also add labeled counters, these add text labels to the effect in place of numeric labels, but still get referenced as numeric values. For example, this effect would look somewhat like an Oracle curse but if you put the above rule element on it it would act just like Frightened, but with a cap on the badge value of "extreme", giving a -4 penalty as it is the 4th badge value.
+
+![image](https://user-images.githubusercontent.com/80183198/223796981-fc85e701-f428-40b5-8eb5-813308602b11.png)
+
+These badge values are also available in the roll options to be predicated on, If our effect was called "Fake Curse" for example we would see roll options such as this `self:effect:fake-curse:1`. The third option for the counter, "formula", works identically except the value of the badge is set randomly by a roll formula.
 
 ### Immunity, Weakness, Resistance
 
@@ -1567,7 +1584,6 @@ Example (Risky Surgery Feat):
 
 <details id="Selector-List">
  <summary>List of valid selectors</summary>
-
 
 ---
 all
