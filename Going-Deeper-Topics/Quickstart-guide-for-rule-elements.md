@@ -10,7 +10,7 @@ A series of instructions in JavaScript Object Notation (JSON) that can be applie
 
 #### How do they work?
 
-1. Enable the rules elements in-game settings -> configure settings -> Pathfinder 2nd Edition -> Advanced Rule Element UI
+1. By default the GM can always see the rules tab on items. If you want to allow players to see this tab as well you can enable it in the system settings.
 2. Check that they have been activated:
     - Open any item and check that the "rules" tab is revealed
 3. Try some out, head to the compendia, and find spell effects, pick one and drag it to your character.
@@ -1237,6 +1237,38 @@ You can also grant conditions, and set the badge value during the grant, this fo
 ```
 
 The `onDeleteActions` object controls the behavior on deletion of the `granter` and `grantee`. `grantee` allows you to set the behavior of the granted item, while `granter` lets you control the behavior of the granting item, in most cases `grantee` will be the property to modifiy. In this case `restrict` locks the condition in place as long as the effect granting the condition is active. Other options here are `cascade` which will delete both the granted condition and the parent effect if either are removed, `detach` which will leave the condition in place if the parent effect is removed. The default case allows for the deletion of the granted effect without affecting the parent, but removing the parent removes the granted item.
+
+### Ephemeral Effect
+
+The EphemeralEffect rule element allows you to place temporary effects that apply only during some calculation. For example an ability that gave the target a penalty to saves against your spells if you are frightened would be doable by this rule element. The use of this can be seen in the system on the Surprise Attack feature, which treats your target as flat-footed if you act before them on the first round of initiative when you rolled deception or stealth for your initiative
+
+```json
+{
+    "key": "EphemeralEffect",
+    "predicate": [
+        "encounter:round:1",
+        {
+            "lt": [
+                "self:participant:initiative:rank",
+                "target:participant:initiative:rank"
+            ]
+        },
+        {
+            "or": [
+                "self:participant:initiative:stat:deception",
+                "self:participant:initiative:stat:stealth"
+            ]
+        }
+    ],
+    "selectors": [
+        "strike-attack-roll",
+        "spell-attack-roll",
+        "strike-damage",
+        "attack-spell-damage"
+    ],
+    "uuid": "Compendium.pf2e.conditionitems.AJh5ex99aV6VTggg"
+}
+```
 
 ## Effect Rule Elements
 
