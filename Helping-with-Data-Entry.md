@@ -22,18 +22,12 @@ This tells git to go and find the Pathfinder 2e system, and put a copy of it int
 
 You next need to navigate into the newly created folder by typing `cd master` into git cmd. Once you're in there, type `npm ci`. This tells the computer to install node package manager, which will be used for the actual editing steps.
 
-Then, using Windows Explorer, go to the same folder. Find and open `foundryconfig.example.json`. You need to replace `PATH_TO_DATA_FOLDER/FoundryVTT` with the place that your local version of Foundry is installed. For most people on Windows, that'll be something like `C:/Users/YourUserName/AppData/Local/FoundryVTT` (make sure to use forward slashes, rather than backward slashes especially if you copy this from Windows Explorer!).  
-
-Update the text document, save it as a new copy, and rename it to be `foundryconfig.json`. This will tell make your local version of Foundry use the Pathfinder 2 you've downloaded, rather than the normal one. 
-
-It should look something like this when you're done: 
-
-![image](uploads/051c43ff3f5b6458c26e1e6fb9ef3de1/image.png)
-
 ### Finding your 'Path to Data'
 You can open Foundry, and find out where local files are saved by looking at the User Data Path entry in the Configuration tab:
 
 ![image](uploads/1332e9fe36a648bc8c7cb17b72f98923/image.png)
+
+Now we want to link up your Foundry install with the dev build of the system. The first thing to do is to build the system. Type `npm run build`, this will make a new folder with the built system in it. This process takes a few seconds, and you'll see a lot of messages pop up as it compiles the system code into something Foundry can understand, and then all that is left is to place a symlink (symbolic link) for Foundry o use to oint to the dev build of the system. You may need to launch command prompt in administrator mode for this next step, if you are using Windows Terminal instead of command prompt or Powershell you can edit the permissions in Windows Settings to launch as admin. Run `npm run link`, and you should be prompted to enter the Foundry user data path. This is the data folder under the user data path above. It should look something like `C:\Users\YourUserName\AppData\Local\FoundryVTT\Data`. Once you enter this the link will be created under the systems folder, it may ask you if you want to overwrite the existing system in there, replacing it with the symlink. You should only have to create the symlink once. If you get errors while doing this make sure you are running as an admin (otherwise you would see an EPERM error). You may also need to update Node to Node 18 if you are on an older version, or run `npm ci` again. If you ever delete the symlink (such as to return to the production build of the system you can recreate it by running `npm run link` again. When you build the system with `npm run build` it will build the latest version you have pulled from github, and the symlink just acts as a pointer telling Foundry where to find those files.
 
 Tip: if you start getting weird error messages later on, a good first step is to repeat `npm ci`, as it often works to fix things.
 
@@ -47,12 +41,10 @@ The Pathfinder 2 system is updated a lot. You need to keep your fork up to date 
 This [page](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork)
 has more details on syncing forks if you're having any trouble with this step.
 
-To keep your local copy up to date with your fork, type `git pull`, which means 'go get the new version from the website'. 
-
-Once you're up-to-date, you need to get the the files set up properly. Do that by typing `npm run build` into the git cmd program (make sure you're in the master folder).  This process will take several seconds.
+To keep your local copy up to date with your fork, type `git pull`, which means 'go get the new version from the website'. Then use `npm run build` to build the new version.
 
 ## Work in Foundry
-Now you can open up Foundry! You'll know if the previous steps have worked if you check the version number of the Pathfinder 2 system - it should be something like 1.11.13, while the normal versions will be 1.11.13.12345.
+Now you can open up Foundry!
 
 Here's what it should look like:
 
@@ -67,7 +59,7 @@ Go find the compendium you want to edit, and unlock it by right clicking.  You c
 Create the item locally, and then drag it into the appropriate (unlocked!) compendium.
 
 ### Getting the Changes Out of Foundry
-To save your changes properly, you need to use git cmd. Get back to the master folder, and type in `npm run extractPacks spell-effects.db C:\Users\YourUserName\AppData\Local\FoundryVTT\Config\options.json`.  
+To save your changes properly, you need to use git cmd. Get back to the master folder, and type in `npm run extractPacks spell-effects.db`.  
 
 "spell-effects.db" should be replaced by the compendium you exported to within Foundry; if the compendium has more than one word in its name, they'll be separate with - instead of spaces. If you've edited more than one compendium, enter the command multiple times, changing the ".db" each time.  If your local version of Foundry has a different User Data Path than my example, you'll need to change this text to use your Foundry's location. 
 
@@ -78,11 +70,9 @@ Here's an example of a successful extractPacks on the feats.db:
 ## More Fun with Git
 Now comes the final stages to 'push' your changes to the main github website. 
 
-Open up git cmd and navigate back to your master folder. You need to tell git to make a 'branch', which is a version of Pathfinder 2 with your changes. Type in `git checkout -b [branchname]` where [branchname] is whatever you want. Choose something not too long, like "Corrected_Dragons", as you'll need to type it a few more times.
+Open up git cmd and navigate back to your master folder. You need to tell git to make a 'branch', which is a version of Pathfinder 2 with your changes. Type in `git checkout -b [branchname]` where [branchname] is whatever you want. Choose something not too long, like "corrected-dragons", as you may need to type it a few more times.
 
-Then you type `git add packs/data/*` This tells git to put all the edits you've done into the files that will be uploaded onto the website.
-
-At this point, I normally open up git gui, which is another bit of software that git installed. You'll see a lot of files on the right hand side, which are called 'Staged Changes'. These are the documents you'll be uploaded in a few moments. Check them over in case Foundry has decided that you've edited some files that you haven't touched. Press Control-T when you're highlighting a file to 'unstage' it - this gets it out of the way for the next steps.
+At this point, it's easiest to use `git gui`, which is another bit of software that git installed. You'll see a lot of files on the right hand side, which are called 'Staged Changes'. These are the documents you'll be uploaded in a few moments. Check them over in case Foundry has decided that you've edited some files that you haven't touched. Press Control-T when you're highlighting a file to 'unstage' it - this gets it out of the way for the next steps.
 
 Here's what gitgui looks like with a load of 'staged changes'.  You can also use this program to select each file and see what's changed in the yellow panel - deleted info is in red, and added info is in green:
 
@@ -94,16 +84,18 @@ You need to commit your staged changes next. Type a brief description into the c
 
 Once you have the commit set you can click the push button to push your changes from your computer locally to your fork on github.
 
+If you don't want to stage with git gui you can do it manually with `git add packs/data/*`, this tells git to put all the edits you've done to the db files into the files that will be uploaded onto the website. Then `git push` will push those committed files to your branch.
+
 Finally, go to the github website and log in, and go to the Pathfinder 2 page. You should see a button near the top, asking you if you want to create pull request - press it!  On the next page, create a title that finishes the sentence  “If this PR is accepted, it will...” (eg "Automate kobold feats" or "Correct spelling error in the Sudden Charge feat"). You can add a longer description ("Correcting errors in all dragons from Bestiaries 1 and 2"). Press 'Create Pull Request' and you're done.
 
 ## Sanity Checking and Merging
 Adding your changes to the main system is called merging. Before that happens, someone will sanity check your changes. You should get emails about this - sometimes the sanity checker will notice mistakes, or have questions about what you've done. Once those points are addressed, they'll merge your changes - and you'll see them in the next version of the system that gets published!
 
 ## Tips for your First PR
-Make your first data entry update very small, just one or two feats or items. Git isn't very straightfoward to use, and this will make it easier to deal with any problems (including potentially having to restart in git) than if you try to update every monster in Bestiary 1 at once! 
+Make your first data entry update very small, just one or two feats or items. Git isn't very straightforward to use, and this will make it easier to deal with any problems (including potentially having to restart in git) than if you try to update every monster in Bestiary 1 at once! 
 
 ## Making Your Next Changes
-When you stopped working in git, you were still messing around in your local little version or branch. Next time you want to work, go to the master folder and do `git checkout master`. This tells git to leave your local sub-version, and go back to the main folder. You'll want to do `git pull` next and start over from the `npm run build` step above. 
+When you stopped working in git, you were still messing around in your local little version or branch. Next time you want to work, go to the master folder and do `git checkout master`. This tells git to leave your local sub-version, and go back to the main folder. You'll want to do `git pull` next and start over from the `npm run build` step above.
 
 Sometimes, git will complain about you having local files that will be lost. To shut it up, type `git stash save` and then `git stash drop` - this saves any left-over files, and then puts them in the bin. This probably isn't very good practice if you're using git properly, but it works for this dummy's guide version :).
 
