@@ -5,7 +5,6 @@ You may find lists of modules from other people online, but don't install things
 
 (Updated March 7th 2023)
 There are modules that lots of people will recommend, add them as you become more comfortable:
-- [Token Action Hud](https://foundryvtt.com/packages/token-action-hud) (makes a new HUD for actions so you don't have to open your character sheet all the time)
 - [PDF to Foundry](https://foundryvtt.com/packages/pdftofoundry) (Takes watermarked official adventure PDFs from Paizo and sets up 90% of them for you.)
 - [Deidril's PDF Importer](https://foundryvtt.com/packages/pf2-pdf-en-import) (PDF to Foundry is no longer having content added to it, this importer works similarly for some newer books)
 - [Quick Insert](https://foundryvtt.com/packages/quick-insert) (Quick search, you can change the default keybind since control - space is unusual for many)
