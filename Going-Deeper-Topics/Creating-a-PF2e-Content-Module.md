@@ -149,6 +149,13 @@ You can pre-register traits in the system inside your `module.json` by adding a 
         "bugbear": "Bugbear",
         "dragonkin": "Dragonkin"
       },
+      "damageTypes": {
+        "radiation": {
+          "label": "Radiation",
+          "category": "energy",
+          "icon": "fa-radiation"
+        }
+      },
       "equipmentTraits": {
         "body-paint": {
           "label": "Body Paint",
@@ -187,11 +194,14 @@ Notice that you can simply use `"trait-slug": "Trait Name"` to register the trai
 
 You can use the system translation keys (or even your own if your module supports that, though that is outside the scope of this document). The above example registers capacity 2 to use the system's capacity trait description at a number that doesn't exist in the system. These traits will not have automatic function however, for example you could register `Fatal d20` but this will not automatically add a d20 on critical hits.  For things like that rule elements would be needed on the items to mimic a working trait.
 
+Damage types can be registered, but they will not show up if no `category` is set, the category must be either `energy` or `physical`. You can set an icon using the Font Awesome fonts, you can search on the Font Awesome website (https://fontawesome.com/search) to find the icons you want. The PF2e system includes the free version of FA6 only.
+
 The full list of registerable traits and items are as follows:
 
 ```json
 [
         "creatureTraits",
+        "damageTypes",
         "featTraits",
         "languages",
         "magicSchools",
