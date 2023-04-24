@@ -16,9 +16,11 @@ When doing new data entry linking needs to be the last step done. This is becaus
 
 Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recharges in 1d4 rounds') or value that's handy to output to chat (e.g. 'the monster heals 10 hit points after using this ability'). 
 
-The correct syntax is: `[[/r 1d6[fire]]]` for 1d6 fire damage. For other damage types, substitute the relevant type. If there's no damage type, use `[[/r 1d6]]{1d6 damage}`. For more complicated damage formulas we build separate pools of dice in the same roll like `[[/r {5d6[acid],5d6[cold],5d6[electricity],5d6[fire],5d6[poison]}]]{5d6 acid, 5d6 cold, 5d6 electricity, 5d6 fire, and 5d6 poison damage}` The label can be built automatically, however typical wording of abilities like this uses plain language which the system doesn't generate. We can also add other damage categories to a damage pool `[[/r (2d6 + 4 + 2d6[precision])[slashing]]]` this would deal 2d6+4 slashing plus 2d6 precision slashing damage. Persistent damage can also be added `[[/r 1d6[persistent,fire]]]` however for strikes we can use the weapon details or rule elements to add the persistent damage directly to the roll, which is preferred.
+The syntax for a simple damage roll looks like `[[/r 1d6[fire]]]{ouch!}`. The string in curly braces at the end give the roll link a custom label: without one a simple label will be automatically generated. For other damage types, substitute in the desired type, or simply omit it if the damage has no particular type.  The bracketed damage type has a very high "operator" precedence in the roll-formula syntax, making parentheses necessary when used with more complicated expressions: `[[/r (1d6 + 3)[fire]]]`. For damage formulas with multiple damage types, separate, comma-separate pools of dice added to a single roll: `[[/r 5d6[acid],5d6[cold],5d6[fire]]]`.
 
-If the number isn't a damage value, use something like `[[/br 1d4 #Breath Weapon Recharge]]{1d4 rounds}` or equivalent, for monster cooldowns we use blind rolls (`/br`) instead of normal rolls.
+We can also add special damage categories to a roll: `[[/r (2d6 + 4 + (2d6[precision]))[slashing]]]`. This would deal 2d6+4 slashing plus 2d6 precision slashing damage. Note the inner parentheses for precision damage, which are also necessary for splash. Persistent damage can also be added: `[[/r 1d6[persistent,fire]]]`. Note the _lack_ of inner parentheses for persistent damage, as well as its inclusion directly alongside the damage type.
+
+If the number isn't a damage value, use something like `[[/br 1d4 #Breath Weapon Recharge]]{1d4 rounds}` or equivalent. In this example of a monster cooldown, we use blind rolls (`/br`).
 
 ### Inline Check Buttons
 
