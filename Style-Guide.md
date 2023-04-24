@@ -8,7 +8,7 @@ The first time that a spell, feat, condition, item (or basically anything that's
 
 If the same item is referenced again, it shouldn't be linked. The exception is for conditions with numerical values, where you should cross-link every unique numerical value.
 
-The exception is for the most basic actions like Strike, Stride, Step and so on. Every cross-link makes the text slightly less readable. We have to assume a certain baseline level of knowledge about the most common actions. Specific actions (e.g. Trip, Grapple) should be linked, as most people probably won't remember offhand what the critical success damage from a trip is and these actions provide quick access to the action macro.
+The exception is for the most basic actions like Strike, Stride, Step and so on. Every cross-link makes the text slightly less readable. We have to assume a certain baseline level of knowledge about the most common actions. Specific actions (e.g., Trip or Grapple) should be linked, as most people probably won't remember offhand what the critical success damage from a trip is and these actions provide quick access to the action macro.
 
 When doing new data entry linking needs to be the last step done. This is because the link needs to be made to the item in compendium, not in your world.
 
@@ -16,7 +16,7 @@ When doing new data entry linking needs to be the last step done. This is becaus
 
 Rollable buttons are very useful for any rolled value (e.g. 'breath weapon recharges in 1d4 rounds') or value that's handy to output to chat (e.g. 'the monster heals 10 hit points after using this ability'). 
 
-The syntax for a simple damage roll looks like `[[/r 1d6[fire]]]{ouch!}`. The string in curly braces at the end give the roll link a custom label: without one a simple label will be automatically generated. For other damage types, substitute in the desired type, or simply omit it if the damage has no particular type.  The bracketed damage type has a very high "operator" precedence in the roll-formula syntax, making parentheses necessary when used with more complicated expressions: `[[/r (1d6 + 3)[fire]]]`. For damage formulas with multiple damage types, separate, comma-separate pools of dice added to a single roll: `[[/r 5d6[acid],5d6[cold],5d6[fire]]]`.
+The syntax for a simple damage roll looks like `[[/r 1d6[fire]]]{ouch!}`. The string in curly braces at the end gives the roll button a custom label: without one a simple label will be automatically generated. For other damage types, substitute in the desired type, or simply omit it if the damage has no particular type.  The bracketed damage type has a very high "operator" precedence in the roll-formula syntax, making parentheses necessary when used with more complicated expressions: `[[/r (1d6 + 3)[fire]]]`. For damage formulas with multiple damage types, separate, comma-separate pools of dice added to a single roll: `[[/r 5d6[acid],5d6[cold],5d6[fire]]]`.
 
 We can also add special damage categories to a roll: `[[/r (2d6 + 4 + (2d6[precision]))[slashing]]]`. This would deal 2d6+4 slashing plus 2d6 precision slashing damage. Note the inner parentheses for precision damage, which are also necessary for splash. Persistent damage can also be added: `[[/r 1d6[persistent,fire]]]`. Note the _lack_ of inner parentheses for persistent damage, as well as its inclusion directly alongside the damage type.
 
