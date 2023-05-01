@@ -247,7 +247,7 @@ This tells the PF2e system where the art mapping file is, namely a file called `
 }
 ```
 
-You can also set the token scale for a token, if you are making tokens that require a certain scale to appear properly.
+You can also set wildcard images and the token scale for a token, as demonstrated below.
 
 ```json
 
@@ -255,13 +255,16 @@ You can also set the token scale for a token, if you are making tokens that requ
     "lost-omens-impossible-lands-bestiary": {
         "jaJxIGaNxmcLZ0jK": {
             "actor": "modules/pf2e-example/assets/art/critter_1_full_art.webp",
-            "token": "modules/pf2e-example/assets/tokens/critter_1_token.webp"
+            "token": {
+                "img": "modules/pf2e-example/assets/tokens/random_art/*critter*.webp",
+                "randomImg": true
+            }
         },
         "VfFt5YAVe7d9fonE": {
             "actor": "modules/pf2e-example/assets/art/critter_2_full_art.webp",
             "token": {
-              "img": "modules/pf2e-example/assets/tokens/critter_2_token.webp",
-              "scale": 1.5
+                "img": "modules/pf2e-example/assets/tokens/critter_2_token.webp",
+                "scale": 1.5
             }
         }
     }
