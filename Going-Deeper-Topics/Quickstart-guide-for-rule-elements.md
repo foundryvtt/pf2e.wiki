@@ -904,6 +904,33 @@ This adds an entry to the array under the actor flags so that `flags.pf2e.devian
 
 This would then give two choices, the poison or the reach awakenings for the Bone Spikes feat. For more examples of using AE likes to store objects or arrays see the alchemist class' research fields, or automaton enhancements.
 
+## Data preparation and "phase"
+
+One snag you may encounter when working with ActiveEffectLike rule elements is that actor data preparation comes in separate phases. Actor data like ability score modifiers are determined early on in data prep, and so data from later steps cannot be used to modify them. For example, it would be impossible to make an effect that increases your strength score based on your current HP. The order of what data is prepared and when cannot be changed by rule elements. But when a rule element is applied *can* be changed by specifying the `phase` or `priority` of that rule element.  The phases of data prep are, in order, `applyAEs`, `beforeDerived`, `afterDerived`, and `beforeRoll`. By default an ActiveEffectLike applies during the `applyAEs` phase. But if the data you want to modify is not ready in that phase you can move the application of the AE like to a later phase. For example, if you are playing with the stamina variant and want a new feat to increase the maximum resolve you can find the data path to the maximum resolve on the actor and use a RE to add to that, but resolve is based on your key ability modifier which is not ready itself during the applyAEs phase. So this RE
+
+```json
+{
+  "key": "ActiveEffectLike",
+  "mode": "add",
+  "path": "system.attributes.resolve.max",
+  "value": 1
+}
+```
+
+will not work. It is saying to add 1 to a value that does not exist yet, and that 1 will be overridden by the calculation later.  Instead we can force the RE to apply at a later phase, specifically the `afterDerived` phase, as resolve is calulated just before this phase of RE application.
+
+```json
+{
+  "key": "ActiveEffectLike",
+  "mode": "add",
+  "path": "system.attributes.resolve.max",
+  "value": 1,
+  "phase": "afterDerived"
+}
+```
+
+This is similar to the `priority` field explained above, however `priority` is the priority within the given phase. If you move the phase later then it may come too late to do other calculations. For example an AE like rule element adding 2 to strength but with the phase set as `beforeRoll` will come after resolve is calculated. So you would not see a corresponding increase to the resolve points from that. When implementing abilities that clash with data preparation order you may find it very difficult to implement them as written, and should consider falling back to a toggle.
+
 
 ### RollOption
 
