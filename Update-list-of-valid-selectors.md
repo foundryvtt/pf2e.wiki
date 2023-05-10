@@ -1645,17 +1645,18 @@ Example (Risky Surgery Feat):
  <summary>List of valid selectors</summary>
 
 ---
-all
-
+all (all checks and damage rolls)\
 str-based\
 dex-based\
 con-based\
 int-based\
 wis-based\
-cha-based\
+cha-based
+
 attack\
-mundane-attack\
-spell-attack\
+attack-roll\
+strike-attack-roll\
+spell-attack-roll\
 str-attack\
 dex-attack\
 con-attack\
@@ -1663,18 +1664,23 @@ int-attack\
 wis-attack\
 cha-attack
 
-damage
-strike-damage
-spell-damage
+damage\
+strike-damage\
+spell-damage\
+attack-spell-damage
 
 saving-throw\
 fortitude\
+fortitude-dc\
 reflex\
-will
+reflex-dc\
+will\
+will-dc
 
 initiative\
 perception\
-class (still subject to change)\
+perception-dc\
+class\
 inline-dc
 
 ac
@@ -1682,7 +1688,7 @@ ac
 hp\
 hp-per-level
 
-speed\
+all-speeds\
 land-speed\
 burrow-speed\
 climb-speed\
@@ -1690,6 +1696,7 @@ fly-speed\
 swim-speed
 
 skill-check\
+lore-skill-check\
 acrobatics\
 arcana\
 athletics\
@@ -1705,13 +1712,8 @@ religion\
 society\
 stealth\
 survival\
-thievery\
-lore-skill-check
+thievery
 
-spell dcs\
 ${tradition}-spell-dc\
-spell-dc\
-${ability}-based\
-all\
-
+spell-dc
 </details>
