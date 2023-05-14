@@ -321,6 +321,58 @@ dieSize and damageType can be omitted to add additional damage dice of the type 
 
 The diceNumber or dieSize properties can be set in a value brackets object or ternary (see above), examples for such use are in the advanced section. Targeting a very specific weapon with this rule is also explained in the advanced section.
 
+The dieSize or damageType of the base strike can also be overridden like so.
+
+
+```json
+{
+    "key": "DamageDice",
+    "override": {
+        "damageType": "force",
+        "dieSize": "d10"
+    },
+    "selector": "shortbow-damage"
+}
+```
+
+The dieSize can also be upgraded by 1 step, rather than specifying the specific size to change to. This example upgrades strike damage dice by one step unless they are already d8 or higher.
+
+```json
+{
+    "key": "DamageDice",
+    "override": {
+        "upgrade": true
+    },
+    "predicate": [
+        {
+            "lte": [
+                "item:damage:die:faces",
+                6
+            ]
+        }
+    ],
+    "selector": "strike-damage"
+}
+```
+
+You can also use DamageDice to alter spell damage, such as this example from Life Oracle, modifying Heal spells to use a d12.
+
+```json
+{
+    "key": "DamageDice",
+    "override": {
+        "dieSize": "d12"
+    },
+    "predicate": [
+        "item:slug:heal", {
+            "or": ["oracular-curse:stage:moderate", "oracular-curse:stage:major", "oracular-curse:stage:extreme"]
+        },
+        "all-living-targets"
+    ],
+    "selector": "spell-damage"
+}
+```
+
 ### Base Speed
 
 To add a base speed value a BaseSpeed rule can be used.
