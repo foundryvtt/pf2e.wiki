@@ -317,12 +317,23 @@ DamageDice
 }
 ```
 
-dieSize and damageType can be omitted to add additional damage dice of the type and size that the weapon already has to the damage.
+dieSize and damageType can be omitted to add additional damage dice of the type and size that the weapon already has to the damage. You can also set the damage category to be `persistent`, `precision`, or `splash`. Note that DamageDice uses `category` rather than `damageCategory` like FlatModifier uses.
 
-The diceNumber or dieSize properties can be set in a value brackets object or ternary (see above), examples for such use are in the advanced section. Targeting a very specific weapon with this rule is also explained in the advanced section.
+```json
+{
+    "critical": true,
+    "key": "DamageDice",
+    "selector": "damage",
+    "diceNumber": 2,
+    "dieSize": "d6",
+    "damageType": "fire",
+    "category": "persistent"
+}
+```
+
+The diceNumber or dieSize properties can be set in a value brackets object or ternary (see above), examples for such use are in the advanced section. Targeting a specific weapon with this rule is also explained in the advanced section.
 
 The dieSize or damageType of the base strike can also be overridden like so.
-
 
 ```json
 {
