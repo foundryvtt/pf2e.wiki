@@ -78,49 +78,69 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
 ```json
 "packs": [
     {
-      "label": "Example - Bestiary",
+      "label": "Bestiary",
       "type": "Actor",
       "name": "example-bestiary",
-      "path": "./packs/example-bestiary.db",
+      "path": "./packs/example-bestiary",
       "system": "pf2e",
       "package": "pf2e-example",
-      "private": false
+      "banner": "systems/pf2e/assets/compendium-banner/red.webp",
+      "ownership": {
+        "PLAYER": "LIMITED",
+        "ASSISTANT": "OWNER"
+      },
     },
     {
-      "label": "Example - Feats",
+      "label": "Feats",
       "type": "Item",
       "name": "example-feats",
-      "path": "./packs/example-feats.db",
+      "path": "./packs/example-feats",
       "system": "pf2e",
       "package": "pf2e-example",
-      "private": false
+      "banner": "systems/pf2e/assets/compendium-banner/red.webp",
+      "ownership": {
+        "PLAYER": "LIMITED",
+        "ASSISTANT": "OWNER"
+      },
     },
     {
-      "label": "Example - Spells",
+      "label": "Spells",
       "type": "Item",
       "name": "example-spells",
-      "path": "./packs/example-spells.db",
+      "path": "./packs/example-spells",
       "system": "pf2e",
       "package": "pf2e-example",
-      "private": false
+      "banner": "systems/pf2e/assets/compendium-banner/red.webp",
+      "ownership": {
+        "PLAYER": "LIMITED",
+        "ASSISTANT": "OWNER"
+      },
     },
     {
-      "label": "Example - Maps",
+      "label": "Maps",
       "type": "Scene",
       "name": "example-maps",
-      "path": "./packs/example-maps.db",
+      "path": "./packs/example-maps",
       "system": "pf2e",
       "package": "pf2e-example",
-      "private": false
+      "banner": "systems/pf2e/assets/compendium-banner/red.webp",
+      "ownership": {
+        "PLAYER": "LIMITED",
+        "ASSISTANT": "OWNER"
+      },
     },
     {
-      "label": "Example - Wrath of the Mitflits",
+      "label": "Wrath of the Mitflits",
       "type": "JournalEntry",
       "name": "example-wrath-of-the-mitflits",
-      "path": "./packs/example-wrath-of-the-mitflits.db",
+      "path": "./packs/example-wrath-of-the-mitflits",
       "system": "pf2e",
       "package": "pf2e-example",
-      "private": false
+      "banner": "systems/pf2e/assets/compendium-banner/red.webp",
+      "ownership": {
+        "PLAYER": "LIMITED",
+        "ASSISTANT": "OWNER"
+      },
     }
 ]
 ```
@@ -130,6 +150,166 @@ When you launch Foundry as long as the module.json is properly formatted Foundry
 Here I've included examples of packs of several different types. Packs can only contain one type of thing, an `Actor` compendium cannot contain items for example. It is worth noting that in Foundry terms an item is something that goes onto an actor. So equipment, feats, spells, ancestries, classes, effect, etc are all types of "item". This list would add a compendium that contains actors, two different item compendiums (feats and spells), maps, and journal entries. Now that the compendiums are made and linked in the module.json we can verify that the compendiums appear in Foundry (make sure to enable the example module in your world).
 
 In order for the system to list content in the compendium browser it first looks at what kind of item is in that compendium. Since it only checks the first item in the compendium you will want to ensure that feats are in a different compendium than your equipment or spells. Look at the how the PF2e Expansion Pack (https://github.com/TikaelSol/PF2e-Expansion-Pack) and PF2e Wayfinder (https://github.com/TikaelSol/PF2e-Wayfinder) modules have been organized.
+
+### Setting up Compendium Folders
+
+Foundry v11 added new features that allow for modules to define custom folder structures for modules and systems. It's recommended you take advantage of these to hel keep the compendium tab cleaner. You can even add these module.json changes to a v10 compatible module and it will just serve as additional functionality for users on v11.
+
+To add folder you add a new `"packFolders": []` array to the top level of the module.json (outside the `packs` array itself).
+
+```json
+"packFolders": [
+  {
+      "name": "Companion Compendia",
+      "sorting": "m",
+      "packs": [
+        "ac-ancestries-and-class",
+        "ac-feats",
+        "ac-advanced-maneuvers",
+        "ac-equipment",
+        "ac-features",
+        "ac-evolution-feats",
+        "ac-eidolons",
+        "ac-construct-breakthroughs",
+        "ac-construct-companions",
+        "ac-support"
+      ]
+  }
+]
+```
+
+This is a simple example from the PF2e Companion Compendia module. This puts everything in a single folder. For the vast majority of content modules this will be all that is needed. The `sorting` line tells Foundry whether sorting should be automatic or manual. In this case we've set manual, so the compendiums will appear in the folder in the order they are listed. setting the argument to `a` instead will automatically sort them alphabetically. You can split the compendiums into further folders, like this example from the PF2e system itself.
+
+```json
+"packFolders": [
+  {
+    "name": "Pregenerated PCs",
+    "sorting": "m",
+    "packs": [
+      "iconics",
+      "paizo-pregens"
+    ]
+  },
+  {
+    "name": "Effects",
+    "sorting": "m",
+    "packs": [
+      "bestiary-effects",
+      "conditionitems",
+      "campaign-effects",
+      "equipment-effects",
+      "feat-effects",
+      "other-effects",
+      "spell-effects"
+    ]
+  }
+]
+```
+
+Each folder is its own object (In Javascript and JSON an "object" is denoted by being wrapped in `{}`, while "arrays" are wrapped in `[]`. The `packFolders` array is filled with objects). Because the system has more than 10,000 items to organize we have split content up into multiple folders. If you are making a very large module you may want to take this approach.
+
+If your module is very complicated and large you can even make subfolders. Almost no module should require this however. The PF2e system for example defines its creatures folder like this
+
+```json
+"packFolders": [
+  {
+    "name": "Bestiaries",
+    "sorting": "m",
+    "folders": [
+      {
+        "name": "Adventure Paths",
+        "sorting": "m",
+        "packs": [
+          "abomination-vaults-bestiary",
+          "age-of-ashes-bestiary",
+          "agents-of-edgewatch-bestiary",
+          "blood-lords-bestiary",
+          "extinction-curse-bestiary",
+          "fists-of-the-ruby-phoenix-bestiary",
+          "gatewalkers-bestiary",
+          "outlaws-of-alkenstar-bestiary",
+          "kingmaker-bestiary",
+          "quest-for-the-frozen-flame-bestiary",
+          "strength-of-thousands-bestiary",
+          "stolen-fate-bestiary"
+        ]
+      },
+      {
+        "name": "Rulebooks",
+        "sorting": "m",
+        "packs": [
+          "pathfinder-dark-archive",
+          "book-of-the-dead-bestiary",
+          "hazards",
+          "lost-omens-impossible-lands-bestiary",
+          "lost-omens-highhelm-bestiary",
+          "lost-omens-mwangi-expanse-bestiary",
+          "lost-omens-monsters-of-myth-bestiary",
+          "lost-omens-travel-guide-bestiary",
+          "npc-gallery",
+          "vehicles",
+          "blog-bestiary"
+        ]
+      },
+      {
+        "name": "Standalone Adventures",
+        "sorting": "m",
+        "packs": [
+          "fall-of-plaguestone-bestiary",
+          "malevolence-bestiary",
+          "menace-under-otari-bestiary",
+          "one-shot-bestiary",
+          "shadows-at-sundown-bestiary",
+          "the-enmity-cycle-bestiary",
+          "the-slithering-bestiary",
+          "troubles-in-otari-bestiary",
+          "night-of-the-gray-death-bestiary",
+          "crown-of-the-kobold-king-bestiary"
+        ]
+      },
+      {
+        "name": "Pathfinder Society",
+        "sorting": "m",
+        "packs": [
+          "pfs-introductions-bestiary",
+          "pfs-season-1-bestiary",
+          "pfs-season-2-bestiary",
+          "pfs-season-3-bestiary",
+          "pfs-season-4-bestiary"
+        ]
+      }
+    ],
+    "packs": [
+      "pathfinder-bestiary",
+      "pathfinder-bestiary-2",
+      "pathfinder-bestiary-3"
+    ]
+  }
+]
+```
+
+This large and complicated example is a single folder called "Bestiaries", with Bestiary 1, 2, and 3 directly in that folder. Then it defines subfolders to contain the compendiums for adventure paths, rulebooks, etc.
+
+### Setting up Module Images
+
+With Foundry v11 we also have custom images for both module thumbnails and compendium modules. The module thumbnail will show on the main Foundry page when looking at installed modules. You can set it in module.json with the new `media` array. This setup image should be 600 x 400 pixels.
+
+```json
+"media": [
+  {
+      "type": "setup",
+      "caption": "Pathfinder 2e Companion Compendia",
+      "thumbnail": "modules/pf2e-animal-companions/art/preview.webp"
+}]
+```
+
+There are also the compendium background banners. You can see these in the `packs` example above, being set to one of the system's images.
+
+```json
+"banner": "systems/pf2e/assets/compendium-banner/red.webp"
+```
+
+You can, of course, make your own and include it in your module. These images are shown in two places at slightly different aspect ratios. Best practice is to make the images 696 x 168 pixels and expect them to be slightly horizontally clipped in some instances. You can define different banners for different compendiums, or leave that property out entirely and Foundry will use the default images for that compendium type.
 
 ### Setting up Traits
 
