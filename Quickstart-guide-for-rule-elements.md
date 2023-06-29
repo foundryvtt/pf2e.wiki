@@ -283,7 +283,19 @@ example (resist all except force, ghost touch, and positive)
 }
 ```
 
-You cannot set the type to a damage type or condition that does not exist however, if you added a resistance to "holy" damage the resistance would not appear, but changing the type to "good" would allow it to show up.  Unique resistances, such as resistance 10 to ranged weapons, need to be handled as unique abilities instead.
+You cannot set the type to a damage type or condition that does not exist however, if you added a resistance to "holy" damage the resistance would not appear, but changing the type to "good" would allow it to show up.  Unique resistances, such as resistance 10 to ranged weapons or to strikes from dragons are not automatable at this time.
+
+You can also use this rule element to remove an immunity. For example, if you have a creature with the construct trait the system will automatically add immunities tied to that trait to the actor. But this rule element would remove the healing immunity.
+
+```json
+{
+  "key": "Immunity",
+  "mode": "remove",
+  "type": [
+    "healing"
+  ]
+}
+```
 
 ### Fast Healing
 
@@ -618,7 +630,7 @@ AdjustStrike allows you to modify the properties of an existing strike by adding
 
 Any roll option can be used in the definition, so a rule element to add sweep to all finesse weapons can be done. Note that you want to provide the full roll option in the definition. `item:trait:finesse` instead of just `finesse`.
 
-Currently, only the `add` mode is supported. In the future other modes are planned to be added to allow for the removal or overriding of traits.
+Both `add` and `remove` are allowed modes for this rule element.
 
 ### Adjust Modifier
 
@@ -1054,6 +1066,56 @@ For effects that should be defaulted to on you can set the default behavior insi
     "value": true
 }
 ```
+
+RollOptions with toggles can also have suboptions, which create a selectable menu to choose from sub-options. From Spirit Instinct for example.
+
+```json
+{
+  "domain": "all",
+  "key": "RollOption",
+  "label": "PF2E.SpecificRule.Barbarian.Spirit.ToggleLabel",
+  "option": "spirit-rage",
+  "predicate": [
+    {
+      "or": [
+        "class:barbarian",
+        "feat:instinct-ability"
+      ]
+    }
+  ],
+  "suboptions": [
+    {
+      "label": "PF2E.SpecificRule.Barbarian.Spirit.PositiveDamage",
+      "value": "positive"
+    },
+    {
+      "label": "PF2E.SpecificRule.Barbarian.Spirit.NegativeDamage",
+      "value": "negative"
+    }
+  ],
+  "toggleable": true
+}
+```
+
+This damage type is then referenced in an AdjustModifier rule element
+
+```json
+{
+  "damageType": "{item|flags.pf2e.rulesSelections.spiritRage}",
+  "key": "AdjustModifier",
+  "mode": "upgrade",
+  "predicate": [
+    "spirit-rage"
+  ],
+  "selectors": [
+    "strike-damage"
+  ],
+  "slug": "rage",
+  "value": 3
+}
+```
+
+The `spiritRage` flag is set by turning the `option` field to camelCase.
 
 ### Choice Set
 
