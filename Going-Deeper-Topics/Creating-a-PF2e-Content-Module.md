@@ -88,7 +88,7 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
       "ownership": {
         "PLAYER": "LIMITED",
         "ASSISTANT": "OWNER"
-      },
+      }
     },
     {
       "label": "Feats",
