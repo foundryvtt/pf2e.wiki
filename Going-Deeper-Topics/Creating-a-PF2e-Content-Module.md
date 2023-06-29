@@ -99,9 +99,9 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
       "package": "pf2e-example",
       "banner": "systems/pf2e/assets/compendium-banner/red.webp",
       "ownership": {
-        "PLAYER": "LIMITED",
+        "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
-      },
+      }
     },
     {
       "label": "Spells",
@@ -112,9 +112,9 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
       "package": "pf2e-example",
       "banner": "systems/pf2e/assets/compendium-banner/red.webp",
       "ownership": {
-        "PLAYER": "LIMITED",
+        "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
-      },
+      }
     },
     {
       "label": "Maps",
@@ -127,7 +127,7 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
       "ownership": {
         "PLAYER": "LIMITED",
         "ASSISTANT": "OWNER"
-      },
+      }
     },
     {
       "label": "Wrath of the Mitflits",
@@ -140,7 +140,7 @@ Edit `module.json` and find the line `"packs": [],`. We are going to fill that i
       "ownership": {
         "PLAYER": "LIMITED",
         "ASSISTANT": "OWNER"
-      },
+      }
     }
 ]
 ```
