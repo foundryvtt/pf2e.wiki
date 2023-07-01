@@ -117,7 +117,7 @@ A condition should be linked the first time it's referenced. If there's a number
 
 ![image](uploads/195c19a517349752b2e917770918eaac/image.png)
 
-Here's the correct format for linking conditions, which should happen automatically if you drag and drop within Foundry: `@Compendium[pf2e.conditionitems.<Capitalizedcondition>]{<Conditiontextandnumber>}` e.g. `@Compendium[pf2e.conditionitems.Stupefied]{Stupefied 1}`
+Here's the correct format for linking conditions, which should happen automatically if you drag and drop within Foundry: `@UUID[Compendium.pf2e.conditionitems.Item.<Capitalizedcondition>]{<Conditiontextandnumber>}` e.g. `@UUID[Compendium.pf2e.conditionitems.Item.Stupefied]{Stupefied 1}`
 
 ## Bestiaries
 
@@ -140,12 +140,6 @@ Lore that's available in the Bestiaries and `Adventure Toolbox` sections of APs 
 ![image](uploads/2ec1a38a4cfe4a9e743114e199773c51/image.png)
 
 Text specific to a monster should go above text specific to a family of monsters, and should be separated by a horizontal line, as shown above.
-
-### Auras
-
-Add a link to the ability glossary 'aura' after the brief description of the aura's range, e.g.:
-
-![image](uploads/b7160eaf4acdfa83d2dae75999d33fec/image.png)
 
 ### Attack Effects
 
@@ -174,9 +168,9 @@ You also need to add a rules element to the rules tab to fully automate this. Se
 ```json
 {
     "key": "FlatModifier",
-    "predicate": {
-        "any": ["terrain:forest"]
-    },
+    "predicate": [
+        "terrain:forest"
+    ],
     "selector": "stealth",
     "value": 2,
     "label": "PF2E.SkillVariant.Forest"
