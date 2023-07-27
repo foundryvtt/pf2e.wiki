@@ -27,7 +27,7 @@ You can open Foundry, and find out where local files are saved by looking at the
 
 ![image](uploads/1332e9fe36a648bc8c7cb17b72f98923/image.png)
 
-Now we want to link up your Foundry install with the dev build of the system. The first thing to do is to build the system. Type `npm run build`, this will make a new folder with the built system in it. This process takes a few seconds, and you'll see a lot of messages pop up as it compiles the system code into something Foundry can understand, and then all that is left is to place a symlink (symbolic link) for Foundry o use to oint to the dev build of the system. You may need to launch command prompt in administrator mode for this next step, if you are using Windows Terminal instead of command prompt or Powershell you can edit the permissions in Windows Settings to launch as admin. Run `npm run link`, and you should be prompted to enter the Foundry user data path. This is the data folder under the user data path above. It should look something like `C:\Users\YourUserName\AppData\Local\FoundryVTT\Data`. Once you enter this the link will be created under the systems folder, it may ask you if you want to overwrite the existing system in there, replacing it with the symlink. You should only have to create the symlink once. If you get errors while doing this make sure you are running as an admin (otherwise you would see an EPERM error). You may also need to update Node to Node 18 if you are on an older version, or run `npm ci` again. If you ever delete the symlink (such as to return to the production build of the system you can recreate it by running `npm run link` again. When you build the system with `npm run build` it will build the latest version you have pulled from github, and the symlink just acts as a pointer telling Foundry where to find those files.
+Now we want to link up your Foundry install with the dev build of the system. The first thing to do is to build the system. Type `npm run build`, this will make a new folder with the built system in it. This process takes a few seconds, and you'll see a lot of messages pop up as it compiles the system code into something Foundry can understand, and then all that is left is to place a symlink (symbolic link) for Foundry o use to oint to the dev build of the system. You may need to launch command prompt in administrator mode for this next step, if you are using Windows Terminal instead of command prompt or Powershell you can edit the permissions in Windows Settings to launch as admin. Run `npm run link`, and you should be prompted to enter the Foundry user data path. This is the data folder under the user data path above. It should look something like `C:\Users\YourUserName\AppData\Local\FoundryVTT\Data`. Once you enter this the link will be created under the systems folder, it may ask you if you want to overwrite the existing system in there, replacing it with the symlink. You should only have to create the symlink once. If you get errors while doing this make sure you are running as an admin (otherwise you would see an EPERM error). You may also need to update Node to Node 18 if you are on an older version, or run `npm ci` again. If you ever delete the symlink (such as to return to the production build of the system you can recreate it by running `npm run link` again. When you build the system with `npm run build` it will build the latest version you have pulled from github, and the symlink just acts as a pointer telling Foundry where to find those files. If you need to build the system in "dev mode" you can build with `npm run watch`. This will continuously rebuild on the system any change to the system files, in addition to enabling the dev mode flags. If you are doing data entry you want to not have the system rebuilding all the time, so you can run this to get the dev mode flags then control-c to cancel the build process. Dev mode flags are for using experimental features of the system, don't rely on these for your home game and don't use them for new data entry without asking first. They are behind dev mode flags for a reason.
 
 Tip: if you start getting weird error messages later on, a good first step is to repeat `npm ci`, as it often works to fix things.
 
@@ -59,13 +59,13 @@ Go find the compendium you want to edit, and unlock it by right clicking.  You c
 Create the item locally, and then drag it into the appropriate (unlocked!) compendium.
 
 ### Getting the Changes Out of Foundry
-To save your changes properly, you need to use git cmd. Get back to the master folder, and type in `npm run extractPacks spell-effects.db`.  
+To save your changes properly, you need to use git cmd. Get back to the master folder, and type in `npm run extractPacks spell-effects`.  
 
-"spell-effects.db" should be replaced by the compendium you exported to within Foundry; if the compendium has more than one word in its name, they'll be separate with - instead of spaces. If you've edited more than one compendium, enter the command multiple times, changing the ".db" each time.  If your local version of Foundry has a different User Data Path than my example, you'll need to change this text to use your Foundry's location. 
+"spell-effects" should be replaced by the compendium you exported to within Foundry; if the compendium has more than one word in its name, they'll be separate with - instead of spaces. If you've edited more than one compendium, enter the command multiple times. If you want to extract all packs you can run `npm run extractPacks all` however be aware that you may get a lot of extract noise in that process.  If your local version of Foundry has a different User Data Path than my example, you'll need to change this text to use your Foundry's location. 
 
-Here's an example of a successful extractPacks on the feats.db:
+Here's an example of a successful extractPacks on the PFS season 4 bestiary:
 
-![image](uploads/3760abf86ad091e1dabd4d6892e551c1/image.png)
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/f25728ad-ae83-45dd-a9d0-8417ce2070b9)
 
 ## More Fun with Git
 Now comes the final stages to 'push' your changes to the main github website. 
@@ -102,7 +102,7 @@ Sometimes, git will complain about you having local files that will be lost. To 
 ## Keeping your fork up to date
 To keep your fork up to date you will need to pull down changes from the main repo, which we will refer to as the `upstream` repo here. To see what you have called it on your local git install run `git remote -v` and you should see something like this
 
-![image](uploads/8f7e49248c1f93c00df9f3ae027cbb57/image.png)
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/c2631be1-e958-4a99-afc2-4906882e7f84)
 
 this will tell you what the names of each repo are. Typically these will be `origin` and `upstream` but some installs may differ.  To update your fork run these:
 
