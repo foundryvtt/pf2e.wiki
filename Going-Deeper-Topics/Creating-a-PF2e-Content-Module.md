@@ -30,6 +30,14 @@ return
 
 ## Step 1: Preparing the module
 
+The easiest way to set up the module is using Foundry's built in module maker (v11 and up only). On the module's tab of Foundry you'll see a small button to create a module.
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/3f99efd5-efbe-42a3-879d-2fe76f81a7d0)
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/2e6c550e-1d94-45c9-bcc3-273096ed125b)
+
+Fill out the details and add compendiums you need then enable it in your world and you're good to go. If you don't want to use this, want more control over the module, want to see what that module maker is doing, or are using v10 still see the instructions below for setting it up manually.
+
 We want to set up the skeleton of the module first, so that we can add content to the module and link items as we go. mxzf on the Foundry discord has created a webtool that will auto generate a module skeleton for you to start with (https://fgen.lffg.org/module/create). If you want to make it manually or just want to see what each of the fields do then follow these steps: To start we will make a new folder to hold the module. We'll call our example module `PF2e Example` and name the folder `pf2e-example`, put this folder directly in the Foundry module folder as shown below.
 
 ![module_1](uploads/a8ffebfe15621b7cfd296a280b5649c1/module_1.PNG)
