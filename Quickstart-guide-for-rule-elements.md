@@ -1390,6 +1390,38 @@ You can also grant conditions, and set the badge value during the grant, this fo
 
 The `onDeleteActions` object controls the behavior on deletion of the `granter` and `grantee`. `grantee` allows you to set the behavior of the granted item, while `granter` lets you control the behavior of the granting item, in most cases `grantee` will be the property to modifiy. In this case `restrict` locks the condition in place as long as the effect granting the condition is active. Other options here are `cascade` which will delete both the granted condition and the parent effect if either are removed, `detach` which will leave the condition in place if the parent effect is removed. The default case allows for the deletion of the granted effect without affecting the parent, but removing the parent removes the granted item.
 
+You can also grant a condition "in memory", this is useful when doing something that needs re-evaluated on each actor data preparation cycle. The most notable use of this is in the Oracle curse effects.
+
+```json
+{
+    "allowDuplicate": false,
+    "alterations": [
+        {
+            "mode": "override",
+            "property": "badge-value",
+            "value": 2
+        }
+    ],
+    "inMemoryOnly": true,
+    "key": "GrantItem",
+    "onDeleteActions": {
+        "grantee": "restrict"
+    },
+    "predicate": [
+        {
+            "gte": [
+                "parent:badge:value",
+                3
+            ]
+        }
+    ],
+    "reevaluateOnUpdate": true,
+    "uuid": "Compendium.pf2e.conditionitems.Item.Stupefied"
+}
+```
+
+Here `inMemoryOnly` tells the system to grab the condition loaded in memory instead of adding it to the actor proper. This lets it grant it on a changing of the parent effect's badge value. However, these grants also cannot be further altered. So granting Frightened will lock that frightened condition onto the actor until the predicate is not true or until the granting effect is removed. So only grant things that should be immutable in this way.
+
 ### Ephemeral Effect
 
 The EphemeralEffect rule element allows you to place temporary effects that apply only during some calculation. For example an ability that gave the target a penalty to saves against your spells if you are frightened would be doable by this rule element. The use of this can be seen in the system on the Surprise Attack feature, which treats your target as flat-footed if you act before them on the first round of initiative when you rolled deception or stealth for your initiative
@@ -1420,6 +1452,68 @@ The EphemeralEffect rule element allows you to place temporary effects that appl
     ],
     "uuid": "Compendium.pf2e.conditionitems.AJh5ex99aV6VTggg"
 }
+```
+
+### Item Alteration
+
+The ItemAlteration rule element allows you to point to other items and alter specific properties of those items. For example these two rule elements from the Shield Ally feature.
+
+```json
+{
+    "itemType": "armor",
+    "key": "ItemAlteration",
+    "mode": "add",
+    "predicate": [
+        "item:category:shield",
+        "item:equipped"
+    ],
+    "property": "hardness",
+    "value": 2
+}
+```
+```json
+{
+    "itemType": "armor",
+    "key": "ItemAlteration",
+    "mode": "multiply",
+    "predicate": [
+        "item:category:shield",
+        "item:equipped"
+    ],
+    "property": "hp-max",
+    "value": 1.5
+}
+```
+
+These point to an equipped shield and alter the max HP and hardness properties of that item. You can also modify the recovery DC of persistent damage, such as this from a Barbazu which makes persistent bleed damage require a DC 20 check to recover from.
+
+```json
+{
+    "itemType": "condition",
+    "key": "ItemAlteration",
+    "mode": "upgrade",
+    "predicate": [
+        "item:damage:type:bleed"
+    ],
+    "property": "pd-recovery-dc",
+    "value": 20
+}
+```
+
+Right now the valid list of alteration properties is limited to this:
+
+```json
+"ac-bonus"
+"badge-max"
+"badge-value"
+"category"
+"hardness"
+"hp-max"
+"pd-recovery-dc"
+"persistent-damage"
+"rarity"
+"frequency-max"
+"frequency-per"
 ```
 
 ## Effect Rule Elements
