@@ -604,12 +604,22 @@ The Multiple Attack Penalty rule element can change the MAP Progression of speci
 
 ### Lose Hit Points
 
-The LoseHitPoints rule element is for effects that remove max and current HP from an actor. The only use in the system is Drained currently, but anything else that works similarly can be automated with it. This example below removes the actor's level from hit points. The difference between this and a negative FlatModifier to hp is that this also reduces the current HP on application, effectively damaging the actor at the same time as reducing the maximum.
+The LoseHitPoints rule element is for effects that removes current HP from an actor. The difference between this and a negative FlatModifier to hp is that this reduces the current HP on application, effectively damaging the actor. This example deals damage equal to the actor's level when the effect is added.
 
 ```json
 {
     "key": "LoseHitPoints",
     "value": "@actor.level"
+}
+```
+
+However, the user could simply heal this damage like any other hit point loss. If you want to make the damage unrecoverable you can using `"recoverable": false"` such as this example from Quicksilver Mutagen.
+
+```json
+{
+    "key": "LoseHitPoints",
+    "recoverable": false,
+    "value": "2*@actor.level"
 }
 ```
 
