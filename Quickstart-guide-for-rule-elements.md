@@ -1841,13 +1841,14 @@ For Strike rules elements, you can add options, e.g.
 
 ### Changing Degree of Success
 
-The type can be `save`, `skill` or `attribute` (`attribute` can only take `perception` as a selector).  Adjustment can be `one-degree-better` or `one-degree-worse`
+The AdjustDegreeOfSuccess rule element changes the outcome of a roll. This is useful for abilities like "when you roll a success on a fortitude save you get a critical success instead".
+
+Adjustment can be "two-degrees-better", "one-degree-better", "one-degree-worse", "two-degrees-worse", "to-critical-failure", "to-failure", "to-success", or "to-critical-success".
 
 Example (Juggernaut Feat):  
 ```json
 {
     "key": "AdjustDegreeOfSuccess",
-    "type": "save",
     "selector": "fortitude",
     "adjustment": {
         "success": "one-degree-better"
@@ -1859,7 +1860,6 @@ Example (Risky Surgery Feat):
 ```json
 {
     "key": "AdjustDegreeOfSuccess",
-    "type": "skill",
     "selector": "medicine",
     "predicate": ["risky-surgery"],
     "adjustment": {
