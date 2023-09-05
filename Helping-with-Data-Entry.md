@@ -46,9 +46,9 @@ To keep your local copy up to date with your fork, type `git pull`, which means 
 ## Work in Foundry
 Now you can open up Foundry!
 
-Here's what it should look like:
+You'll know you did everything correctly if when you navigate to the Foundry data folder and go under systems you see a symlink icon on the pf2e folder.
 
-![image](uploads/1e4ac0c3eb62e4d96a71e149443b4090/image.png)
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/cf97163f-9b26-419f-8597-708be4b88cff)
 
 ### Editing Existing Items
 Go find the compendium you want to edit, and unlock it by right clicking.  You can either edit the item directly within the compendium, or import the item to edit it. If you import the item, it's easier to test. If you do import, you need to export back into the compendium when you're done. To do that, put the edited item into the folder, right click, and select 'export to compendium'. You want to make sure that both tick boxes are ticked, so that your edited copy replaces the original version in the compendium.
