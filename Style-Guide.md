@@ -1,6 +1,6 @@
 ## General Principles 
 
-This is a style guide for entering actor, item, and journal data. When this page talks about items, it's using the Foundry definition - so equipment, spells, feats, effects, individual monster abilities are all items.
+This is a style guide for entering actor, item, and journal data. When this page talks about items, it's using the Foundry definition - so equipment, spells, feats, effects, individual monster abilities are all items. We have a tool for data entry (https://github.com/TikaelSol/PF2e-Foundry-Data-Entry) that will automatically set up most of the inline formatting for you, and it is encouraged that you always use the latest version of the tool available. When major updates are done to the tool we send a message on discord to the data entry team. If you are routinely doing system data entry and do not have this role please ask to have it added to you so you have access to the data entry dev channels. This role does require system contributions however, as our dev channels are not meant to be public.
 
 ### Cross-linking
 
@@ -34,7 +34,7 @@ Skill rolls can also be made using the following syntax: `@Check[type:athletics|
 
 The full list of applicable fields is as follows. For the purposes of data entry into the system, the attributes should be in the order presented below:
 
-`type` - Supported type values are: flat, perception, fortitude, reflex, will, a skill slug in short or long form e.g. med  or medicine, or a lore slug. Everything except lores will have a default localized inline link label that can be overwritten by adding `{Some Label}` to the check. This is the only mandatory parameter.
+`type` - Supported type values are: flat, perception, fortitude, reflex, will, a skill slug in short or long form e.g. med  or medicine, or a lore slug. Everything except lores will have a default localized inline link label that can be overwritten by adding `{Some Label}` to the check. This is the only mandatory parameter, however `type:` can be excluded. `@Check[athletics]` will work because the first parameter is always assumed to be `type:`. The system itslf has standardized to be explicit with the parameter name however.
 
 `dc` - A numeric value that sets the DC. You can also use `@self.level` for a level based DC of the roller from the DC by level chart, not that this is not the owning actor's level based DC, but the actor making the roll. There is no current way to include target data in these rolls. You can resolve data from the item the check is embedded in or the actor the item is on using `resolve(...)` as an input. `resolve(@actor.attributes.classDC.value)` or `resolve(max(1,5,@actor.level))`. `resolve()` will try to resolve any value on the item (@item.data.data...value) or the actor (@actor...value). For example, a link resolving the class DC would be `@Check[type:reflex|dc:resolve(@actor.attributes.classDC.value)]`, or a link to resolve the higher of class or spell DC would be `@Check[type:will|dc:resolve(@actor.attributes.classOrSpellDC.value)]`. This actor data can be found in the Foundry console, and is subject to change as system data structure changes. Changes to the structure are normally migrated, so little maintenance should be needed for these inline links in this regard.
 
@@ -74,13 +74,13 @@ There are also optional fields.
 
 `width` should be used to make square or rectangular templates: `@Template[type:line|distance:20|width:20]{20-Foot Square}`. While it is possible to use the Foundry `rect` template type as an inline doing so is not advisable as the same results are more easily obtained by using `line` with a width. `rect` can only be used with the old `<span ...>` tag method.
 
-If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object directly in the HTML form of these using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  These should not be used in the system but are provided here only for user reference.
+If you need to make a very specific template the shape can be passed and the template data can be passed as a JSON object directly in the HTML form of these using any of Foundry's or a module's template data such as specifying the fill color, line color, angle, etc.  **These should not be used in the system but are provided here only for user reference.**
 
 `<span data-pf2-effect-area="cone" data-pf2-template-data='{"fillColor": "#15B39D", "distance": 15, "angle": 90}'>15 foot cone</span>`
 
 ### Secret GM Text
 
-Secret GM text is no longer used in the system style. It is presented here for reference but future data entry should not use it.
+**Secret GM text is no longer used in the system style. It is presented here for reference but future data entry should not use it.**
 
 You can make text visible to GMs only by using `<p data-visibility="gm">GM-Only Text Here</p>` or wrap multiple `<p>` in one `<div data-visibility"gm"> <p>Text 1</p> <p>Text 2</p> </div>` This feature is included with the DC button above (the showDC="gm" portion).
 
@@ -100,6 +100,12 @@ If an ability has critical success/success etc. outcomes, these should be separa
 
 ![image](uploads/430d65805c5d6678e8520f4d8a3d7ae6/image.png)
 
+If an item has multiple activations we change our normal practice of putting an `<hr>` between the top text of the activation and the effect itself to instead put an `<hr>` between each activation. This helps to more quickly see the separation between different effects without looking too crowded.
+
+For example, the Marvelous Calliope
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/42943818-fd27-4de0-9214-d4f8d7df726a)
+
 #### Action Symbols
 
 Use the in-build font style for action symbols (make sure the text isn't set to bold, as otherwise they're hard to read). If you're updating an older item, the action symbols will be in a different font style that doesn't fit as well within the lines - and so they should be replaced with the new version.
@@ -110,14 +116,12 @@ We generally follow Paizo's lead here:
 
 ![image](uploads/bef6abbc33b7d7e84d7bf4103b567ecc/image.png)
 
-The exception is italicizing compendium links. It's already very clear if something is a cross-reference to a compendium item, and so that doesn't need to be italicized as well.
-
 ### Conditions
 A condition should be linked the first time it's referenced. If there's a number associated, make sure to link it each time, like Fear:
 
 ![image](uploads/195c19a517349752b2e917770918eaac/image.png)
 
-Here's the correct format for linking conditions, which should happen automatically if you drag and drop within Foundry: `@UUID[Compendium.pf2e.conditionitems.Item.<Capitalizedcondition>]{<Conditiontextandnumber>}` e.g. `@UUID[Compendium.pf2e.conditionitems.Item.Stupefied]{Stupefied 1}`
+Here's the correct format for linking conditions, which should happen automatically if you drag and drop within Foundry: `@UUID[Compendium.pf2e.conditionitems.Item.<ID>]{<Conditiontextandnumber>}` e.g. `@UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1}`. Once the changes are extracted the ID will change to the item name for easier review outside of Foundry.
 
 ## Bestiaries
 
@@ -137,15 +141,29 @@ For effects like telepathy, scent and so on, add the extra info about the range 
 
 Lore that's available in the Bestiaries and `Adventure Toolbox` sections of APs can and should be added to monsters where possible. This can be done on the `Notes` tab of the default NPC sheet.
 
-![image](uploads/2ec1a38a4cfe4a9e743114e199773c51/image.png)
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/b124251c-7e45-4147-b302-13b6f14dc3f7)
 
-Text specific to a monster should go above text specific to a family of monsters, and should be separated by a horizontal line, as shown above.
+Text specific to a monster should go above text specific to a family of monsters, and should be separated by a horizontal line, as shown above. Below creature family descriptions we can put relevant sidebars. Some sidebar information is relevant to entire families of creatures such as the above example, some is relevant only to that specific creature. If a creature lacks family information, or family information is in a different book don't add any.
+
+Some sidebars contain mechanical information about the creature in question. Because GMs do not expect mechanical information in the notes section move this to a new passive ability on the creature in question. For example the Quickiron Plasm (Pathfinder Rage of Elements page 154) has the following sidebar:
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/d922d8f0-501a-4116-b9a3-286aa26db3cd)
+
+This is then on the actor's abilities for quick reference for the GM. These new passives can be set as interaction for their action category.
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/6623df66-0b3c-4e83-a246-35e01589400d)
+
+Some sidebars contain mechanical information that requires the creation of variant creatures. For example this sidebar in Soulbound Doll (Pathfinder Bestiary page 304):
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/60544476-1c01-4545-8e38-2435917a4266)
 
 ### Attack Effects
 
 If an attack has a secondary effect (e.g. Grab), it should be linked into the attack. Make sure to add a copy of the ability to the monster, and then it'll turn up in the chat log when the GM uses that attack!
 
 ![image](uploads/8a955819cefc3d45a956e1a76f8c97f8/image.png)
+
+Make sure to always add the ability itself to the NPC, even if it can be added as an attack effect without being on the actor.
 
 ### Rules Effects
 
@@ -177,7 +195,19 @@ You also need to add a rules element to the rules tab to fully automate this. Se
 }
 ```
 
-Note the localization of the label. Labels should not be left unlocalized, you can see or add to the localization text for these strings in `static/lang/re-en.json`
+Note the localization of the label. Labels should not be left unlocalized, you can see or add to the localization text for these strings in `static/lang/re-en.json`.
+
+If you are in doubt about the roll options to use look for similar creatures or abilities. In general terrain roll options will be in the form `terrain:<terrain-name-singular>` so a bonus to survival in deserts would predicate on the roll option `terrain:desert` (singular). Bonuses in different lighting conditions are done with `lighting:dim-light` for example, under the lighting option domain instead of terrain.
+
+### Missing DCs
+
+Sometimes Paizo neglects to add a DC to a creature's ability, calling instead for a save. In those cases we use a moderate DC from the creature building guidelines (https://2e.aonprd.com/Rules.aspx?ID=995). Once you have looked up the right DC and put it into an inline check add the following to the bottom of the ability text
+
+```html
+<hr /><p><em>Note: A DC was not provided for this ability by Paizo. The DC present here is a moderate DC for the creature level according to the Gamemastery Guide creature building Tables.</em></p>
+```
+
+With the release of GM Core this text will likely change to refer to GM Core instead.
 
 ### Monster Spells
 
@@ -195,12 +225,6 @@ If a spell has a restricted target or other note, update it (both the descriptio
 
 If the alterations are really long-winded they'll make the spell look weird. Instead, add 'Modified' to the spell name and list the modifications at the start of the spell's description
 
-#### Heightened Spells
-
-Monster spells need to be heightened manually. For example, to add a 4th level fireball, you need to drag and drop fireball from the spell compendium. Then, edit the spell and set the level to 4th, and manually adjust the damage. 
-
-![image](uploads/5fa3cf7c7156d5afeb55bb5efd8dbca9/image.png)
-
 ## Spells
 
 ### Damage
@@ -215,23 +239,8 @@ For spells with different effects on critical success through to critical failur
 
 You can put a horizontal line between the spell introduction and the saving throw breakdown.'
 
-## Manual edits
+## Sources
 
-### details.source.value
+Each item and actor has a source value. These should be filled according to the book the creature or item is from. It's only necessary for the base sheet, not embedded items like NPC-strikes. For NPCs, this field can now be set on the `Notes` tab. For hazards this can be set at the bottom of the sheet when editing it. For most items this can be edited on the details tab. For effects, this field must still be changed by manual json editing or through a macro or console.
 
-each item and actor has a source value, usually close to the top. These should be filled according to the book the creature or item is from. It's only necessary for the base sheet, not embedded items like NPC-strikes
-```json
-        "details": {
-            "alignment": {
-                "value": "CE"
-            },
-            "creatureType": "",
-            "level": {
-                "value": 23
-            },
-            "source": {
-                "value": "Pathfinder Bestiary 3"
-
-```
-
-For NPC and hazard actors, this field can now be set on the `Notes` tab of the default NPC sheet. For most items this can be edited on the details tab. For other entities, this field must still be changed by manual json editing.
+The source should match the name used by Paizo on the product page with the exception that we remove the words `Adventure Path` and parentheticals from AP volumes. So `Pathfinder Adventure Path #166: Despair on Danger Island (Fists of the Ruby Phoenix 1 of 3)` on the Paizo store (https://paizo.com/products/btq027qd/) becomes `Pathfinder #166: Despair on Danger Island`.
