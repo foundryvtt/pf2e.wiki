@@ -1714,7 +1714,7 @@ There are several options for controlling the appearance of an aura:
 }
 ```
 
-Seen above are the defaults for a video file: `texture.loop` and `texture.playbackRate` are omitted if `texture.src` is an image file path. `highlight.color` also dynamically defaults to the user's configured color (owning player's if applicable, otherwise the first active GM's). `texture.scale` is relative to the `radius`, with a value of 1 stretching or shrinking the asset to the aura's perimeter. Like any rule element, if a default value is desired it can simply be omitted.
+Seen above are the defaults for a video file: `appearance.texture.loop` and `appearance.texture.playbackRate` are omitted if `appearance.texture.src` is an image file path. `appearance.highlight.color` dynamically defaults to the user's configured color (owning player's if applicable, otherwise the first active GM's). `appearance.texture.scale` is relative to the `radius`, with a value of 1 stretching or shrinking the asset to the aura's perimeter. `appearance.border` can be set to `null` to skip drawing it entirely. Like any rule element, if a default value is desired it can simply be omitted.
 
 ### Bracket using Item Attribute
 
