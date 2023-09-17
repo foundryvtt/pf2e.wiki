@@ -1689,6 +1689,33 @@ You may also predicate who the aura is granted to, as well as determine if the o
 
 Traits such as `"visual"` and `"auditory"` will affect what kind of walls the aura can pass through; a visual aura can pass through a wall that permits sight but forbids sound, while an auditory aura cannot. If an aura doesn't have a trait like visual or auditory, it can't pass through that kind of wall.
 
+There are several options for controlling the appearance of an aura:
+```json
+{
+    "key": "Aura",
+    "radius": 10,
+    "appearance": {
+        "border": {
+            "alpha": 0.5,
+            "color": "#000000"
+        },
+        "highlight": {
+            "alpha": 0.25,
+            "color": "#cc28b4"
+        },
+        "texture": {
+            "src": "path/to/some/image/or/video.webm",
+            "alpha": 1,
+            "scale": 1,
+            "loop": true,
+            "playbackRate": 1
+        }
+    }
+}
+```
+
+Seen above are the defaults for a video file: `texture.loop` and `texture.playbackRate` are omitted if `texture.src` is an image file path. `highlight.color` also dynamically defaults to the user's configured color (owning player's if applicable, otherwise the first active GM's). `texture.scale` is relative to the `radius`, with a value of 1 stretching or shrinking the asset to the aura's perimeter. Like any rule element, if a default value is desired it can simply be omitted.
+
 ### Bracket using Item Attribute
 
 This Rule Element uses brackets that do not depend on the players level but on the carrier items level instead (In this case the Spell Effect for Heroism)
