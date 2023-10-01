@@ -1625,6 +1625,67 @@ You can use the RollTwice rule element to automatically set fortune or misfortun
 
 By default if the source is an effect item then the effect will auto expire after a single roll is made. This behavior can be overriden by setting `"removeAfterRoll": false` in the rule element.
 
+### Token Mark
+TokenMark is a simple, yet powerful Rule Element that can be used to mark a token, which can be used as a predicate for other rule elements. For example, Devise a Strategem uses this rule element:
+
+```json
+{
+  "key": "TokenMark",
+  "slug": "devise-a-stratagem"
+}
+```
+
+Then other rule elements can predicate on `target:mark:devise-a-strategem`
+
+```json
+{
+  "key": "SubstituteRoll",
+  "predicate": [
+    {
+      "or": [
+        "devise-a-stratagem",
+        "target:mark:devise-a-stratagem"
+      ]
+    }
+  ],
+  "removeAfterRoll": "if-enabled",
+  "required": true,
+  "selector": "strike-attack-roll",
+  "slug": "devise-a-stratagem",
+  "value": "@item.badge.value"
+}
+```
+
+```json
+{
+  "key": "SubstituteRoll",
+  "predicate": [
+    "feat:athletic-strategist",
+    {
+      "or": [
+        "devise-a-stratagem",
+        "target:mark:devise-a-stratagem"
+      ]
+    },
+    {
+      "or": [
+        "action:disarm",
+        "action:grapple",
+        "action:shove",
+        "action:trip"
+      ]
+    }
+  ],
+  "removeAfterRoll": "if-enabled",
+  "required": true,
+  "selector": "athletics",
+  "slug": "devise-a-strategem",
+  "value": "@item.badge.value"
+}
+```
+
+When the effect is applied to a token, a UI notification will appear at the top of the screen giving you 15 seconds to select a target by hovering a token a pressing T if one is not already targeted, or making the currently targeted token the marked token. If no target is selected within 15 seconds, the selection will timeout and the effect will not be applied. If you are targeting your marked token then the roll option `target:mark:<slug>` will be included in the roll data.
+
 ## Advanced Rule Element Controls
 
 ### Auras
@@ -1651,6 +1712,7 @@ This rule element lets you create an aura template, which applies a specified ef
   ]
 }
 ```
+
 This example applies to all allies when they enter the aura, and is removed when the ally leaves the aura. 
 
 You can change `allies` to `all` or `enemies` to change who's affected. Currently only `enter` is supported, but in the future you be able to use `turn-start` or `turn-end` to change when the effect will be applied. You can add `"removeOnExit": false` to make the effect persist after the target leaves the aura; if you skip this field, it will default to `true`. Currently there is no way to require a save before application.
@@ -1712,67 +1774,6 @@ There are several options for controlling the appearance of an aura:
 ```
 
 Seen above are the defaults for a video file: `appearance.texture.loop` and `appearance.texture.playbackRate` are omitted if `appearance.texture.src` is an image file path. `appearance.highlight.color` dynamically defaults to the user's configured color (owning player's if applicable, otherwise the first active GM's). `appearance.texture.scale` is relative to the `radius`, with a value of 1 stretching or shrinking the asset to the aura's perimeter. `appearance.border` can be set to `null` to skip drawing it entirely. Like any rule element, if a default value is desired it can simply be omitted.
-
-### TokenMark ###
-TokenMark is a simple, yet powerful Rule Element that can be used to mark a token, which can be used as a predicate for other rule elements. For example, Devise a Strategem uses this rule element:
-
-```json
-{
-  "key": "TokenMark",
-  "slug": "devise-a-stratagem"
-}
-```
-
-Then other rule elements can predicate on `target:mark:devise-a-strategem`
-
-```json
-{
-  "key": "SubstituteRoll",
-  "predicate": [
-    {
-      "or": [
-        "devise-a-stratagem",
-        "target:mark:devise-a-stratagem"
-      ]
-    }
-  ],
-  "removeAfterRoll": "if-enabled",
-  "required": true,
-  "selector": "strike-attack-roll",
-  "slug": "devise-a-stratagem",
-  "value": "@item.badge.value"
-}
-```
-
-```json
-{
-  "key": "SubstituteRoll",
-  "predicate": [
-    "feat:athletic-strategist",
-    {
-      "or": [
-        "devise-a-stratagem",
-        "target:mark:devise-a-stratagem"
-      ]
-    },
-    {
-      "or": [
-        "action:disarm",
-        "action:grapple",
-        "action:shove",
-        "action:trip"
-      ]
-    }
-  ],
-  "removeAfterRoll": "if-enabled",
-  "required": true,
-  "selector": "athletics",
-  "slug": "devise-a-strategem",
-  "value": "@item.badge.value"
-}
-```
-
-When the effect is applied to a token, a UI notification will appear at the top of the screen giving you 15 seconds to select a target by hovering a token a pressing T if one is not already targeted, or making the currently targeted token the marked token. If no target is selected within 15 seconds, the selection will timeout and the effect will not be applied. If you are targeting your marked token then the roll option `target:mark:<slug>` will be included in the roll data.
 
 ### Bracket using Item Attribute
 
