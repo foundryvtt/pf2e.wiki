@@ -132,7 +132,15 @@ Traits are passed as an array of the traits.
 ```
 
 ## Use Own Unarmed Value (if higher)
-You can also set a boolean flag for the form allowing you to use your own unarmed attack proficiency.  If left out it defaults to false.
+You can also set a boolean flag for the form allowing you to use your own unarmed attack proficiency if it is higher. This is set per strike, inside the strike object. If left out it defaults to true.
+
+```json
+"ownIfHigher": false,
+```
+
+## Keep existing unarmed strikes
+If your battleform lets you keep your existing unarmed strikes then this property can be used. If left out it defaults to false.
+
 ```json
 "ownUnarmed": true,
 ```
