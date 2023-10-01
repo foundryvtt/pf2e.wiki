@@ -1524,6 +1524,7 @@ Right now the valid list of alteration properties is limited to this:
 "rarity"
 "frequency-max"
 "frequency-per"
+"other-tags"
 ```
 
 ## Effect Rule Elements
@@ -1711,6 +1712,67 @@ There are several options for controlling the appearance of an aura:
 ```
 
 Seen above are the defaults for a video file: `appearance.texture.loop` and `appearance.texture.playbackRate` are omitted if `appearance.texture.src` is an image file path. `appearance.highlight.color` dynamically defaults to the user's configured color (owning player's if applicable, otherwise the first active GM's). `appearance.texture.scale` is relative to the `radius`, with a value of 1 stretching or shrinking the asset to the aura's perimeter. `appearance.border` can be set to `null` to skip drawing it entirely. Like any rule element, if a default value is desired it can simply be omitted.
+
+### TokenMark ###
+TokenMark is a simple, yet powerful Rule Element that can be used to mark a token, which can be used as a predicate for other rule elements. For example, Devise a Strategem uses this rule element:
+
+```json
+{
+  "key": "TokenMark",
+  "slug": "devise-a-stratagem"
+}
+```
+
+Then other rule elements can predicate on `target:mark:devise-a-strategem`
+
+```json
+{
+  "key": "SubstituteRoll",
+  "predicate": [
+    {
+      "or": [
+        "devise-a-stratagem",
+        "target:mark:devise-a-stratagem"
+      ]
+    }
+  ],
+  "removeAfterRoll": "if-enabled",
+  "required": true,
+  "selector": "strike-attack-roll",
+  "slug": "devise-a-stratagem",
+  "value": "@item.badge.value"
+}
+```
+
+```json
+{
+  "key": "SubstituteRoll",
+  "predicate": [
+    "feat:athletic-strategist",
+    {
+      "or": [
+        "devise-a-stratagem",
+        "target:mark:devise-a-stratagem"
+      ]
+    },
+    {
+      "or": [
+        "action:disarm",
+        "action:grapple",
+        "action:shove",
+        "action:trip"
+      ]
+    }
+  ],
+  "removeAfterRoll": "if-enabled",
+  "required": true,
+  "selector": "athletics",
+  "slug": "devise-a-strategem",
+  "value": "@item.badge.value"
+}
+```
+
+When the effect is applied to a token, a UI notification will appear at the top of the screen giving you 15 seconds to select a target by hovering a token a pressing T if one is not already targeted, or making the currently targeted token the marked token. If no target is selected within 15 seconds, the selection will timeout and the effect will not be applied. If you are targeting your marked token then the roll option `target:mark:<slug>` will be included in the roll data.
 
 ### Bracket using Item Attribute
 
