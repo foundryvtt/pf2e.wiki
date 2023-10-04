@@ -14,7 +14,7 @@ You will need to set your forked repository to public.
 
 ## Making a Local Version
 You need to install some software first, which will let you download the Pathfinder 2 system and edit it. Download and install these programs:
-* [Node.js](https://nodejs.org/en/download/) (Use Node version 18, version 18.16.1 or later v18 release required. Do not use node 20.)
+* [Node.js](https://nodejs.org/dist/v18.16.1/) (Use Node version 18.16 or 18.17. Do not use node 20 or 18.18.)
 * [Git](https://git-scm.com/download/win)
 
 The next step is to use these bits of software to create your own local version. Start up "git cmd" - if you're on Windows, it should start up in your local user folder, which is fine. Replace the `<yourName>` in the following text, type it into the command line, and press enter `git clone https://github.com/<yourName>/pf2e.git master` 
