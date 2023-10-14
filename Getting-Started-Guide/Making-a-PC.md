@@ -1,14 +1,10 @@
-## Abilities
-You can find the ability scores at the bottom of the character sheet. You need to enter the value by typing in the circled box:
-
-![image](uploads/86c27ec9a870d029a99bf0f23f96b109/image.png)
-
-The modifier will be automatically calculated.
+## Attributes
+You can find the attribute modifiers at the bottom of the character sheet's main page. Hitting the edit button will take you into the boost manager where you can select attribute boosts. These boosts will become available as you add an ancestry, background, and class to your character.
 
 ## Proficiencies
 Some of your proficiencies will be automatically set by adding your ancestry and heritage, background, class or deity. 
 
-You need to manually set proficiences for Lore skills, or where you need to make a choice (like a Fighter deciding between Acrobatics and Athletics. 
+You need to manually set proficiencies for Lore skills. 
 
 To set a proficiency, click on 'Untrained' and select the correct training level from the drop down:
 
@@ -19,7 +15,7 @@ Click on the + symbol to open a folder with all the ancestries, and drag and dro
 
 ![image](uploads/23d4ab15cc93778e3643fc3d23a2c19e/image.png)
 
-The ancestries will automatically set your hit points, speed, size, and add the ancestry features onto the Feats page of the character sheet. If you need to make a choice for your ancestry, you’ll need to add that manually.
+The ancestries will automatically set your hit points, speed, size, and add the ancestry features onto the Feats page of the character sheet. If you have a third party module that adds an ancestry, such as one of the Battlezoo premium modules, you will need to open that module's compendiums from the compendiums sidebar on the right side of the Foundry window. The + button on the sheet opens the system's ancestry compendium. This is an area we will be looking at improving in the future. This applies to third party classes, heritages, deities, and backgrounds as well.
 
 ### Heritages
 Click on the + symbol to open a folder with all the heritages, and drag and drop the one you want into the heritage box. 
@@ -42,17 +38,15 @@ See below for information on how each class works in Foundry.  Firstly, here's s
 
 **Key Attributes**
 
-If your class or subclass lets you pick your key attribute, you need to set it manually. 
-
-![image](uploads/cf9ffec6df2b999b7cf68be03f87a989/image.png)
+If your class allows for a choice of key attribute that is set in the attribute manager. If a choice alters your choices, like many rogue rackets do, then selecting the racket as part of dropping the rogue class on the actor will add that as a new choice in the manager.
 
 ## Spell Casting
 
-Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they’ve created.
+Create a spellcasting entry for each type of spellcasting you have. For example, a bard will have occult spontaneous spells and focus spells. You can rename these once they've been created.
 
-When you create a spellcasting entry, you have to pick the spellcasting type (prepared, spontaneous, innate, focus, or ritual), the magic tradition (arcane, divine, occult or primal), and the spell ability. If you select prepared, you can also choose to be a flexible prepared caster.
+When you create a spellcasting entry, you have to pick the spellcasting type (prepared, spontaneous, innate, or focus), the magic tradition (arcane, divine, occult or primal), and the spell attribute (intelligence, wisdom, or charisma normally). If you select prepared, you can also choose to be a flexible prepared caster (From the Flexible Spellcaster archetype). If you are unsure what kind of spellcasting your class has look at the description of the source of your spells. Innate spells tend to come from feats and will say innate. Prepared casters say they are prepared and have a spell list (spellbook, familiar, etc). Spontaneous casters do not get called that directly in their rules text (the term is used elsewhere in the rules), instead you will know you have spontaneous spells if you have a spell repertoire. Focus spells are granted by feats or class features and are called focus spells directly. You will also see an "Items Only" spellcasting type, this is for Thaumaturge scroll casting and does not serve other purposes currently. For rituals, no spellcasting entry is needed. Instead drag the ritual to your spellcasting tab and a ritual entry will be added automatically.
 
-All spellcasting entries will start empty. To add spells to a spellcasting entry, click on the magnifying glass and drag the spell you want onto the sheet into the appropriately levelled slot:
+All spellcasting entries will start empty. To add spells to a spellcasting entry, click on the magnifying glass and drag the spell you want onto the sheet into the appropriately ranked slot:
 
 ![image](uploads/a7c60b5d1fe6786a7d6ab7edfa15236e/image.png)
 
@@ -77,62 +71,47 @@ Prepared casters put their known spells into a spellbook. To open the spellbook,
 
 To add spells to the spellbook, click on "Open Spell Browser" and drag and drop the spells you know into the spellbook. 
 
-As well as adding spells to your preparation shortlist, you need to set your spell slots for each spell level:
+As well as adding spells to your preparation shortlist, you need to set your spell slots for each spell rank:
 
 <img width="370" alt="image" src="https://user-images.githubusercontent.com/63457907/173351311-5b354a8e-d8fc-4283-875b-4c1bd25de081.png">
 
-To prepare your spells, drag from the spellbook into the relevant slot. To heighten a spell, drag it from the spellbook into a higher level slot.
+To prepare your spells, drag from the spellbook into the relevant slot. To heighten a spell, drag it from the spellbook into a higher rank slot.
 
 **Spontaneous Casting**
 
-To increase the uses per day of a spontaneous spell, type into the right-most tiny box. Press the refresh icon to recover any expended uses.
+You can modify the slots per day for each spell rank by changing the number on that rank's header.
 
-![image](uploads/f21b6af3aa77c24bc36eb2c8740cde56/image.png)
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/9fac3cf3-0645-42e7-a58c-d4da1631a538)
 
-you can drag spells onto a higher level slot if you learn them as a heightened spell.
+you can drag spells onto a higher ranks if you learn them as a heightened spell.
 
-To make a spell your signature spell, press the star icon. A copy of the spell will be added at each level, and if you cast from that level, the correct values will be used. The same description is shared across all the versions of the signature spell if you want to add any notes:
+To make a spell your signature spell, press the star icon. A copy of the spell will be added at each rank, and if you cast from that rank, the correct values will be used. The same description is shared across all the versions of the signature spell if you want to add any notes:
 
 ![image](uploads/bfd3ce774ff186e5af726624c0682fe0/image.png)
 
 **Focus Spells**
 
-Once you have a focus spellcasting entry, the number in the blue circle will show the size of your focus pool. As you acquire new class features and feats, it will increase.
+Once you have a focus spellcasting entry, you will see pips representing your focus points on the entry. As you acquire new class features and feats, it will increase.
 
-![image](uploads/c4b1f3b76c6f80fa831fdc73b8baf43c/image.png)
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/012e3010-ccd2-45ee-83ed-ec5d5021e95e)
 
-As you cast focus spells, you'll automatically spend focus points. Click the empty circle when you refocus.
-
-![image](uploads/0c5091ed61cba24796761968e661e3e5/image.png)
+As you cast focus spells, you'll automatically spend focus points. Click the empty pip when you refocus to increase your focus points by 1, up to your max. Right click these pips to manually spend a focus point.
 
 When you add a new focus spell, you can use the Class filter to help narrow the search. To find focus cantrips, make sure to select 'cantrip' as well as 'focus'
 
 ![image](uploads/458f4ef71b4e41f181f42049137ec3fa/image.png)
 
 **Setting up Spellcasting Summary**
-1. Determine the Type, Tradition and Ability for your character by looking at the Class info
+1. Determine the Type, Tradition and Attribute for your character by looking at the Class info
 2. Create the appropriate type of Spellcasting Entry
-3. For each spell level, add the number of spell slots available
+3. For each spell rank, add the number of spell slots available
 4. Drag spells from Compendium into the entry
 5. If you have type as "Prepared" these will populate your Spellbook
 5a. You then have to drag from your Spellbook into the actual slots to be able to cast them
-6. If you have type as "Spontaneous" it will auto-populate your spell slots
-7. Rinse and repeat for the different types of spellcasting entry your character might have
-8. To clean up the window, close your spellbook for each Spellcasting entry
-
-**Multi-Action Spells**
-
-For multiple action spells, it can be easier to add rollable buttons to the spell text, like this:
-
-![image](uploads/a7faace27deacf3a2df3aa9d055b8399/image.png)
-
-To get these buttons, edit the spell and type:
-
-![image](uploads/21e00390f0b12862b7095742e8595e08/image.png)
 
 **Heightening**
 
-Most damage and healing spells will heighten automatically. The exceptions are spells that heighten with unusual patterns - like the Acid Splash cantrip. You need to manually update the information for these spells.
+Most damage and healing spells will heighten automatically. If one is not heightened correctly check if a new copy from compendium is fixed, then please report an issue here on github and we can fix it for a future release.
 
 ## Class guide 
 This covers the unique features of each class - see above for general advice on spellcasting etc. 
@@ -179,88 +158,53 @@ All weapons are medium sized by default. To increase the weapon size (and get th
 
 ![image](uploads/678349f7416e132d51174bdc20baea89/image.png)
 
-The rage for a giant instinct barbarian won't apply Clumsy automatically, and so you'll need to do that manually.
-
 ### Champion
-
-**Champion Reactions**
-
-You need to manually assign the reaction type for your type of champion. The effects of the good champion reactions need to be handled manually, but the damage bonuses from the evil champion reactions are handled via two toggles (one for evil damage, and one for negative damage).
-
-**Lay on Hands and Touch of Corruption**
-
-There are two versions of each of these spells, one that does healing and one that damage. 
 
 **Divine Ally (Blade)**
 
-Blade Ally lets you have more property runes than normal, and so there's a series of Effects for the blade ally runes. When you apply the rune, you'll be prompted to select a weapon.
+Blade Ally lets you have more property runes than normal. When you apply the blade ally effect, you'll be prompted to select a weapon and a rune to add.
 
 ### Cleric
 
 **Divine Font**
 
-The best way to track this is to make a divine spontaneous spellcasting entry with heal and/or harm in it.
+The best way to track this is to either add additional prepared slots at your highest rank or make a divine spontaneous spellcasting entry with heal and/or harm in it.
 
 **Divine Spells**
 
-You can drag every single divine spell into your cleric's prepared spellbook, but it's probably easier to just drag the spells in that they regularly prepare.
+DO NOT drag every single divine spell into your cleric's prepared spellbook! Treat that as a short list of spells you prepare often. Spells on your actor are extra data that has to be loaded every time you open the actor, gets processed by migrations and data preparation cycles. While any single spell isn't going to significantly contribute to bloat on your actor, adding hundreds of spells will.
 
 ### Druid
 
 **Animal/Dinosaur/Whatever Form Spells**
 
-All of the form spells are included in the Spell Effect compendium.
+All of the form spells are included in the Spell Effect compendium. When you cast wild shape drag the wild shape effect to your token from chat. The effect will automatically look for the forms you can take based on your feats and present you with a choice between them all, then it will apply the heightened version of those form effects.
 
-When you use a form spell, you are allowed to use your own attack modifier instead of the spells. If you use your own modifier, you can benefit from item bonuses - however, any potency runes on a Handwrap of Mighty Blows won't apply at all when using the form spells. 
-
-The effects included with the system don't change the token's artwork when you shapeshift. This is fairly easy to do - we just don't have the artwork. Have a look at the rules element [page](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Quickstart-guide-for-rule-elements#token-image) for details on how to do this. 
-
-**Handwraps of Mighty Blows and Wild Shape**
-
-Getting the Handwraps of Mighty Blows to affect the wild shape is a bit tricky. You should **only do this if you're going to use your own proficiency instead of the spell's bonus**, as otherwise you'll end up gaining a bonus that you shouldn't. 
-
-Firstly, you need to enable the Advanced Rules UI from the game setting menu:
-
-![image](uploads/05862386c27203d4e53cf19685c2271e/image.png)
-
-Then, go to the Handwraps item and go to the Rules tab. Click "New Rule Element", and copy and paste the following text to add a +1 potency rune:
-`{"key":"PF2E.RuleElement.WeaponPotency","predicate":{"all":["polymorph"]},"selector":"attack","value":1}`
-
-It should end up looking like this
-
-![image](uploads/5a6fe52b531be0f2cd9435486eff1faa/image.png)
-
-When you get a better potency rune, change the '1' to '2' or '3'. 
-
-When you attack in Wild Shape, you need to select the toggle to use your own bonus, and manually change the proficiency:
-
-![image](uploads/dbba698083f833fc3d2281672ac8b22e/image.png)
-
-At some point, this will hopefully become a bit smoother!  
+The effects included with the system don't change the token's artwork when you shapeshift. This is fairly easy to do - we just don't have the artwork. Have a look at the rules element [page](https://github.com/foundryvtt/pf2e/wiki/Quickstart-guide-for-rule-elements#token-image) for details on how to do this. 
 
 **Primal Spells**
 
-You can drag every single primal spell into your druid's prepared spellbook, but it's probably easier to just drag the spells in that they regularly prepare.
+DO NOT drag every single primal spell into your druid's prepared spellbook! Treat that as a short list of spells you prepare often. Spells on your actor are extra data that has to be loaded every time you open the actor, gets processed by migrations and data preparation cycles. While any single spell isn't going to significantly contribute to bloat on your actor, adding hundreds of spells will.
 
 ### Fighter
 
 **Combat Flexibility**
 
-There's no specific automation for this class feature. The best solution is to put the extra feats into the 'bonus feats' part of the character sheet, perhaps with a note in the feat title to indicate the source. 
+There's no specific automation for this class feature. The best solution is to put the extra feats into the 'bonus feats' part of the character sheet, perhaps with a note in the feat title to indicate the source. A module called PF2e Dailies adds support for this feature.
 
 ![image](uploads/c603a8b036322866996b24e6add4f9f7/image.png)
 
 ### Gunslinger
 
-Once you've selected your Way, you need to add the actions it grants manually. 
+When searching for ammunition in the compendiums look for `<weapon name> rounds`. These are the names given in the Paizo books and it is intentional that each firearm has its own unique ammunition. If you have the munitions crafter feat be aware that the system does not currently have support for crafting the right number of rounds automatically from the crafting tab.
 
 ### Inventor
 
-Inventors are hard to automate at present, as you can't modify items in the required way. For now, here's some advice on how to automate them. You can use [rules elements](https://github.com/foundryvtt/pf2e/wiki/Quickstart-guide-for-rule-elements) to do more automation - please come and ask in the Community Discord if you need help with this!
+Inventor
 
 **Overdrive**
 
-There is a [macro to automate the rolls and apply effects for Overdrive](https://gitlab.com/symonsch/my-foundryvtt-macros/-/blob/main/PF2e/Contributions%20by%20others/Overdrive.js). It is also included in pf2e workbench under Symon-provided macros.
+Overdrive is automated as an effect in the system. For features that let you put your overdrive on another actor, such as your construct companion, sending the overdrive to chat then dragging it to another token uses your intelligence modifier rather than theirs, but dragging from your sheet to another actor will not. This is because the act of sending it to chat is what sets the data for the effect to use for other actors.
 
 **Innovation Malfunctions (Unstable action failures)**
 
@@ -268,103 +212,33 @@ There is no automated way to track when your innovation malfunctions. An easy wa
 
 **Innovations**
 
-Innovations aren't automated. You'll need to create the relevant item manually. You can add many automatic effects (e.g. the bonuses from Muscular Exoskeleton) using rules elements, or add traits to help remind you of an ability (e.g. versatile).
-
-**Armor Innovation**
-
-This needs to be created manually. Start with Chain Mail (if you have Power Suit) or Leather Armor (if you have Subterfuge Suit). Rename the item, remove the Flexible and Noisy traits, and change the group to Composite.
-
-Here's an example rule element to automate Otherworldly Protection (replace the type with the correct damage type):
-`{
-  "key": "Resistance",
-  "type": "evil",
-  "value": "3 + max(1,floor(@actor.level/2))"
-}`
-
-For Speed Boosters, you need to add both of these rule elements:
-`{
-  "key": "FlatModifier",
-  "selector": "speed",
-  "type": "status",
-  "value": 5
-}`
-and
-`{
-  "key": "FlatModifier",
-  "label": "Speed Boosters",
-  "selector": "speed",
-  "type": "status",
-  "value": 10,
-  "predicate": {
-    "any": [
-      "self:effect:overdrive-success",
-      "self:effect:overdrive-critical-success"
-    ]
-  }
-}`
-
-And for Subtle Dampeners, you need to add these rule elements:
-`{
-    "key": "AdjustModifier",
-    "mode": "override",
-    "selector": "stealth",
-    "slug": "subtle-dampeners",
-    "value": 2,
-    "predicate": {
-        "all": [{
-            "gte": ["skill:ste:rank", 3]
-        }]
-    }
-}`
-and
-`{
-    "key": "AdjustModifier",
-    "mode": "override",
-    "selector": "stealth",
-    "slug": "subtle-dampeners",
-    "value": 2,
-    "predicate": {
-        "all": [{
-            "gte": ["skill:ste:rank", 3]
-        }]
-    }
-}`
-
-If you take the Heavy Armor modification you will need to change the stats appropriately and add the Bulwark trait.
-
-**Weapon Innovation**
-
-For weapon innovations, pick the weapon as your base weapon. Modifications will have to be applied manually either by modifying the weapon stats (e.g. damage dice), or traits (e.g. versatile). You may need to have multiple weapons to track modular type modifications or Dual-Form Weapon.
+Most innovations are automated, and the few that are not are being worked on.
 
 **Construct Innovation**
 
-Construct modifications will need to be tracked manually, see notes in Armor and Weapon Innovation above for ideas. For Construct companions use the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) module.
+For Construct companions use the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) module.
 
 ### Investigator
 
 **Devise a Stratagem**
 
-If you tick the 'Devise a Stratagem' toggle on the action page, your attack roll will use Intelligence instead of Strength or Dexterity, and the damage from Strategic Strike will be applied. 
-
-There isn't a great way to model the 'roll before, and then decide what to do' - the best advice is to toggle Devise a Stratagem, roll the attack, and then use that to decide what to do. If you attack the same target, you can keep that attack roll (and if you press damage, it'll apply strategic strike). If you want to attack someone else, untick Devise a Stratagem to lose the Investigator bonuses. 
+When you use devise a stratagem you will be asked to target a creature. When you do an effect will be placed on your actor that will store the result of a d20 roll and automatically use that result on the next attack roll against the targeted creature.
 
 ### Magus
 
 **Spellstrike**
 
-Spellstrike isn't automated - you'll need to select the appropriate damage or critical effect based on the result of your strike.
+Spellstrike isn't automated in the system currently - you'll need to select the appropriate damage or critical effect based on the result of your strike. The Pf2e Workbench module has a spellstrike macro.
 
 ### Monk
 **Stances**
 
-The feats that give access to stances have links to the effects.
+Actions that apply stances are automatically added when you take the appropriate feats. These stance effects add the appropriate strikes to the actor, as well as other bonuses.
 
 ### Oracle
 **Mysteries and Curses**
 
-When you apply a curse effect, you can select the level of the curse. When your curse increases, apply the curse again and select the next level. Remove each level of the curse when it goes down. 
-
-Each curse has a short summary at the end about which effects are automated, and which ones aren't.
+Casting a cursebound spell does not automatically apply the curse effect to your actor, but once you apply the effect you can advance or reduce the effect like any other effect with a counter: left or right clicking the effect in the effect panel in the top right with your actor selected.
 
 ### Ranger
 **Hunt Prey**
@@ -374,21 +248,17 @@ Hunt Prey adds a toggle on the action page. Tick it to indicate you're after you
 ### Rogue
 **Sneak Attack**
 
-If the target is flanked or flat-footed, this will automatically apply. If you need to trigger sneak attack manually, press the ‘enable abilities that require a flat-footed target’ button. You can also drag the toggle to the hotbar at the bottom of the screen to create a button to turn this on and off without opening the sheet.
-
-**Rackets & Attributes**
-
-Remember to set the key attribute for your racket.
+If the target is flanked or off-guard, this will automatically apply. If you are not using targeting have the GM enable theater of the mind mode in the system settings to get a toggle on your actions tab that will switch on the damage bonuses for striking off-guard targets.
 
 ### Sorcerer
 **Blood Magic**
 
-There are links to blood magic effects in the class feature.
+There are links to blood magic effects in the class feature, these are not automatically added or noted when casting an appropriate spell yet.
 
 ### Summoner
 **Eidolon**
 
-There's no specific sheet for an eidolon (yet!). The best solution is to use the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) module. Set the eidolon's HP to zero, and apply all damage taken by the summoner or eidolon to the summoner's HP.
+There's no specific sheet for an eidolon (yet!). The best solution is to use the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) module.
 
 ### Swashbuckler
 **Panache**
@@ -397,7 +267,7 @@ You can track panache using the Effect: Panache that's linked in the Panache cla
 
 **Finisher**
 
-If you want to make a finishing strike, tick the 'Finisher' toggle.
+If you want to make a finishing strike, tick the 'Finisher' toggle and select which finisher to use from your available choices.
 
 ### Witch
 See the sections on spellcasting and familiars.
@@ -411,12 +281,10 @@ There's no way in the system to track this ability at present.
 ### Animal companions
 For now, create a PC sheet and the [PF2e Companion Compendia](https://github.com/TikaelSol/PF2e-Animal-Companions) module.
 
-Alternatively, there's a module called PF2 Animal Companion Compendia, which works really nicely. This adds new compendia with ancestries and features, which you can add to a PC sheet to create your animal companion.
-
 ### Familiars
 Use the familiar character sheet, and set the familiar's master from that sheet.
 
-There's a compendium called "familiar abilities" which has all of the familiar and master abilities. Drag and drop these onto the familiar sheet.
+There's a compendium called "familiar abilities" which has all of the standard familiar and master abilities. Drag and drop these onto the familiar sheet. Specific familiars are not supported in the system currently.
 
 ## Actions
 
@@ -432,23 +300,11 @@ You can also find the action macros in the 'Action Macro' compendium.  If you us
 
 ## Temporary Bonuses (aka Effects)
 
-Temporary enhancements to characters are handled in the same way, regardless of the source (an item, a spell, a feat, a class feature, or whatever), using what’s called an ‘Effect'. They all look something like this, and all work in basically the same way:
-
-![image](uploads/ccca162911b3005110a9337595a5f486/image.png)
+Temporary enhancements to characters are handled in the same way, regardless of the source (an item, a spell, a feat, a class feature, or whatever), using what's called an 'Effect'.
 
 **Adding an Effect**
 
 Effects are listed in the source (e.g. the spell or feat that gives you them). You can either drag the effect onto the macro hotbar at the bottom of the screen, which creates a button you can press to activate or deactivate the effect. Or, you can send the feat/spell/whatever into the chat log (by pressing the icon image), and drag the effect onto your token or character sheet to apply it to that character. 
-
-**Adjusting an Effect**
-
-Some effects (like Magic Weapon) will need you to select the specific target. You might also need to adjust the level of the effect for a heightened spell. To do this, after you've added the effect to a PC, go to the Effects tab, and click on the edit button:
-
-![image](uploads/d38ee01f181bb0d8398bd11ade5a2918/image.png)
-
-You can adjust the effect's level, duration and target (if applicable) from here:
-
-![image](uploads/54b24f69c95694cc08b7e875956d8ae7/image.png)
 
 **Removing an Effect**
 
@@ -506,9 +362,9 @@ To create a scroll or wand, drag and drop a spell into inventory!
 The best way to track staves and wands is to create a new spellcasting entry, one called 'Wands' (which can list all of your wands), and one for your staff. You can't track the charges in a staff correctly, and will need to do that by hand.
 
 ### Invested Items
-If you click the star icon, it'll track it as an invested item, and also start to apply its effects. 
+Items with the invested trait require investment before their benefits apply. If you click the gem icon, it'll track it as an invested item, and also start to apply its effects.
 
-![image](uploads/d0d6cf3005147a1daf4ebaec593f9ec4/image.png)
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/833cd342-2034-4b69-a217-b908d4fb5683)
 
 ### Unidentified Items
 See the NPC page for advice on setting up a loot actor with mystified/unidentified items.
@@ -532,18 +388,22 @@ You can alter your character's level in the top right corner of the sheet. The f
 
 You need to do the rest manually:
 * Add spells and spell slots 
-* Alter your abilities if you get a boost
+* Select new boosts in the attribute manager at the appropriate levels.
 * Add feats into your new slots
 
 ## Dual Class PCs
-There's a setting the GM can enable to allow for dual class PCs, but it only adds extra feat slots. To make it work more smoothly, you should do the following:
-* Import both classes into your world. Look at the Details tab, and decide which one to use as the main class - probably the one with the most features.
-* Add the second class's features onto the main class by dragging and dropping from the Class Features compendium (you might find the Quick Insert module really handy here)
-* Add a [roll option rules element](https://gitlab.com/hooking/foundry-vtt---pathfinder-2e/-/wikis/Going-Deeper-Topics/Quickstart-guide-for-rule-elements#rolloption) to the main class which has the name of the second class. This will allow features like Sneak Attack to work properly, as otherwise Foundry won't realise that you also have this class. An example of the roll option rules element would be - just replace `rogue` with the name of the second class:
-`{
+There's a setting the GM can enable to allow for dual class PCs, but it only adds extra feat slots. To make it work more smoothly, the easiest way is to use the dual class macro in the PF2e Workbench module. If you do not want to install the module just for that you can get the [macro directly from Symon's gitlab repo](https://gitlab.com/symonsch/my-foundryvtt-macros/-/blob/main/PF2e/Dual%20Class.js).
+
+If you do not want to use the macro you should do the following:
+* Import the class you want to use as the base into your world.
+* Add the second class's features onto the main class's details tab by dragging and dropping from the Class Features compendium (you might find the Quick Insert module really handy here)
+* Add a roll option rules element to the main class which has the name of the second class. This will allow features like Sneak Attack to work properly, as otherwise Foundry won't realize that you also have this class. An example of the roll option rules element would be - just replace `rogue` with the name of the second class:
+```json
+{
     "key": "RollOption",
     "domain": "all",
-    "option": "class:rogue"
+    "option": "class:rogue",
+    "priority": 0
 }
-`
-* Add the upgraded main class onto the PC sheet as normal.
+```
+Then drag the new dual class item onto your actor from the items sidebar.
