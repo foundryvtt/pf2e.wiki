@@ -452,7 +452,57 @@ This rule element is a bit trickier in that there are a lot of necessary fields.
 }
 ```
 
-If necessary an `"ability": "int"` entry could be used for a strike that scales its to-hit with intelligence, as the "Spiritual Weapon" spell could. This works with the other 3 character ability shorthands too. To add a Flat part to the damage like an ability modifier, add an additional Flat Modifier Element.  An optional `"range": 30` parameter can be given to denote the range of an attack.  This only accepts a number or `null`.  It no longer needs to specify melee.
+If necessary an `"ability": "int"` entry could be used for a strike that scales its to-hit with intelligence, as the "Spiritual Weapon" spell could. This works with the other 3 character ability shorthands too. To add a Flat part to the damage like an ability modifier, add an additional Flat Modifier Element.  An optional `"range"` parameter can be given to denote the range of an attack, like this example from Sprite's Spark.
+
+```json
+{
+  "category": "unarmed",
+  "damage": {
+    "base": {
+      "damageType": "mental",
+      "dice": 1,
+      "die": "d4"
+    }
+  },
+  "group": "sling",
+  "key": "Strike",
+  "label": "PF2E.SpecificRule.Sprite.SpritesSpark.Draxie",
+  "predicate": [
+    "self:heritage:draxie"
+  ],
+  "range": {
+    "max": 20
+  },
+  "traits": [
+    "unarmed"
+  ]
+}
+```
+
+If your ranged strike has an increment instead of a maximum range you can use `"increment": 30` instead of or in addition to the `max`.
+
+The strike rule element can also be used to generate a strike with specific attack and damage modifiers, mostly useful for NPCs.
+
+```json
+{
+    "damage": {
+        "base": {
+            "damageType": "bludgeoning",
+            "dice": 1,
+            "die": "d6",
+            "modifier": 6
+        }
+    },
+    "attackModifier": 10,
+    "traits": ["magic"],
+    "key": "Strike",
+    "slug": "bone-club",
+    "label": "Bone Club",
+    "predicate": ["bone-club"]
+}
+```
+
+If you have additional damage or attack modifiers to add to the strike from other abilities use FlatModifier or DamageDice rule elements as needed.
 
 ### Note
 
