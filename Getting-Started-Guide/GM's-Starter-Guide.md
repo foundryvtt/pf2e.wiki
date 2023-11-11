@@ -3,14 +3,14 @@ There's a load of modules for PF2e, but the best advice is to start without **an
 
 You may find lists of modules from other people online, but don't install things from lists blindly. It's quite common for people online to use old modules that are no longer compatible, or even to list modules that simply will not work with the PF2e system at all and ones that could potentially cause issues with actors or the game world. Our project manager, TMun, has a [video of modules he uses](https://www.youtube.com/watch?v=4NYuxKx4lyo), and here we have a list of modules that we will update and mark the last update to the list. Remember that the more modules you have the higher chance of an issue arising, and all the system devs run relatively module light for a reason.
 
-(Updated March 7th 2023)
+(Updated November 10th 2023)
 There are modules that lots of people will recommend, add them as you become more comfortable:
 - [PDF to Foundry](https://foundryvtt.com/packages/pdftofoundry) (Takes watermarked official adventure PDFs from Paizo and sets up 90% of them for you.)
 - [Deidril's PDF Importer](https://foundryvtt.com/packages/pf2-pdf-en-import) (PDF to Foundry is no longer having content added to it, this importer works similarly for some newer books)
 - [Quick Insert](https://foundryvtt.com/packages/quick-insert) (Quick search, you can change the default keybind since control - space is unusual for many)
 - [PF2e Keybind Menagerie](https://foundryvtt.com/packages/pf2e-f-is-for-flatfooted) (Adds over 100 configurable keybinds to speed up gameplay)
-- [PF2e Workbench](https://foundryvtt.com/packages/xdy-pf2e-workbench) (Adds a bunch of miscellaneous features)
-- [PF2e Target Damage](https://foundryvtt.com/packages/pf2e-target-damage) (Adds buttons for the GM to easily see targets and apply damage to them)
+- [PF2e Workbench](https://foundryvtt.com/packages/xdy-pf2e-workbench) (Adds a bunch of miscellaneous features, including automation for ancestry paragon and dual class)
+- [PF2e Toolbelt](https://foundryvtt.com/packages/pf2e-toolbelt) (Another module full of miscellaneous features)
 - [PF2e Staves](https://foundryvtt.com/packages/pf2e-staves) (Creates spellcasting entries to better handle magical staves)
 - [PF2e Dailies](https://foundryvtt.com/packages/pf2e-dailies) (Helps track daily abilities, or daily tasks list reducing rations, selecting flexible feats, etc)
 - [PF2e Extempore Effects](https://foundryvtt.com/packages/pf2e-extempore-effects) (Creates quick effects to help track dynamic things not handled by the system on the fly)
@@ -31,6 +31,10 @@ Content modules with both Paizo and third party material are also available:
 - Pathfinder Adventure Path Abomination Vaults (Official Paizo module)
 - Pathfinder Blood Lords (Official Paizo module, available in six parts)
 - Pathfinder Gatewalkers (Official Paizo module, available in 3 parts)
+- Pathfinder Stolen Fate (Official Paizo module, available in 3 parts)
+- Pathfinder Sky King's Tomb (Official Paizo module, available in 3 parts)
+- Pathfinder Season of Ghosts (Official Paizo module, available in 3 parts)
+- Pathfinder Society Season 5 (Official Paizo module, available in either deluxe or asset only, half or full season)
 
 Note that with the official modules if you own the appropriate PDF you will be able to purchase the module at a discounted price, see the description of each module for details. Modules with no single associated PDF such as the token pack do not have a discount available, and the premium Abomination Vaults module is associated with the single PDF hardcover release of the adventure path, not the earlier 3 book release.
 
