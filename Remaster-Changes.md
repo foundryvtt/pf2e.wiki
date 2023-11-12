@@ -23,7 +23,7 @@
 </ul>
 <h2>Class Features</h2>
 <p>The largest change to class features are the removal of all legacy witch patron themes and wizard arcane schools. These choices are still available in the PF2e Legacy Data module, and when the module is enabled they will appear alongside the remaster choices for those class features automatically.</p>
-<table class="pf2-table">
+<table>
     <thead>
         <tr>
             <th>Item Name</th>
@@ -200,14 +200,14 @@
             <td>Class Feature</td>
             <td>Witch</td>
             <td>Replaced</td>
-            <td>See @UUID[Compendium.pf2e.journals.JournalEntry.kzxu2dI7tFxv6Ix6.JournalEntryPage.fYJruhQfzs4dj0mp]{Witch}</td>
+            <td>Replaced with new patron options</td>
         </tr>
         <tr>
             <td>Arcane School</td>
             <td>Class Feature</td>
             <td>Wizard</td>
             <td>Replaced</td>
-            <td>See @UUID[Compendium.pf2e.journals.JournalEntry.kzxu2dI7tFxv6Ix6.JournalEntryPage.wDukeO3euLEGn6FA]{Wizard}</td>
+            <td>Replaced with new arcane schools</td>
         </tr>
         <tr>
             <td>Arcane Spellcasting</td>
@@ -234,7 +234,7 @@
 </table>
 
 <h2>Feats</h2>
-<table class="pf2-table">
+<table>
     <thead>
         <tr>
             <th>Item Name</th>
@@ -992,7 +992,7 @@
 
 <h2>Spells</h2>
 
-<table class="pf2-table">
+<table>
     <thead>
         <tr>
             <th>Spell Name</th>
@@ -1546,7 +1546,7 @@
 
 <h2>Equipment</h2>
 <p>Most equipment changes are direct renames. The only set of removed items were alignment ampoules, as they are not compatible with the removal of alignment from the game.</p>
-<table class="pf2-table">
+<table>
     <thead>
         <tr>
             <th>Old Name</th>
