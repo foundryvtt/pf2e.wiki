@@ -4,14 +4,13 @@ This page attempts to document areas in the Second Edition rules that made us fe
 
 ---
 
-### Why are mindless undead not affected by spirit damage in Foundry?
+### Why are undead PCs not affected by bleed damage in Foundry?
 
-The central rules for spirit damage are vague on what is and isn't affected by it with the exception of constructs (Player Core, pg. 409):
+It is true that undead PCs do not benefit from the Undead trait, instead receiving "Basic Undead Benefits." However, the Undead trait _also_ has no statement on bleed damage. Instead, we learn about it from the "Damage Types" section of _Pathfinder Player Core_ (pg. 409):
 
-> Spirit damage doesn't harm creatures that have no spirit, such as constructs.
+> Another special type of physical damage is **bleed damage**. This is persistent damage that represents loss of blood. As such, it has no effect on nonliving creatures or living creatures that don’t need blood to live.
 
-There is little to go on beyond that except on a distant page of the book covering the Soulsight feat (ibid., pg. 105):
+As undead PCs are not living creatures (unlike undead eidolons or PCs with the Poppet ancestry, both of which are called out as living), an interaction rule applies (ibid., "Ancestry Entries", pg. 31):
 
-> Spiritsense enables you to sense the spirits of creatures, including living creatures, most non-mindless undead, and haunts.
-
-It is reasonable to ask whether these two mechanics were intended to be connected. We have sought clarification and will change the system implementation if necessary.
+> ### Traits
+> These descriptors have no mechanical benefit, but they're important for determining how certain spells, effects, and other aspects of the game interact with your character.
