@@ -10,7 +10,7 @@ It is true that undead PCs do not benefit from the Undead trait, instead receivi
 
 > Another special type of physical damage is **bleed damage**. This is persistent damage that represents loss of blood. As such, it has no effect on nonliving creatures or living creatures that don’t need blood to live.
 
-As undead PCs are not living creatures (unlike undead eidolons or PCs with the Poppet ancestry, both of which are called out as living), an interaction rule applies (ibid., "Ancestry Entries", pg. 31):
+As undead PCs are not living creatures (unlike undead eidolons or PCs with the Poppet ancestry, both of which are called out as living), an interaction rule applies (ibid., "Ancestry Entries", pg. 41):
 
 > ### Traits
 > These descriptors have no mechanical benefit, but they're important for determining how certain spells, effects, and other aspects of the game interact with your character.
