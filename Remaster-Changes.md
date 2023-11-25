@@ -296,6 +296,13 @@
             <td>Celestial Magic</td>
         </tr>
         <tr>
+            <td>Beastbrood</td>
+            <td>Feat</td>
+            <td>Tiefling</td>
+            <td>Removed</td>
+            <td>—</td>
+        </tr>
+        <tr>
             <td>Bespell Weapon</td>
             <td>Feat</td>
             <td>Wizard</td>
@@ -474,6 +481,13 @@
             <td>Elven Weapon Expertise</td>
             <td>Feat</td>
             <td>Elf</td>
+            <td>Removed</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>Emberkin</td>
+            <td>Feat</td>
+            <td>Aasimar</td>
             <td>Removed</td>
             <td>—</td>
         </tr>
@@ -660,6 +674,13 @@
             <td>Peerless Warden</td>
         </tr>
         <tr>
+            <td>Idyllkin</td>
+            <td>Feat</td>
+            <td>Aasimar</td>
+            <td>Remove</td>
+            <td>—</td>
+        </tr>
+        <tr>
             <td>Improved Knockdown</td>
             <td>Feat</td>
             <td>Fighter</td>
@@ -765,7 +786,14 @@
             <td>—</td>
         </tr>
         <tr>
-            <td>Point-blank Shot</td>
+            <td>Plumekith</td>
+            <td>Feat</td>
+            <td>Aasimar</td>
+            <td>Removed</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>Point-Blank Shot</td>
             <td>Feat</td>
             <td>Fighter</td>
             <td>Renamed</td>
@@ -807,6 +835,20 @@
             <td>Eternal Wings (Nephilim)</td>
         </tr>
         <tr>
+            <td>Riftmarked</td>
+            <td>Feat</td>
+            <td>Aasimar</td>
+            <td>Removed</td>
+            <td>—</td>
+        </tr>
+        <tr>
+            <td>Sacred Ki</td>
+            <td>Feat</td>
+            <td>Monk</td>
+            <td>Removed</td>
+            <td>—</td>
+        </tr>
+        <tr>
             <td>Scroll Savant</td>
             <td>Feat</td>
             <td>Wizard</td>
@@ -819,6 +861,13 @@
             <td>Wizard</td>
             <td>Renamed</td>
             <td>Second Thoughts</td>
+        </tr>
+        <tr>
+            <td>Shackleborn</td>
+            <td>Feat</td>
+            <td>Tiefling</td>
+            <td>Removed</td>
+            <td>—</td>
         </tr>
         <tr>
             <td>Silent Spell</td>
