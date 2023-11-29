@@ -123,11 +123,12 @@ This will give us the roll inspector window, which shows much of the context for
 
 In this example, we see there's a few to pick from, and which one you choose will depend on what you want the rule to do. If we want to apply it to all intelligence based skills we see the `int-based` and `int-skill-check` selectors. `int-based` would also apply to intelligence based statistics, which could include your spell attack and DC or class DC. So it's important to choose the selector that restricts it down to just the type of rolls you want.
 
-Not all selectors can be easily found through this window, however. Things that don't involve rolls, like flat bonuses to maximum hit points, increases to your class DC, or the amount of healing you receive can be modified but without a roll to make, there's not a good way to sniff out what selector to use. Instead, we have a list here of many of the other selectors that can be used that would not show up in the roll inspector:
+Not all selectors can be easily found through this window, however. Things that don't involve rolls, like flat bonuses to maximum hit points, increases to your class DC, or the amount of healing you receive can be modified but without a roll to make, there's not a good way to sniff out what selector to use. Instead, we have a list of many of the other selectors that can be used that would not show up in the roll inspector (Click to expand the list):
 
 <details id="Selector-List">
 <summary>List of other selectors</summary>
 ---
+
 fortitude-dc\
 reflex-dc\
 will-dc
