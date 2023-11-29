@@ -31,9 +31,9 @@ A number is a number, I'll assume you can identify these.
 
 A boolean is `true` or `false`. Even though to us these are words, and you'd be tempted to treat them as strings, to JavaScript they are their own type of thing and do not get wrapped in quotation marks.
 
-**Array** An array is a collection of things and in rule elements is always surrounded by square brackets `[]`. Each element in an array is separate by a comma. An array can have any kind of thing stored inside it, most commonly it will be an array of strings (`["agile", "elf", "item:tag:witch-patron"]`) but you can also store objects in an array, which can even include arrays inside the object (`[{"or": ["agile", "elf", "item:tag:witch-patron"]}]`).
+**Array** An array is a collection of things and in rule elements is always surrounded by square brackets `[]`. Each element in an array is separate by a comma. An array can have any kind of thing stored inside it, most commonly it will be an array of strings (`["agile", "elf", "item:tag:witch-patron"]`) but you can also store objects in an array, which can even include arrays inside the object (`[{"or": ["agile", "elf", "item:tag:witch-patron"]}]`). How these should be read will make more sense when you see examples later in this guide.
 
-**Object** An object is wrapped in curly braces `{}` and has parameters with values. A rule element itself is a type of object, so are Foundry actors (export one and look at the JSON file that comes out). Sometimes the values of rule element parameters are themselves objects, which can make the rules apopear intimidating, but we have tools to help simplify working with them. Objects can be entirely arbitrary, here's an example using all of the above value types:
+**Object** An object is wrapped in curly braces `{}` and has parameters with values. A rule element itself is a type of object, so are Foundry actors (export one and look at the JSON file that comes out). Sometimes the values of rule element parameters are themselves objects, which can make the rules appear intimidating, but we have tools to help simplify working with them. Objects can be entirely arbitrary, here's an example using all of the above value types:
 
 ```json
 {
@@ -54,7 +54,7 @@ A boolean is `true` or `false`. Even though to us these are words, and you'd be 
 
 Take note that after each parameter we have a comma, except for the last parameter. Commas only go between parameters or entries in an array to tell the system to expect another thing. If you are writing large rule elements, or having trouble with a smaller one you are writing it can help to use an external tool to verify the JSON object. [JSONLint](https://jsonlint.com/) is a website that can help point out problems with your formatting of the JSON (It has nothing to do with Foundry, JSON is a commonly used data storage method for a lot of programming languages). External editors like Sublime Text, Notepad++, or Visual Studio also work with JSON data, but the use of them is beyond this guide.
 
-**Case** Often the way you write something in a rule element matters. The two cases that will be important in writing rule elements are `camelCase` (Also called dromedrary case) and `kebab-case`. Notice that all of the parameter keys in the above object example are written in camel case. This will be true of all rule elements, their parameters will be camel case, while the values of those parameters may need to be kebab case. To put something in one of these cases we should take the string and remove spaces and punctuation. For camel case we capitalize every word but the first, and for kebab case we replace spaces with dashes.
+**Case** Often the way you write something in a rule element matters. The two cases that will be important in writing rule elements are `camelCase` (Also called dromedary case) and `kebab-case`. Notice that all of the parameter keys in the above object example are written in camel case. This will be true of all rule elements, their parameters will be camel case, while the values of those parameters may need to be kebab case. To put something in one of these cases we should take the string and remove spaces and punctuation. For camel case we capitalize every word but the first, and for kebab case we replace spaces with dashes.
 
 `Dave's awesome sword (of demon slaying)` would turn into `davesAwesomeSwordOfDemonSlaying` (camel) and `daves-awesome-sword-of-demon-slaying` (kebab).
 
@@ -62,7 +62,7 @@ Take note that after each parameter we have a comma, except for the last paramet
 
 ### My First Rule Element
 
-We're going to use flat modifier rule elements for most of our examples, since they can be quite simple. In Foundry you will see that flat modifiers have a form which makes writing them much easier, but not all rules have forms yet and you can use the ful JSON object to write flat modifiers just like other rule elements.
+We're going to use flat modifier rule elements for most of our examples, since they can be quite simple. In Foundry you will see that flat modifiers have a form which makes writing them much easier, but not all rules have forms yet and you can use the full JSON object to write flat modifiers just like other rule elements.
 
 Let's start with something simple. This rule element adds a +2 item bonus to athletics rolls.
 ```json
