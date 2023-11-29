@@ -296,6 +296,43 @@ We could have also written this as
 
 Since the two are logically equivalent.
 
+## Actor and Item Data
+
+Often when writing a rule element you will need to reference data that exists on an actor. We do not have a master list of actor data paths, since the actor data is a large object and the structure can change slightly on different actors.
+
+The easiest way to find any actor data is to select a token on the map and open console with F12, then type `_token.actor`. If you don't have a token on the scene you can also get the actor data with `game.actor.getName("Actor Name")`
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/c48f8aa9-4c0d-4829-b507-27c89c149c7a)
+
+Most of the actor data you will want to use will be under `actor.system`, while most item data you want to reference will be `item.badge.value`, `item.level`, or under `item.flags`.
+
+There are two ways we can reference data on an actor or itm, with the `@` syntax and with the `{}` syntax. If the data we want to reference should resolve to a number, then we use `@`. If the data should resolve to a string then we use `{}`. Let's see some examples.
+
+A common use of actor data references is actor speeds. If you look for your land speed you will find it under `@actor.system.attributes.speed` and you will see both `speed.value` and `speed.total`. The difference between these two is the `value` is the speed before any modifiers are applied, and the `total` is the speed after all modifiers. If an effect gave you a swim speed equal to your land speed you would use the BaseSpeed rule element
+```json
+{
+    "key": "BaseSpeed",
+    "selector": "swim",
+    "value": "@actor.system.attributes.speed.total"
+}
+```
+
+Because we want the speed to be a number, we need to use `@` syntax to do the reference, and we want the speed after all modifiers are applied to we use `total`. There is a pitfall to avoid here. Once `speed.total` is calculated, it can no longer be modified. If you look for these values in console you will see that `speed.total` initially looks like `(...)` rather than being a number. This is because that data is prepared, it's not part of the base data of the actor and so to tell Foundry to calculate it in console just click the elipses and it will be replaced by the calculated number. You will also see a lot of things under `system` show up with these elipses at the top level of the actor. These are called "getters", because they provide a shortcut to get some actor data. Not all data is available in a getter but you can reference them just like you can use the full path.
+
+Actor data preparation happens in steps, and once a step is finished it's not revisted to avoid recursions. Land speed is calculated before other speeds, and that means you can set a swim or fly speed based on your land speed, but you can't alter your land speed using the total land speed. For example, an effect that cut your speed in half would not work as a single rule, since you can't modify the speed based on its fully prepared total. This is something to keep in mind when you are trying to use actor data, sometimes the data you want is not prepared yet by the time it is needed and this is a hard technical limitation.
+
+Let's look at referencing a string. If we have a rule that adds damage to a strike based on a selection from a ChoiceSet rule element we can reference where that data is stored in the item flags.
+```json
+{
+    "key": "FlatModifier",
+    "selector": "strike-damage",
+    "damageType": "{item|flags.pf2e.rulesSelections.damage}",
+    "value": 1
+}
+```
+
+This reads into the item data to access the stored string. The `{item` tells Foundry you are looking on the item the rule is on, as opposed to `{actor` which would be the actor the item is on. After the right place to search is set the path on the item or actor follows a veritcal pipe `|`, here we are looking in the item's flags. See the ChoiceSet section for how that flag is set.
+
 ## Basic Rule Elements
 
 This and the following section will present basic variations of all Rule Elements, most of these can be enhanced with the advanced Rule Element controls later in this guide.
