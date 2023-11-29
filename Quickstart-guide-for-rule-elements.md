@@ -1,14 +1,14 @@
 ## Introduction
 
-Rule elements are how the PF2e system handles most of the basic automation for feats, equipment, abilities, or effects. Before we start breaking them down we should clarify some Foundry specific terminology. This document will often refer to `items`, items are feats/ class features, spell effects, weapons, etc. In Foundry terms an item is something that goes onto an actor.
-
-Rule elements are mostly stable, if you have an error or mistake nothing should break, but still some of the more advanced rule elements could in theory damage actors or cause Foundry to hang and require a restart. Take care when adding rule elements, make sure to do any troubleshooting/experimenting on a test actor.
+Rule elements are how the PF2e system handles most of the basic automation for feats, equipment, abilities, or effects. Rule elements can add modifiers, adjust modifiers, change the token image, change actor data, add toggles to actors, give feats, and so much more.
 
 #### What is a Rule Element?
 
 A series of instructions in JavaScript Object Notation (JSON) that can be applied to an item, when that item is then put on an actor it modifies the character sheet in some way.  It's another way to automation without coding! We use them as the preferred way to handle automation in the system, as they do not require hard coding into the actual system code. Despite looking a little odd at first glance they are much easier and more flexible to write than macros, and the system is building out a UI for rule elements to help you make them even easier.
 
-#### How do they work?
+Rule elements are stable, if you have an error or make a mistake nothing should break, but still some of the more advanced rule elements could in theory damage actors or cause Foundry to hang and require a restart. Take care when adding rule elements, make sure to do any troubleshooting/experimenting on a test actor.
+
+#### How do rule elements work?
 
 1. By default the GM can always see the rules tab on items. If you want to allow players to see this tab as well you can enable it in the system settings.
 2. Check that they have been activated:
@@ -17,63 +17,283 @@ A series of instructions in JavaScript Object Notation (JSON) that can be applie
     - inspire courage is a good place to start.
 4. Open up the spell effect you chose and look at Rules Tab notice text in the boxes, that is a rule element
 
-A correctly created rule element will do the work of several lines of macro.  Once you get the hang of them it allows for easy automation.
+A correctly created rule element will do the work of several lines of macro. Once you get the hang of them it allows for easy automation.
+
+Before we start breaking them down we should clarify some terminology.
+
+### Important Terminology
+
+**Item** This document will often refer to `items`, items are feats/ class features, spell effects, weapons, etc. In Foundry terms an item is something that goes onto an actor. In game terms we tend to think of items as things your actor carries or wears, like weapons, armor, consumables, and the like. To help keep it clear we will refer to those as physical items if we need to specifically call them out.
+
+**Strings, Numbers, and Booleans** A string is one or more characters wrapped in double quotes. It's important to know that in the weird world of JavaScript 2 and "2" are very different things. 2 + 2 = 4, but "2" + "2" = "22". This won't come up too often, but in general you should not wrap numbers in quotation marks unless you do want them to be a string.
+
+A number is a number, I'll assume you can identify these.
+
+A boolean is `true` or `false`. Even though to us these are words, and you'd be tempted to treat them as strings, to JavaScript they are their own type of thing and do not get wrapped in quotation marks.
+
+**Array** An array is a collection of things and in rule elements is always surrounded by square brackets `[]`. Each element in an array is separate by a comma. An array can have any kind of thing stored inside it, most commonly it will be an array of strings (`["agile", "elf", "item:tag:witch-patron"]`) but you can also store objects in an array, which can even include arrays inside the object (`[{"or": ["agile", "elf", "item:tag:witch-patron"]}]`).
+
+**Object** An object is wrapped in curly braces `{}` and has parameters with values. A rule element itself is a type of object, so are Foundry actors (export one and look at the JSON file that comes out). Sometimes the values of rule element parameters are themselves objects, which can make the rules apopear intimidating, but we have tools to help simplify working with them. Objects can be entirely arbitrary, here's an example using all of the above value types:
+
+```json
+{
+    "parameterOne": "The first parameter is a string",
+    "parameterTwo": {
+        "subParameter": "A subparameter of parameter two",
+        "secondSubParameter": "Another subparameter"
+    },
+    "parameterThree": [
+        "Parameter three",
+        "is an",
+        "array of strings!"
+    ],
+    "parameterFour": 4,
+    "parameterFive": true
+}
+```
+
+Take note that after each parameter we have a comma, except for the last parameter. Commas only go between parameters or entries in an array to tell the system to expect another thing. If you are writing large rule elements, or having trouble with a smaller one you are writing it can help to use an external tool to verify the JSON object. [JSONLint](https://jsonlint.com/) is a website that can help point out problems with your formatting of the JSON (It has nothing to do with Foundry, JSON is a commonly used data storage method for a lot of programming languages). External editors like Sublime Text, Notepad++, or Visual Studio also work with JSON data, but the use of them is beyond this guide.
+
+**Case** Often the way you write something in a rule element matters. The two cases that will be important in writing rule elements are `camelCase` (Also called dromedrary case) and `kebab-case`. Notice that all of the parameter keys in the above object example are written in camel case. This will be true of all rule elements, their parameters will be camel case, while the values of those parameters may need to be kebab case. To put something in one of these cases we should take the string and remove spaces and punctuation. For camel case we capitalize every word but the first, and for kebab case we replace spaces with dashes.
+
+`Dave's awesome sword (of demon slaying)` would turn into `davesAwesomeSwordOfDemonSlaying` (camel) and `daves-awesome-sword-of-demon-slaying` (kebab).
+
+**Slug** A slug is an identifying string for something in Foundry. Slugs are always kebab case, and by default the slug for an item or modifier is the kebab case version of the item name (You will see people refer to this as the 'sluggified' name). Every modifier to a roll has a slug assigned to it, and we can even reference slugs for those modifiers to alter them.
 
 ### My First Rule Element
 
-The first Rule Element for this guide is the Item Bonus of the Armbands of Athleticism
+We're going to use flat modifier rule elements for most of our examples, since they can be quite simple. In Foundry you will see that flat modifiers have a form which makes writing them much easier, but not all rules have forms yet and you can use the ful JSON object to write flat modifiers just like other rule elements.
+
+Let's start with something simple. This rule element adds a +2 item bonus to athletics rolls.
 ```json
 {
     "key": "FlatModifier",
-    "label": "Armbands of Athleticism",
     "selector": "athletics",
-    "slug": "armbands-of-athleticism-1",
     "type": "item",
     "value": 2
 }
 ```
-They might be tricky to get the hang of, but once set up, will save you lines and lines of code.
 
-Let's break these down:
-1. Key: This is the name given to the rule element within the code.
-    - If this is not correct your rule with do nothing!
-2. Label: Name your rule. Some rule elements will use this for displaying in the UI: e.g., `FlatModifier`, which will use the label for the modifier appearing in roll cards. If a label is omitted, the name of the rule element's parent item is used instead.
-3. Selector: Specifies, or selects, what to apply your modifier to.
-    - There is a list at the bottom of the document.
+Let's break each of these parameters down:
+1. Key: This is the name given to the rule element within the code. This is necessary for *all* rule elements, as it tells the system what kind of thing your rule is even supposed to be.
+2. Selector: This selects, what to apply your modifier to.
+    - See the selectors section for an in depth discussion of these and how to find them.
     - An incorrect selector will make your rule do nothing
-    - Add the `_id` of an item to the selector to target a specific item or item type
-    - Selectors for some rule elements can be arrays
-4. Slug: If more than one rule element has the same selector and label, all but the first will be dropped. A slug allows one to work around this limitation. It is not usually needed, however, since rarely will the selector/label combination have any collisions to worry about.
-5. Type: This is the modifier type
-    - With this set appropriately the modifier will be taken into account for bonus stacking rules
-6. Value: the value can be minus if you are applying a penalty
-
-A slightly more advanced case appears in inspire courage, only one of these contains the new element, so this guide will keep the other two "minified"
+3. Type: This is the modifier type.
+    - Since this is a flat modifier we want to apply one of the Pathfinder bonus types to it to handle stacking rules.
+4. Value: This is the value of our modifier.
+    - If we wanted to make this a penalty we could by just adding `-` in front of the 2.
 ```json
-{"key":"FlatModifier","label":"Inspire Courage","selector":"attack","type":"status","value":1}
+{
+    "key": "FlatModifier",
+    "selector": "athletics",
+    "type": "item",
+    "value": -2
+}
+```
 
-{"key":"FlatModifier","label":"Inspire Courage","selector":"damage","type":"status","value":1}
+When you make an athletics roll you will see the modifier appear with the item name as the label. But we can manually override that label if we want by adding `"label": "Some Text"` a s anew parameter. In the system you will often see labels with strings like `PF2E.SkillVariant.Climb`, these are localization strings which let translators more easily translate things. For your homebrew or modules you do not need to use these, and new ones can only be added by the system or by modules adding their own localization files. Anywhere you see this you can simply replace the text with what you want it to be.
 
+## Selectors
+
+Most, but not all, rule elements have selector as a required field. Selectors are the first thing the system uses to filter rules out from a roll. Some rule elements, like FlatModifier, allow for multiple selectors. So you could have a single rule that applies to multiple statistics, say an effect gives a bonus to any of the skills associated with a magic tradition. You would have an array of selectors: arcana, nature, occultism, and religion.
+```json
+{
+    "key": "FlatModifier",
+    "selectors": [
+        "arcana",
+        "nature",
+        "occultism",
+        "religion"
+    ],
+    "value": "circumstance",
+    "value": 1
+}
+```
+
+This lets us cut down duplicate rule elements, keeping things a bit simpler.
+
+Selectors can restrict things to more than just a particular skill or save. We can use a selector like `shortsword-damage` to apply our rule to all damage rolls with shortswords. **Selectors must be in kebab case**, so make sure you don't have errant punctuation, spaces, or capital letters. JavaScript is a case sensitive language, so we need to appease it when we write JavaScript objects.
+
+The best way to find what selector you want to use is to make a roll of the type you want the rule to apply to, then right click that roll in chat and choose "inspect roll".
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/dae75196-a1f7-4c64-8512-15ba2ee87d02)
+
+This will give us the roll inspector window, which shows much of the context for the roll. We'll go into the other parts of this tool later, but if we look at the top of the window we see the list of all the selectors that would have been appropriate to use for that roll.
+
+In this example, we see there's a few to pick from, and which one you choose will depend on what you want the rule to do. If we want to apply it to all intelligence based skills we see the `int-based` and `int-skill-check` selectors. `int-based` would also apply to intelligence based statistics, which could include your spell attack and DC or class DC. So it's important to choose the selector that restricts it down to just the type of rolls you want.
+
+Not all selectors can be easily found through this window, however. Things that don't involve rolls, like flat bonuses to maximum hit points, increases to your class DC, or the amount of healing you receive can be modified but without a roll to make, there's not a good way to sniff out what selector to use. Instead, we have a list here of many of the other selectors that can be used that would not show up in the roll inspector:
+
+<details id="Selector-List">
+<summary>List of other selectors</summary>
+---
+fortitude-dc\
+reflex-dc\
+will-dc
+
+initiative\
+perception-dc\
+class\
+inline-dc
+
+ac
+
+hp\
+hp-per-level\
+damage-received
+
+all-speeds\
+land-speed\
+burrow-speed\
+climb-speed\
+fly-speed\
+swim-speed
+
+{skill}-dc
+
+{tradition}-spell-dc\
+spell-dc
+</details>
+
+## Predicates
+
+Selectors can only get us so far in narrowing down when a rule applies. If you have a bonus that applies to all saves vs fear for example you would using the `saving-throw` selector, but in order to restrict it to only apply to saves against items with the fear trait we add a predicate:
+```json
 {
     "key":"FlatModifier",
-    "label":"Inspire Courage (vs fear)",
     "predicate": [
-            "fear"
-        ],
+        "item:trait:fear"
+    ],
     "selector":"saving-throw",
     "type":"status",
     "value":1
 }
 ```
 
-7. Predicate:  If you want your bonus to apply only at certain times, like only vs. fear.
-    - Predicates are an "array", which means they need to have `[]` around them. You can separate multiple items with `,`. Every item in the array must be satisfied to enable the rule element.
-        - For example, if you had a bonus that should kick in against fear effects from dragons you could use `"predicate": ["fear", "origin:trait:dragon"]` to automate the bonus properly.
-    - The things you predicate on are called "Roll Options". There are a lot of roll options to predicate off of, the quickest way to see what kinds of thing you can predicate on is to make an attack roll, save, or skill check then right click the roll in chat and choose "Inspect Roll", this will list all of the roll options.
-    - Think of each roll option as a statement about the state of the game or the actor, and predicates are tests of those statements to determine if the rule element should be active.
-    - An incorrect predicate will make your rule act unexpectedly, these are case sensitive.
-    - Predicates currently enjoy automation from the spell save button and weapon attacks/damage by querying all their traits. They can also be set in macros or using inline check buttons (see our [style guide](https://github.com/foundryvtt/pf2e/wiki/Style-Guide#inline-check-buttons))
-    - You can use any of the basic logical tests as part of a predicate: `or`, `nor`, `and`, `nand`, `not`, as well as comparisons `lt` (less than), `lte` (less than or equal to), `gt` (greater than), `gte` (greater than or equal to).
+Predicates are an "array", which means they need to have `[]` around them. You can separate multiple items with `,` and every item in the array must be satisfied to enable the rule element.
+
+For example, if you had a bonus that should kick in against fear effects from dragons you could use
+```json
+"predicate": [
+    "item:trait:fear",
+    "origin:trait:dragon"
+]
+```
+to automate the bonus properly.
+
+The things you predicate on are called "roll options". Think of each roll option as a statement about the state of the game or the actor at the time the roll was made or actor data was prepared. Predicates are tests of those statements to determine if the rule element should be active.
+
+There are a lot of roll options to predicate off of, and we can even make new ones using the appropriately named RollOption rule element. **Roll options are always kebab case**. The quickest way to see what kinds of roll options are  you can predicate on is to make an attack roll, save, or skill check then right click the roll in chat and choose "Inspect Roll", this will list all of the roll options.
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/87af62d5-cd73-44f9-a391-442589bdfff2)
+
+We can see a lot of roll options get packaged into every roll. These include things like the current proficiency of all skills, feats, class or ancestry features, attribute modifiers, as well as information about your target or the origin of the effect.
+
+Many roll options are split into domains and subdomains, like `item:trait:fire`. This indicates that the item the effect is coming from has the fire trait. The top level domain `item` is referring to the Foundry definition of items, then all the traits of that item are put under their own roll option in the `trait` subdomain.
+
+One set of notable roll options in this list are the `self`, `target`, and `origin` domains. These domains are specific to the actor making the roll, their target, or the origin of the effect. The system provides each actor with their own context for the roll, swapping the domains around to be correct for the context of that actor. Rule elements use the context of the creature they are on. Take an example where Valeros rolls demoralize against a goblin.
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/a149ab5a-9feb-4445-ad6c-e1298802d7f8)
+
+Valeros sees `self:trait:human` since he has the human trait, and `target:trait:goblin` since his target has the goblin trait. But when the goblin's data is prepared for determining its will DC it sees `self:trait:goblin` and `origin:trait:human`, the system swapped the context around when it handed the roll options off to prepare the goblin's data. Any roll option with `self` will be handed off in the appropriate context to the other actor involved. You can't write a rule element that predicates on the target having a specific feat, because feat roll options are not in the `self` domain, but you can write a predicate that works on the target's level, because level is included in the `self` domain.
+
+Now that we know what roll options are and how to find them, we can begin to use them to form any predicate we want. Let's take an example item that should apply a bonus to diplomacy against any creature with the elf, gnome, or fey traits. To accomplish this in a single rule we need to have a way to have the predicate return true if any of these conditions is true. We can do this with an `or` logical test object:
+```json
+"predicate": [
+    {
+        "or": [
+            "target:trait:elf",
+            "target:trait:gnome",
+            "target:trait:fey"
+        ]
+    }
+]
+```
+
+The `or` here returns true if any of the roll options in it are present in the roll data, and since it's the only object in the top level of the predicate the predicate would be true if the `or` returns true. `or` takes an array as its input, since it needs multiple items to act. This is not the only logic object we have access to. You can use any of the basic logical tests as part of a predicate: `or`, `nor` (not or), `and`, `nand` (not and), `not`, as well as comparisons `lt` (less than), `lte` (less than or equal to), `gt` (greater than), `gte` (greater than or equal to).
+
+If you aren't used to working with formal or programming logic these may take a moment to understand, but the ones that will be the most useful are `or`, `and`, and the numeric comparisons (`gte`, `lte`, etc). Here are some more examples of how to use these.
+
+Tests can be used alongside other roll options, for example a modifier that should apply to any unholy creature except undead would look like this
+```json
+"predicate": [
+    "target:trait:unholy",
+    {
+        "not": "target:trait:undead"
+    }
+]
+```
+
+`not` only has a string as its value, not an array. Unlike the other tests this is not used to compare multiple things.
+
+We can also nest the logical tests inside each other. A modifier that applies to small beasts or large humanoids would look like this
+```json
+"predicate": [
+    {
+        "or": [
+            {
+                "and": [
+                    "target:trait:beast",
+                    "target:size:small"
+                ]
+            },
+            {
+                "and": [
+                    "target:trait:humanoid",
+                    "target:size:large"
+                ]
+            }
+        ]
+    }
+]
+```
+
+The `nor` and `nand` tests are flipped versions of `or` and `and`, if you are confused about what they would return ask if an `or` or `and` would return true, then flip that.
+
+The numeric comparisons do something different. They cut off the last subdomain and compare it to some other provided value. Let's say you have a bonus that should become active when your deception reaches master proficiency. In the roll inspector we see `skill:dec:rank:1` in the roll options.
+
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/1d0074be-3b0a-48ce-be87-2a92f6db06b9)
+
+The 1 means the character is trained in deception (0 is untrained, 4 is legendary). We want the rule to apply if the rank is 3 or 4. We could use the `or` test for this, but it's cleaner to use the `gte` test.
+```json
+"predicate": [
+    {
+        "gte": [
+            "skill:dec:rank",
+            3
+        ]
+    }
+]
+```
+
+Here we only give the roll option up to the last subdomain as the first item in the array. The second item in the array is the number (note the lack of quotation marks) that we want to compare against. This would return true if the skill rank is master or higher.
+
+We can also compare different roll options to each other directly with these tests. If we have a modifier that only applies when attacking a target below your level we would write that as
+```json
+"predicate": [
+    {
+        "lt": [
+            "target:level",
+            "self:level"
+        ]
+    }
+]
+```
+
+We could have also written this as
+```json
+"predicate": [
+    {
+        "gt": [
+            "self:level",
+            "target:level"
+        ]
+    }
+]
+```
+
+Since the two are logically equivalent.
 
 ## Basic Rule Elements
 
@@ -2003,82 +2223,3 @@ Example (Risky Surgery Feat):
     }
 }
 ```
-
-## List of valid selectors
-
-<details id="Selector-List">
- <summary>List of valid selectors</summary>
-
----
-all (all checks and damage rolls)\
-str-based\
-dex-based\
-con-based\
-int-based\
-wis-based\
-cha-based
-
-attack\
-attack-roll\
-strike-attack-roll\
-spell-attack-roll\
-str-attack\
-dex-attack\
-con-attack\
-int-attack\
-wis-attack\
-cha-attack
-
-damage\
-strike-damage\
-spell-damage\
-attack-spell-damage
-
-saving-throw\
-fortitude\
-fortitude-dc\
-reflex\
-reflex-dc\
-will\
-will-dc
-
-initiative\
-perception\
-perception-dc\
-class\
-inline-dc
-
-ac
-
-hp\
-hp-per-level
-
-all-speeds\
-land-speed\
-burrow-speed\
-climb-speed\
-fly-speed\
-swim-speed
-
-skill-check\
-lore-skill-check\
-acrobatics\
-arcana\
-athletics\
-crafting\
-deception\
-diplomacy\
-intimidation\
-medicine\
-nature\
-occultism\
-performance\
-religion\
-society\
-stealth\
-survival\
-thievery
-
-${tradition}-spell-dc\
-spell-dc
-</details>
