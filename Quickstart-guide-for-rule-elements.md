@@ -333,6 +333,13 @@ Let's look at referencing a string. If we have a rule that adds damage to a stri
 
 This reads into the item data to access the stored string. The `{item` tells Foundry you are looking on the item the rule is on, as opposed to `{actor` which would be the actor the item is on. After the right place to search is set the path on the item or actor follows a vertical pipe `|`, here we are looking in the item's flags. See the ChoiceSet section for how that flag is set.
 
+We can also use actor or item references in predicates.
+```json
+"predicate": ["item:trait:{actor|system.details.ancestry.trait}"]
+```
+
+This would predicate only on items that share a trait with your ancestry. This could be used to give a bonus to orc weapons on orcs, goblin weapons on goblins, etc.
+
 ## Advanced Value Fields
 
 Sometimes you will have a modifier that scales with some actor or item data, but doesn't directly use the actor data. For example, if you have a feat that adds one dice at first level and increases to two dice at 11th level, or the scaling is half the level rounded down. To handle these situations we have several tools available to us.
