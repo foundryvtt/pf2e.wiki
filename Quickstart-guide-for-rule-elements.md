@@ -306,7 +306,7 @@ The easiest way to find any actor data is to select a token on the map and open 
 
 Most of the actor data you will want to use will be under `actor.system`, while most item data you want to reference will be `item.badge.value`, `item.level`, or under `item.flags`.
 
-There are two ways we can reference data on an actor or itm, with the `@` syntax and with the `{}` syntax. If the data we want to reference should resolve to a number, then we use `@`. If the data should resolve to a string then we use `{}`. Let's see some examples.
+There are two ways we can reference data on an actor or item, with the `@` syntax and with the `{}` syntax. If the data we want to reference should resolve to a number, then we use `@`. If the data should resolve to a string then we use `{}`. Let's see some examples.
 
 A common use of actor data references is actor speeds. If you look for your land speed you will find it under `@actor.system.attributes.speed` and you will see both `speed.value` and `speed.total`. The difference between these two is the `value` is the speed before any modifiers are applied, and the `total` is the speed after all modifiers. If an effect gave you a swim speed equal to your land speed you would use the BaseSpeed rule element
 ```json
@@ -317,9 +317,9 @@ A common use of actor data references is actor speeds. If you look for your land
 }
 ```
 
-Because we want the speed to be a number, we need to use `@` syntax to do the reference, and we want the speed after all modifiers are applied to we use `total`. There is a pitfall to avoid here. Once `speed.total` is calculated, it can no longer be modified. If you look for these values in console you will see that `speed.total` initially looks like `(...)` rather than being a number. This is because that data is prepared, it's not part of the base data of the actor and so to tell Foundry to calculate it in console just click the elipses and it will be replaced by the calculated number. You will also see a lot of things under `system` show up with these elipses at the top level of the actor. These are called "getters", because they provide a shortcut to get some actor data. Not all data is available in a getter but you can reference them just like you can use the full path.
+Because we want the speed to be a number, we need to use `@` syntax to do the reference, and we want the speed after all modifiers are applied to we use `total`. There is a pitfall to avoid here. Once `speed.total` is calculated, it can no longer be modified. If you look for these values in console you will see that `speed.total` initially looks like `(...)` rather than being a number. This is because that data is prepared, it's not part of the base data of the actor and so to tell Foundry to calculate it in console just click the ellipses and it will be replaced by the calculated number. You will also see a lot of things under `system` show up with these ellipses at the top level of the actor. These are called "getters", because they provide a shortcut to get some actor data. Not all data is available in a getter but you can reference them just like you can use the full path.
 
-Actor data preparation happens in steps, and once a step is finished it's not revisted to avoid recursions. Land speed is calculated before other speeds, and that means you can set a swim or fly speed based on your land speed, but you can't alter your land speed using the total land speed. For example, an effect that cut your speed in half would not work as a single rule, since you can't modify the speed based on its fully prepared total. This is something to keep in mind when you are trying to use actor data, sometimes the data you want is not prepared yet by the time it is needed and this is a hard technical limitation.
+Actor data preparation happens in steps, and once a step is finished it's not revisited to avoid recursions. Land speed is calculated before other speeds, and that means you can set a swim or fly speed based on your land speed, but you can't alter your land speed using the total land speed. For example, an effect that cut your speed in half would not work as a single rule, since you can't modify the speed based on its fully prepared total. This is something to keep in mind when you are trying to use actor data, sometimes the data you want is not prepared yet by the time it is needed and this is a hard technical limitation.
 
 Let's look at referencing a string. If we have a rule that adds damage to a strike based on a selection from a ChoiceSet rule element we can reference where that data is stored in the item flags.
 ```json
@@ -331,7 +331,70 @@ Let's look at referencing a string. If we have a rule that adds damage to a stri
 }
 ```
 
-This reads into the item data to access the stored string. The `{item` tells Foundry you are looking on the item the rule is on, as opposed to `{actor` which would be the actor the item is on. After the right place to search is set the path on the item or actor follows a veritcal pipe `|`, here we are looking in the item's flags. See the ChoiceSet section for how that flag is set.
+This reads into the item data to access the stored string. The `{item` tells Foundry you are looking on the item the rule is on, as opposed to `{actor` which would be the actor the item is on. After the right place to search is set the path on the item or actor follows a vertical pipe `|`, here we are looking in the item's flags. See the ChoiceSet section for how that flag is set.
+
+## Advanced Value Fields
+
+Sometimes you will have a modifier that scales with some actor or item data, but doesn't directly use the actor data. For example, if you have a feat that adds one dice at first level and increases to two dice at 11th level, or the scaling is half the level rounded down. To handle these situations we have several tools available to us.
+
+First is the `ceil()` and `floor()` functions. These can be used directly in any resolvable field (most RE fields are resolvable now). For example
+```json
+{
+    "key": "FlatModifier",
+    "selector": "strike-damage",
+    "damageType": "spirit",
+    "value": "floor(@actor.level/2)"
+}
+```
+
+`floor()` rounds anything in the parenthesis down, while `ceil()` rounds up. At level 1 this is `floor(1/2)` which rounds to `0`. If there is a minimum value we can include that, such as if the feat is half level (minimum 1). `"value": "max(1,floor(@actor.level/2))` here the `max()` function has multiple arguments and takes the highest of them. The floor resolves to 0 at level 1, so max takes 1. But at level 4 the floor finally resolves to 2 and max takes that over the 1.
+
+You can also do math `"value": "max(1,@actor.level -2)"` would return level - 2 (minimum 1). Notice the space between `@actor.level` and `-2`, this is important because Foundry would interpret `@actor.level-2` as a full actor path instead of a path and a command to do math.
+
+We can also do logical testing using `ternary()` operators. Ternaries look strange at first, they have the format `ternary(test, value if true, value if false)`. Here is a simple example of a ternary
+```json
+{
+    "key": "FlatModifier",
+    "selector": "ac",
+    "value": "ternary(gte(@item.level, 3), 2, 1)"
+}
+```
+
+The first input to the ternary is a logical test `gte(@item.level, 3)`. This is asking if the item level is 3 or higher. If it is the test returns true and the ternary itself will resolve to 2. If the item is level 2 or lower the test is false and the ternary returns 1. `gte`, `gt`, `lte`, `le`, and `eq` are all available as tests. You can also use `floor()` or `ceil()` to round numbers as needed.
+
+We can also nest ternaries inside each other
+```json
+{
+    "key": "FlatModifier",
+    "selector": "ac",
+    "value": "ternary(gte(@item.level, 7), 3, ternary(gte(@item.level, 3), 2, 1))"
+}
+```
+
+Here we have used two nested ternary calls and `gte(@item.level, 7)` to test if the item's level is greater than or equal to 7, and if it is we get 3 as the result. If the item isn't level 7 or higher then another ternary is called, the same one we had in the last example. So now the bonus scales to 2 at level 3 and 3 at level 7.
+
+Ternaries aren't the only way to do this kind of scaling, and while they are easy to write in a proper editor that tracks your parenthesis some people may prefer brackets instead.
+
+Brackets are a way of changing the value based on some actor or item data. By default, brackets use the Level of the actor as their "field" but any actor or item data can be specified. The bracket is built up from multiple smaller objects that tell the value to change at different actor levels. The above rule element adds 2 damage from levels 1-6, then 6 damage at levels 7-14, then 12 damage from level 15 on. To scale off of something different we can specify the `field` as below.
+
+```json
+{
+    "key": "FlatModifier",
+    "selector": "ac",
+    "type": "status",
+    "value": {
+        "brackets": [{
+            "start": 3,
+            "end": 6,
+            "value":  1
+        }, {
+            "start": 7,
+            "value": 2
+        }],
+        "field": "item|system.level.value"
+    }
+}
+```
 
 ## Basic Rule Elements
 
