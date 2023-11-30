@@ -340,6 +340,21 @@ We can also use actor or item references in predicates.
 
 This would predicate only on items that share a trait with your ancestry. This could be used to give a bonus to orc weapons on orcs, goblin weapons on goblins, etc.
 
+The same can be done in selectors, most commonly to restrict rules to specific weapons
+```json
+{
+    "key": "FlatModifier",
+    "selector": "{item|_id}-damage",
+    "value": 1,
+    "damageType": "fire",
+    "predicate": [
+        "target:trait:plant"
+    ]
+}
+```
+
+The system will automatically resolve the ID of the item for you, keeping this rule from acting on any other item, even other copies of the same item. This also works for strikes granted by BattleForm or Strike rule elements, modifying the granted strikes that came from the same effect. Adding this type of rule to consumable ammunition transfers the effect to the weapon it is loaded in, allowing for special arrows or rounds to automatically work.
+
 ## Advanced Value Fields
 
 Sometimes you will have a modifier that scales with some actor or item data, but doesn't directly use the actor data. For example, if you have a feat that adds one dice at first level and increases to two dice at 11th level, or the scaling is half the level rounded down. To handle these situations we have several tools available to us.
