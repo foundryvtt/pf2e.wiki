@@ -418,817 +418,59 @@ Brackets are a way of changing the value based on some actor or item data. By de
 }
 ```
 
-## Basic Rule Elements
+# Rule Elements
 
-This and the following section will present basic variations of all Rule Elements, most of these can be enhanced with the advanced Rule Element controls later in this guide.
+This section of the article covers the functions of most of the system's rule elements. They are listed in alphabetical order for reference purposes, but ActiveEffectLike is not a good rule to start reading if you are new to using rule eloements. If you are learning rule elements for the first time I suggest looking at the following rules: FlatModifier, AdjustModifier, ChoiceSet, RollOption, and TokenImage.
 
-### Flat Modifier
+## Active Effect Like
 
-FlatModifier was featured in the introduction already, and this is one of the rule elements that has a UI but we can use this to highlight some other features available to many rule elements: brackets, special values, and compound predicates. Here you can see the same rule element in the UI and in the full JSON format.
+The ActiveEffectLike Rule Element (AE like for short) is incredibly powerful. It is more performant, flexible, and reliable than core Foundry active effects. The values it writes are done before many of the other steps of data preparation, making it safe to set data that other rule elements can read from, however this also means that you need to consider the order of data preparation for some modifications.
 
-![image](https://user-images.githubusercontent.com/80183198/193498532-a732f5d6-e7c5-4cee-ab91-83ab173c97e5.png)
+**AE Likes are not meant to apply modifiers to rolls, use FlatModifier for that!**
 
-```json
-{
-    "key": "FlatModifier",
-    "selector": "damage",
-    "value": {
-        "brackets": [{
-            "end": 6,
-            "value": 2
-        }, {
-            "start": 7,
-            "end": 14,
-            "value": 6
-        }, {
-            "start": 15,
-            "value": 12
-        }]
-    }
-}
+Every AE like has a mode, a value, and a path at minimum. The mode is how the AE like will modify the base data, and the specifics of how it works depends on what kind of data is at that path.
+
+`add` mode adds to existing data. Similarly `subtract` and `remove` subtract or remove existing data.
+
+`override` mode overrides existing data, `upgrade` and `downgrade` overrides the existing data if the number would be upgraded or downgraded by the change (1 would upgrade to 2, but 3 would stay the same).
+
+`multiply` multiplies the data by the value.
+
+Each mode has a default priority, which can be easily edited in the rule element UI. Things with an earlier priority act first, so if you have a change that needs to happen last move the priority higher.
 ```
-Let's start by looking at the brackets. Brackets are a way of changing the value based on some actor or item data. By default, brackets use the Level of the actor as their "field" but any actor or item data can be specified. The bracket is built up from multiple smaller objects that tell the value to change at different actor levels. The above rule element adds 2 damage from levels 1-6, then 6 damage at levels 7-14, then 12 damage from level 15 on. To scale off of something different we can specify the `field` as below.
-
-```json
-{
-    "key": "FlatModifier",
-    "selector": "ac",
-    "type": "status",
-    "value": {
-        "brackets": [{
-            "start": 3,
-            "end": 6,
-            "value":  1
-        }, {
-            "start": 7,
-            "value": 2
-        }],
-        "field": "item|system.level.value"
-    }
-}
+multiply: 10
+add: 20
+subtract: 20
+remove: 20
+downgrade: 30
+upgrade: 40
+override: 50
 ```
 
-This  rule element will scale based on the level of the item the rule is on instead, most useful for spell effects that heighten. It adds 1 AC from levels 3-6, then 2 AC from 7 onward.
+The path is the path to the actor data to be modified. Item data cannot be modified with an AE like, for modifications to items use the ItemAlteration RE.
 
-There is an alternative to using brackets. The value field supports using ternary operators, as well as some simple logical tests. This rule element below is identical in effect to the rule element above that uses brackets.
-```json
-{
-    "key": "FlatModifier",
-    "selector": "ac",
-    "value": "ternary(gte(@item.level, 3), ternary(gte(@item.level, 7), 2, 1), 0)"
-}
-```
-
-A ternary has the format `ternary(test, value if true, value if false)` and here we have used two nested ternary calls and `gte(@item.level, 3)` to test if the item's level is greater than or equal to 3. `gte`, `gt`, `lte`, `le`, and `eq` are all available as tests. You can also use `floor()` or `ceil()` to round numbers as needed. For simple tests a ternary may be easier than brackets, but for complicated scalings it's easier to make brackets, particularly using the UI.
-
-But what if you want a predicated bonus that should apply when some roll option isn't present? For this we need to look at compound predicates. Remember that in the predicate array each entry must be true, but we can include a sub-predicate as an entry. Here we want to add 2 damage to non agile strikes, so we use `nor` (Not OR) as our compound predicate. This will only add damage to strikes that are not agile. For those who used rule elements prior to PF2e system version 4.2 this is the equivalent of the older `not` predicate. The `any` predicate is now called `or`.
-```json
-{
-    "key": "FlatModifier",
-    "selector": "damage",
-    "predicate": [
-        {"nor": ["item:trait:agile"]}
-    ],
-    "value": 2
-}
-```
-
-These can be combined or further nested, to provide a large amount of customization of predicates. Like this example which applies a bonus to escape or force open actions while raging.
-```json
-{
-    "key": "FlatModifier",
-    "predicate": [
-        "self:effect:rage",
-        { "or": ["action:escape", "action:force-open"] }
-    ],
-    "selector": "athletics",
-    "type": "status",
-    "value": 1
-}
-```
-
-You can also store the selectors of a FlatModifier as an array, this has the benefit of letting you compact several rule elements into one, like this example from Inspire Courage
-```json
-{
-    "key": "FlatModifier",
-    "selector": [
-        "attack",
-        "damage"
-    ],
-    "type": "status",
-    "value": 1
-}
-```
-
-Since both attack and damage get the same bonus we can combine them to the same RE. We can't include Inspire Courage's bonus to saves though as that is predicated on fear effects, while the attack and damage bonuses are not. Predicates would apply to all selectors.
-
-For one last example let's come up with a bonus that applies in one of two situations. Let's say a feat gives a +1 bonus against the frightful presence of a dragon and the spells of a devil. This arbitrary example could be handled as two separate rule elements easily but we can also build a predicate that let us compact the entire thing into one.
-```json
-{
-  "key": "FlatModifier",
-  "predicate": [
-      { "or": [
-          { "and": ["action:frightful-presence", "origin:trait:dragon"] },
-          { "and": ["spell", "origin:trait:devil"] }
-          ] }
-  ],
-  "selector": "saving-throw",
-  "type": "circumstance",
-  "value": 1
-}
-```
-
-This new predicate is an `or` with two `and` statements under it, because it is satisfied when either of those sets are satisfied, while the `and` predicates are only satisfied when all of the pieces under them are present in the roll options.
-
-Some final notes on flat modifiers: First is that if you have multiple flat modifiers to the same selector from the same item then you need to set a `slug` property. This lets Foundry tell the difference between each of the bonuses. Second is that you can specify the damage type when adding damage to a roll.
-```json
-{
-    "key": "FlatModifier",
-    "selector": "strike-damage",
-    "damageType": "acid",
-    "value": 3
-}
-```
-
-Note however that `precision` is not a damage type, it is a `damageCategory`, per the PF2e rules precision damage becomes the damage type of the base weapon before applying damage.
-```json
-{
-    "key": "FlatModifier",
-    "selector": "strike-damage",
-    "damageCategory": "precision",
-    "value": 3
-}
-```
-
-You can also interact with the badge value of an effect in a couple ways. First is directly referencing the value, for example this is the rule element on the Frightened condition
-```json
-{
-  "key": "FlatModifier",
-  "selector": "all",
-  "slug": "frightened",
-  "type": "status",
-  "value": "-@item.badge.value"
-}
-```
-`@item.badge.value` references the "item badge", or "counter", which can be added to an effect on the sidebar of the effect. But a numeric counter is not the only badge type available. You can also add labeled counters, these add text labels to the effect in place of numeric labels, but still get referenced as numeric values. For example, this effect would look somewhat like an Oracle curse but if you put the above rule element on it it would act just like Frightened, but with a cap on the badge value of "extreme", giving a -4 penalty as it is the 4th badge value.
-
-![image](https://user-images.githubusercontent.com/80183198/223796981-fc85e701-f428-40b5-8eb5-813308602b11.png)
-
-These badge values are also available in the roll options to be predicated on, If our effect was called "Fake Curse" for example we would see roll options such as this `self:effect:fake-curse:1`. The third option for the counter, "formula", works identically except the value of the badge is set randomly by a roll formula.
-
-### Immunity, Weakness, Resistance
-
-You can add immunity, weakness, resistance (IWR) to a creature with rule elements.  The automation for application of damage is not complete yet but this rule element lets you easily track your IWR.  Using any of them is quite straightforward.
-
-example (fire weakness)
-```json
-{
-    "key": "Weakness",
-    "type": "fire",
-    "value": 5
-}
-```
-
-But they can also be handed roll syntax to evaluate the value.
-
-example (negative resist equal to half level minimum 1)
-```json
-{
-    "key": "Resistance",
-    "type": "negative",
-    "value": "max(1,floor(@actor.level/2))"
-}
-```
-
-Immunity can be to a damage type or a condition.
-
-example (bleed immunity)
-```json
-{
-    "key": "Immunity",
-    "type": "bleed"
-}
-```
-
-You can also set exceptions.
-
-example (resist all except force, ghost touch, and positive)
-```json
-{
-    "key": "Resistance",
-    "type": "all-damage",
-    "value": 5,
-    "exceptions": [
-      "force",
-      "ghost-touch",
-      "positive"
-    ]
-}
-```
-
-You cannot set the type to a damage type or condition that does not exist however, if you added a resistance to "holy" damage the resistance would not appear, but changing the type to "good" would allow it to show up.  Unique resistances, such as resistance 10 to ranged weapons or to strikes from dragons are not automatable at this time.
-
-You can also use this rule element to remove an immunity. For example, if you have a creature with the construct trait the system will automatically add immunities tied to that trait to the actor. But this rule element would remove the healing immunity.
-
-```json
-{
-  "key": "Immunity",
-  "mode": "remove",
-  "type": [
-    "healing"
-  ]
-}
-```
-
-### Fast Healing
-
-The FastHealing rule element can provide a reminder that you have fast healing active on the character.
-
-LifeBoost
-```json
-{
-    "key": "FastHealing",
-    "value": "@item.level * 2"
-}
-```
-
-### Damage Dice
-
-A Damage Dice Rule element adds additional Dice to damage or critical damage rolls. The example adds 3d6 piercing damage to a critical strike with an improvised weapon.
-
-DamageDice
-```json
-{
-    "critical": true,
-    "key": "DamageDice",
-    "selector": "damage",
-    "diceNumber": 3,
-    "dieSize": "d6",
-    "damageType": "piercing",
-    "predicate": [
-            "item:tag:improvised"
-        ],
-    "label": "Shattering Strike"
-}
-```
-
-dieSize and damageType can be omitted to add additional damage dice of the type and size that the weapon already has to the damage. You can also set the damage category to be `persistent`, `precision`, or `splash`. Note that DamageDice uses `category` rather than `damageCategory` like FlatModifier uses.
-
-```json
-{
-    "critical": true,
-    "key": "DamageDice",
-    "selector": "damage",
-    "diceNumber": 2,
-    "dieSize": "d6",
-    "damageType": "fire",
-    "category": "persistent"
-}
-```
-
-The diceNumber or dieSize properties can be set in a value brackets object or ternary (see above), examples for such use are in the advanced section. Targeting a specific weapon with this rule is also explained in the advanced section.
-
-The dieSize or damageType of the base strike can also be overridden like so.
-
-```json
-{
-    "key": "DamageDice",
-    "override": {
-        "damageType": "force",
-        "dieSize": "d10"
-    },
-    "selector": "shortbow-damage"
-}
-```
-
-The dieSize can also be upgraded by 1 step, rather than specifying the specific size to change to. This example upgrades strike damage dice by one step unless they are already d8 or higher.
-
-```json
-{
-    "key": "DamageDice",
-    "override": {
-        "upgrade": true
-    },
-    "predicate": [
-        {
-            "lte": [
-                "item:damage:die:faces",
-                6
-            ]
-        }
-    ],
-    "selector": "strike-damage"
-}
-```
-
-You can also use DamageDice to alter spell damage, such as this example from Life Oracle, modifying Heal spells to use a d12.
-
-```json
-{
-    "key": "DamageDice",
-    "override": {
-        "dieSize": "d12"
-    },
-    "predicate": [
-        "item:slug:heal", {
-            "or": ["oracular-curse:stage:moderate", "oracular-curse:stage:major", "oracular-curse:stage:extreme"]
-        },
-        "all-living-targets"
-    ],
-    "selector": "spell-damage"
-}
-```
-
-### Base Speed
-
-To add a base speed value a BaseSpeed rule can be used.
-
-BaseSpeed
-```json
-{
-    "key": "BaseSpeed",
-    "selector": "fly",
-    "value": 30
-}
-```
-
-The selector for the BaseSpeed rule element differs from the list of selectors at the end of this file by omitting the "-speed" part.
-
-### Fixed Proficiency
-
-This Rule Element can be used for effects that grant a specific proficiency for a roll, as the name suggests it sets the proficiency to the given value. It appears in the game as a modifier to the skill that makes up for the difference.
-
-FixedProficiency
-```json
-{
-    "key": "FixedProficiency",
-    "selector": "athletics",
-    "value": 9
-}
-```
-
-The Fixed Proficiency Rule supports a label and a name if the label is not unique.
-
-### Strike
-
-This rule element is a bit trickier in that there are a lot of necessary fields. The easiest way to create your own custom strike would be to start from a finished strike like the monk's Tiger Claw strike here.
-
-```json
-{
-    "key": "Strike",
-    "category": "unarmed",
-    "damage": {
-        "base": {
-            "damageType": "slashing",
-            "dice": 1,
-            "die": "d8"
-        }
-    },
-    "group": "brawling",
-    "label": "Tiger Claw",
-    "traits": [
-        "agile",
-        "finesse",
-        "unarmed",
-        "nonlethal"
-    ]
-}
-```
-
-If necessary an `"ability": "int"` entry could be used for a strike that scales its to-hit with intelligence, as the "Spiritual Weapon" spell could. This works with the other 3 character ability shorthands too. To add a Flat part to the damage like an ability modifier, add an additional Flat Modifier Element.  An optional `"range"` parameter can be given to denote the range of an attack, like this example from Sprite's Spark.
-
-```json
-{
-  "category": "unarmed",
-  "damage": {
-    "base": {
-      "damageType": "mental",
-      "dice": 1,
-      "die": "d4"
-    }
-  },
-  "group": "sling",
-  "key": "Strike",
-  "label": "PF2E.SpecificRule.Sprite.SpritesSpark.Draxie",
-  "predicate": [
-    "self:heritage:draxie"
-  ],
-  "range": {
-    "max": 20
-  },
-  "traits": [
-    "unarmed"
-  ]
-}
-```
-
-If your ranged strike has an increment instead of a maximum range you can use `"increment": 30` instead of or in addition to the `max`.
-
-The strike rule element can also be used to generate a strike with specific attack and damage modifiers, mostly useful for NPCs.
-
-```json
-{
-    "damage": {
-        "base": {
-            "damageType": "bludgeoning",
-            "dice": 1,
-            "die": "d6",
-            "modifier": 6
-        }
-    },
-    "attackModifier": 10,
-    "traits": ["magic"],
-    "key": "Strike",
-    "slug": "bone-club",
-    "label": "Bone Club",
-    "predicate": ["bone-club"]
-}
-```
-
-If you have additional damage or attack modifiers to add to the strike from other abilities use FlatModifier or DamageDice rule elements as needed.
-
-### Note
-
-The Note Rule Element adds additional text to the chat output of a roll. The note rule element has a UI, but full JSONs are shown here to demonstrate the underlying structure. This example adds a reminder to all reflex saves. The text in the title field will be put into `<strong>` tags automatically
-
-```json
-{
-    "key":"Note",
-    "selector":"reflex",
-    "title": "{item|name}",
-    "text":"When you roll a success on a Reflex save, you get a critical success instead."
-}
-```
-
-This will post a note when you roll a reflex save. But you may want to only have this note show up on a successful saving throw, so there is an `outcome` option. As seen on the Bravery feature
-```json
-{
-    "key": "Note",
-    "predicate": [
-        "fear"
-    ],
-    "selector": "will",
-    "text": "When you roll a success at a Will save against a fear effect, you get a critical success instead.",
-    "title": "{item|name}",
-    "outcome": [
-        "success"
-    ]
-}
-```
-
-Now this note will only show up on fear effects where you roll a success.
-In each of these we have used `{item|name}` in the title field to auto fill in the name of the feat or feature automatically. We can go one further and use the same approach for the text itself as well
-```json
-{
-    "key":"Note",
-    "selector":"initiative",
-    "title": "{item|name}",
-    "text":"{item|system.description.value}"
-}
-```
-
-This will post the entire text of the item on every initiative roll your actor makes.
-
-### Dexterity Modifier Cap
-
-Some spells and items, while not armor, do impose a cap on the dexterity modifier. For those, a Dexterity Modifier Cap can be set per Rule Element.
-
-DexterityModifierCap
-```json
-{
-    "key": "DexterityModifierCap",
-    "value": 5
-}
-```
-
-### Sense
-
-A Rule Element for Feats, Spells, and Items that grant additional senses or increase the acuity of existing ones. For an unusual sense, a label should be provided.
-
-Sense
-```json
-{
-    "key": "Sense",
-    "selector": "darkvision"
-}
-```
-```json
-{
-    "acuity": "imprecise",
-    "key": "Sense",
-    "range": 30,
-    "selector": "scent"
-}
-```
-
-For these Rules, the Label is queried from the language database.
-
-### Weapon Potency and Striking
-
-The weapon potency and striking rule elements do basically the same as the flat modifier and damage dice rule elements, but with the additional feature of properly changing the damage rolls for things like backstabber (+2 to damage with a +3 potency rune) and deadly (more dice if striking rune).
-
-WeaponPotency
-```json
-{
-    "key": "WeaponPotency",
-    "selector": "{item|_id}-attack",
-    "value": 1
-}
-```
-
-Striking
-```json
-{
-    "key": "Striking",
-    "selector": "{item|_id}-damage",
-    "value": 1
-}
-```
-
-While handwraps are automated by the system now if you had a similar item that granted its potency and striking runes to all weapons of some type you equipped you could use these as an example:
-```json
-{
-    "key": "WeaponPotency",
-    "predicate": [
-        "unarmed"
-    ],
-    "selector": "attack",
-    "value": 1
-}
-```
-
-```json
-{
-    "key": "Striking",
-    "predicate": [
-        "unarmed"
-    ],
-    "selector": "damage",
-    "value": 1
-}
-```
-
-### Multiple Attack Penalty
-
-The Multiple Attack Penalty rule element can change the MAP Progression of specific strikes, or the character as a whole. The two sample Rule Elements implement a flurry ranger, put them on an Effect item and they'll make you hit very often
-
-```json
-{
-    "key": "MultipleAttackPenalty",
-    "predicate": [
-        "agile", "hunted-prey"
-    ],
-    "selector": "attack",
-    "value": -2
-}
-```
-
-```json
-{
-    "key": "MultipleAttackPenalty",
-    "predicate": [
-        "hunted-prey",
-        { "not": "agile" }
-    ],
-    "selector": "attack",
-    "value": -3
-}
-```
-
-### Lose Hit Points
-
-The LoseHitPoints rule element is for effects that removes current HP from an actor. The difference between this and a negative FlatModifier to hp is that this reduces the current HP on application, effectively damaging the actor. This example deals damage equal to the actor's level when the effect is added.
-
-```json
-{
-    "key": "LoseHitPoints",
-    "value": "@actor.level"
-}
-```
-
-However, the user could simply heal this damage like any other hit point loss. If you want to make the damage unrecoverable you can using `"recoverable": false"` such as this example from Quicksilver Mutagen.
-
-```json
-{
-    "key": "LoseHitPoints",
-    "recoverable": false,
-    "value": "2*@actor.level"
-}
-```
-
-### Adjust Strike
-
-AdjustStrike allows you to modify the properties of an existing strike by adding a trait from the strike. You must provide a definition for the strikes to be modified. You can define the adjustment to hit specific weapon names/slugs, such as the example below which adds the trip trait to the wolf jaws strike when flanking. The definition is structured exactly like a predicate, and can contain all the same statements.
-
-```json
-{
-    "definition": ["item:slug:wolf-jaws"],
-    "key": "AdjustStrike",
-    "mode": "add",
-    "predicate": ["self:flanking"],
-    "property": "weapon-traits",
-    "value": "trip"
-}
-```
-
-Any roll option can be used in the definition, so a rule element to add sweep to all finesse weapons can be done. Note that you want to provide the full roll option in the definition. `item:trait:finesse` instead of just `finesse`.
-
-Both `add` and `remove` are allowed modes for this rule element.
-
-### Adjust Modifier
-
-AdjustModifier allows you to take a named modifier from some source and modify it before applying it. This is useful for feats that do things like breaking stacking rules like this rule from Mountain Stance that modifies the bonus from Bracers of Armor to allow for stacking of otherwise unstackable bonuses without the need to use a separate macro.
-
-```json
-{
-    "key": "AdjustModifier",
-    "mode": "add",
-    "relabel": "PF2E.SpecificRule.MountainStance.BracersOfArmor",
-    "selector": "ac",
-    "slug": "bracers-of-armor",
-    "value": 4
-}
-```
-
-Note that this combines with the flat modifier on the Bracers of Armor
-
-```json
-{
-    "key": "FlatModifier",
-    "selector": "ac",
-    "slug": "bracers-of-armor",
-    "type": "item",
-    "value": 1
-}
-```
-
-The AdjustModifer searches for the bonus with the same selector with the same slug and adds 4. This supports add, multiply, and override so you could double a bonus, increase it by 50%, or replace it entirely with a static number as well by changing the mode. Relabel relabels the bonus, in this case it will appear as `Mountain Stance w/ Bracers of Armor` with the relabel field referring to our system localization files, but straight text in there works to provide a custom label.
-
-### Token Light
-
-The TokenLight rule element can be used to add light to a token with an effect. It should contain all the needed Foundry data for a light source, so any additional data you want to pass can be done. We suggest using a sample token to get the light looking good for you then take the values from that token to fill in the needed data for the rule element. The properties of the value object correspond with the Foundry API's [LightData](https://foundryvtt.com/api/data.LightData.html) definition. The `dim` and `bright` properties can be bracketed.
-
-```json
-{
-    "key": "TokenLight",
-    "value": {
-        "animation": {
-            "intensity": 4,
-            "speed": 1,
-            "type": "torch"
-        },
-        "bright": 20,
-        "color": "#9b7337",
-        "dim": 40,
-        "shadows": 0.2
-    }
-}
-```
-
-Here is an example that contains all of the core Foundry light data fields
-
-```json
-{
-    "key": "TokenLight",
-    "value": {
-        "animation": {
-            "intensity": 1,
-            "speed": 1,
-            "type": "lightdome"
-        },
-        "bright": 30,
-        "color": "#9b7337",
-        "dim": 0,
-        "shadows": 0,
-        "luminosity": 0.5,
-        "gradual": false,
-        "contrast": 0.5,
-        "saturation": 0,
-        "coloration": 1,
-        "angle": 360,
-        "alpha": 0.1
-    }
-}
-```
-
-### Token Name
-
-TokenName is a simple rule element that overrides a token's name. This is useful if you have a disguise effect.
-```json
-{
-    "key": "TokenName",
-    "value": "Guy Incognito"
-}
-```
-
-### Critical Specialization
-
-You can define critical specialization conditions for abilities using the CriticalSpecialization rule element. Set a predicate for the conditions they get critical specialization. Barbarian Brutality for example:
-```json
-{
-    "key": "CriticalSpecialization",
-    "predicate": ["self:effect:rage", "item:melee"]
-}
-```
-
-By default these pull the critical specialization from the weapon group of the weapon, but these can be override. Spike Launcher, for example, is a firearm but uses the bow critical specialization. So this same rule element is used to tell the system that if you meet the requirements for critical specialization the text should be that of the bow.
-
-```json
-{
-    "alternate": true,
-    "key": "CriticalSpecialization",
-    "predicate": ["item:id:{item|_id}"],
-    "text": "PF2E.Item.Weapon.CriticalSpecialization.bow"
-}
-```
-
-This is just a call to the localization path for the bow weapon specialization. You can type any text in this to define your own.
-
-### Substitute Roll
-
-The SubstituteRoll rule element allows you to manually set the result of a roll. This is mostly useful for assurance, but may be expanded to be how the system handles abilities like Devise a Stratagem, or Perfected Form.
-
-Assurance is done in two parts, one is the SubstituteRoll and the other is an AdjustModifier to remove all non proficiency modifiers.
-
-```json
-{
-    "key": "SubstituteRoll",
-    "label": "PF2E.SpecificRule.SubstituteRoll.Assurance",
-    "selector": "{item|flags.pf2e.rulesSelections.assurance}",
-    "slug": "assurance",
-    "value": 10
-}
-```
-
-```json
-{
-    "key": "AdjustModifier",
-    "predicate": [
-        "substitute:assurance",
-        { "not": "bonus:type:proficiency" }
-    ],
-    "selector": "{item|flags.pf2e.rulesSelections.assurance}",
-    "suppress": true
-}
-```
-
-The flags are set by the ChoiceSet rule element on the Assurance feat.
-
-### Martial Proficiency
-
-The MartialProficiency rule element creates a proficiency in a definable set of weapons.  This RE from the Gunslinger class for example
-
-```json
-{
-    "definition": [
-        "item:category:simple",
-        { "or": [
-            "item:group:firearm", "item:tag:crossbow"
-        ] }
-    ],
-    "key": "MartialProficiency",
-    "label": "PF2E.SpecificRule.MartialProficiency.SimpleFirearmsCrossbows",
-    "slug": "simple-firearms-crossbows",
-    "value": 2
-}
-```
-
-This creates an expert (2) proficiency in all simple firearms and crossbows. A separate AE-Like rule can then increase the proficiency to master (3) by referencing the slug provided by this RE like so:
-```json
-{
-    "key": "ActiveEffectLike",
-    "mode": "upgrade",
-    "path": "system.martial.simple-firearms-crossbows.rank",
-    "value": 3
-}
-```
-
-### ActiveEffect-Like
-
-The ActiveEffect-Like Rule Element is incredibly powerful. It is more performant, flexible, and reliable than core Foundry active effects. The values it writes are done before many of the other steps of data preparation, making it safe to set data that other rule elements can read from, however this also means that you need to consider the order of data preparation for some modifications.
-
-Some simple examples: Each feat in the barbarian dedication has this rule element on it using the `add` mode to count the number of feats taken from the dedication.
-
+Some simple examples: The system does not inherently know how many feats from an archetype you have taken, but the Barbarian Resiliency feat increases your hit points based on the number of feats you've taken from the archetype. To work around this, each feat in the barbarian archetype has this rule element on it using the `add` mode to count the number of feats taken from the dedication.
 ```json
 {
     "key": "ActiveEffectLike",
     "mode": "add",
-    "path": "system.barbarianArchetype.featCount",
+    "path": "flags.pf2e.barbarianArchetype.featCount",
     "value": 1
 }
 ```
 
-This is paired with a flat modifier rule element on the Barbarian Resiliency feat to add 3 HP for every taken feat.
+This data path did not exist before, the system creates it when the rule becomes active on an actor. If you are storing custom data like this put it under flags in actor data. The `pf2e` namespace in flags should be safe to use for most homebrew, but you can also use `flags.world` or `flags.moduleName` if you are making a module and want to be absolutely sure there won't be any conflicts between your work and things the system may do in the future. Don't store arbitrary data like this outside of flags.
+
+Once the data is written it is availabel on the actor for other rule elements (or even other modules) to us. The Barbarian Resiliency feat has this FlatModifier on it to add 3 HP for every taken feat.
 ```json
 {
     "key": "FlatModifier",
     "selector": "hp",
-    "value": "3 * @actor.system.barbarianArchetype.featCount"
+    "value": "3 * @actor.flags.pf2e.barbarianArchetype.featCount"
 }
 ```
 
-The upgrade mode can also be used to increase ranks like so
-
+A common use of AE likes is increasing proficiency. If a feat makes you trained in relgion you can upgrade the rank like so
 ```json
 {
     "key": "ActiveEffectLike",
@@ -1262,14 +504,9 @@ This rule element is able to use brackets, like this rule element from Acrobat D
 }
 ```
 
-The brackets used in this are the same as any other rule element, however care should be taken to not rely on other rule elements or active effects to modify the bracketed value.  Character level, item level, ability scores, and other values not modified by rule elements should be safe to bracket on.  Bracketing on the rank of a skill or weapon proficiency will not be safe since these are modified by other rule elements and the order of data preparation may yield unreliable results.
+The brackets used in this are the same as any other rule element, however care should be taken to not rely on other rule elements or active effects to modify the bracketed value.  Character level, item level, attribute modifiers, and other values not modified by rule elements should be safe to bracket on.  Bracketing on the rank of a skill or weapon proficiency will not be safe since these are modified by other rule elements and the order of data preparation may yield unreliable results. If you need to do this you can change the priority or even the phase of the RE. See the below section on phases and actor data preparation for more on that.
 
-The modes available for use are 'multiply', 'add', 'downgrade', 'upgrade', and 'override'.  It can write numbers, strings, and booleans and the value field accepts roll syntax similar to other rule elements.
-
-you can add a field "priority" to control the order of application of the AE-likes. The lower the value the earlier the AE like gets applied during data preparation. without specifying they will default to 10 for multiply, 20 for add, 30 for downgrade, 40 for upgrade and 50 for override, making override usually effectively ignore all other AElikes.
-
-You can also append to an array, such as adding a language to an actor like this example from the Basic Undead Benefits
-
+So far we have seen numeric operations from AE likes, but  they can also work with strings. For example, in actor data under `system.traits.languages.value` you will see an array of languages. You can use the `add` mode to append to this array, like in this example from the Basic Undead Benefits which gives the actor the necril language.
 ```json
 {
   "key": "ActiveEffectLike",
@@ -1278,6 +515,8 @@ You can also append to an array, such as adding a language to an actor like this
   "value": "necril"
 }
 ```
+
+The `remove` mode could also be used to remove a language from this list.
 
 ## Interacting with system functions ##
 
@@ -1292,7 +531,7 @@ AE like REs can also be used to set or alter actor data used by the system for o
 }
 ```
 
-This RE enables the actor to be considered flanking if any ally is adjacent to their target. The field `system.attributes.flanking.canGangUp` is read by the system when determining flanking. The value can either be an integer, which is the minimum number of allies in melee range needed to gain Flanking, or the string "animal-companion", which provides flanking if any Animal Companion is adjacent to the target. Note that this follows the RAW: the former uses melee range while the latter uses adjacent, which is not the same if the potential flanker has Reach. In this case add does not numerically sum the values, as it usually does, but appends to a list of ways to gain ally-based Flanking. The detail that some of these abilities add Flanking, some make the target Flat-footed, and some do both, is not currently accounted for.
+This RE enables the actor to be considered flanking if any ally is adjacent to their target. The field `system.attributes.flanking.canGangUp` is read by the system when determining flanking. The value can either be an integer, which in this case is the minimum number of allies in melee range needed to gain Flanking, or the string "animal-companion", which provides flanking if any Animal Companion is adjacent to the target. Note that this follows the RAW: the former uses melee range while the latter uses adjacent, which is not the same if the potential flanker has Reach. In this case add does not numerically sum the values, as it usually does, but appends to a list of ways to gain ally-based Flanking. The detail that some of these abilities add Flanking, some make the target Flat-footed, and some do both, is not currently accounted for.
 
 Other examples of this type of interaction is in the Deny Advantage feature, or on the Fetchling heritage
 
@@ -1314,12 +553,11 @@ Other examples of this type of interaction is in the Deny Advantage feature, or 
 }
 ```
 
-We do not have full documentation of all the system functions that read actor data like this.
+We do not have full documentation of all the system functions that read actor data like this, and this type of automation is generally reserved for things that cannot be handled purely by rule elements.
 
 ## More Complex AE Likes ##
 
-More complicated examples of AE like rule elements can be seen in deviant abilities. These abilities work by having "awakening" feats enhance already taken feats. So we need to know now only what feats have been taken but also which are still eligible to be awakened.
-
+More complicated examples of AE like rule elements can be seen in deviant abilities. These abilities work by having "awakening" feats enhance already taken feats. So we need to know not only what feats have been taken but also which are still eligible to be awakened.
 ```json
 {
   "key": "ActiveEffectLike",
@@ -1334,7 +572,6 @@ More complicated examples of AE like rule elements can be seen in deviant abilit
 ```
 
 This rule creates an object with two sub arrays, to work with the two levels of awakening feat. `flags.pf2e.deviantAbilities.awakenedChoices.lesser` would return `[]` in the console now. These arrays are then appended to by rules.
-
 ```json
 {
   "key": "ActiveEffectLike",
@@ -1370,7 +607,6 @@ This rule creates an object with two sub arrays, to work with the two levels of 
 ```
 
 This adds an entry to the array under the actor flags so that `flags.pf2e.deviantAbilities.awakenedChoices.lesser` returns `[{value1},{value2}]` where `{value}` are the value objects above. Then a ChoiceSet rule element can read this entire array to fill in its choices
-
 ```json
 {
   "choices": "flags.pf2e.deviantAbilities.awakenedChoices.lesser",
@@ -1407,596 +643,11 @@ will not work. It is saying to add 1 to a value that does not exist yet, and tha
 }
 ```
 
-This is similar to the `priority` field explained above, however `priority` is the priority within the given phase. If you move the phase later then it may come too late to do other calculations. For example an AE like rule element adding 2 to strength but with the phase set as `beforeRoll` will come after resolve is calculated. So you would not see a corresponding increase to the resolve points from that. When implementing abilities that clash with data preparation order you may find it very difficult to implement them as written, and should consider falling back to a toggle.
+This is similar to the `priority` field explained above, however `priority` is the priority within the given phase. If you move the phase later then it may come too late to do other calculations. For example an AE like rule element adding 1 to strength but with the phase set as `beforeRoll` will come after resolve is calculated. So you would not see a corresponding increase to the resolve points from that. When implementing abilities that clash with data preparation order you may find it very difficult to implement them as written, and should consider falling back to a toggle using the RollOption rule element.
 
+## Actor Traits
 
-### RollOption
-
-RollOption is an new extension of the AE-like rule element, but made to be easier to use for setting roll options.  It should be seen as the successor to the now depreciated SetProperty RE.  A RollOption RE has two mandatory fields: `domain` and `option`. These correspond to the place under `pf2e.flags.roll-options` that the property is set.  The option is the thing that gets predicated on in other rule elements. 
-
-```json
-{
-    "key": "RollOption",
-    "domain": "all",
-    "option": "afraid-of-dragons"
-}
-```
-
-This would set the roll option `afraid-of-dragons`, which another RE could pick up on.
-
-```json
-{
-    "key": "FlatModifier",
-    "selector": "will",
-    "value": -2,
-    "type": "circumstance",
-    "predicate": ["afraid-of-dragons"]
-}
-```
-
-You can use any domain or option, but not all types of rolls check all domains for options.  For example an Athletics roll does not check the `damage-roll` or `ac` domains.  All rolls check the `all` domain, however we want to avoid overstuffing one domain. As a general rule use `all` if unsure or if multiple types of roll will predicate off this option.  Other rule elements can be told to check non-standard domains by adding the line `"roll-options":["domain1"]"`.  Notice that the brackets indicate an array, so you can include multiple domains to check, but you must have the brackets there.
-
-You can also use RollOption to create toggleable checkboxes, as of PF2e 3.8 this takes over for the ToggleProperty rule element.
-
-```json
-{
-    "domain": "ac",
-    "key": "RollOption",
-    "option": "nimble-dodge",
-    "toggleable": true
-}
-```
-
-Like most rule elements this will take the name of the item it is on as a label, but one can be provided:
-```json
-{
-    "domain": "all",
-    "key": "RollOption",
-    "option": "afraid-of-dragons",
-    "toggleable": true,
-    "label": "Dragons are scary"
-}
-```
-
-For effects that should be defaulted to on you can set the default behavior inside the RE as well
-```json
-{
-    "domain": "all",
-    "key": "RollOption",
-    "label": "PF2E.SpecificRule.Psychic.UnleashPsyche.DamageLabel",
-    "option": "unleash-psyche-damage",
-    "toggleable": true,
-    "value": true
-}
-```
-
-RollOptions with toggles can also have suboptions, which create a selectable menu to choose from sub-options. From Spirit Instinct for example.
-
-```json
-{
-  "domain": "all",
-  "key": "RollOption",
-  "label": "PF2E.SpecificRule.Barbarian.Spirit.ToggleLabel",
-  "option": "spirit-rage",
-  "predicate": [
-    {
-      "or": [
-        "class:barbarian",
-        "feat:instinct-ability"
-      ]
-    }
-  ],
-  "suboptions": [
-    {
-      "label": "PF2E.SpecificRule.Barbarian.Spirit.PositiveDamage",
-      "value": "positive"
-    },
-    {
-      "label": "PF2E.SpecificRule.Barbarian.Spirit.NegativeDamage",
-      "value": "negative"
-    }
-  ],
-  "toggleable": true
-}
-```
-
-This damage type is then referenced in an AdjustModifier rule element
-
-```json
-{
-  "damageType": "{item|flags.pf2e.rulesSelections.spiritRage}",
-  "key": "AdjustModifier",
-  "mode": "upgrade",
-  "predicate": [
-    "spirit-rage"
-  ],
-  "selectors": [
-    "strike-damage"
-  ],
-  "slug": "rage",
-  "value": 3
-}
-```
-
-The `spiritRage` flag is set by turning the `option` field to camelCase.
-
-### Choice Set
-
-The Choice Set Rule Element is a highly flexible Rule Element, prompting a character to make a choice from a list of options. This choice is then stored as a flag on the actor, which can be referenced in other Rule Elements, using the data path "flags.pf2e.rulesSelections..".
-
-ChoiceSet 
-```json
-{
-    "key": "ChoiceSet",
-    "choices": [{
-        "label": "PF2E.TraitFire",
-        "value": "fire"
-    }, {
-        "label": "PF2E.TraitWater",
-        "value": "water"
-    }, {
-        "label": "PF2E.TraitEarth",
-        "value": "earth"
-    }, {
-        "label": "PF2E.TraitAir",
-        "value": "air"
-    }]
-}
-```
-
-Another use is for the choices to be the uuids of items. In combination with Grant Item, this is used for subclass selection, and features like the Dwarf's Clan Weapon.
- ```json
-{
-    "adjustName": false,
-    "allowedDrops": {
-        "label": "level-0 dwarf weapon",
-        "predicate": ["item:level:0", "item:trait:dwarf", "item:type:weapon"]
-    },
-    "choices": [{
-        "img": "systems/pf2e/icons/equipment/weapons/clan-dagger.webp",
-        "label": "PF2E.Weapon.Base.clan-dagger",
-        "value": "clan-dagger"
-    }, {
-        "img": "systems/pf2e/icons/equipment/weapons/clan-pistol.webp",
-        "label": "PF2E.SpecificRule.ClanWeapon.ClanPistol",
-        "value": "clan-pistol"
-    }],
-    "flag": "clanWeapon",
-    "key": "ChoiceSet",
-    "label": "PF2E.SpecificRule.ClanWeapon.Label",
-    "prompt": "PF2E.SpecificRule.ClanWeapon.Prompt",
-}
-```
-
-`"prompt"` creates a heading on the prompt, to tell the character what choice they are making.
-`"adjustName"` determines whether to edit the name of the original item to include the selection made.
-The choices are defined as an array. A label isn't needed if a uuid is supplied, as it will default to the item's name.
-`"flag"` manually sets the flag's name for the rulesSelections data path. This is useful if you do not want it to use the item's name.
-`"allowedDrops"` allows for other items to be dropped in, and defines which items are valid to be added. The "label" here is used to indicate what items can be dragged in.
-
-You can also use a `"rollOption"` field, to store the choice on the actor as a flag. This adds a prefix to the Choice, so `"rollOption":"prefix"` would create a flag of `"prefix:choice"` on the actor. This is valuable when you wish to store the choice made, for reference on other items.
-
-For an example, Canny Acumen uses a Choice Set to pick either one of the three saves, or Perception, and then an AELike to upgrade our proficiency in that choice.
-```json
-{
-    "key":"ChoiceSet",
-    "choices":[{
-        "label":"PF2E.SavesFortitude",
-        "value":"system.saves.fortitude.rank"
-    },{
-        "label":"PF2E.SavesReflex",
-        "value":"system.saves.reflex.rank"
-    },{
-        "label":"PF2E.SavesWill",
-        "value":"system.saves.will.rank"
-    },{
-        "label":"PF2E.PerceptionLabel",
-        "value":"system.attributes.perception.rank"
-    }]
-}
-```
-
-```json
-{
-    "key": "ActiveEffectLike",
-    "mode": "upgrade",
-    "path": "{item|flags.pf2e.rulesSelections.cannyAcumen}",
-    "value": {
-        "brackets": [
-            {
-                "end": 16,
-                "start": 1,
-                "value": 2
-            },
-            {
-                "start": 17,
-                "value": 3
-            }
-        ]
-    }
-}
-```
-
-This pair of rule elements would let you choose a skill then train you in that skill.
-```json
-{
-    "choices": [{
-        "label": "PF2E.SkillArcana",
-        "value": "arcana"
-    }, {
-        "label": "PF2E.SkillCrafting",
-        "value": "crafting"
-    }, {
-        "label": "PF2E.SkillNature",
-        "value": "nature"
-    }, {
-        "label": "PF2E.SkillReligion",
-        "value": "religion"
-    }, {
-        "label": "PF2E.SkillOccultism",
-        "value": "occultism"
-    }, {
-        "label": "PF2E.SkillSociety",
-        "value": "society"
-    }],
-    "key": "ChoiceSet",
-    "prompt": "PF2E.SpecificRule.Prompt.Skill",
-    "flag": "skill"
-}
-```
-
-```json
-{
-    "key": "ActiveEffectLike",
-    "mode": "upgrade",
-    "path": "system.skills.{item|flags.pf2e.rulesSelections.skill}.rank",
-    "value": 1
-}
-```
-
-As a final example for ChoiceSet take this from oracle curses, which features individual choices being predicated as well as the entire ChoiceSet itself
-```json
-{
-    "adjustName": true,
-    "choices": [{
-        "label": "PF2E.OracleCurses.Label.Minor",
-        "value": "minor"
-    }, {
-        "label": "PF2E.OracleCurses.Label.Moderate",
-        "predicate": ["class:oracle"],
-        "value": "moderate"
-    }, {
-        "label": "PF2E.OracleCurses.Label.Major",
-        "predicate": ["feature:major-curse"],
-        "value": "major"
-    }, {
-        "label": "PF2E.OracleCurses.Label.Extreme",
-        "predicate": ["feature:extreme-curse"],
-        "value": "extreme"
-    }],
-    "key": "ChoiceSet",
-    "predicate": [{
-        "or": ["class:oracle", "feat:first-revelation"]
-    }],
-    "prompt": "PF2E.UI.RuleElements.ChoiceSet.Prompt",
-    "rollOption": "oracular-curse:stage"
-}
-```
-
-It may help to break down this behavior in terms of the game rules. With oracle curses a multiclass oracle does not get the curse benefits until they take the First Revelation feat. So the entire ChoiceSet is predicated on either being an oracle as your class or having that feat. Then only oracles can access the moderate curse benefits, so that choice is predicated on being an oracle. Once the oracle is high enough level they get access to the major and extreme curse levels with the respective features so those choices are predicated on having those features. Finally it sets the stage of the curse as a roll option once chosen. So selecting the major curse adds the roll option `oracular-curse:stage:major` for feats and features to predicate on.
-
-### Grant Item
-
-The Grant Item Rule Element allows an item to be granted to a character by another item. This occurs when the item is first added to the actor, and the Rule Element will not work if added to items already on a character.
-
-The example here is the Shield Block feature for Fighter, to grant then the Shield Block general feat.
-```json
-{
-    "key": "GrantItem",
-    "uuid": "Compendium.pf2e.feats-srd.jM72TjJ965jocBV8"
-}
-```
-You can also use predicates to grant an item only to certain characters. This works like other predicates, and is useful for abilities and options granted depending on the character. Here, the Perpetual Infusion class feature grants a specific item depending on subclass. 
-```json
-{
-    "key": "GrantItem",
-    "replaceSelf": true,
-    "uuid": "Compendium.pf2e.feats-srd.7LB00jkh6JaJr3vS",
-    "predicate": ["feature:bomber"]
-}
-```
-```json
-{
-    "key": "GrantItem",
-    "replaceSelf": true,
-    "uuid": "Compendium.pf2e.feats-srd.fzvIe6FwwCuIdnjX",
-    "predicate": ["feature:chirurgeon"]
-}
-```
-"replaceSelf" is used here to delete the original item once the Rule Element item is granted.
-
-However, due to how Grant Item works, if a character is updated to meet the predicate after the rule has been added, the item still will not be granted. You can add `"reevaluateOnUpdate":true` to cause the Rule Element to check if the character meets the prerequisites at any point, at which point the GrantItem will execute. This is useful for features that grant you additional abilities if you meet their prerequisites at any point, such as Intimidating Prowess.
-
-You can also use Grant Item with Choice Set, to allow the character to choose an item from a list, and grant it to themselves. This can be seen on the Rule Elements for subclass selection, such as the Druid's Order.
-```json
-{
-    "adjustName": false,
-    "allowedDrops": {
-        "label": "level 1 druid class feature",
-        "predicate": ["item:level:1", "item:trait:druid", "item:type:feature"]
-    },
-    "choices": [{
-        "value": "Compendium.pf2e.classfeatures.POBvoXifa9HaejAg"
-    }, {
-        "value": "Compendium.pf2e.classfeatures.NdeFvIXdHwKYLiUj"
-    }, {
-        "value": "Compendium.pf2e.classfeatures.u4nlOzPj2WHkIj9l"
-    }, {
-        "value": "Compendium.pf2e.classfeatures.fKTewWlYgFuhl4KA"
-    }, {
-        "value": "Compendium.pf2e.classfeatures.acqqlYmti8D9QJi0"
-    }, {
-        "value": "Compendium.pf2e.classfeatures.FuUXyv2yBs7zRgqT"
-    }, {
-        "value": "Compendium.pf2e.classfeatures.v0EjtiwdeMj8ykI0"
-    }],
-    "key": "ChoiceSet",
-    "prompt": "Select a Druidic Order."
-}
-```
-```json
-{
-    "key":"GrantItem",
-    "uuid":"{item|flags.pf2e.rulesSelections.druidicOrder}"
-}
-```
-
-If you are granting an item that has a ChoiceSet on it you can pre-select the choice to skip the dialog, for example if a feature granted you Assurance (Performance) you could use
-```json
-{
-    "key": "GrantItem",
-    "preselectChoices": {
-        "assurance": "performance"
-    },
-    "uuid": "Compendium.pf2e.feats-srd.Assurance"
-}
-```
-
-Where the key `assurance` matches the flag of the ChoiceSet on the Assurance feat. If an item has multiple ChoiceSets you can specify all or some of the choices this way by adding to the `preselectChoices` object.
-
-You can also grant conditions, and set the badge value during the grant, this for example grants the Stupefied 2 condition when either major or extreme are set as the oracle curse stage.
-
-```json
-{
-  "alterations": [
-    {
-      "mode": "override",
-      "property": "badge-value",
-      "value": 2
-    }
-  ],
-  "key": "GrantItem",
-  "onDeleteActions": {
-    "grantee": "restrict"
-  },
-  "predicate": [
-    {
-      "or": [
-        "oracular-curse:stage:major",
-        "oracular-curse:stage:extreme"
-      ]
-    }
-  ],
-  "uuid": "Compendium.pf2e.conditionitems.e1XGnhKNSQIm5IXg"
-}
-```
-
-The `onDeleteActions` object controls the behavior on deletion of the `granter` and `grantee`. `grantee` allows you to set the behavior of the granted item, while `granter` lets you control the behavior of the granting item, in most cases `grantee` will be the property to modifiy. In this case `restrict` locks the condition in place as long as the effect granting the condition is active. Other options here are `cascade` which will delete both the granted condition and the parent effect if either are removed, `detach` which will leave the condition in place if the parent effect is removed. The default case allows for the deletion of the granted effect without affecting the parent, but removing the parent removes the granted item.
-
-You can also grant a condition "in memory", this is useful when doing something that needs re-evaluated on each actor data preparation cycle. The most notable use of this is in the Oracle curse effects.
-
-```json
-{
-    "allowDuplicate": false,
-    "alterations": [
-        {
-            "mode": "override",
-            "property": "badge-value",
-            "value": 2
-        }
-    ],
-    "inMemoryOnly": true,
-    "key": "GrantItem",
-    "onDeleteActions": {
-        "grantee": "restrict"
-    },
-    "predicate": [
-        {
-            "gte": [
-                "parent:badge:value",
-                3
-            ]
-        }
-    ],
-    "reevaluateOnUpdate": true,
-    "uuid": "Compendium.pf2e.conditionitems.Item.Stupefied"
-}
-```
-
-Here `inMemoryOnly` tells the system to grab the condition loaded in memory instead of adding it to the actor proper. This lets it grant it on a changing of the parent effect's badge value. However, these grants also cannot be further altered. So granting Frightened will lock that frightened condition onto the actor until the predicate is not true or until the granting effect is removed. So only grant things that should be immutable in this way.
-
-### Ephemeral Effect
-
-The EphemeralEffect rule element allows you to place temporary effects that apply only during some calculation. For example an ability that gave the target a penalty to saves against your spells if you are frightened would be doable by this rule element. The use of this can be seen in the system on the Surprise Attack feature, which treats your target as flat-footed if you act before them on the first round of initiative when you rolled deception or stealth for your initiative
-
-```json
-{
-    "key": "EphemeralEffect",
-    "predicate": [
-        "encounter:round:1",
-        {
-            "lt": [
-                "self:participant:initiative:rank",
-                "target:participant:initiative:rank"
-            ]
-        },
-        {
-            "or": [
-                "self:participant:initiative:stat:deception",
-                "self:participant:initiative:stat:stealth"
-            ]
-        }
-    ],
-    "selectors": [
-        "strike-attack-roll",
-        "spell-attack-roll",
-        "strike-damage",
-        "attack-spell-damage"
-    ],
-    "uuid": "Compendium.pf2e.conditionitems.AJh5ex99aV6VTggg"
-}
-```
-
-### Item Alteration
-
-The ItemAlteration rule element allows you to point to other items and alter specific properties of those items. For example these two rule elements from the Shield Ally feature.
-
-```json
-{
-    "itemType": "armor",
-    "key": "ItemAlteration",
-    "mode": "add",
-    "predicate": [
-        "item:category:shield",
-        "item:equipped"
-    ],
-    "property": "hardness",
-    "value": 2
-}
-```
-```json
-{
-    "itemType": "armor",
-    "key": "ItemAlteration",
-    "mode": "multiply",
-    "predicate": [
-        "item:category:shield",
-        "item:equipped"
-    ],
-    "property": "hp-max",
-    "value": 1.5
-}
-```
-
-These point to an equipped shield and alter the max HP and hardness properties of that item. You can also modify the recovery DC of persistent damage, such as this from a Barbazu which makes persistent bleed damage require a DC 20 check to recover from.
-
-```json
-{
-    "itemType": "condition",
-    "key": "ItemAlteration",
-    "mode": "upgrade",
-    "predicate": [
-        "item:damage:type:bleed"
-    ],
-    "property": "pd-recovery-dc",
-    "value": 20
-}
-```
-
-Right now the valid list of alteration properties is limited to this:
-
-```json
-"ac-bonus"
-"badge-max"
-"badge-value"
-"category"
-"hardness"
-"hp-max"
-"pd-recovery-dc"
-"persistent-damage"
-"rarity"
-"frequency-max"
-"frequency-per"
-"other-tags"
-```
-
-## Effect Rule Elements
-
-While these Rule Elements can be used anywhere, just like the rest, they are usually used for temporary Effects and for technical reasons work better when used on an Effect item than with a toggleable RollOption.
-
-### Temp HP
-
-Just as the name implies this Rule element adds Temporary HP to a character the moment the effect is added. Many Temp HP Effects derive their value from player stats, the Rage Element is a prime example of how this can be done with the system. The first example is from the Aeon Stone (Pink Rhomboid).
-
-TempHP
-```json
-{
-    "key": "TempHP",
-    "value": 15
-}
-```
-```json
-{
-    "key": "TempHP",
-    "value": "@actor.level + @actor.abilities.con.mod"
-}
-```
-
-### Token Effect Icon
-
-This will apply an effect icon to the token it is applied to.
-
-By Default the Effect Icon is the Icon of the Item/feat/Effect that carries the Rule element, to change that an additional field can be used.
-```json
-{
-    "key": "TokenEffectIcon",
-    "value": "systems/pf2e/icons/spells/all-is-one-one-is-all.jpg"
-}
-```
-
-### Token Image
-
-This rule element will change the token of an actor to the boar token that is included in the system. It is useful for Wild Shape or can be customized to set expressions on PCs per effect item.
-
-TokenImage
-```json
-{
-    "key": "TokenImage",
-    "value": "systems/pf2e/icons/bestiary-1/boar.webp"
-}
-```
-
-You can also predicate the image change
-```json
-{
-    "key": "TokenImage",
-    "value": "images/doggo_form.webp",
-    "predicate": ["self:effect:animal-form-canine"]
-}
-```
-
-You can also specify a token scale in this rule element, this is useful for token art that breaks the borders of the square.
-```json
-{
-    "key": "TokenImage",
-    "value": "images/tokens/big-wings.webp",
-    "scale": 2.5
-}
-```
-
-### Creature Size
-
-This rule element can be used on a 2nd level enlarge spell effect to resize an actor and its token. Removing the item with this rule element will reset the size to the original token size again.
-
-CreatureSize
-```json
-{
-    "key": "CreatureSize",
-    "value": "large"
-}
-```
-
-### Adding Actor Traits
+The ActorTraits rule element lets you add or remove actor traits.
 ```json
 {
   "key": "ActorTraits",
@@ -2004,86 +655,180 @@ CreatureSize
 }
 ```
 
-### Roll Twice (Fortune or Misfortune)
-
-You can use the RollTwice rule element to automatically set fortune or misfortune effects.
-
 ```json
 {
-    "key": "RollTwice",
-    "keep": "higher",
-    "selector": "attack-roll"
+  "key": "ActorTraits",
+  "remove": ["humanoid"]
 }
 ```
 
-By default if the source is an effect item then the effect will auto expire after a single roll is made. This behavior can be overriden by setting `"removeAfterRoll": false` in the rule element.
+## Adjust Degree of Success
 
-### Token Mark
-TokenMark is a simple, yet powerful Rule Element that can be used to mark a token, which can be used as a predicate for other rule elements. For example, Devise a Strategem uses this rule element:
+The AdjustDegreeOfSuccess rule element changes the outcome of a roll from what the normal result would otherwise produce. This is useful for abilities like "when you roll a success on a fortitude save you get a critical success instead".
 
+Adjustment can be `two-degrees-better`, `one-degree-better`, `one-degree-worse`, `two-degrees-worse`, `to-critical-failure`, `to-failure`, `to-success`, or `to-critical-success`.
+
+Example (Juggernaut Feat):  
 ```json
 {
-  "key": "TokenMark",
-  "slug": "devise-a-stratagem"
-}
-```
-
-Then other rule elements can predicate on `target:mark:devise-a-strategem`
-
-```json
-{
-  "key": "SubstituteRoll",
-  "predicate": [
-    {
-      "or": [
-        "devise-a-stratagem",
-        "target:mark:devise-a-stratagem"
-      ]
+    "key": "AdjustDegreeOfSuccess",
+    "selector": "fortitude",
+    "adjustment": {
+        "success": "one-degree-better"
     }
-  ],
-  "removeAfterRoll": "if-enabled",
-  "required": true,
-  "selector": "strike-attack-roll",
-  "slug": "devise-a-stratagem",
-  "value": "@item.badge.value"
 }
 ```
+
+Example (Risky Surgery Feat):  
+```json
+{
+    "key": "AdjustDegreeOfSuccess",
+    "selector": "medicine",
+    "predicate": ["risky-surgery"],
+    "adjustment": {
+        "success": "one-degree-better"
+    }
+}
+```
+
+You can also increase more than one at a time, like this
+```json
+{
+    "key": "AdjustDegreeOfSuccess",
+    "selector": "fortitude",
+    "adjustment": {
+        "success": "one-degree-better",
+        "failure": "two-degrees-better",
+        "ctitical-failure": "to-critical-success"
+    }
+}
+```
+
+## Adjust Modifier
+
+AdjustModifier allows you to take a modifier and change it before it applyies. Take for example, a feat that added one damage to all strikes and doubled that bonus against unholy targets.
+```json
+{
+    "key": "FlatModifier",
+    "selector": "strike-damage",
+    "value": 1,
+    "slug": "some-modifier"
+}
+```
+
+We could do a second flat modifier to add another 1, but it would show up twice in the damage roll dialog, and we would need to make it more complicated to avoid having two labels on rolls. Instead, AdjustModifier lets us just double it by specifying the slug to target.
 
 ```json
 {
-  "key": "SubstituteRoll",
-  "predicate": [
-    "feat:athletic-strategist",
-    {
-      "or": [
-        "devise-a-stratagem",
-        "target:mark:devise-a-stratagem"
-      ]
-    },
-    {
-      "or": [
-        "action:disarm",
-        "action:grapple",
-        "action:shove",
-        "action:trip"
-      ]
-    }
-  ],
-  "removeAfterRoll": "if-enabled",
-  "required": true,
-  "selector": "athletics",
-  "slug": "devise-a-strategem",
-  "value": "@item.badge.value"
+    "key": "AdjustModifier",
+    "selector": "strike-damage",
+    "slug": "some-modifier",
+    "value": 2,
+    "mode": "multiply"
 }
 ```
 
-When the effect is applied to a token, a UI notification will appear at the top of the screen giving you 15 seconds to select a target by hovering a token a pressing T if one is not already targeted, or making the currently targeted token the marked token. If no target is selected within 15 seconds, the selection will timeout and the effect will not be applied. If you are targeting your marked token then the roll option `target:mark:<slug>` will be included in the roll data.
+This is also useful for feats that do things like breaking stacking rules like this rule from Mountain Stance that modifies the bonus from Bracers of Armor to allow for stacking of otherwise unstackable bonuses without the need to use a separate macro. We can also relabel the modifier as we modify it, in this case it will appear as `Mountain Stance w/ Bracers of Armor` when you look in the AC breakdown.
 
-## Advanced Rule Element Controls
+```json
+{
+    "key": "AdjustModifier",
+    "mode": "add",
+    "selector": "ac",
+    "relabel": "Mountain Stance w/ Bracers of Armor",
+    "slug": "bracers-of-armor",
+    "value": 4
+}
+```
 
-### Auras
+Note that this combines with the flat modifier on the Bracers of Armor
 
-This rule element lets you create an aura template, which applies a specified effect to the relevant targets
+```json
+{
+    "key": "FlatModifier",
+    "selector": "ac",
+    "slug": "bracers-of-armor",
+    "type": "item",
+    "value": 1
+}
+```
+
+The AdjustModifer searches for the bonus with the same selector with the same slug and adds 4. This supports `add`, `multiply`, and `override` so you could double a bonus, increase it by 50%, or replace it entirely with a static number as well by changing the mode. 
+
+Modifiers can be suppressed, or referred to by type. Like in this rule that would suppress all circumstance modifiers on any statistic (With no selector it applies to everything).
+```json
+{
+    "key": "AdjustModifier",
+    "predicate": [
+        "bonus:type:circumstance"
+    ],
+    "suppress": true
+}
+```
+
+We can also change the damage type of a modifier, such as turning the bonus damage from weapon specialization to fire damage.
+```json
+{
+    "key": "AdjustModifier",
+    "selector": "strike-damage",
+    "slug": "weapon-specialization",
+    "damageType": "fire"
+}
+```
+
+## Adjust Strike
+
+AdjustStrike allows you to modify the properties of an existing strike by adding a trait from the strike. You must provide a definition for the strikes to be modified. You can define the adjustment to hit specific weapon names/slugs, such as the example below which adds the trip trait to the wolf jaws strike when flanking. The definition is structured exactly like a predicate, and can contain all the same statements.
+```json
+{
+    "definition": ["item:slug:wolf-jaws"],
+    "key": "AdjustStrike",
+    "mode": "add",
+    "predicate": ["self:flanking"],
+    "property": "weapon-traits",
+    "value": "trip"
+}
+```
+
+Any roll option can be used in the definition, so a rule element to add sweep to all finesse weapons can be done. Note that you want to provide the full roll option in the definition. `item:trait:finesse` instead of just `finesse`. Both `add` and `remove` are allowed modes for this rule element.
+
+The difference between the definition and the predicate is the definition tells the system what set of strikes to apply the adjustment to, while the predicate tells Foundry when the rule should be active.
+
+You can also add precious materials to strikes
+```json
+{
+    "key": "AdjustStrike",
+    "mode": "add",
+    "property": "materials",
+    "value": "cold-iron"
+}
+```
+
+Or alter the range of a strike
+```json
+{
+    "key": "AdjustStrike",
+    "mode": "upgrade",
+    "property": "range-increment",
+    "value": 60,
+    "definition": ["item:slug:foxfire"]
+}
+```
+
+It can also be used to add property runes
+```json
+{
+    "key": "AdjustStrike",
+    "mode": "add",
+    "property": "property-runes",
+    "value": "flaming",
+    "definition": ["item:trait:unarmed"]
+}
+```
+
+## Aura
+
+This rule element lets you create an aura around an actor, which applies a specified effect to the relevant targets. The rule has a full UI as its form, so direct manipulation of the JSON is not generally needed but is still documented here.
 ```json
 {
   "effects": [
@@ -2168,40 +913,1632 @@ There are several options for controlling the appearance of an aura:
 
 Seen above are the defaults for a video file: `appearance.texture.loop` and `appearance.texture.playbackRate` are omitted if `appearance.texture.src` is an image file path. `appearance.highlight.color` dynamically defaults to the user's configured color (owning player's if applicable, otherwise the first active GM's). `appearance.texture.scale` is relative to the `radius`, with a value of 1 stretching or shrinking the asset to the aura's perimeter. `appearance.border` can be set to `null` to skip drawing it entirely. Like any rule element, if a default value is desired it can simply be omitted.
 
-### Bracket using Item Attribute
+## Base Speed
 
-This Rule Element uses brackets that do not depend on the players level but on the carrier items level instead (In this case the Spell Effect for Heroism)
+In the system if you have a +5 bonus to all your speeds, that does not give you a swim, fly, or climb speed if you didnd't already have them. To add a new base speed, or override an existing base speed value a BaseSpeed rule can be used.
 ```json
 {
-    "key": "FlatModifier",
-    "label": "Heroism",
-    "selector": "saving-throw",
-    "type": "status",
+    "key": "BaseSpeed",
+    "selector": "fly",
+    "value": 30
+}
+```
+
+The selector is simply the speed type: `land`, `fly`, `climb`, `swim`, or `burrow`. A higher base speed will override a lower one, so a feat that granted a 10 foot swim speed would be overriden by one that added a 20 foot swim speed.
+
+## Battle Form
+
+This is the most complex single rule element in the system, complex enough that it [has its own page](https://github.com/foundryvtt/pf2e/wiki/Quickstart-guide-for-the-BattleForm-rule-element)
+
+
+## Choice Set
+
+The Choice Set Rule Element is a highly flexible Rule Element, prompting a character to make a choice from an array of options. This choice is then stored as a flag on the item, which can be referenced in other Rule Elements on the same item, using the data path `flags.pf2e.rulesSelections.flagName`.
+```json
+{
+    "key": "ChoiceSet",
+    "choices": [{
+        "label": "Fire",
+        "value": "fire"
+    }, {
+        "label": "Water",
+        "value": "water"
+    }, {
+        "label": "Earth",
+        "value": "earth"
+    }, {
+        "label": "Air",
+        "value": "air"
+    }],
+    "flag": "element"
+}
+```
+
+Another use is for the choices to be the uuids of items. In combination with GrantItem, this lets you select a feat then grant it.
+ ```json
+{
+    "adjustName": false,
+    "choices": [{
+        "value": {
+            "UUID": "Compendium.pf2e.feats-srd.Item.xqAdXRd2gSQcqp5E"
+        }
+    }, {
+        "value": {
+            "UUID": "Compendium.pf2e.feats-srd.7LB00jkh6JaJr3vS"
+        }
+    }],
+    "key": "ChoiceSet",
+    "prompt": "Select a feat",
+    "flag": "feat"
+}
+```
+
+```json
+{
+    "key": "GrantItem",
+    "uuid": "{item|flags.pf2e.rulesSelections.feat}"
+}
+```
+
+`"prompt"` creates a heading on the prompt, to tell the character what choice they are making.
+`"adjustName"` determines whether to edit the name of the original item to include the selection made.
+The choices are defined as an array. A label isn't needed if a uuid is supplied, as it will default to the item's name.
+`"flag"` manually sets the flag's name for the rulesSelections data path. This is useful if you do not want it to use the item's name.
+
+You can also use a `"rollOption"` field, to store the choice on the actor as a flag. This adds a prefix to the Choice, so `"rollOption":"prefix"` would create a flag of `"prefix:choice"` on the actor. This is valuable when you wish to store the choice made, for reference on other items.
+
+Canny Acumen uses a Choice Set to pick either one of the three saves, or Perception, and then an AELike to upgrade our proficiency in that choice.
+```json
+{
+    "key":"ChoiceSet",
+    "choices":[{
+        "label":"Fortitude",
+        "value":"system.saves.fortitude.rank"
+    },{
+        "label":"Reflex",
+        "value":"system.saves.reflex.rank"
+    },{
+        "label":"Will",
+        "value":"system.saves.will.rank"
+    },{
+        "label":"Perception",
+        "value":"system.attributes.perception.rank"
+    }]
+}
+```
+
+```json
+{
+    "key": "ActiveEffectLike",
+    "mode": "upgrade",
+    "path": "{item|flags.pf2e.rulesSelections.cannyAcumen}",
     "value": {
         "brackets": [
             {
-                "end":5,
-                "start":3,
-                "value":1
+                "end": 16,
+                "start": 1,
+                "value": 2
             },
             {
-                "end":8,
-                "start":6,
-                "value":2
-            },
-            {
-                "start":9,
-                "value":3
+                "start": 17,
+                "value": 3
             }
-        ],
-        "field": "item|system.level.value"
+        ]
     }
 }
 ```
 
-### Character stats in value formula
+Because the path is different the whole path is set as the value. But if you are making selections between things that have a common path you can just store the small section of the path that is different. This pair of rule elements would let you choose a skill then train you in that skill.
+```json
+{
+    "choices": [{
+        "label": "Arcana",
+        "value": "arc"
+    }, {
+        "label": "Crafting",
+        "value": "cra"
+    }, {
+        "label": "Nature",
+        "value": "nat"
+    }, {
+        "label": "Religion",
+        "value": "rel"
+    }, {
+        "label": "Occultism",
+        "value": "occ"
+    }, {
+        "label": "Society",
+        "value": "soc"
+    }],
+    "key": "ChoiceSet",
+    "prompt": "Select a skill",
+    "flag": "skill"
+}
+```
 
-in a value, the @ notation can be used to query anything in an Actor or Item.
+```json
+{
+    "key": "ActiveEffectLike",
+    "mode": "upgrade",
+    "path": "system.skills.{item|flags.pf2e.rulesSelections.skill}.rank",
+    "value": 1
+}
+```
+
+Here we resolved the flag in the middle of a larger string for the path.
+
+Choice values can also be objects. This example has you pick a terrain and gain a resistance and weakness based on that choice.
+```json
+{
+    "choices": [{
+        "label": "Forest",
+        "value": {
+            "resistance": "poison",
+            "weakness": "fire"
+        }
+    }, {
+        "label": "Ocean",
+        "value": {
+            "resistance": "fire",
+            "weakness": "electricity"
+        }
+    }, {
+        "Desert"
+        "value": {
+            "resistance": "cold",
+            "weakness": "fire"
+        }
+    }],
+    "key": "ChoiceSet",
+    "prompt": "Select a terrain",
+    "flag": "terrain"
+}
+```
+
+This is paired with two other rules to add the weakness and resistance, the value for each are stored under the flag name.
+```json
+{
+    "key": "weakness",
+    "type": "{item|flags.pf2e.rulesSelections.terrain.weakness}",
+    "value": 5
+}
+```
+
+```json
+{
+    "key": "resistance",
+    "type": "{item|flags.pf2e.rulesSelections.terrain.resistance}",
+    "value": 5
+}
+```
+
+If you need access to the choice value on another item you will need to either use the `rollOption` parameter, or use an ActiveEffectLike rule element to write the choice to actor data.
+
+If a choice should be locked behind some condition we can add a predicate to the choices. For example this is from Battlezoo Ancestries Year of Monsters, on a feat that can be taken twice, each time picking a different unarmed strike
+```json
+{
+    "choices": [{
+        "label": "Claw",
+        "value": "claw",
+        "predicate": [{
+            "not": "demonic-strikes:claw"
+        }]
+    }, {
+        "label": "Jaws",
+        "value": "jaws",
+        "predicate": [{
+            "not": "demonic-strikes:jaws"
+        }]
+    }],
+    "key": "ChoiceSet",
+    "prompt": "Select an unarmed strike",
+    "rollOption": "demonic-strikes"
+}
+```
+
+The first time the feat is taken the user sees both choices, and it sets a roll option for that strike. The second time it is taken the player only has one choice and the system skips the dialog, choosing the remaining option automatically.
+
+Choice sets can also filter items from compendium for you, for example if you want to give the user a choice of any level 1 ancestry feat that matches their ancestry.
+```json
+{
+    "adjustName": false,
+    "choices": {
+        "filter": [
+            "item:level:1",
+            "item:category:ancestry",
+            "item:trait:{actor|system.details.ancestry.trait}"
+        ],
+        "itemType": "feat"
+    },
+    "key": "ChoiceSet",
+    "prompt": "Select an ancestry feat"
+}
+```
+
+The filter object completely replaces the array that normally is used for the choices, the array for `"filter": []` works just like a predicate does. The system will automatically remove items the actor already has from the filtered choices, so you won't see duplicate feats in the list.
+
+## Crafting Entry
+
+The CraftingEntry rule element is out of scope for this document, due to its inflexibility and rather hardcoded nature. See the alchemist Advanced Alchemy feature for an example of its use.
+
+## Creature Size
+
+The CreatureSize rule element lets you change the size of an actor.
+```json
+{
+  "key": "CreatureSize",
+  "reach": {
+    "override": 10
+  },
+  "resizeEquipment": true,
+  "value": "large"
+}
+```
+
+The only fields that are necessary is the key and value, but `resizeEquipment` lets you also change the equipment size at the same time, and the override for reach lets you give the actor reach for flanking calculations. Remember than in PF2e reach and size are not inherently linked.
+
+## Critical Specialization
+
+You can define critical specialization conditions for abilities using the CriticalSpecialization rule element. Set a predicate for the conditions they get critical specialization. Barbarian Brutality for example:
+```json
+{
+    "key": "CriticalSpecialization",
+    "predicate": ["self:effect:rage", "item:melee"]
+}
+```
+
+By default these pull the critical specialization from the weapon group of the weapon, but these can be override. Spike Launcher, for example, is a firearm but uses the bow critical specialization. So this same rule element is used to tell the system that if you meet the requirements for critical specialization the text should be that of the bow.
+```json
+{
+    "alternate": true,
+    "key": "CriticalSpecialization",
+    "predicate": ["item:id:{item|_id}"],
+    "text": "PF2E.Item.Weapon.CriticalSpecialization.bow"
+}
+```
+
+This is just a call to the localization path for the bow weapon specialization. You can type any text in this to define your own.
+```json
+{
+    "alternate": true,
+    "key": "CriticalSpecialization",
+    "predicate": ["item:id:{item|_id}"],
+    "text": "You knock the target back 15 feet"
+}
+```
+
+## Damage Dice
+
+A Damage Dice Rule element adds additional dice to damage or critical damage rolls. This example adds 3d6 piercing damage to a critical strike with an improvised weapon.
+```json
+{
+    "critical": true,
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 3,
+    "dieSize": "d6",
+    "damageType": "piercing",
+    "predicate": [
+        "item:tag:improvised"
+    ],
+    "label": "Shattering Strike"
+}
+```
+
+`"critical": true` makes the dice only add on a critical hit, there is no way to add dice only to non-critical hits, or add dice that apply to all hits that don't double on a critical. Rules wise anything added only on a critical is not doubled, everything else is doubled.
+
+`dieSize` and `damageType` can be omitted to add additional damage dice of the type and size that the weapon already has to the damage. You can also set the damage category to be `persistent`, `precision`, or `splash`. Note that DamageDice uses `category` rather than `damageCategory` like FlatModifier uses.
+```json
+{
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "fire",
+    "category": "persistent"
+}
+```
+
+The diceNumber or dieSize properties can be set in a value brackets object or ternary, like this example from Vicious Swing (formerly Power Attack)
+```json
+{
+    "key": "DamageDice",
+    "predicate": [
+        "melee",
+        "vicious-swing"
+    ],
+    "selector": "damage",
+    "value": {
+        "brackets": [{
+            "end": 9,
+            "value": {
+                "diceNumber": 1
+            }
+        }, {
+            "end": 17,
+            "start": 10,
+            "value": {
+                "diceNumber": 2
+            }
+        }, {
+            "start": 18,
+            "value": {
+                "diceNumber": 3
+            }
+        }]
+    }
+}
+```
+
+The dieSize or damageType of the base strike can also be overridden like so.
+```json
+{
+    "key": "DamageDice",
+    "override": {
+        "damageType": "force",
+        "dieSize": "d10"
+    },
+    "selector": "shortbow-damage"
+}
+```
+
+The dieSize can also be upgraded by 1 step, rather than specifying the specific size to change to. This example upgrades strike damage dice by one step unless they are already d8 or higher.
+```json
+{
+    "key": "DamageDice",
+    "override": {
+        "upgrade": true
+    },
+    "predicate": [
+        {
+            "lte": [
+                "item:damage:die:faces",
+                6
+            ]
+        }
+    ],
+    "selector": "strike-damage"
+}
+```
+
+You can also use DamageDice to alter spell damage, such as this example from Life Oracle, modifying Heal spells to use a d12.
+```json
+{
+    "key": "DamageDice",
+    "override": {
+        "dieSize": "d12"
+    },
+    "predicate": [
+        "item:slug:heal",
+        {
+            "or": [
+                "oracular-curse:stage:moderate",
+                "oracular-curse:stage:major",
+                "oracular-curse:stage:extreme"
+            ]
+        },
+        "all-living-targets"
+    ],
+    "selector": "spell-damage"
+}
+```
+
+## Dexterity Modifier Cap
+
+Some items impose a cap on the dexterity modifier. Armor has this included in the details tab, so it's not necessary to use a rule element for that. But for other effects we can use the Dexterity Modifier Cap rule element.
+```json
+{
+    "key": "DexterityModifierCap",
+    "value": 5
+}
+```
+
+## Ephemeral Effect
+
+The EphemeralEffect rule element allows you to place temporary effects that apply only during some calculation. The use of this can be seen in the system on the Surprise Attack feature, which treats your target as off-guard if you act before them on the first round of initiative when you rolled deception or stealth for your initiative
+```json
+{
+    "key": "EphemeralEffect",
+    "predicate": [
+        "encounter:round:1",
+        {
+            "lt": [
+                "self:participant:initiative:rank",
+                "target:participant:initiative:rank"
+            ]
+        },
+        {
+            "or": [
+                "self:participant:initiative:stat:deception",
+                "self:participant:initiative:stat:stealth"
+            ]
+        }
+    ],
+    "selectors": [
+        "strike-attack-roll",
+        "spell-attack-roll",
+        "strike-damage",
+        "attack-spell-damage"
+    ],
+    "uuid": "Compendium.pf2e.conditionitems.AJh5ex99aV6VTggg"
+}
+```
+
+Ephemeral effects only exist during the data preparation cycle, so you will see their results in rolls but you won't see the targeted effect on the actor. The above rule affects the target of your roll, but it is also possible to send an EphemeralEffect to the origin of a roll. For example, this would make an attacker enfeebled 1 for the incoming strike.
+```json
+{
+  "key": "EphemeralEffect",
+  "affects": "origin",
+  "selectors": [
+    "strike-attack-roll"
+  ],
+  "uuid": "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7"
+}
+```
+
+We can also apply an alteration to the effect
+```json
+{
+    "key": "EphemeralEffect",
+    "affects": "origin",
+    "selectors": [
+        "strike-attack-roll"
+    ],
+    "uuid": "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7",
+    "alterations": [{
+        "mode": "override",
+        "property": "badge-value",
+        "value": 2
+    }]
+}
+```
+
+You can also have an effect applied when the target takes damage, such as this from Holy Castigation
+```json
+{
+    "key": "EphemeralEffect",
+    "predicate": [
+        "item:type:spell",
+        "item:slug:heal",
+        "target:trait:fiend"
+    ],
+    "selectors": [
+        "damage-received"
+    ],
+    "uuid": "Compendium.pf2e.feat-effects.Item.142QRyK2aPIrJu48"
+}
+```
+
+## Fast Healing and Regeneration
+
+The FastHealing rule element can provide a reminder that you have fast healing active on the character. This rule element has a UI, which covers all the properties of the rule.
+
+This example would give the actor fast healing equal to twice the item level for example, like the Life Boost spell.
+```json
+{
+    "key": "FastHealing",
+    "value": "@item.level * 2"
+}
+```
+
+Regeneration is given by the same rule element, and can have `deactivatedBy` added as an array
+```json
+{
+    "key": "FastHealing",
+    "value": 2,
+    "type": "regeneration",
+    "deactivatedBy": [
+        "acid",
+        "fire"
+    ]
+}
+```
+
+## Fixed Proficiency
+
+This Rule Element can be used for effects that grant a specific proficiency modifier for a roll, as the name suggests it sets the proficiency to the given value. It appears in the game as a modifier to the skill that makes up for the difference.
+
+FixedProficiency
+```json
+{
+    "key": "FixedProficiency",
+    "selector": "athletics",
+    "value": 9
+}
+```
+
+The Fixed Proficiency Rule supports a label and a name if the label is not unique.
+
+
+## Flat Modifier
+
+FlatModifier allows us to add flat values to checks, damage rolls, or statistics. It has a UI which covers most of the functions of the rule element, but some still require editing the full JSON object.
+
+![image](https://user-images.githubusercontent.com/80183198/193498532-a732f5d6-e7c5-4cee-ab91-83ab173c97e5.png)
+
+The UI supports easily building out bracketed values, which may be easier for people than writing a ternary expression.
+```json
+{
+    "key": "FlatModifier",
+    "selector": "damage",
+    "value": {
+        "brackets": [{
+            "end": 6,
+            "value": 2
+        }, {
+            "start": 7,
+            "end": 14,
+            "value": 6
+        }, {
+            "start": 15,
+            "value": 12
+        }]
+    }
+}
+```
+
+The damage selector applies to all damage rolls, including rolls from inline buttons or spells. If we want to restrict it down farther we can with the `strike-damage` selector, such as this example which adds 2 damage to any non-agile strike.
+```json
+{
+    "key": "FlatModifier",
+    "selector": "strike-damage",
+    "predicate": [
+        {"not": "item:trait:agile"}
+    ],
+    "value": 2
+}
+```
+
+You can also store the selectors of a FlatModifier as an array, this has the benefit of letting you compact several rule elements into one, like this example from Courageous Anthem
+```json
+{
+    "key": "FlatModifier",
+    "selector": [
+        "attack",
+        "damage"
+    ],
+    "type": "status",
+    "value": 1
+}
+```
+
+Since both attack and damage get the same bonus we can combine them to the same RE. We can't include Courageous Anthem's bonus to saves though as that is predicated on fear effects, while the attack and damage bonuses are not. Predicates would apply to all selectors.
+
+If you have multiple flat modifiers to the same selector from the same item then you need to set a `slug` property. This lets Foundry tell the difference between each of the bonuses. Say we have one item (Daredevil's Boots) with both of these modifiers on it.
+```json
+{
+    "key": "FlatModifier",
+    "selector": "acrobatics",
+    "type": "item",
+    "value": 1
+}
+```
+
+```json
+{
+    "key": "FlatModifier",
+    "selector": "acrobatics",
+    "type": "circumstance",
+    "value": 2,
+    "predicate": ["action:tumble-through"]
+}
+```
+
+The normal stacking rules would let these stack, and the predicate restricts it down so that acrobatics gets a total of +1 but the tumble through action specifically gets a total +3. However, when we test it we would find that only the first rule applies to our tumble through checks. The reason is because both of these modifiers are given a slug which should uniquely identify them. By default the system gives each one the slug of the item they are on: `daredevils-boots`. Since both are active on the same roll the system starts by throwing out duplicated slugs. We can avoid this by adding a unique slug to either of them.
+```json
+{
+    "key": "FlatModifier",
+    "selector": "acrobatics",
+    "type": "circumstance",
+    "value": 2,
+    "predicate": ["action:tumble-through"],
+    "slug": "daredevils-boots-tumble-through"
+}
+```
+
+The actual slug we use is arbitrary, as long as it is unique. If you find yourself needing to use this though it will help to use a slug that is descriptive, as it can help make it easier to target with an AdjustModifier.
+
+When adding damage we can specify the damage type
+```json
+{
+    "key": "FlatModifier",
+    "selector": "strike-damage",
+    "damageType": "acid",
+    "value": 3
+}
+```
+
+Note however that `precision`, `persistent`, and `splash` are not damage types, they are a damage category. We can use `damageCategory` to set these.
+```json
+{
+    "key": "FlatModifier",
+    "selector": "strike-damage",
+    "damageCategory": "precision",
+    "value": 3
+}
+```
+
+```json
+{
+    "key": "FlatModifier",
+    "selector": "strike-damage",
+    "damageCategory": "splash",
+    "damageType": "fire",
+    "value": 3
+}
+```
+
+You can also interact with the badge value of an effect in a couple ways. First is directly referencing the value, for example this is the rule element on the Frightened condition
+```json
+{
+  "key": "FlatModifier",
+  "selector": "all",
+  "slug": "frightened",
+  "type": "status",
+  "value": "-@item.badge.value"
+}
+```
+
+FlatModifier also has a property to allow the effect to expire on use
+```json
+{
+  "key": "FlatModifier",
+  "removeAfterRoll": true,
+  "selector": "attack",
+  "type": "status",
+  "value": 1
+}
+```
+
+This would expire the effect after the next roll. If the effect should only expire on a roll when the modifier is actually active (such as with Guidance) then instead of the boolean we can use the string `"if-enabled"`
+```json
+{
+  "key": "FlatModifier",
+  "predicate": [
+    "guidance"
+  ],
+  "removeAfterRoll": "if-enabled",
+  "selector": [
+    "attack",
+    "perception",
+    "saving-throw",
+    "skill-check"
+  ],
+  "type": "status",
+  "value": 1
+}
+```
+
+
+## Grant Item
+
+The Grant Item Rule Element allows an item to be granted to a character by another item. This occurs when the item is first added to the actor, and the Rule Element will not work if added to items already on a character.
+
+The example here is the Shield Block feature for Fighter, to grant then the Shield Block general feat.
+```json
+{
+    "key": "GrantItem",
+    "uuid": "Compendium.pf2e.feats-srd.jM72TjJ965jocBV8"
+}
+```
+You can also use predicates to grant an item only to certain characters. This works like other predicates, and is useful for abilities and options granted depending on the character. Here, the Perpetual Infusion class feature grants a specific item depending on subclass. 
+```json
+{
+    "key": "GrantItem",
+    "uuid": "Compendium.pf2e.feats-srd.7LB00jkh6JaJr3vS",
+    "predicate": ["feature:bomber"]
+}
+```
+```json
+{
+    "key": "GrantItem",
+    "uuid": "Compendium.pf2e.feats-srd.fzvIe6FwwCuIdnjX",
+    "predicate": ["feature:chirurgeon"]
+}
+```
+"replaceSelf" is used here to delete the original item once the Rule Element item is granted.
+
+However, due to how Grant Item works, if a character is updated to meet the predicate after the rule has been added, the item still will not be granted. You can add `"reevaluateOnUpdate":true` to cause the Rule Element to check if the character meets the prerequisites at any point, at which point the GrantItem will execute. This is useful for features that grant you additional abilities if you meet their prerequisites at any point, such as Intimidating Prowess.
+
+You can also use Grant Item with Choice Set, to allow the character to choose an item from a list, and grant it to themselves. This can be seen on the Rule Elements for subclass selection, such as the Druid's Order.
+```json
+{
+  "adjustName": false,
+  "choices": {
+    "filter": [
+      "item:tag:druid-order"
+    ]
+  },
+  "flag": "druidicOrder",
+  "key": "ChoiceSet",
+  "prompt": "PF2E.SpecificRule.Druid.DruidicOrder.Prompt"
+}
+```
+```json
+{
+    "key":"GrantItem",
+    "uuid":"{item|flags.pf2e.rulesSelections.druidicOrder}"
+}
+```
+
+If you are granting an item that has a ChoiceSet on it you can pre-select the choice to skip the dialog, for example if a feature granted you Assurance (Performance) you could use
+```json
+{
+    "key": "GrantItem",
+    "preselectChoices": {
+        "assurance": "performance"
+    },
+    "uuid": "Compendium.pf2e.feats-srd.W6Gl9ePmItfDHji0"
+}
+```
+
+Where the key `assurance` matches the flag of the ChoiceSet on the Assurance feat. If an item has multiple ChoiceSets you can specify all or some of the choices this way by adding to the `preselectChoices` object.
+
+You can also grant conditions, and set the badge value during the grant, this for example grants the Stupefied 2 condition when either major or extreme are set as the oracle curse stage.
+
+```json
+{
+    "alterations": [{
+        "mode": "override",
+        "property": "badge-value",
+        "value": 2
+    }],
+    "key": "GrantItem",
+    "onDeleteActions": {
+        "grantee": "restrict"
+    },
+    "predicate": [{
+        "or": [
+            "oracular-curse:stage:major",
+            "oracular-curse:stage:extreme"
+        ]
+    }],
+    "uuid": "Compendium.pf2e.conditionitems.e1XGnhKNSQIm5IXg"
+}
+```
+
+The `onDeleteActions` object controls the behavior on deletion of the `granter` and `grantee`. `grantee` allows you to set the behavior of the granted item, while `granter` lets you control the behavior of the granting item, in most cases `grantee` will be the property to modifiy. In this case `restrict` locks the condition in place as long as the effect granting the condition is active. Other options here are `cascade` which will delete both the granted condition and the parent effect if either are removed, `detach` which will leave the condition in place if the parent effect is removed. The default case allows for the deletion of the granted effect without affecting the parent, but removing the parent removes the granted item.
+
+You can also grant a condition "in memory", this is useful when doing something that needs re-evaluated on each actor data preparation cycle. The most notable use of this is in the Oracle curse effects.
+
+```json
+{
+    "allowDuplicate": false,
+    "alterations": [{
+        "mode": "override",
+        "property": "badge-value",
+        "value": 2
+    }],
+    "inMemoryOnly": true,
+    "key": "GrantItem",
+    "onDeleteActions": {
+        "grantee": "restrict"
+    },
+    "predicate": [{
+        "gte": [
+            "parent:badge:value",
+            3
+        ]
+    }],
+    "reevaluateOnUpdate": true,
+    "uuid": "Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg"
+}
+
+```
+
+Here `inMemoryOnly` tells the system to grab the condition loaded in memory instead of adding it to the actor proper. This lets it grant it on a changing of the parent effect's badge value. However, these grants also cannot be further altered. So granting Frightened will lock that frightened condition onto the actor until the predicate is not true or until the granting effect is removed. So only grant things that should be immutable in this way.
+
+## Lose Hit Points
+
+The LoseHitPoints rule element is for effects that removes current HP from an actor. The difference between this and a negative FlatModifier to hp is that this reduces the current HP on application, effectively damaging the actor. This example deals damage equal to the actor's level when the effect is added.
+```json
+{
+    "key": "LoseHitPoints",
+    "value": "@actor.level"
+}
+```
+
+However, the user could simply heal this damage like any other hit point loss. If you want to make the damage unrecoverable you can using `"recoverable": false"` such as this example from Quicksilver Mutagen.
+```json
+{
+    "key": "LoseHitPoints",
+    "recoverable": false,
+    "value": "2*@actor.level"
+}
+```
+
+## Item Alteration
+
+The ItemAlteration rule element allows you to point to other items and alter specific properties of those items. For example these two rule elements from the Shield Ally feature.
+
+```json
+{
+    "itemType": "armor",
+    "key": "ItemAlteration",
+    "mode": "add",
+    "predicate": [
+        "item:category:shield",
+        "item:equipped"
+    ],
+    "property": "hardness",
+    "value": 2
+}
+```
+```json
+{
+    "itemType": "armor",
+    "key": "ItemAlteration",
+    "mode": "multiply",
+    "predicate": [
+        "item:category:shield",
+        "item:equipped"
+    ],
+    "property": "hp-max",
+    "value": 1.5
+}
+```
+
+These point to an equipped shield and alter the max HP and hardness properties of that item. You can also modify the recovery DC of persistent damage, such as this from a Barbazu which makes persistent bleed damage require a DC 20 check to recover from.
+
+```json
+{
+    "itemType": "condition",
+    "key": "ItemAlteration",
+    "mode": "upgrade",
+    "predicate": [
+        "item:damage:type:bleed"
+    ],
+    "property": "pd-recovery-dc",
+    "value": 20
+}
+```
+
+Right now the valid list of alteration properties is limited to this:
+
+```json
+"ac-bonus"
+"badge-max"
+"badge-value"
+"category"
+"hardness"
+"hp-max"
+"pd-recovery-dc"
+"persistent-damage"
+"rarity"
+"frequency-max"
+"frequency-per"
+"other-tags"
+```
+
+## Immunity, Weakness, Resistance
+
+You can add immunity, weakness, resistance (IWR) to a creature with rule elements.  The automation for application of damage is not complete yet but this rule element lets you easily track your IWR.  Using any of them is quite straightforward.
+
+example (fire weakness)
+```json
+{
+    "key": "Weakness",
+    "type": "fire",
+    "value": 5
+}
+```
+
+But they can also be handed roll syntax to evaluate the value.
+
+example (negative resist equal to half level minimum 1)
+```json
+{
+    "key": "Resistance",
+    "type": "negative",
+    "value": "max(1,floor(@actor.level/2))"
+}
+```
+
+Immunity can be to a damage type or a condition.
+
+example (bleed immunity)
+```json
+{
+    "key": "Immunity",
+    "type": "bleed"
+}
+```
+
+You can also set exceptions.
+
+example (resist all except force, ghost touch, and positive)
+```json
+{
+    "key": "Resistance",
+    "type": "all-damage",
+    "value": 5,
+    "exceptions": [
+      "force",
+      "ghost-touch",
+      "positive"
+    ]
+}
+```
+
+You cannot set the type to a damage type or condition that does not exist however, if you added a resistance to "holy" damage the resistance would not appear, but changing the type to "good" would allow it to show up.  Unique resistances, such as resistance 10 to ranged weapons or to strikes from dragons are not automatable at this time.
+
+You can also use this rule element to remove an immunity. For example, if you have a creature with the construct trait the system will automatically add immunities tied to that trait to the actor. But this rule element would remove the healing immunity.
+
+```json
+{
+  "key": "Immunity",
+  "mode": "remove",
+  "type": [
+    "healing"
+  ]
+}
+```
+
+You can also create custom weaknesses or resistances. Such as the Channel Protection Amulet, which gives resistance 5 to the vitality or void damage from heal and harm spells.
+```json
+{
+    "definition": [{
+        "or": [{
+            "and": [
+                "self:mode:living",
+                "item:type:spell",
+                "item:slug:harm"
+            ]
+        }, {
+            "and": [
+                "self:mode:undead",
+                "item:type:spell",
+                "item:slug:heal"
+            ]
+        }]
+    }],
+    "key": "Resistance",
+    "label": "Channel Protection",
+    "type": "custom",
+    "value": 5
+}
+```
+
+Exceptions can also be made as custom objects, such as resistance to physical except for magical silver (dawnsilver also counts as silver).
+```json
+{
+  "exceptions": [
+    {
+      "definition": [
+        "item:magical",
+        {
+          "or": [
+            "damage:material:dawnsilver",
+            "damage:material:silver"
+          ]
+        }
+      ],
+      "label": "Magical Silver"
+    }
+  ],
+  "key": "Resistance",
+  "type": "physical",
+  "value": 7
+}
+```
+
+## Martial Proficiency
+
+The MartialProficiency rule element creates a proficiency in a definable set of weapons. This RE from the Gunslinger class for example
+
+```json
+{
+    "definition": [
+        "item:category:simple",
+        { "or": [
+            "item:group:firearm", "item:tag:crossbow"
+        ] }
+    ],
+    "key": "MartialProficiency",
+    "label": "PF2E.SpecificRule.MartialProficiency.SimpleFirearmsCrossbows",
+    "slug": "simple-firearms-crossbows",
+    "value": 2
+}
+```
+
+This creates an expert (2) proficiency in all simple firearms and crossbows. A separate AE-Like rule can then increase the proficiency to master (3) by referencing the slug provided by this RE like so:
+```json
+{
+    "key": "ActiveEffectLike",
+    "mode": "upgrade",
+    "path": "system.martial.simple-firearms-crossbows.rank",
+    "value": 3
+}
+```
+
+Another example from the Dwarven Weapon Familiarity feat shows how this rule can be used to treat a group of weapons as a different category, this will make the system treat each of the qualifying weapons as simple weapons.
+```json
+{
+    "definition": [{
+        "or": [{
+                "and": [
+                    "item:trait:dwarf",
+                    "item:category:martial"
+                ]
+            },
+            "item:base:battle-axe",
+            "item:base:warhammer",
+            "item:base:pick"
+        ]
+    }],
+    "key": "MartialProficiency",
+    "label": "PF2E.SpecificRule.MartialProficiency.MartialDwarfWeapons",
+    "sameAs": "simple",
+    "slug": "martial-dwarf-weapons"
+}
+```
+
+## Multiple Attack Penalty
+
+The Multiple Attack Penalty rule element can change the MAP Progression of specific strikes, or the character as a whole. The two sample Rule Elements implement a flurry ranger, put them on an Effect item and they'll make you hit very often
+```json
+{
+    "key": "MultipleAttackPenalty",
+    "predicate": [
+        "agile", "hunted-prey"
+    ],
+    "selector": "attack",
+    "value": -2
+}
+```
+
+```json
+{
+    "key": "MultipleAttackPenalty",
+    "predicate": [
+        "hunted-prey",
+        { "not": "agile" }
+    ],
+    "selector": "attack",
+    "value": -3
+}
+```
+
+Some things to be aware of when using this rule element: First is that MAP is calculated before target roll options are acquired, so you cannot change the MAP value based on your target. Second is that this rule works by presenting the system with a new MAP modifier and the system will always take the best modifier availabel. So to handle things that *increase* MAP you would want to use the AdjustModifier rule element with the slug `multiple-attack-penalty`.
+
+## Note
+
+The Note Rule Element adds additional text to the chat output of a roll. The note rule element has a UI, but full JSONs are shown here to demonstrate the underlying structure. This example adds a reminder to all reflex saves. The text in the title field will be put into `<strong>` tags automatically
+
+```json
+{
+    "key":"Note",
+    "selector":"reflex",
+    "title": "{item|name}",
+    "text":"When you roll a success on a Reflex save, you get a critical success instead."
+}
+```
+
+This will post a note when you roll a reflex save. But you may want to only have this note show up on a successful saving throw, so there is an `outcome` option. As seen on the Bravery feature
+```json
+{
+    "key": "Note",
+    "predicate": [
+        "fear"
+    ],
+    "selector": "will",
+    "text": "When you roll a success at a Will save against a fear effect, you get a critical success instead.",
+    "title": "{item|name}",
+    "outcome": [
+        "success"
+    ]
+}
+```
+
+Now this note will only show up on fear effects where you roll a success.
+In each of these we have used `{item|name}` in the title field to auto fill in the name of the feat or feature automatically. We can go one further and use the same approach for the text itself as well, here we've added a free action icon before the description to remind the user that it is a free action.
+```json
+{
+    "key":"Note",
+    "selector":"initiative",
+    "title": "{item|name}",
+    "text":"<span class=\"action-glyph\">f</span> {item|description}"
+}
+```
+
+This will post the entire text of the item on every initiative roll your actor makes.
+
+## Roll Option
+
+RollOption allows you to create new and arbitrary roll options, and lets you add them as toggles on the sheet. A RollOption RE has two mandatory fields: `domain` and `option`. These correspond to the place under `pf2e.flags.roll-options` that the property is set.  The option is the thing that gets predicated on in other rule elements. 
+```json
+{
+    "key": "RollOption",
+    "domain": "all",
+    "option": "afraid-of-dragons"
+}
+```
+
+This would set the roll option `afraid-of-dragons`, which another RE could pick up on.
+```json
+{
+    "key": "FlatModifier",
+    "selector": "will",
+    "value": -2,
+    "type": "circumstance",
+    "predicate": ["afraid-of-dragons"]
+}
+```
+
+You can use any domain or option, but not all types of rolls check all domains for options.  For example an Athletics roll does not check the `damage-roll` or `ac` domains.  All rolls check the `all` domain, however we want to avoid overstuffing one domain. As a general rule use `all` if unsure or if multiple types of roll will predicate off this option.  Other rule elements can be told to check non-standard domains by adding the line `"roll-options":["domain1"]"`.  Notice that the brackets indicate an array, so you can include multiple domains to check, but you must have the brackets there.
+
+You can also use RollOption to create toggleable checkboxes.
+```json
+{
+    "domain": "ac",
+    "key": "RollOption",
+    "option": "nimble-dodge",
+    "toggleable": true
+}
+```
+
+Like most rule elements this will take the name of the item it is on as a label, but one can be provided:
+```json
+{
+    "domain": "all",
+    "key": "RollOption",
+    "option": "afraid-of-dragons",
+    "toggleable": true,
+    "label": "Dragons are scary"
+}
+```
+
+For effects that should be defaulted to on you can set the default behavior inside the RE as well
+```json
+{
+    "domain": "all",
+    "key": "RollOption",
+    "label": "PF2E.SpecificRule.Psychic.UnleashPsyche.DamageLabel",
+    "option": "unleash-psyche-damage",
+    "toggleable": true,
+    "value": true
+}
+```
+
+RollOptions with toggles can also have suboptions, which create a selectable menu to choose from sub-options. From Spirit Instinct for example.
+```json
+{
+  "domain": "all",
+  "key": "RollOption",
+  "label": "PF2E.SpecificRule.Barbarian.Spirit.ToggleLabel",
+  "option": "spirit-rage",
+  "predicate": [
+    {
+      "or": [
+        "class:barbarian",
+        "feat:instinct-ability"
+      ]
+    }
+  ],
+  "suboptions": [
+    {
+      "label": "Vitality Damage",
+      "value": "vitality"
+    },
+    {
+      "label": "Void Damage",
+      "value": "void"
+    }
+  ],
+  "toggleable": true
+}
+```
+
+This damage type is then referenced in an AdjustModifier rule element
+```json
+{
+  "damageType": "{item|flags.pf2e.rulesSelections.spiritRage}",
+  "key": "AdjustModifier",
+  "mode": "upgrade",
+  "predicate": [
+    "spirit-rage"
+  ],
+  "selectors": [
+    "strike-damage"
+  ],
+  "slug": "rage",
+  "value": 3
+}
+```
+
+The `spiritRage` flag is set by turning the `option` field to camel case. Since flags are item data they should be camel case, while roll options are always kebab case.
+
+Suboptions must be strings, even if the value is a number
+```json
+{
+    "domain": "all",
+    "key": "RollOption",
+    "option": "extra-power",
+    "suboptions": [{
+        "label": "Critical Success",
+        "value": "2"
+    }, {
+        "label": "Success",
+        "value": "1"
+    }],
+    "label": "Extra Power",
+    "toggleable": true
+}
+```
+
+When referenced using `@item.flags.pf2e.rulesSelections.extraPower` this would be coerced to a number.
+
+Toggles can be set to `alwaysActive`
+```json
+{
+    "key": "RollOption",
+    "option": "brass-dwarf",
+    "suboptions": [{
+        "label": "PF2E.TraitAcid",
+        "value": "acid"
+    }, {
+        "label": "PF2E.TraitCold",
+        "value": "cold"
+    }, {
+        "label": "PF2E.TraitElectricity",
+        "value": "electricity"
+    }, {
+        "label": "PF2E.TraitFire",
+        "value": "fire"
+    }, {
+        "label": "PF2E.TraitMental",
+        "value": "mental"
+    }, {
+        "label": "PF2E.TraitPoison",
+        "value": "poison"
+    }, {
+        "label": "PF2E.TraitSonic",
+        "value": "sonic"
+    }],
+    "toggleable": true,
+    "alwaysActive": true,
+    "label": "Brass Dwarf Resistance"
+}
+```
+
+You can predicate suboptions just like you can predicate a choice in a ChoiceSet.
+```json
+{
+    "domain": "all",
+    "key": "RollOption",
+    "option": "spirit-striking-damage",
+    "label": "Spirit Striking Damage",
+    "suboptions": [{
+        "label": "PF2E.TraitAcid",
+        "value": "acid",
+        "predicate": [
+            "feature:restless-as-the-tide",
+            "feat:dominion-signifier"
+        ]
+    }, {
+        "label": "PF2E.TraitBludgeoning",
+        "value": "bludgeoning",
+        "predicate": [{
+            "not": "feature:whose-cry-is-thunder"
+        }]
+    }],
+    "toggleable": true,
+    "alwaysActive": true
+}
+```
+
+You can also make the toggle disabled but still visible, including setting the value when disabled.
+```json
+{
+    "disabledIf": [{
+        "not": "self:effect:panache"
+    }],
+    "disabledValue": false,
+    "domain": "all",
+    "key": "RollOption",
+    "label": "PF2E.SpecificRule.Swashbuckler.Finisher.Label",
+    "option": "finisher",
+    "suboptions": [{
+        "label": "PF2E.SpecificRule.Swashbuckler.Finisher.Basic",
+        "value": "basic"
+    }, {
+        "label": "PF2E.SpecificRule.Swashbuckler.Finisher.Confident",
+        "predicate": [
+            "feature:confident-finisher"
+        ],
+        "value": "confident"
+    }],
+    "toggleable": true
+}
+```
+
+## Roll Twice
+
+You can use the RollTwice rule element to automatically set fortune or misfortune effects.
+
+```json
+{
+    "key": "RollTwice",
+    "keep": "higher",
+    "selector": "attack-roll"
+}
+```
+
+By default if the source is an effect item then the effect will auto expire after a single roll is made. This behavior can be overriden by setting `"removeAfterRoll": false` in the rule element.
+
+## Sense
+
+A Rule Element for Feats, Spells, and Items that grant additional senses or increase the acuity of existing ones.
+```json
+{
+    "key": "Sense",
+    "selector": "darkvision"
+}
+```
+
+```json
+{
+    "key": "Sense",
+    "selector": "lowLightVision"
+}
+```
+
+```json
+{
+    "acuity": "imprecise",
+    "key": "Sense",
+    "range": 30,
+    "selector": "scent"
+}
+```
+
+For these Rules, the Label is queried from the language database.
+
+## Special Statistic
+
+SpecialStatistic lets you define a new statistic on an actor. Statistics are the things that you can roll or roll against, like a skill, save, ac, etc. These can extend from an existing statistic, like the deviant abilities extending from the better of your class DC or spell DC.
+```json
+{
+    "extends": "class-spell",
+    "key": "SpecialStatistic",
+    "label": "PF2E.SpecificRule.DeviantAbilities.Label",
+    "slug": "deviant",
+    "type": "attack-roll"
+}
+```
+
+Normally your class DC does not make rolls, but if you use an inline button like `@Check[type:class]` you can make a roll with it. However, class DC doesn't make attack rolls, so an actor under the effects of Courageous Anthem would not get the bonus to attack that should be granted from that. By extending `class-spell` we not only get the proper value on all actors but we also gave it the `type` of `attack-roll` which will allow it to pick up proper automation. Now we can make inline rolls with this using `@Check[type:deviant]`. 
+
+The type defaults to `check`, but can be `simple`, `check`, or `attack-roll`.
+
+You can also extend a specific class DC, such as the kineticist class DC
+```json
+{
+    "extends": "kineticist",
+    "key": "SpecialStatistic",
+    "label": "PF2E.TraitImpulse",
+    "slug": "impulse",
+    "type": "attack-roll"
+}
+```
+
+This is needed to target just the impulse attack rolls with a Gate Attentuator.
+```json
+{
+    "key": "FlatModifier",
+    "predicate": [{
+        "or": [
+            "class:kineticist",
+            "feat:kineticist-dedication"
+        ]
+    }],
+    "selector": "impulse-attack-roll",
+    "type": "item",
+    "value": 1
+}
+```
+
+SpecialStatistic can also be used to build a statistic from scratch. For example, if we wanted to create a new "Counteract" statistic that an actor is trained in we could do this with these rules.
+```json
+{
+    "key": "SpecialStatistic",
+    "label": "Counteract",
+    "slug": "counteract",
+    "type": "check",
+    "attribute": "cha"
+}
+```
+
+```json
+{
+    "key": "FlatModifier",
+    "selector": "counteract",
+    "value": "2 + @actor.level",
+    "type": "proficiency",
+    "label": "Proficiency"
+}
+```
+
+The FlatModifier adds in the equivalent of a trained proficiency to the roll.
+
+## Strike
+
+This rule element is a bit trickier in that there are a lot of necessary fields. The easiest way to create your own custom strike would be to start from a finished strike like the monk's Tiger Claw strike here.
+```json
+{
+    "key": "Strike",
+    "category": "unarmed",
+    "damage": {
+        "base": {
+            "damageType": "slashing",
+            "dice": 1,
+            "die": "d8"
+        }
+    },
+    "group": "brawling",
+    "label": "Tiger Claw",
+    "traits": [
+        "agile",
+        "finesse",
+        "unarmed",
+        "nonlethal"
+    ]
+}
+```
+
+If necessary an `"ability": "int"` entry could be used for a strike that scales its to-hit with intelligence, as the "Spiritual Weapon" spell could. This works with the other 3 character ability shorthands too. To add a Flat part to the damage like an ability modifier, add an additional Flat Modifier Element.
+```json
+{
+    "category": "unarmed",
+    "damage": {
+        "base": {
+            "damageType": "mental",
+            "dice": 1,
+            "die": "d4"
+        }
+    },
+    "ability": "int",
+    "group": "brawling",
+    "key": "Strike",
+    "label": "Smart Punch",
+    "traits": [
+        "unarmed"
+    ]
+}
+```
+
+An optional `"range"` parameter can be given to denote the range of an attack, like this example from Sprite's Spark.
+```json
+{
+    "category": "unarmed",
+    "damage": {
+        "base": {
+            "damageType": "mental",
+            "dice": 1,
+            "die": "d4"
+        }
+    },
+    "group": "sling",
+    "key": "Strike",
+    "label": "PF2E.SpecificRule.Sprite.SpritesSpark.Draxie",
+    "predicate": [
+        "self:heritage:draxie"
+    ],
+    "range": {
+        "max": 20
+    },
+    "traits": [
+        "unarmed"
+    ]
+}
+```
+
+If your ranged strike has an increment instead of a maximum range you can use `"increment": 30` instead of or in addition to the `max`.
+
+The strike rule element can also be used to generate a strike with specific attack and damage modifiers, mostly useful for NPCs.
+```json
+{
+    "damage": {
+        "base": {
+            "damageType": "bludgeoning",
+            "dice": 1,
+            "die": "d6",
+            "modifier": 6
+        }
+    },
+    "attackModifier": 10,
+    "traits": ["magic"],
+    "key": "Strike",
+    "slug": "bone-club",
+    "label": "Bone Club",
+    "predicate": ["bone-club"]
+}
+```
+
+If you have additional damage or attack modifiers to add to the strike from other abilities use FlatModifier or DamageDice rule elements as needed.
+
+You can also add roll options that are not themselves traits using `"options": ["strike-from-dragon-ancestry"]`. Other rules elements can then predicate off of this roll option.
+
+## Striking
+
+The Striking rule element adds striking runes to a strike. This increases the number of weapon damage dice and handles more automation that simply adding a DamageDice rule element can. Dice added with DamageDice would not increase the damage from Gravity Weapon, or from deadly weapons, while Striking runes do. The values can be `1`, `2`, or `3` for striking, greater striking, and major striking respectively.
+```json
+{
+    "key": "Striking",
+    "selector": "{item|_id}-damage",
+    "value": 1
+}
+```
+
+```json
+{
+    "key": "Striking",
+    "predicate": [
+        "target:trait:plant",
+        "item:group:axe"
+    ],
+    "selector": "damage",
+    "value": 3
+}
+```
+
+## Substitute Roll
+
+The SubstituteRoll rule element allows you to manually set the result of a roll. This is mostly useful for assurance, but may be expanded to be how the system handles abilities like Devise a Stratagem, or Perfected Form.
+
+Assurance is done in two parts, one is the SubstituteRoll and the other is an AdjustModifier to remove all non proficiency modifiers.
+
+```json
+{
+    "key": "SubstituteRoll",
+    "label": "PF2E.SpecificRule.SubstituteRoll.Assurance",
+    "selector": "{item|flags.pf2e.rulesSelections.assurance}",
+    "slug": "assurance",
+    "value": 10
+}
+```
+
+```json
+{
+    "key": "AdjustModifier",
+    "predicate": [
+        "substitute:assurance",
+        { "not": "bonus:type:proficiency" }
+    ],
+    "selector": "{item|flags.pf2e.rulesSelections.assurance}",
+    "suppress": true
+}
+```
+
+The flags are set by the ChoiceSet rule element on the Assurance feat.
+
+Another example in the system is the Devise a Stratagem effect. This effect has a formula counter of `1d20` so it rolls a d20 when added to the actor, then references that badge value to substitute if the target is marked with the TokenMark rule element. This also shows that we can force the substitution and remove it after the roll.
+```json
+{
+    "key": "SubstituteRoll",
+    "predicate": [
+        "target:mark:devise-a-stratagem"
+    ],
+    "removeAfterRoll": "if-enabled",
+    "required": true,
+    "selector": "strike-attack-roll",
+    "slug": "devise-a-stratagem",
+    "value": "@item.badge.value"
+}
+```
+
+The chat card created from this roll has a bit of extra context on it, allowing the damage button from that roll to enable the extra damage from Strategic Strike by predicating on `"check:substitution:devise-a-stratagem"` which uses the slug of the substitution.
+
+## Temp HP
+
+Just as the name implies this Rule element adds Temporary HP to a character the moment the effect is added. Many Temp HP Effects derive their value from player stats, the Rage Element is a prime example of how this can be done with the system. The first example is from the Aeon Stone (Pink Rhomboid).
+```json
+{
+    "key": "TempHP",
+    "value": 15
+}
+```
+
 ```json
 {
     "key": "TempHP",
@@ -2209,140 +2546,211 @@ in a value, the @ notation can be used to query anything in an Actor or Item.
 }
 ```
 
-### Bracketed Properties
-
-"value": {"brackets":[]} can be used to edit properties that are not the value property by declaring the properties in an object under "value". This example acts as a diceNumber Property on the lowest level of the Rule ELement.
+You can also specify events for the temporary HP to be added on, like this from Arcane Cascade for the Inexorable Iron hybrid study.
 ```json
 {
-    "key": "DamageDice",
-    "predicate": [
-            "melee",
-            "power-attack"
-    ],
-    "selector": "damage",
+  "events": {
+    "onCreate": true,
+    "onTurnStart": true
+  },
+  "key": "TempHP",
+  "predicate": [
+    "feature:inexorable-iron",
+    "self:weapon:melee",
+    "self:weapon:hands-held:2"
+  ],
+  "value": "max(floor(@actor.level / 2), 1)"
+}
+```
+
+These will refresh when the item is added to the actor and at the start of each turn. These are the only two events currently supported.
+
+## Token Effect Icon
+
+This will apply an effect icon to the token it is applied to.
+
+By Default the Effect Icon is the Icon of the Item/feat/Effect that carries the Rule element, to change that an additional field can be used.
+```json
+{
+    "key": "TokenEffectIcon",
+    "value": "systems/pf2e/icons/spells/all-is-one-one-is-all.jpg"
+}
+```
+
+## Token Image
+
+This rule element will change the token of an actor to the boar token that is included in the system. It is useful for Wild Shape or can be customized to set expressions on PCs per effect item.
+
+TokenImage
+```json
+{
+    "key": "TokenImage",
+    "value": "systems/pf2e/icons/bestiary-1/boar.webp"
+}
+```
+
+You can also predicate the image change
+```json
+{
+    "key": "TokenImage",
+    "value": "images/doggo_form.webp",
+    "predicate": ["self:effect:animal-form-canine"]
+}
+```
+
+You can also specify a token scale in this rule element, this is useful for token art that breaks the borders of the square.
+```json
+{
+    "key": "TokenImage",
+    "value": "images/tokens/big-wings.webp",
+    "scale": 2.5
+}
+```
+
+This can also be used to apply a tint or change the alpha of a token, this could be used to simulate the effect of a token going underwater for example.
+```json
+{
+  "key": "TokenImage",
+  "value": "{actor|prototypeToken.texture.src}",
+  "tint": "#3bde97",
+  "alpha": 0.9
+}
+```
+
+Here the value points back to the currently set token image for the prototype token. Unfortunately multiple token image rules won't work together, and Foundry will just take the last one applied.
+
+## Token Light
+
+The TokenLight rule element can be used to add light to a token with an effect. It has a full UI that makes adding it and configuring any poart of it easy. But the full JSON objects are presented here to show how it works.
+```json
+{
+    "key": "TokenLight",
     "value": {
-        "brackets": [
-            {
-                "end": 9,
-                "value": {
-                    "diceNumber": 1
-                }
-            },
-            {
-                "end": 17,
-                "start": 10,
-                "value": {
-                    "diceNumber": 2
-                }
-            },
-            {
-                "start": 18,
-                "value": {
-                    "diceNumber": 3
-                }
-            }
-        ]
+        "animation": {
+            "intensity": 4,
+            "speed": 1,
+            "type": "torch"
+        },
+        "bright": 20,
+        "color": "#9b7337",
+        "dim": 40,
+        "shadows": 0.2
     }
 }
 ```
 
-### Damage Dice override
-
-It is possible to override damage dice properties by using an override field. In this case the Rule element will model the effect of a critical fatal d12 strike against a creature that is immune to critical damage, by increasing the number of dice by one undeclared (weapon) die and the range of the die to d12, regardless of the base damage die size.
 ```json
 {
-    "key": "DamageDice",
-    "selector": "{item|_id}-damage",
-    "critical": true,
-    "diceNumber": 1,
-    "override": {
-        "dieSize": "d12"
+    "key": "TokenLight",
+    "value": {
+        "animation": {
+            "intensity": 1,
+            "speed": 1,
+            "type": "lightdome"
+        },
+        "bright": 30,
+        "color": "#9b7337",
+        "dim": 0,
+        "shadows": 0,
+        "luminosity": 0.5,
+        "gradual": false,
+        "contrast": 0.5,
+        "saturation": 0,
+        "coloration": 1,
+        "angle": 360,
+        "alpha": 0.1
     }
 }
 ```
 
-### Advanced Selectors
-
-To edit rolls derived from an item (only strikes and damage right now) you can prepend the selector with either a "slugified" version of the name (only small letters and "-") or the ID of the item. If you place the rule on the item you can use "{item|_id}" as part of the selector, this will be translated to the items ID without the hassle to look it up and is portable between items.
+## Token Mark
+TokenMark is a simple, yet powerful Rule Element that can be used to mark a token, which can be used as a predicate for other rule elements. For example, Devise a Strategem uses this rule element:
 ```json
 {
-    "key": "DamageDice",
-    "selector": "{item|_id}-damage",
-    "diceNumber": 1,
-    "dieSize": "d4",
-    "damageType": "fire",
+  "key": "TokenMark",
+  "slug": "devise-a-stratagem"
+}
+```
+
+Then other rule elements can predicate on `target:mark:devise-a-strategem`
+```json
+{
+  "key": "SubstituteRoll",
+  "predicate": [
+    {
+      "or": [
+        "devise-a-stratagem",
+        "target:mark:devise-a-stratagem"
+      ]
+    }
+  ],
+  "removeAfterRoll": "if-enabled",
+  "required": true,
+  "selector": "strike-attack-roll",
+  "slug": "devise-a-stratagem",
+  "value": "@item.badge.value"
+}
+```
+
+```json
+{
+  "key": "SubstituteRoll",
+  "predicate": [
+    "feat:athletic-strategist",
+    {
+      "or": [
+        "devise-a-stratagem",
+        "target:mark:devise-a-stratagem"
+      ]
+    },
+    {
+      "or": [
+        "action:disarm",
+        "action:grapple",
+        "action:shove",
+        "action:trip"
+      ]
+    }
+  ],
+  "removeAfterRoll": "if-enabled",
+  "required": true,
+  "selector": "athletics",
+  "slug": "devise-a-strategem",
+  "value": "@item.badge.value"
+}
+```
+
+When the effect is applied to a token, a UI notification will appear at the top of the screen giving you 15 seconds to select a target by hovering a token a pressing T if one is not already targeted, or making the currently targeted token the marked token. If no target is selected within 15 seconds, the selection will timeout and the effect will not be applied. If you are targeting your marked token then the roll option `target:mark:<slug>` will be included in the roll data.
+
+
+## Token Name
+
+TokenName is a simple rule element that overrides a token's name. This is useful if you have a disguise effect.
+```json
+{
+    "key": "TokenName",
+    "value": "Guy Incognito"
+}
+```
+
+## Weapon Potency
+
+WeaponPotency adds a potency rune to a strike. This is different than simply adding an item bonus using FlatModifier because certain effects scale based on the currently applied potency rune specifically.
+```json
+{
+    "key": "WeaponPotency",
+    "selector": "{item|_id}-attack",
+    "value": 1
+}
+```
+
+```json
+{
+    "key": "WeaponPotency",
     "predicate": [
-            "on-fire"
-        ],
-    "label": "Ignited"
-}
-```
-Another way to prepend the selector is to use the "slugified" name of the weapon group or the weapon name like these:
-```json
-{
-    "key": "FlatModifier",
-    "selector": "brawling-weapon-group-damage",
-    "value": 1,
-    "label": "Ignited"
-}
-```
-
-```json
-{
-    "selector":"smoking-sword-damage",
-    "critical":false,
-    "key":"DamageDice",
-    "diceNumber":1,
-    "dieSize":"d6",
-    "damageType":"fire",
-    "label":"Stoke Flames"
-}
-```
-
-### Predicate by proficiency
-
-Some Rule Elements should only work if the character uses a specific proficiency, this can be done with brackets over "actor.system.skills.ath.rank" or with predicates. An Example is the Rangers Masterful Hunter Feature.
-```json
-{
-    "domain": "ranged-attack-roll",
-    "key": "RollOption",
-    "option": "ignore-range-penalty:3",
-    "predicate": ["hunted-prey", {
-        "gte": ["item:proficiency:rank", 3]
-    }]
-}
-```
-
-### Options vs. Traits for Strikes 
-
-For Strike rules elements, you can add options, e.g. 
-`"options": ["dragon-jaws"]`. Other rules elements can then target this with predicates. This is basically the same as giving a strike a trait, but it doesn't show up in the UI, which can be handy!
-
-### Changing Degree of Success
-
-The AdjustDegreeOfSuccess rule element changes the outcome of a roll. This is useful for abilities like "when you roll a success on a fortitude save you get a critical success instead".
-
-Adjustment can be "two-degrees-better", "one-degree-better", "one-degree-worse", "two-degrees-worse", "to-critical-failure", "to-failure", "to-success", or "to-critical-success".
-
-Example (Juggernaut Feat):  
-```json
-{
-    "key": "AdjustDegreeOfSuccess",
-    "selector": "fortitude",
-    "adjustment": {
-        "success": "one-degree-better"
-    }
-}
-```
-  
-Example (Risky Surgery Feat):  
-```json
-{
-    "key": "AdjustDegreeOfSuccess",
-    "selector": "medicine",
-    "predicate": ["risky-surgery"],
-    "adjustment": {
-        "success": "one-degree-better"
-    }
+        "item:group:sword"
+    ],
+    "selector": "attack",
+    "value": 1
 }
 ```
