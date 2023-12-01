@@ -1824,11 +1824,11 @@ example (fire weakness)
 
 But they can also be handed roll syntax to evaluate the value.
 
-example (negative resist equal to half level minimum 1)
+example (void resist equal to half level minimum 1)
 ```json
 {
     "key": "Resistance",
-    "type": "negative",
+    "type": "void",
     "value": "max(1,floor(@actor.level/2))"
 }
 ```
@@ -1845,7 +1845,7 @@ example (bleed immunity)
 
 You can also set exceptions.
 
-example (resist all except force, ghost touch, and positive)
+example (resist all except force, ghost touch, and vitality)
 ```json
 {
     "key": "Resistance",
@@ -1854,7 +1854,7 @@ example (resist all except force, ghost touch, and positive)
     "exceptions": [
       "force",
       "ghost-touch",
-      "positive"
+      "vitality"
     ]
 }
 ```
