@@ -302,7 +302,7 @@ Often when writing a rule element you will need to reference data that exists on
 
 The easiest way to find any actor data is to select a token on the map and open console with F12, then type `_token.actor`. If you don't have a token on the scene you can also get the actor data with `game.actor.getName("Actor Name")`
 
-![image](https://github.com/foundryvtt/pf2e/assets/80183198/c48f8aa9-4c0d-4829-b507-27c89c149c7a)
+![image](https://github.com/foundryvtt/pf2e/assets/80183198/fe88f25e-217a-4262-89eb-eec3b1d666cc)
 
 Most of the actor data you will want to use will be under `actor.system`, while most item data you want to reference will be `item.badge.value`, `item.level`, or under `item.flags`.
 
