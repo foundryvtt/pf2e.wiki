@@ -1,14 +1,14 @@
-## Introduction
+# Introduction
 
 Rule elements are how the PF2e system handles most of the basic automation for feats, equipment, abilities, or effects. Rule elements can add modifiers, adjust modifiers, change the token image, change actor data, add toggles to actors, give feats, and so much more.
 
-#### What is a Rule Element?
+## What is a Rule Element?
 
 A series of instructions in JavaScript Object Notation (JSON) that can be applied to an item, when that item is then put on an actor it modifies the character sheet in some way.  It's another way to automation without coding! We use them as the preferred way to handle automation in the system, as they do not require hard coding into the actual system code. Despite looking a little odd at first glance they are much easier and more flexible to write than macros, and the system is building out a UI for rule elements to help you make them even easier.
 
 Rule elements are stable, if you have an error or make a mistake nothing should break, but still some of the more advanced rule elements could in theory damage actors or cause Foundry to hang and require a restart. Take care when adding rule elements, make sure to do any troubleshooting/experimenting on a test actor.
 
-#### How do rule elements work?
+## How do rule elements work?
 
 1. By default the GM can always see the rules tab on items. If you want to allow players to see this tab as well you can enable it in the system settings.
 2. Check that they have been activated:
@@ -29,7 +29,7 @@ Before we start breaking them down we should clarify some terminology.
 
 A number is a number, I'll assume you can identify these.
 
-A boolean is `true` or `false`. Even though to us these are words, and you'd be tempted to treat them as strings, to JavaScript they are their own type of thing and do not get wrapped in quotation marks.
+A Boolean is `true` or `false`. Even though to us these are words, and you'd be tempted to treat them as strings, to JavaScript they are their own type of thing and do not get wrapped in quotation marks.
 
 **Array** An array is a collection of things and in rule elements is always surrounded by square brackets `[]`. Each element in an array is separate by a comma. An array can have any kind of thing stored inside it, most commonly it will be an array of strings (`["agile", "elf", "item:tag:witch-patron"]`) but you can also store objects in an array, which can even include arrays inside the object (`[{"or": ["agile", "elf", "item:tag:witch-patron"]}]`). How these should be read will make more sense when you see examples later in this guide.
 
@@ -60,7 +60,7 @@ Take note that after each parameter we have a comma, except for the last paramet
 
 **Slug** A slug is an identifying string for something in Foundry. Slugs are always kebab case, and by default the slug for an item or modifier is the kebab case version of the item name (You will see people refer to this as the 'sluggified' name). Every modifier to a roll has a slug assigned to it, and we can even reference slugs for those modifiers to alter them.
 
-### My First Rule Element
+## My First Rule Element
 
 We're going to use flat modifier rule elements for most of our examples, since they can be quite simple. In Foundry you will see that flat modifiers have a form which makes writing them much easier, but not all rules have forms yet and you can use the full JSON object to write flat modifiers just like other rule elements.
 
@@ -470,7 +470,7 @@ Once the data is written it is availabel on the actor for other rule elements (o
 }
 ```
 
-A common use of AE likes is increasing proficiency. If a feat makes you trained in relgion you can upgrade the rank like so
+A common use of AE likes is increasing proficiency. If a feat makes you trained in religion you can upgrade the rank like so
 ```json
 {
     "key": "ActiveEffectLike",
@@ -631,7 +631,7 @@ One snag you may encounter when working with ActiveEffectLike rule elements is t
 }
 ```
 
-will not work. It is saying to add 1 to a value that does not exist yet, and that 1 will be overridden by the calculation later.  Instead we can force the RE to apply at a later phase, specifically the `afterDerived` phase, as resolve is calulated just before this phase of RE application.
+will not work. It is saying to add 1 to a value that does not exist yet, and that 1 will be overridden by the calculation later.  Instead we can force the RE to apply at a later phase, specifically the `afterDerived` phase, as resolve is calculated just before this phase of RE application.
 
 ```json
 {
@@ -699,14 +699,14 @@ You can also increase more than one at a time, like this
     "adjustment": {
         "success": "one-degree-better",
         "failure": "two-degrees-better",
-        "ctitical-failure": "to-critical-success"
+        "critical-failure": "to-critical-success"
     }
 }
 ```
 
 ## Adjust Modifier
 
-AdjustModifier allows you to take a modifier and change it before it applyies. Take for example, a feat that added one damage to all strikes and doubled that bonus against unholy targets.
+AdjustModifier allows you to take a modifier and change it before it applies. Take for example, a feat that added one damage to all strikes and doubled that bonus against unholy targets.
 ```json
 {
     "key": "FlatModifier",
@@ -857,7 +857,7 @@ You can change `allies` to `all` or `enemies` to change who's affected. Currentl
 
 Auras that directly grant conditions need an effect to contain the condition grant currently. This is an area the system will be improving on as GrantItem support is expanded.
 
-You may also predicate who the aura is granted to, as well as determine if the originating actor is affected by the aura, such as this example from Commanding Aura that only afffects allied drow
+You may also predicate who the aura is granted to, as well as determine if the originating actor is affected by the aura, such as this example from Commanding Aura that only affects allied drow
 
 ```json
 {
@@ -915,7 +915,7 @@ Seen above are the defaults for a video file: `appearance.texture.loop` and `app
 
 ## Base Speed
 
-In the system if you have a +5 bonus to all your speeds, that does not give you a swim, fly, or climb speed if you didnd't already have them. To add a new base speed, or override an existing base speed value a BaseSpeed rule can be used.
+In the system if you have a +5 bonus to all your speeds, that does not give you a swim, fly, or climb speed if you didn't already have them. To add a new base speed, or override an existing base speed value a BaseSpeed rule can be used.
 ```json
 {
     "key": "BaseSpeed",
@@ -924,7 +924,7 @@ In the system if you have a +5 bonus to all your speeds, that does not give you 
 }
 ```
 
-The selector is simply the speed type: `land`, `fly`, `climb`, `swim`, or `burrow`. A higher base speed will override a lower one, so a feat that granted a 10 foot swim speed would be overriden by one that added a 20 foot swim speed.
+The selector is simply the speed type: `land`, `fly`, `climb`, `swim`, or `burrow`. A higher base speed will override a lower one, so a feat that granted a 10 foot swim speed would be overridden by one that added a 20 foot swim speed.
 
 ## Battle Form
 
@@ -1590,7 +1590,7 @@ FlatModifier also has a property to allow the effect to expire on use
 }
 ```
 
-This would expire the effect after the next roll. If the effect should only expire on a roll when the modifier is actually active (such as with Guidance) then instead of the boolean we can use the string `"if-enabled"`
+This would expire the effect after the next roll. If the effect should only expire on a roll when the modifier is actually active (such as with Guidance) then instead of the Boolean we can use the string `"if-enabled"`
 ```json
 {
   "key": "FlatModifier",
@@ -1697,7 +1697,7 @@ You can also grant conditions, and set the badge value during the grant, this fo
 }
 ```
 
-The `onDeleteActions` object controls the behavior on deletion of the `granter` and `grantee`. `grantee` allows you to set the behavior of the granted item, while `granter` lets you control the behavior of the granting item, in most cases `grantee` will be the property to modifiy. In this case `restrict` locks the condition in place as long as the effect granting the condition is active. Other options here are `cascade` which will delete both the granted condition and the parent effect if either are removed, `detach` which will leave the condition in place if the parent effect is removed. The default case allows for the deletion of the granted effect without affecting the parent, but removing the parent removes the granted item.
+The `onDeleteActions` object controls the behavior on deletion of the `granter` and `grantee`. `grantee` allows you to set the behavior of the granted item, while `granter` lets you control the behavior of the granting item, in most cases `grantee` will be the property to modify. In this case `restrict` locks the condition in place as long as the effect granting the condition is active. Other options here are `cascade` which will delete both the granted condition and the parent effect if either are removed, `detach` which will leave the condition in place if the parent effect is removed. The default case allows for the deletion of the granted effect without affecting the parent, but removing the parent removes the granted item.
 
 You can also grant a condition "in memory", this is useful when doing something that needs re-evaluated on each actor data preparation cycle. The most notable use of this is in the Oracle curse effects.
 
@@ -1999,7 +1999,7 @@ The Multiple Attack Penalty rule element can change the MAP Progression of speci
 }
 ```
 
-Some things to be aware of when using this rule element: First is that MAP is calculated before target roll options are acquired, so you cannot change the MAP value based on your target. Second is that this rule works by presenting the system with a new MAP modifier and the system will always take the best modifier availabel. So to handle things that *increase* MAP you would want to use the AdjustModifier rule element with the slug `multiple-attack-penalty`.
+Some things to be aware of when using this rule element: First is that MAP is calculated before target roll options are acquired, so you cannot change the MAP value based on your target. Second is that this rule works by presenting the system with a new MAP modifier and the system will always take the best modifier available. So to handle things that *increase* MAP you would want to use the AdjustModifier rule element with the slug `multiple-attack-penalty`.
 
 ## Note
 
@@ -2264,7 +2264,7 @@ You can use the RollTwice rule element to automatically set fortune or misfortun
 }
 ```
 
-By default if the source is an effect item then the effect will auto expire after a single roll is made. This behavior can be overriden by setting `"removeAfterRoll": false` in the rule element.
+By default if the source is an effect item then the effect will auto expire after a single roll is made. This behavior can be overridden by setting `"removeAfterRoll": false` in the rule element.
 
 ## Sense
 
@@ -2322,7 +2322,7 @@ You can also extend a specific class DC, such as the kineticist class DC
 }
 ```
 
-This is needed to target just the impulse attack rolls with a Gate Attentuator.
+This is needed to target just the impulse attack rolls with a Gate Attenuator.
 ```json
 {
     "key": "FlatModifier",
@@ -2621,7 +2621,7 @@ Here the value points back to the currently set token image for the prototype to
 
 ## Token Light
 
-The TokenLight rule element can be used to add light to a token with an effect. It has a full UI that makes adding it and configuring any poart of it easy. But the full JSON objects are presented here to show how it works.
+The TokenLight rule element can be used to add light to a token with an effect. It has a full UI that makes adding it and configuring any part of it easy. But the full JSON objects are presented here to show how it works.
 ```json
 {
     "key": "TokenLight",
@@ -2721,7 +2721,6 @@ Then other rule elements can predicate on `target:mark:devise-a-strategem`
 ```
 
 When the effect is applied to a token, a UI notification will appear at the top of the screen giving you 15 seconds to select a target by hovering a token a pressing T if one is not already targeted, or making the currently targeted token the marked token. If no target is selected within 15 seconds, the selection will timeout and the effect will not be applied. If you are targeting your marked token then the roll option `target:mark:<slug>` will be included in the roll data.
-
 
 ## Token Name
 
