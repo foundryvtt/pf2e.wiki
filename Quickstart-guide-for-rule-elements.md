@@ -11,12 +11,10 @@ Rule elements are stable, if you have an error or make a mistake nothing should 
 ## How do rule elements work?
 
 1. By default the GM can always see the rules tab on items. If you want to allow players to see this tab as well you can enable it in the system settings.
-2. Check that they have been activated:
-    - Open any item and check that the "rules" tab is revealed
-3. Try some out, head to the compendia, and find spell effects, pick one and drag it to your character.
-    - inspire courage is a good place to start.
-4. Open up the spell effect you chose and look at Rules Tab notice text in the boxes, that is a rule element
-
+2. Try some out, head to the compendia, and find spell effects, pick one and drag it to your character.
+    - Courageous Anthem is a good place to start.
+3. Open up the spell effect you chose and look at Rules Tab notice text in the boxes, that is a rule element
+4. If your effect has multiple rules you will see that each rule has its own slot on the item. You can't put more than one rule in a slot.
 A correctly created rule element will do the work of several lines of macro. Once you get the hang of them it allows for easy automation.
 
 Before we start breaking them down we should clarify some terminology.
