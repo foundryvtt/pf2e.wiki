@@ -21,7 +21,7 @@ A correctly created rule element will do the work of several lines of macro. Onc
 
 Before we start breaking them down we should clarify some terminology.
 
-### Important Terminology
+## Important Terminology
 
 **Item** This document will often refer to `items`, items are feats/ class features, spell effects, weapons, etc. In Foundry terms an item is something that goes onto an actor. In game terms we tend to think of items as things your actor carries or wears, like weapons, armor, consumables, and the like. To help keep it clear we will refer to those as physical items if we need to specifically call them out.
 
