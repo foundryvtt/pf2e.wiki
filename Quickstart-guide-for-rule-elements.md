@@ -74,7 +74,7 @@ Let's start with something simple. This rule element adds a +2 item bonus to ath
 
 Let's break each of these parameters down:
 1. Key: This is the name given to the rule element within the code. This is necessary for *all* rule elements, as it tells the system what kind of thing your rule is even supposed to be.
-2. Selector: This selects, what to apply your modifier to.
+2. Selector: This selects what to apply your modifier to.
     - See the selectors section for an in depth discussion of these and how to find them.
     - An incorrect selector will make your rule do nothing
 3. Type: This is the modifier type.
@@ -90,7 +90,7 @@ Let's break each of these parameters down:
 }
 ```
 
-When you make an athletics roll you will see the modifier appear with the item name as the label. But we can manually override that label if we want by adding `"label": "Some Text"` a s anew parameter. In the system you will often see labels with strings like `PF2E.SkillVariant.Climb`, these are localization strings which let translators more easily translate things. For your homebrew or modules you do not need to use these, and new ones can only be added by the system or by modules adding their own localization files. Anywhere you see this you can simply replace the text with what you want it to be.
+When you make an athletics roll you will see the modifier appear with the item name as the label. But we can manually override that label if we want by adding `"label": "Some Text"` as a new parameter. In the system you will often see labels with strings like `PF2E.SkillVariant.Climb`, these are localization strings which let translators more easily translate things. For your homebrew or modules you do not need to use these, and new ones can only be added by the system or by modules adding their own localization files. Anywhere you see this you can simply replace the text with what you want it to be.
 
 ## Selectors
 
@@ -119,13 +119,12 @@ The best way to find what selector you want to use is to make a roll of the type
 
 This will give us the roll inspector window, which shows much of the context for the roll. We'll go into the other parts of this tool later, but if we look at the top of the window we see the list of all the selectors that would have been appropriate to use for that roll.
 
-In this example, we see there's a few to pick from, and which one you choose will depend on what you want the rule to do. If we want to apply it to all intelligence based skills we see the `int-based` and `int-skill-check` selectors. `int-based` would also apply to intelligence based statistics, which could include your spell attack and DC or class DC. So it's important to choose the selector that restricts it down to just the type of rolls you want.
+In this example of an arcana roll, we see there's a few to pick from, and which one you choose will depend on what you want the rule to do. If we want to apply it to all intelligence based skills we see the `int-based` and `int-skill-check` selectors. `int-based` would also apply to intelligence based statistics, which could include your spell attack and DC or class DC. So it's important to choose the selector that restricts it down to just the type of rolls you want.
 
 Not all selectors can be easily found through this window, however. Things that don't involve rolls, like flat bonuses to maximum hit points, increases to your class DC, or the amount of healing you receive can be modified but without a roll to make, there's not a good way to sniff out what selector to use. Instead, we have a list of many of the other selectors that can be used that would not show up in the roll inspector (Click to expand the list):
 
 <details id="Selector-List">
 <summary>List of other selectors</summary>
----
 
 fortitude-dc\
 reflex-dc\
@@ -157,7 +156,7 @@ spell-dc
 
 ## Predicates
 
-Selectors can only get us so far in narrowing down when a rule applies. If you have a bonus that applies to all saves vs fear for example you would using the `saving-throw` selector, but in order to restrict it to only apply to saves against items with the fear trait we add a predicate:
+Selectors can only get us so far in narrowing down when a rule applies. If you have a bonus that applies to all saves vs fear for example you would use the `saving-throw` selector, but in order to restrict it to only apply to saves against items with the fear trait we add a predicate:
 ```json
 {
     "key":"FlatModifier",
@@ -183,7 +182,7 @@ to automate the bonus properly.
 
 The things you predicate on are called "roll options". Think of each roll option as a statement about the state of the game or the actor at the time the roll was made or actor data was prepared. Predicates are tests of those statements to determine if the rule element should be active.
 
-There are a lot of roll options to predicate off of, and we can even make new ones using the appropriately named RollOption rule element. **Roll options are always kebab case**. The quickest way to see what kinds of roll options are  you can predicate on is to make an attack roll, save, or skill check then right click the roll in chat and choose "Inspect Roll", this will list all of the roll options.
+There are a lot of roll options to predicate off of, and we can even make new ones using the appropriately named RollOption rule element. The quickest way to see what kinds of roll options are  you can predicate on is to make an attack roll, save, or skill check then right click the roll in chat and choose "Inspect Roll", this will list all of the roll options. **Roll options are always kebab case**.
 
 ![image](https://github.com/foundryvtt/pf2e/assets/80183198/87af62d5-cd73-44f9-a391-442589bdfff2)
 
@@ -219,7 +218,7 @@ Tests can be used alongside other roll options, for example a modifier that shou
 "predicate": [
     "target:trait:unholy",
     {
-        "not": "target:trait:undead"
+        "not": "target:mode:undead"
     }
 ]
 ```
