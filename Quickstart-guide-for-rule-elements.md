@@ -98,7 +98,7 @@ Most, but not all, rule elements have selector as a required field. Selectors ar
 ```json
 {
     "key": "FlatModifier",
-    "selectors": [
+    "selector": [
         "arcana",
         "nature",
         "occultism",
