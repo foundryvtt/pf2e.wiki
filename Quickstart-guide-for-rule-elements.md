@@ -983,6 +983,8 @@ Another use is for the choices to be the uuids of items. In combination with Gra
 The choices are defined as an array. A label isn't needed if a uuid is supplied, as it will default to the item's name.
 `"flag"` manually sets the flag's name for the rulesSelections data path. This is useful if you do not want it to use the item's name.
 
+This rule element cannot be used on consumable items.
+
 You can also use a `"rollOption"` field, to store the choice on the actor as a flag. This adds a prefix to the Choice, so `"rollOption":"prefix"` would create a flag of `"prefix:choice"` on the actor. This is valuable when you wish to store the choice made, for reference on other items.
 
 Canny Acumen uses a Choice Set to pick either one of the three saves, or Perception, and then an AELike to upgrade our proficiency in that choice.
@@ -1610,7 +1612,7 @@ This would expire the effect after the next roll. If the effect should only expi
 
 ## Grant Item
 
-The Grant Item Rule Element allows an item to be granted to a character by another item. This occurs when the item is first added to the actor, and the Rule Element will not work if added to items already on a character.
+The Grant Item Rule Element allows an item to be granted to a character by another item. This occurs when the item is first added to the actor, and the Rule Element will not work if added to items already on a character. Grant item does not work at all on physical items.
 
 The example here is the Shield Block feature for Fighter, to grant then the Shield Block general feat.
 ```json
