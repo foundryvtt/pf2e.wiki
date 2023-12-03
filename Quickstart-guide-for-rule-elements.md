@@ -1635,7 +1635,6 @@ You can also use predicates to grant an item only to certain characters. This wo
     "predicate": ["feature:chirurgeon"]
 }
 ```
-"replaceSelf" is used here to delete the original item once the Rule Element item is granted.
 
 However, due to how Grant Item works, if a character is updated to meet the predicate after the rule has been added, the item still will not be granted. You can add `"reevaluateOnUpdate":true` to cause the Rule Element to check if the character meets the prerequisites at any point, at which point the GrantItem will execute. This is useful for features that grant you additional abilities if you meet their prerequisites at any point, such as Intimidating Prowess.
 
