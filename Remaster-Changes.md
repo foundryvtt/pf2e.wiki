@@ -21,6 +21,7 @@
     <li><span>Infernal is now Diabolic.</span></li>
     <li><span>Sylvan is now Fey.</span></li>
     <li><span>Terran is now Petran.</span></li>
+    <li><span>Undercommon is now Sakvroth.</span></li>
 </ul>
 <h2>Class Features</h2>
 <p>The largest change to class features are the removal of all legacy witch patron themes and wizard arcane schools. These choices are still available in the PF2e Legacy Data module, and when the module is enabled they will appear alongside the remaster choices for those class features automatically.</p>
