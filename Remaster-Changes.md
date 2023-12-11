@@ -1590,7 +1590,12 @@
         <tr>
             <td>Wind Walk</td>
             <td>Renamed</td>
-            <td>migration</td>
+            <td>Migration</td>
+        </tr>
+        <tr>
+            <td>Zone of Truth</td>
+            <td>Renamed</td>
+            <td>Ring of Truth</td>
         </tr>
     </tbody>
 </table>
