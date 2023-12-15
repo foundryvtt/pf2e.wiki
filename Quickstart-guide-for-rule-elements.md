@@ -956,13 +956,9 @@ Another use is for the choices to be the uuids of items. In combination with Gra
 {
     "adjustName": false,
     "choices": [{
-        "value": {
-            "UUID": "Compendium.pf2e.feats-srd.Item.xqAdXRd2gSQcqp5E"
-        }
+        "value": "Compendium.pf2e.feats-srd.Item.ZBhvJ9O8MvBFAlhq"
     }, {
-        "value": {
-            "UUID": "Compendium.pf2e.feats-srd.7LB00jkh6JaJr3vS"
-        }
+        "value": "Compendium.pf2e.feats-srd.Item.P04Hw8E6WAWARKHP"
     }],
     "key": "ChoiceSet",
     "prompt": "Select a feat",
