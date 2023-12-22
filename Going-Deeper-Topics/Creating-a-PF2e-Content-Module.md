@@ -402,7 +402,7 @@ The full list of registerable traits and items are as follows:
 ]
 ```
 
-For a full example of how this is used see the module.json of the PF2e Expansion Pack module.json file. As a reminder, since these are homebrew traits being added the system adds the prefix `hb_` to ensure there is never a collision between official traits and homebrew traits. So a new trait called `automatic-d6` would be referenced in rule elements as `hb_automatic-d6`.
+For a full example of how this is used see the module.json of the PF2e Expansion Pack module.json file.
 
 ### Mapping Compendium Art
 
