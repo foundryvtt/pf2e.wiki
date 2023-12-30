@@ -696,7 +696,18 @@ You can also increase more than one at a time, like this
     "adjustment": {
         "success": "one-degree-better",
         "failure": "two-degrees-better",
-        "critical-failure": "to-critical-success"
+        "criticalFailure": "to-critical-success"
+    }
+}
+```
+
+The above example can be done in a more compact way, since it affects all outcomes.
+```json
+{
+    "key": "AdjustDegreeOfSuccess",
+    "selector": "fortitude",
+    "adjustment": {
+        "all": "to-critical-success"
     }
 }
 ```
