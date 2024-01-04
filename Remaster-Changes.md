@@ -16,6 +16,7 @@
     <li><span>Aquan is now Thalassic.</span></li>
     <li><span>Auran is now Sussuran.</span></li>
     <li><span>Celestial is now Empyrean.</span></li>
+    <li><span>Druidic is now Wildsong.</span></li>
     <li><span>Gnoll is now Kholo.</span></li>
     <li><span>Ignan is now Pyric.</span></li>
     <li><span>Infernal is now Diabolic.</span></li>
