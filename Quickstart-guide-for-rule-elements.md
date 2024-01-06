@@ -297,7 +297,7 @@ Since the two are logically equivalent.
 
 Often when writing a rule element you will need to reference data that exists on an actor. We do not have a master list of actor data paths, since the actor data is a large object and the structure can change slightly on different actors.
 
-The easiest way to find any actor data is to select a token on the map and open console with F12, then type `_token.actor`. If you don't have a token on the scene you can also get the actor data with `game.actor.getName("Actor Name")`
+The easiest way to find any actor data is to select a token on the map and open console with F12, then type `_token.actor`. If you don't have a token on the scene you can also get the actor data with `game.actors.getName("Actor Name")`
 
 ![image](https://github.com/foundryvtt/pf2e/assets/80183198/fe88f25e-217a-4262-89eb-eec3b1d666cc)
 
