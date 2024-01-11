@@ -1636,6 +1636,10 @@
             <td>Oak Potion</td>
         </tr>
         <tr>
+            <td>Boots of Speed</td>
+            <td>Propulsive Boots</td>
+        </tr>
+        <tr>
             <td>Bracers of Armor</td>
             <td>bands of force</td>
         </tr>
