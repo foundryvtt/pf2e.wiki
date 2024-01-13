@@ -1599,7 +1599,7 @@ FlatModifier also has a property to allow the effect to expire on use
 }
 ```
 
-This would expire the effect after the next roll. If the effect should only expire on a roll when the modifier is actually active (such as with Guidance) then instead of the Boolean we can use the string `"if-enabled"`
+This would expire the effect after the next roll. These removals only work on checks, not on damage rolls for the time being. If the effect should only expire on a roll when the modifier is actually active (such as with Guidance) then instead of the Boolean we can use the string `"if-enabled"`
 ```json
 {
   "key": "FlatModifier",
