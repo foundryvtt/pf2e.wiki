@@ -506,10 +506,13 @@ The brackets used in this are the same as any other rule element, however care s
 So far we have seen numeric operations from AE likes, but  they can also work with strings. For example, in actor data under `system.traits.languages.value` you will see an array of languages. You can use the `add` mode to append to this array, like in this example from the Basic Undead Benefits which gives the actor the necril language.
 ```json
 {
-  "key": "ActiveEffectLike",
-  "mode": "add",
-  "path": "system.traits.languages.value",
-  "value": "necril"
+    "key": "ActiveEffectLike",
+    "mode": "add",
+    "path": "system.traits.languages.granted",
+    "value": {
+        "slug": "necril",
+        "source": "{item|name}"
+    }
 }
 ```
 
