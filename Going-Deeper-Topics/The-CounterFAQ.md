@@ -4,6 +4,25 @@ This page attempts to document areas in the Second Edition rules that made us fe
 
 ---
 
+### Why can't the Medic archetype's Treat Condition feat be added to a free archetype feat slot?
+
+Free archetype provides additional class feats (GMC pg. 84):
+
+> The only difference between a normal character and a free-archetype character is that the character receives an extra class feat at 2nd level and every even level thereafter that they can use only for archetype feats.
+
+Most archetype feats are also class feats (PC1 pg. 215):
+
+> Most archetype feats are taken in place of class feats, and so these are called archetype class feats.
+
+Some archetype feats, like Treat Condition, are instead skill feats (_ibid._):
+
+> Some archetype feats in other books have the skill trait, allowing you to take them in place of a skill feat rather than
+a class feat. A skill feat still counts to satisfy the requirement of the dedication.
+
+If a GM wishes to allow an archetype skill feat to be taken instead of an archetype class feat, this can be done by removing the Skill trait from the feat in question.
+
+---
+
 ### Why are undead PCs not affected by bleed damage in Foundry?
 
 It is true that undead PCs do not benefit from the Undead trait, instead receiving "Basic Undead Benefits." However, the Undead trait _also_ has no statement on bleed damage. Instead, we learn about it from the "Damage Types" section of _Pathfinder Player Core_ (pg. 409):
