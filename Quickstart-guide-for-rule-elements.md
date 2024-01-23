@@ -503,14 +503,14 @@ This rule element is able to use brackets, like this rule element from Acrobat D
 
 The brackets used in this are the same as any other rule element, however care should be taken to not rely on other rule elements or active effects to modify the bracketed value.  Character level, item level, attribute modifiers, and other values not modified by rule elements should be safe to bracket on.  Bracketing on the rank of a skill or weapon proficiency will not be safe since these are modified by other rule elements and the order of data preparation may yield unreliable results. If you need to do this you can change the priority or even the phase of the RE. See the below section on phases and actor data preparation for more on that.
 
-So far we have seen numeric operations from AE likes, but  they can also work with strings. For example, in actor data under `system.traits.languages.value` you will see an array of languages. You can use the `add` mode to append to this array, like in this example from the Basic Undead Benefits which gives the actor the necril language.
+So far we have seen numeric operations from AE likes, but  they can also work with strings. For example, in actor data under `system.build.languages.granted` you will see an array of languages. You can use the `add` mode to append to this array, like in this example from the Robe of Stone which gives the actor the Petran language.
 ```json
 {
     "key": "ActiveEffectLike",
     "mode": "add",
-    "path": "system.traits.languages.granted",
+    "path": "system.build.languages.granted",
     "value": {
-        "slug": "necril",
+        "slug": "petran",
         "source": "{item|name}"
     }
 }
