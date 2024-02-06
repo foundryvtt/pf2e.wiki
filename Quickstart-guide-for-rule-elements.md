@@ -822,7 +822,7 @@ Or alter the range of a strike
     "mode": "upgrade",
     "property": "range-increment",
     "value": 60,
-    "definition": ["item:slug:foxfire"]
+    "definition": ["item:slug:seedpod"]
 }
 ```
 
