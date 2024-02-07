@@ -2455,7 +2455,7 @@ The strike rule element can also be used to generate a strike with specific atta
         }
     },
     "attackModifier": 10,
-    "traits": ["magic"],
+    "traits": ["magical"],
     "key": "Strike",
     "slug": "bone-club",
     "label": "Bone Club",
