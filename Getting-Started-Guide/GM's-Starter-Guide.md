@@ -11,7 +11,6 @@ There are modules that lots of people will recommend, add them as you become mor
 - [PF2e Keybind Menagerie](https://foundryvtt.com/packages/pf2e-f-is-for-flatfooted) (Adds over 100 configurable keybinds to speed up gameplay)
 - [PF2e Workbench](https://foundryvtt.com/packages/xdy-pf2e-workbench) (Adds a bunch of miscellaneous features, including automation for ancestry paragon and dual class)
 - [PF2e Toolbelt](https://foundryvtt.com/packages/pf2e-toolbelt) (Another module full of miscellaneous features)
-- [PF2e Staves](https://foundryvtt.com/packages/pf2e-staves) (Creates spellcasting entries to better handle magical staves)
 - [PF2e Dailies](https://foundryvtt.com/packages/pf2e-dailies) (Helps track daily abilities, or daily tasks list reducing rations, selecting flexible feats, etc)
 - [PF2e Extempore Effects](https://foundryvtt.com/packages/pf2e-extempore-effects) (Creates quick effects to help track dynamic things not handled by the system on the fly)
 
@@ -35,6 +34,8 @@ Content modules with both Paizo and third party material are also available:
 - Pathfinder Sky King's Tomb (Official Paizo module, available in 3 parts)
 - Pathfinder Season of Ghosts (Official Paizo module, available in 3 parts)
 - Pathfinder Society Season 5 (Official Paizo module, available in either deluxe or asset only, half or full season)
+- Pathfinder Rusthenge
+- Pathfinder Adventure Path Kingmaker
 
 Note that with the official modules if you own the appropriate PDF you will be able to purchase the module at a discounted price, see the description of each module for details. Modules with no single associated PDF such as the token pack do not have a discount available, and the premium Abomination Vaults module is associated with the single PDF hardcover release of the adventure path, not the earlier 3 book release.
 
@@ -42,7 +43,7 @@ Third Party Premium Modules:
 - [Battlezoo Bestiary](https://battlezoo.com/products/battlezoo-bestiary-for-foundry-vtt) (New Bestiary by Roll for Combat)
 - [Battlezoo Ancestries: Dragons](https://battlezoo.com/products/battlezoo-ancestries-dragons-for-foundry-vtt) (Dragon ancestry by Roll for Combat)
 - [Battlezoo Ancestries: Year of Monsters](https://battlezoo.com/products/year-of-monsters-pdf) (A new monstrous ancestry added each month for all of 2023, by Roll for Combat)
-- [Indigo Isles Character Guide](https://battlezoo.com/products/copy-of-indigo-isles-character-guide-foundry-vtt) (Character Guide featuring new ancestries by Roll for Combat)
+- [World of Indigo Isles](https://battlezoo.com/products/world-of-battlezoo-indio-isles-for-foundry-vtt?_pos=1&_psq=world+of+in&_ss=e&_v=1.0) (World Guide featuring new ancestries and an island setting by Roll for Combat)
 - [Jewel of the Indigo Isles Adventure Path](https://battlezoo.com/products/jewel-of-the-indigo-isles-for-foundry-vtt) (A new adventure path set in the Indigo Isles setting, by Roll for Combat. Available soon)
 - [PF2e Mercenary Marketplace Volume 1](https://velara.itch.io/mercenary-marketplace-v1) (350+ new NPCs, template, a new 'squad' creature type, and macros to auto generate spell lists)
 
