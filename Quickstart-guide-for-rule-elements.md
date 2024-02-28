@@ -1804,18 +1804,29 @@ These point to an equipped shield and alter the max HP and hardness properties o
 Right now the valid list of alteration properties is limited to this:
 
 ```json
-"ac-bonus"
-"badge-max"
-"badge-value"
-"category"
-"hardness"
-"hp-max"
-"pd-recovery-dc"
-"persistent-damage"
-"rarity"
-"frequency-max"
-"frequency-per"
-"other-tags"
+"ac-bonus",
+"badge-max",
+"badge-value",
+"bulk",
+"category",
+"check-penalty",
+"damage-dice-faces",
+"defense-passive",
+"description",
+"dex-cap",
+"focus-point-cost",
+"frequency-max",
+"frequency-per",
+"hardness",
+"hp-max",
+"material-type",
+"other-tags",
+"pd-recovery-dc",
+"persistent-damage",
+"rarity",
+"speed-penalty",
+"strength",
+"traits",
 ```
 
 ## Immunity, Weakness, Resistance
