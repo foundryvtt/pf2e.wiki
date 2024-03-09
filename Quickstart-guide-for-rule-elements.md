@@ -8,7 +8,9 @@ A series of instructions in JavaScript Object Notation (JSON) that can be applie
 
 Rule elements are stable, if you have an error or make a mistake nothing should break, but still some of the more advanced rule elements could in theory damage actors or cause Foundry to hang and require a restart. Take care when adding rule elements, make sure to do any troubleshooting/experimenting on a test actor.
 
-We have a [video](https://youtu.be/aqFDiVolAxI) going over a lot of rule element basics, which you may find to be a good supplement to this wiki.
+We have a video going over a lot of rule element basics, which you may find to be a good supplement to this wiki.
+
+[![Link to the introductory video on rule elements](http://img.youtube.com/vi/aqFDiVolAxI/0.jpg)](https://youtu.be/aqFDiVolAxI "An introduction to rule elements for Pathfinder 2e on Foundry VTT")
 
 ## How do rule elements work?
 
