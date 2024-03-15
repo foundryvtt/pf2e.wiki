@@ -10,7 +10,7 @@ Rule elements are stable, if you have an error or make a mistake nothing should 
 
 We have a video going over a lot of rule element basics, which you may find to be a good supplement to this wiki:
 
-[![Link to the introductory video on rule elements](http://img.youtube.com/vi/aqFDiVolAxI/0.jpg)](https://youtu.be/aqFDiVolAxI "An introduction to rule elements for Pathfinder 2e on Foundry VTT")
+[![Link to the introductory video on rule elements](https://github.com/foundryvtt/pf2e/assets/80183198/508a1d1f-4ad9-48c5-a132-4115d90e5f46)](https://youtu.be/aqFDiVolAxI "An introduction to rule elements for Pathfinder 2e on Foundry VTT")
 
 ## How do rule elements work?
 
