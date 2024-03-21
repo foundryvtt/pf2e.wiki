@@ -1765,11 +1765,10 @@ The ItemAlteration rule element allows you to point to other items and alter spe
 
 ```json
 {
-    "itemType": "armor",
+    "itemType": "shield",
     "key": "ItemAlteration",
     "mode": "add",
     "predicate": [
-        "item:category:shield",
         "item:equipped"
     ],
     "property": "hardness",
@@ -1778,11 +1777,10 @@ The ItemAlteration rule element allows you to point to other items and alter spe
 ```
 ```json
 {
-    "itemType": "armor",
+    "itemType": "shield",
     "key": "ItemAlteration",
     "mode": "multiply",
     "predicate": [
-        "item:category:shield",
         "item:equipped"
     ],
     "property": "hp-max",
