@@ -10,6 +10,7 @@ There are modules that lots of people will recommend, add them as you become mor
 - [Quick Insert](https://foundryvtt.com/packages/quick-insert) (Quick search, you can change the default keybind since control - space is unusual for many)
 - [PF2e Keybind Menagerie](https://foundryvtt.com/packages/pf2e-f-is-for-flatfooted) (Adds over 100 configurable keybinds to speed up gameplay)
 - [PF2e Workbench](https://foundryvtt.com/packages/xdy-pf2e-workbench) (Adds a bunch of miscellaneous features, including automation for ancestry paragon and dual class)
+- [PF2E Exploit Vulnerability](https://foundryvtt.com/packages/pf2e-thaum-vuln) (Helps automate Thaumaturge features)
 - [PF2e Toolbelt](https://foundryvtt.com/packages/pf2e-toolbelt) (Another module full of miscellaneous features)
 - [PF2e Dailies](https://foundryvtt.com/packages/pf2e-dailies) (Helps track daily abilities, or daily tasks list reducing rations, selecting flexible feats, etc)
 - [PF2e Extempore Effects](https://foundryvtt.com/packages/pf2e-extempore-effects) (Creates quick effects to help track dynamic things not handled by the system on the fly)
