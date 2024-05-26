@@ -819,6 +819,17 @@ You can also add precious materials to strikes
 }
 ```
 
+A common example of this is special materials on ammunition, which transfer their rules to the weapon they are loaded into, here we restrict the new material to the weapon the ammo is loaded in.
+```json
+{
+    "key": "AdjustStrike",
+    "mode": "add",
+    "property": "materials",
+    "value": "silver",
+    "definition": ["item:id:{item|id}"]
+}
+```
+
 Or alter the range of a strike
 ```json
 {
