@@ -2311,7 +2311,7 @@ A Rule Element for Feats, Spells, and Items that grant additional senses or incr
 ```json
 {
     "key": "Sense",
-    "selector": "lowLightVision"
+    "selector": "low-light-vision"
 }
 ```
 
