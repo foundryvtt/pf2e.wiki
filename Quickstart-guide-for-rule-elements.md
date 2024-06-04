@@ -1978,7 +1978,7 @@ This creates an expert (2) proficiency in all simple firearms and crossbows. A s
 {
     "key": "ActiveEffectLike",
     "mode": "upgrade",
-    "path": "system.martial.simple-firearms-crossbows.rank",
+    "path": "system.proficiencies.attacks.simple-firearms-crossbows.rank",
     "value": 3
 }
 ```
