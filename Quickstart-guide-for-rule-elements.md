@@ -143,7 +143,8 @@ ac
 
 hp\
 hp-per-level\
-damage-received
+damage-received\
+healing-received
 
 all-speeds\
 land-speed\
