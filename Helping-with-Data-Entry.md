@@ -2,7 +2,7 @@ This page describes how to help out with the glamourous task of data entry and u
 
 The basic principle is simple: you create a local copy of the Pathfinder 2 system, make your edits in Foundry, and then submit your changes. The changes get sanity checked by someone else, and then added into the next release of the system!
 
-The rest of the page describes these steps in more detail, and assumes that you have very little technical knowledge, and are using Windows 10. 
+The rest of the page describes these steps in more detail, and assumes that you have very little technical knowledge, and are using Windows 10/11. 
 
 If you're familiar with git, go read contributing.md, as that has the short version of this page ;).
 
