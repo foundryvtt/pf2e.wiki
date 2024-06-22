@@ -392,7 +392,7 @@ You need to do the rest manually:
 * Add feats into your new slots
 
 ## Dual Class PCs
-There's a setting the GM can enable to allow for dual class PCs, but it only adds extra feat slots. To make it work more smoothly, the easiest way is to use the dual class macro in the PF2e Workbench module. If you do not want to install the module just for that you can get the [macro directly from Symon's gitlab repo](https://gitlab.com/symonsch/my-foundryvtt-macros/-/blob/main/PF2e/Dual%20Class.js).
+There's a setting the GM can enable to allow for dual class PCs in the PF2e Workbench module, but it only adds extra feat slots. To make it work more smoothly, the easiest way is to use the dual class macro included in the PF2e Workbench module. You can also get the [macro directly from Symon's gitlab repo](https://gitlab.com/symonsch/my-foundryvtt-macros/-/blob/main/PF2e/Dual%20Class.js).
 
 If you do not want to use the macro you should do the following:
 * Import the class you want to use as the base into your world.
