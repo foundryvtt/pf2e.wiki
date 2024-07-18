@@ -2492,6 +2492,30 @@ If you have additional damage or attack modifiers to add to the strike from othe
 
 You can also add roll options that are not themselves traits using `"options": ["strike-from-dragon-ancestry"]`. Other rules elements can then predicate off of this roll option.
 
+You can also specify the image to be used for the strike.
+```json
+{
+    "category": "unarmed",
+    "damage": {
+        "base": {
+            "damageType": "electricity",
+            "dice": 1,
+            "die": "d6"
+        }
+    },
+    "img": "icons/magic/lightning/bolt-strike-streak-yellow.webp",
+    "key": "Strike",
+    "label": "Eye Beam",
+    "slug": "eye-beam",
+    "range": {
+        "increment": 60
+    },
+    "traits": ["unarmed", "electricity"]
+}
+```
+
+You can also specify the `baseType` if the strike should qualify as a base type of existing weapon or strike, such as with `"baseType": "longsword"`
+
 ## Striking
 
 The Striking rule element adds striking runes to a strike. This increases the number of weapon damage dice and handles more automation that simply adding a DamageDice rule element can. Dice added with DamageDice would not increase the damage from Gravity Weapon, or from deadly weapons, while Striking runes do. The values can be `1`, `2`, or `3` for striking, greater striking, and major striking respectively.
