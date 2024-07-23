@@ -319,7 +319,7 @@ There are also the compendium background banners. You can see these in the `pack
 
 You can, of course, make your own and include it in your module. These images are shown in two places at slightly different aspect ratios. Best practice is to make the images 696 x 168 pixels and expect them to be slightly horizontally clipped in some instances. You can define different banners for different compendiums, or leave that property out entirely and Foundry will use the default images for that compendium type.
 
-### Setting up Traits
+### Setting up Traits, Damage Types, and Skills
 
 You can pre-register traits in the system inside your `module.json` by adding a structure for flags.  If you will be heavily relying on custom traits this will prevent you from having to shove multiple traits into the custom field on items, it will also make the items work nicely and give fancy descriptions.
 
