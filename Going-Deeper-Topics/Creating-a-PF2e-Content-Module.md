@@ -384,6 +384,24 @@ You can use the system translation keys (or even your own if your module support
 
 Damage types can be registered, but they will not show up if no `category` is set, the category must be either `energy` or `physical`. You can set an icon using the Font Awesome fonts, you can search on the Font Awesome website (https://fontawesome.com/search) to find the icons you want. The PF2e system includes the free version of FA6 only.
 
+As of PF2e 6.1, new skills can be registered by modules. Each skill needs a label and attribute defined for it, like follows
+```json
+"pf2e-homebrew": {
+  "skills": {
+    "additional": {
+      "computers": {
+        "label": "Computers",
+        "attribute": "int"
+      },
+      "piloting": {
+        "label": "Piloting",
+        "attribute": "dex"
+      }
+    }
+  }
+}
+```
+
 The full list of registerable traits and items are as follows:
 
 ```json
@@ -393,6 +411,7 @@ The full list of registerable traits and items are as follows:
         "featTraits",
         "languages",
         "magicSchools",
+        "skills",
         "spellTraits",
         "weaponCategories",
         "weaponGroups",
