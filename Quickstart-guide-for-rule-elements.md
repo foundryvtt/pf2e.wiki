@@ -254,7 +254,7 @@ We can also nest the logical tests inside each other. A modifier that applies to
 
 The `nor` and `nand` tests are flipped versions of `or` and `and`, if you are confused about what they would return ask if an `or` or `and` would return true, then flip that.
 
-The numeric comparisons do something different. They cut off the last subdomain and compare it to some other provided value. Let's say you have a bonus that should become active when your deception reaches master proficiency. In the roll inspector we see `skill:dec:rank:1` in the roll options.
+The numeric comparisons do something different. They cut off the last subdomain and compare it to some other provided value. Let's say you have a bonus that should become active when your deception reaches master proficiency. In the roll inspector we see `skill:deception:rank:1` in the roll options.
 
 ![image](https://github.com/foundryvtt/pf2e/assets/80183198/1d0074be-3b0a-48ce-be87-2a92f6db06b9)
 
@@ -263,7 +263,7 @@ The 1 means the character is trained in deception (0 is untrained, 4 is legendar
 "predicate": [
     {
         "gte": [
-            "skill:dec:rank",
+            "skill:deception:rank",
             3
         ]
     }
@@ -477,7 +477,7 @@ A common use of AE likes is increasing proficiency. If a feat makes you trained 
 {
     "key": "ActiveEffectLike",
     "mode": "upgrade",
-    "path": "system.skills.rel.rank",
+    "path": "system.skills.religion.rank",
     "value": 1
 }
 ```
@@ -488,7 +488,7 @@ This rule element is able to use brackets, like this rule element from Acrobat D
 {
     "key": "ActiveEffectLike",
     "mode": "upgrade",
-    "path": "system.skills.acr.rank",
+    "path": "system.skills.acrobatics.rank",
     "value": {
         "brackets": [{
             "end": 6,
@@ -1058,22 +1058,22 @@ Because the path is different the whole path is set as the value. But if you are
 {
     "choices": [{
         "label": "Arcana",
-        "value": "arc"
+        "value": "arcana"
     }, {
         "label": "Crafting",
-        "value": "cra"
+        "value": "crafting"
     }, {
         "label": "Nature",
-        "value": "nat"
+        "value": "nature"
     }, {
         "label": "Religion",
-        "value": "rel"
+        "value": "religion"
     }, {
         "label": "Occultism",
-        "value": "occ"
+        "value": "occultism"
     }, {
         "label": "Society",
-        "value": "soc"
+        "value": "society"
     }],
     "key": "ChoiceSet",
     "prompt": "Select a skill",
@@ -1181,6 +1181,47 @@ Choice sets can also filter items from compendium for you, for example if you wa
 ```
 
 The filter object completely replaces the array that normally is used for the choices, the array for `"filter": []` works just like a predicate does. The system will automatically remove items the actor already has from the filtered choices, so you won't see duplicate feats in the list.
+
+Finally, ChoiceSet can access the system's configuration lists. Here this will automatically build a list of all the skills in the game, including skills registered by modules (Such as the computers skill added in Starfinder 2e).
+```json
+{
+  "choices": {
+    "config": "skills",
+    "predicate": [
+      "skill:{choice|value}:rank:0"
+    ]
+  },
+  "flag": "skill",
+  "key": "ChoiceSet",
+  "prompt": "PF2E.SpecificRule.Prompt.Skill"
+}
+```
+
+The predicate here means that the system will return the list of skills the actor is untrained in. Note that this predicate is inside the choices object, so it applies to the choices themselves, not whether the choice set will activate.
+```json
+{
+    "choices": {
+        "config": "skills",
+        "predicate": [{
+            "lte": [
+                "skill:{choice|value}:rank",
+                2
+            ]
+        }]
+    },
+    "flag": "skill",
+    "key": "ChoiceSet",
+    "prompt": "PF2E.SpecificRule.Prompt.Skill",
+    "predicate": [{
+        "lte": [
+            "self:level",
+            14
+        ]
+    }]
+}
+```
+
+This ChoiceSet would activate if the character is level 14 or above, and list out all the skills that are expert or lower proficiency.
 
 ## Crafting Entry
 
