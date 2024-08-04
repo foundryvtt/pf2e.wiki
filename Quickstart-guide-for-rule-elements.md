@@ -1273,6 +1273,153 @@ This is just a call to the localization path for the bow weapon specialization. 
 }
 ```
 
+## Damage Alteration
+
+The `DamageAlteration` rule element is a new rule element that lets you alter damage modifiers and dice. This is different than DamageDice, which is typically used to add additional dice. The `override` property of DamageDice will eventually be migrated to DamageAlteration rule elements.
+
+You can target dice by slug and alter different properties of them. For example, the Insight Coffee effect uses this rule to adjust the die size of an Investigator's Strategic Strike to d8
+
+```json
+{
+    "key": "DamageAlteration",
+    "mode": "upgrade",
+    "predicate": [
+        "dice:slug:strategic-strike"
+    ],
+    "property": "dice-faces",
+    "selectors": [
+        "strike-damage"
+    ],
+    "value": 8
+}
+```
+
+We can also adjust the damage type, like this rule which changes the damage type of the deadly d8 trait's damage
+
+```json
+{
+    "key": "DamageAlteration",
+    "mode": "override",
+    "predicate": [
+        "dice:slug:deadly-d8"
+    ],
+    "property": "damage-type",
+    "selectors": [
+        "strike-damage"
+    ],
+    "value": "fire"
+}
+```
+
+You can target things other than strike damage, for example we can override the inline damage of an ability. This rule changes the inline damage of an action called "Breath Weapon" to be acid damage when the creature is frightened.
+
+```json
+{
+    "key": "DamageAlteration",
+    "mode": "override",
+    "predicate": [
+        "item:slug:breath-weapon",
+        "self:condition:frightened"
+    ],
+    "property": "damage-type",
+    "selectors": [
+        "inline-damage"
+    ],
+    "value": "acid"
+}
+```
+
+Another example of this is from the Psychic's Oscillating Wave, which changes the damage type of mindshift abilities to their currently selected conservation of energy damage type.
+
+```json
+{
+    "key": "DamageAlteration",
+    "mode": "override",
+    "predicate": [
+        "item:tag:mindshifted",
+        "mindshift:add-remove-energy"
+    ],
+    "property": "damage-type",
+    "selectors": [
+        "inline-damage"
+    ],
+    "value": "{item|flags.pf2e.rulesSelections.conservationOfEnergy}"
+}
+```
+
+Since `selectors` is an array you can put in more than just one selector. This complicated alteration on the NPC Grabble Forden, for example. Here we've included `inline-damage` as a selector because some of Grabble's spells include inline rolls on them and those should additionally be covered by his 
+
+```json
+{
+    "key": "DamageAlteration",
+    "mode": "override",
+    "predicate": [
+        "poison-conversion",
+        "item:type:spell",
+        {
+            "or": [
+                "damage:type:acid",
+                "damage:type:cold",
+                "damage:type:electricity",
+                "damage:type:fire"
+            ]
+        },
+        {
+            "or": [
+                "item:trait:cantrip",
+                {
+                    "lte": [
+                        "item:rank",
+                        6
+                    ]
+                }
+            ]
+        }
+    ],
+    "property": "damage-type",
+    "selectors": [
+        "spell-damage",
+        "inline-damage"
+    ],
+    "value": "poison"
+}
+```
+
+The above all use the override mode, but the other RE modes are available. For example, we can use the add mode to increase the damage dice of spells with the fire trait
+
+```json
+{
+    "selectors": ["spell-damage"],
+    "key": "DamageAlteration",
+    "mode": "add",
+    "property": "dice-number",
+    "value": 1,
+    "predicate": [
+        "item:trait:fire"
+    ]
+}
+```
+
+This differs from DamageDice by adjusting the base dice of the effect, meaning that in the roll breakdown you wouldn't see this alteration as a separate listing.
+
+We can also relabel damage, this is similar to the relabel function of AdjustModifier.
+
+```json
+{
+    "key": "DamageAlteration",
+    "mode": "override",
+    "predicate": [
+        "dice:slug:deadly-d8"
+    ],
+    "property": "damage-type",
+    "selectors": [
+        "strike-damage"
+    ],
+    "value": "fire",
+    "relabel": "Deadly Fire!"
+}
+```
+
 ## Damage Dice
 
 A Damage Dice Rule element adds additional dice to damage or critical damage rolls. This example adds 3d6 piercing damage to a critical strike with an improvised weapon.
