@@ -2530,7 +2530,7 @@ SpecialStatistic lets you define a new statistic on an actor. Statistics are the
 
 Normally your class DC does not make rolls, but if you use an inline button like `@Check[type:class]` you can make a roll with it. However, class DC doesn't make attack rolls, so an actor under the effects of Courageous Anthem would not get the bonus to attack that should be granted from that. By extending `class-spell` we not only get the proper value on all actors but we also gave it the `type` of `attack-roll` which will allow it to pick up proper automation. Now we can make inline rolls with this using `@Check[type:deviant]`. 
 
-The type defaults to `check`, but can be `simple`, `check`, or `attack-roll`.
+The type defaults to `check`, but can be `check` or `attack-roll`.
 
 You can also extend a specific class DC, such as the kineticist class DC
 ```json
