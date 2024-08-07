@@ -26,33 +26,33 @@ If the number isn't a damage value, use something like `[[/br 1d4 #Recharge Brea
 
 You can make an inline roll links for different checks, including setting a DC to output the degree of success, traits and other roll options can be pushed to the roll to make the links activate automation stored in rule elements and elsewhere.
 
-`@Check[type:fortitude|dc:20|basic:true]`
+`@Check[fortitude|dc:20|basic]`
 
 The link will inherit the traits from the item and actor it is on. For example, placing the above link on a breath weapon for a large dragon and giving the action the poison trait will automatically pass the `origin:trait:dragon`, `action:breath-weapon`, `origin:size:large`, and `poison` roll options. It would also have `damaging-effect` added automatically by being marked as a basic save. For simplicity sake this syntax calls all the roll options `traits` as part of the input, anything can be passed in them and they will enable automation of specific bonuses. For saves against damage that are not basic save, remember to add `damaging-effect` to make Bulwark or other automation work properly. 
 
-Skill rolls can also be made using the following syntax: `@Check[type:athletics|dc:20|traits:action:long-jump]` as well as Perception rolls: `@Check[type:perception|dc:20|traits:auditory]` or `@Check[type:perception|dc:24|traits:action:search,secret]` to have a blind rolled search check. Flat rolls can also be done with this syntax: `@Check[type:flat|dc:4]`
+Skill rolls can also be made using the following syntax: `@Check[athletics|dc:20|traits:action:long-jump]` as well as Perception rolls: `@Check[perception|dc:20|traits:auditory]` or `@Check[perception|dc:24|traits:action:search,secret]` to have a blind rolled search check. Flat rolls can also be done with this syntax: `@Check[flat|dc:4]`
 
 The full list of applicable fields is as follows. For the purposes of data entry into the system, the attributes should be in the order presented below:
 
 `type` - Supported type values are: flat, perception, fortitude, reflex, will, a skill slug in short or long form e.g. med or medicine, a lore slug such as `engineering-lore`, or a statistic slug such as `kineticist` for the kineticist class statistic. Everything from the system except lores will have a default localized inline link label that can be overwritten by adding `{Some Label}` to the check. This is the only mandatory parameter, however `type:` can be excluded. `@Check[athletics]` will work because the first parameter is always assumed to be `type:`. The system itself has standardized to be explicit with the parameter name however.
 
-`defense` - The defense statistic to roll against. This is the only way to refer to target actor data. `@Check[type:deception|defense:perception]` for example would roll a deception check against the targeted creature's perception DC.
+`defense` - The defense statistic to roll against. This is the only way to refer to target actor data. `@Check[deception|defense:perception]` for example would roll a deception check against the targeted creature's perception DC.
 
 `dc` - A numeric value that sets the DC. You can also use `@self.level` for a level based DC of the roller from the DC by level chart, not that this is not the owning actor's level based DC, but the actor making the roll. There is no current way to include target data in these rolls. You can resolve data from the item the check is embedded in or the actor the item is on using `resolve(...)` as an input. `resolve(@actor.attributes.classDC.value)` or `resolve(max(1,5,@actor.level))`. `resolve()` will try to resolve any value on the actor (@actor...value). For example, a link resolving the class DC would be `@Check[type:reflex|dc:resolve(@actor.attributes.classDC.value)]`, or a link to resolve the higher of class or spell DC would be `@Check[type:will|dc:resolve(@actor.attributes.classOrSpellDC.value)]`. This actor data can be found in the Foundry console, and is subject to change as system data structure changes. Changes to the structure are normally migrated, so little maintenance should be needed for these inline links in this regard.
 
-`basic:true` -  Only works with save checks. The inline roll label will be `Basic {checkName}` e.g. Basic Reflex.
+`basic` -  Only works with save checks. The inline roll label will be `Basic {checkName}` e.g. Basic Reflex.
 
 `showDC` - Defaults to `owner` visible only. Can be changed to `gm` to only show the GM or `all` to show DCs to all players, or `none` to show the DC to no one.
 
 `adjustment` - Increases or decreases the dc field based on the value passed when used alongside `dc:@self.level` to replicate "Very Hard" or other adjusted DCs by level. For example `@Check[type:performance|dc:@self.level|adjustment:2|traits:action:perform]` would be a link to roll a perform check at a hard DC for the roller's level, useful for things like Lingering Composition or One for All.
 
-`immutable:true` - The DC is static and will not be changed by modifiers like frightened, elite, or weak.
+`immutable` - The DC is static and will not be changed by modifiers like frightened, elite, or weak.
 
 `name` - The name of the check in the rolled chat card. This will default to {itemName} DC if no name parameter is given.
 
 `traits` - Any additional traits that the roll should have. If no traits parameter is given the roll traits will default to the  item traits. The final traits will be a deduplicated list of item traits, actor traits, action name, and parameter traits. Any check with the **secret** trait will be rolled as a blind roll by the system.
 
-`overrideTraits:true` - The roll traits will omit the item traits.
+`overrideTraits` - The roll traits will omit the item traits.
 
 
 ### Inline Template Links
