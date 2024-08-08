@@ -2207,10 +2207,6 @@
             <td>Aeon Stone (Delaying)</td>
           </tr>
           <tr>
-            <td>Arrow-Catching Shield</td>
-            <td>Lodestone Shield</td>
-        </tr>
-          <tr>
             <td>Bag of Holding</td>
             <td>Spacious Pouch</td>
           </tr>
@@ -2222,10 +2218,6 @@
             <td>Boots of Speed</td>
             <td>Propulsive Boots</td>
           </tr>
-          <tr>
-            <td>Boots of Elvenkind</td>
-            <td>Arboreal Boots</td>
-        </tr>
           <tr>
             <td>Bracers of Armor</td>
             <td>bands of force</td>
@@ -2242,10 +2234,6 @@
             <td>Celestial Armor</td>
             <td>Holy Chain</td>
           </tr>
-          <tr>
-            <td>Cloak of Elvenkind</td>
-            <td>Cloak of Illusions</td>
-        </tr>
         <tr>
           <td>Dancing Rune</td>
           <td>Animated Rune</td>
@@ -2319,10 +2307,6 @@
             <td>Tangle Root Toxin</td>
           </tr>
           <tr>
-            <td>Necklace of Fireballs</td>
-            <td>Frozen Lava and Eternal Eruption</td>
-        </tr>
-          <tr>
             <td>Mask of the Banshee</td>
             <td>Guise of the Smirking Devil</td>
           </tr>
@@ -2345,10 +2329,6 @@
           <tr>
             <td>Ring of Energy Resistance</td>
             <td>Charm of Resistance</td>
-        </tr>
-          <tr>
-            <td>Rod of Wonder</td>
-            <td>Madcap Top</td>
         </tr>
           <tr>
             <td>Rungu</td>
