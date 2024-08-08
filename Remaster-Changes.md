@@ -333,13 +333,6 @@
             <td>Celestial Magic</td>
         </tr>
         <tr>
-            <td>Beastbrood</td>
-            <td>Feat</td>
-            <td>Tiefling</td>
-            <td>Removed</td>
-            <td>—</td>
-        </tr>
-        <tr>
             <td>Bespell Weapon</td>
             <td>Feat</td>
             <td>Wizard</td>
@@ -567,13 +560,6 @@
             <td>Elven Weapon Expertise</td>
             <td>Feat</td>
             <td>Elf</td>
-            <td>Removed</td>
-            <td>—</td>
-        </tr>
-        <tr>
-            <td>Emberkin</td>
-            <td>Feat</td>
-            <td>Aasimar</td>
             <td>Removed</td>
             <td>—</td>
         </tr>
@@ -878,13 +864,6 @@
             <td>Peerless Warden</td>
         </tr>
         <tr>
-            <td>Idyllkin</td>
-            <td>Feat</td>
-            <td>Aasimar</td>
-            <td>Remove</td>
-            <td>—</td>
-        </tr>
-        <tr>
             <td>Improved Knockdown</td>
             <td>Feat</td>
             <td>Fighter</td>
@@ -1093,13 +1072,6 @@
             <td>Pirate Dedication</td>
             <td>Renamed, Altered</td>
             <td>Pirate Combat Training</td>
-          </tr>
-        <tr>
-            <td>Plumekith</td>
-            <td>Feat</td>
-            <td>Aasimar</td>
-            <td>Removed</td>
-            <td>—</td>
         </tr>
         <tr>
             <td>Point-Blank Shot</td>
@@ -1213,13 +1185,6 @@
             <td>Eternal Wings (Nephilim)</td>
         </tr>
         <tr>
-            <td>Riftmarked</td>
-            <td>Feat</td>
-            <td>Aasimar</td>
-            <td>Removed</td>
-            <td>—</td>
-        </tr>
-        <tr>
             <td>Safeguarded Spell</td>
             <td>Feat</td>
             <td>Sorcerer</td>
@@ -1274,13 +1239,6 @@
             <td>Eldritch Archer</td>
             <td>Renamed</td>
             <td>Homing Shot</td>
-          </tr>
-        <tr>
-            <td>Shackleborn</td>
-            <td>Feat</td>
-            <td>Tiefling</td>
-            <td>Removed</td>
-            <td>—</td>
         </tr>
         <tr>
             <td>Silent Spell</td>
