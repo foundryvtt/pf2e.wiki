@@ -36,9 +36,17 @@ The full list of applicable fields is as follows. For the purposes of data entry
 
 `type` - Supported type values are: flat, perception, fortitude, reflex, will, a skill slug in short or long form e.g. med or medicine, a lore slug such as `engineering-lore`, or a statistic slug such as `kineticist` for the kineticist class statistic. Everything from the system except lores will have a default localized inline link label that can be overwritten by adding `{Some Label}` to the check. This is the only mandatory parameter, however `type:` can be excluded. `@Check[athletics]` will work because the first parameter is always assumed to be `type:`. The system itself has standardized to be explicit with the parameter name however.
 
+There are three ways to set the DC for the roll. Only use one of these in any given inline check.
+
 `defense` - The defense statistic to roll against. This is the only way to refer to target actor data. `@Check[deception|defense:perception]` for example would roll a deception check against the targeted creature's perception DC.
 
+`against` - The statistic to use for the DC. This should be used in place of `dc` when resolving in most cases and can even duplicate the role of `defense`. `@Check[reflex|against:class-spell|basic]` Would make a basic reflex save against the higher of the origin's class or spell DC. Can be used in conjunction with `rollerRole` 
+
 `dc` - A numeric value that sets the DC. You can also use `@self.level` for a level based DC of the roller from the DC by level chart, not that this is not the owning actor's level based DC, but the actor making the roll. There is no current way to include target data in these rolls. You can resolve data from the item the check is embedded in or the actor the item is on using `resolve(...)` as an input. `resolve(@actor.attributes.classDC.value)` or `resolve(max(1,5,@actor.level))`. `resolve()` will try to resolve any value on the actor (@actor...value). For example, a link resolving the class DC would be `@Check[type:reflex|dc:resolve(@actor.attributes.classDC.value)]`, or a link to resolve the higher of class or spell DC would be `@Check[type:will|dc:resolve(@actor.attributes.classOrSpellDC.value)]`. This actor data can be found in the Foundry console, and is subject to change as system data structure changes. Changes to the structure are normally migrated, so little maintenance should be needed for these inline links in this regard.
+
+We can also modify the inline check with more optional parameters:
+
+`rollerRole` - For use with `against`. This sets the role of the roller and can be either `target` or `origin`. By default `against` uses `target` for any save, and `origin` for any other check. `@Check[perception|against:deception|rollerRole:target]` for example will roll a perception check against the origin's deception DC (ie, the target of the ability is the one expected to roll), while `@Check[perception|against:deception|rollerRole:origin]` will roll a perception check against the target's DC. For the system do not include this parameter unless necessary to change the default behavior.
 
 `basic` -  Only works with save checks. The inline roll label will be `Basic {checkName}` e.g. Basic Reflex.
 
