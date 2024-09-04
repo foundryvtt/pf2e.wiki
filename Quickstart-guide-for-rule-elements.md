@@ -2678,8 +2678,6 @@ The strike rule element can also be used to generate a strike with specific atta
 
 If you have additional damage or attack modifiers to add to the strike from other abilities use FlatModifier or DamageDice rule elements as needed.
 
-You can also add roll options that are not themselves traits using `"options": ["strike-from-dragon-ancestry"]`. Other rules elements can then predicate off of this roll option.
-
 You can also specify the image to be used for the strike.
 ```json
 {
