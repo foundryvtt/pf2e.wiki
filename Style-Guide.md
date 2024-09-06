@@ -50,7 +50,7 @@ We can also modify the inline check with more optional parameters:
 
 `showDC` - Defaults to `owner` visible only. Can be changed to `gm` to only show the GM or `all` to show DCs to all players, or `none` to show the DC to no one.
 
-`adjustment` - Increases or decreases the dc field based on the value passed when used alongside `dc:@self.level` to replicate "Very Hard" or other adjusted DCs by level. For example `@Check[type:performance|dc:@self.level|adjustment:2|traits:action:perform]` would be a link to roll a perform check at a hard DC for the roller's level, useful for things like Lingering Composition or One for All.
+`adjustment` - Increases or decreases the dc field based on the value. For example `@Check[performance|dc:@self.level|adjustment:2|traits:action:perform]` would be a link to roll a perform check at a hard DC for the roller's level, useful for things like Lingering Composition or One for All. `@Check[reflex|against:kineticist|adjustment:-2]` would use the kineticist class DC - 2.
 
 `immutable` - The DC is static and will not be changed by modifiers like frightened, elite, or weak.
 
