@@ -1420,9 +1420,29 @@ We can also relabel damage, this is similar to the relabel function of AdjustMod
 }
 ```
 
+We can also modify the base damage of a weapon. Here we increase the base damage dice of a shortsword.
+
+```json
+{
+  "key": "DamageAlteration",
+  "mode": "upgrade",
+  "predicate": [
+    "dice:slug:base"
+  ],
+  "property": "dice-number",
+  "selectors": [
+    shortsword-damage"
+  ],
+  "value": 2
+}
+```
+
+This differs from simply adding a dice using a DamageDice rule because it increases the weapon's actual damage dice, similar to how a striking rune works. This will increase damage dealt by traits like deadly or fatal, or the damage from spells like gravity weapon. Unlike a striking rune or a Striking rule this will not add the magical trait to the weapon. The system uses this method to increase the damage of versatile vials, as an example.
+
 ## Damage Dice
 
 A Damage Dice Rule element adds additional dice to damage or critical damage rolls. This example adds 3d6 piercing damage to a critical strike with an improvised weapon.
+
 ```json
 {
     "critical": true,
