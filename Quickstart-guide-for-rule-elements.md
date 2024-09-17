@@ -1180,9 +1180,9 @@ Choice sets can also filter items from compendium for you, for example if you wa
 }
 ```
 
-The filter object completely replaces the array that normally is used for the choices, the array for `"filter": []` works just like a predicate does. The system will automatically remove items the actor already has from the filtered choices, so you won't see duplicate feats in the list.
+The filter object completely replaces the array that normally is used for the choices, the array for `"filter": []` works just like a predicate does. The system will automatically remove items the actor already has from the filtered choices, so you won't see duplicate feats in the list, unless that feat is marked as being able to be taken multiple times.
 
-Finally, ChoiceSet can access the system's configuration lists. Here this will automatically build a list of all the skills in the game, including skills registered by modules (Such as the computers skill added in Starfinder 2e).
+ChoiceSet can also access the system's configuration lists. This rule will automatically build a list of all the skills in the game, including skills registered by modules (Such as the computers skill added in Starfinder 2e).
 ```json
 {
   "choices": {
@@ -1221,7 +1221,55 @@ The predicate here means that the system will return the list of skills the acto
 }
 ```
 
-This ChoiceSet would activate if the character is level 14 or above, and list out all the skills that are expert or lower proficiency.
+The above would activate if the character is level 14 or above, and list out all the skills that are expert or lower proficiency.
+
+Finally, you may have two choice sets that should pick from the same manually constructed list, such as picking 2 of three options. While you can ask the inverse in that case (choose the one you do not want), it is far more intuitive and extendable to build the list and use predicates to cut down choices on the second ChoiceSet, like so.
+
+```json
+{
+    "key": "ChoiceSet",
+    "choices": [{
+        "label": "A",
+        "value": "a"
+    }, {
+        "label": "B",
+        "value": "b"
+    }, {
+        "label": "C",
+        "value": "c"
+    }],
+    "prompt": "Select a letter",
+    "flag": "choiceOne",
+    "rollOption": "my-first-choice"
+}
+```
+
+```json
+{
+    "key": "ChoiceSet",
+    "choices": [{
+        "label": "A",
+        "value": "a",
+        "predicate": [{
+            "not": "my-first-choice:a"
+        }]
+    }, {
+        "label": "B",
+        "value": "b",
+        "predicate": [{
+            "not": "my-first-choice:b"
+        }]
+    }, {
+        "label": "C",
+        "value": "c",
+        "predicate": [{
+            "not": "my-first-choice:c"
+        }]
+    }],
+    "prompt": "Select a second letter",
+    "flag": "choiceTwo"
+}
+```
 
 ## Crafting Entry
 
