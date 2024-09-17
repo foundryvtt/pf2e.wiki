@@ -235,8 +235,53 @@ For spells with different effects on critical success through to critical failur
 
 You can put a horizontal line between the spell introduction and the saving throw breakdown.'
 
-## Sources
+## Consumables
 
-Each item and actor has a source value. These should be filled according to the book the creature or item is from. It's only necessary for the base sheet, not embedded items like NPC-strikes. For NPCs, this field can now be set on the `Notes` tab. For hazards this can be set at the bottom of the sheet when editing it. For most items this can be edited on the details tab. For effects, this field must still be changed by manual json editing or through a macro or console.
+Consumable items, including consumable weapons like alchemical bombs, should include their activation in the description followed by a horizontal line.
 
-The source should match the name used by Paizo on the product page with the exception that we remove the words `Adventure Path` and parentheticals from AP volumes. So `Pathfinder Adventure Path #166: Despair on Danger Island (Fists of the Ruby Phoenix 1 of 3)` on the Paizo store (https://paizo.com/products/btq027qd/) becomes `Pathfinder #166: Despair on Danger Island`.
+![image](https://github.com/user-attachments/assets/0b7931e5-f11a-440b-8bbc-125c0cc64360)
+
+As normal for the line if there is other information to be included in the header then place the line between the header and the beginning of the description.
+
+### Effects
+
+Effect descriptions for player facing content should start with a single line `Granted by @UUID[<source UUID>]` preceding the main description of the effect. Bestiary effects do not need this as there is typically not something to link back to.
+
+The main description of an effect should, in general, only say *exactly* what the effect actually automates. Do not include things the effect item does not do, and do not include the duration in the description. For example, a spell effect granting a 20 foot fly speed and Quickened that can only be used to fly would have an effect with a main description of `You gain a 20-foot fly speed and become Quickened.` Since the system has no way of automating the restriction on action uses we should not include that in the effect description. The single exception to this is very complicated effects. Legacy oracle mysteries, battleform effects, and the like may benefit from including the entire rules and splat text since summarizing them can be a very difficult thing and referencing the rules on the effect may be necessary more often.
+
+Actions and feats can have effects set as a `self applied` effect in the details tab. This should be used when the effect can be applied to the character using the action. If the effect is meant to be applied to a target then link the effect directly.
+
+In general the system should prefer to condense effects. An ability that gives a -1 penalty on a failure and a -2 penalty on a critical failure should be a single effect using a ChoiceSet rule element to select the penalty rather than being one effect for each outcome. The largest exception (currently) is if the duration differs, as the system does not currently support duration alterations. If two or more effects must be made, use a single parenthetical regardless of the number of pieces of information that must be presented. For example `Effect: Name (Blue, Red, Critical Success)` should be used instead of `Effect: Name (Blue) (Red) (Critical Success)`. This is important, since multiple parentheticals can make parsing using code unsafe and we often use scripts to audit or modify items compendium-wide. Link each effect either following the applicable outcome or below the description. For very large descriptions consider following a format like the Animal Form spell uses.
+
+Effects can be very easily (and accidentally) removed. Therefore, effects are only used for temporary things. Do not make effects for things that are intended to be permanent. If you find a situation where a permanent buff needs to use something like a badge counter bring it to the system discord so we can find a solution.
+
+## Rule Elements
+
+The system should use the most condensed set of rule elements that accomplishes the automation, with some exceptions if more rules produces a more elegant implementation. For example, if the most compact way to implement an effect is to use 3 FlatModifiers with different slugs then consider using AdjustModifier instead even if it takes more than 3 rules. This saves users from expanding their roll dialog with duplicate entries.
+
+All labels, notes, and description alterations in the system should be localized. Our general rule for localization should be to keep things as organized as possible, with new strings being added to the place that makes the most sense for them. New generic prompts should be added to `PF2E.SpecificRule.Prompt`, rather than added to a specific rule section for that item alone. Specific prompts should be entered with the rest of the item localization. Generally, we should try to reduce the number of new localizations needed either by being judicious when you consider if adding something like a description alteration is actually necessary, or by using references to the item data such as `{item|name}` and `{item|description}`.
+
+The system tries not to implement things in hacky or strained ways, preferring those methods be reserved for modules. If something can only be done in a roundabout way using the existing automation tools please discuss with us ways to either make it easier to do or ways to simplify it before spending hours working on a complex implementation.
+
+## Publication Data
+
+The publication, or source data for items is very important for us to track as accurately as possible following the split from the OGL license. Each item should include accurate license data. Note that not all remaster products are ORC licensed (Rage of Elements is OGL licensed but uses remaster rules).
+
+Each item and actor has a source value. These should be filled according to the book the creature or item is from. It's only necessary for the base sheet, not embedded items like NPC-strikes. For NPCs, this field can now be set on the `Notes` tab. For hazards this can be set at the bottom of the sheet when editing it.
+
+The source should match the name used by Paizo on license page of the PDF with the exception that we remove the words `Adventure Path` and parentheticals from AP volumes. So `Pathfinder Adventure Path #166: Despair on Danger Island` becomes `Pathfinder #166: Despair on Danger Island`.
+
+## Github
+
+When making a PR to github put your title in imperative case. Much like effects the title should tell a reader exactly what the PR does in a single sentence. Start PR titles with a capital letter and write them to finish the sentence `If merged this PR will ___`. Examples:
+
+`Automate Swashbuckler finishers`
+`Fix spell details for Talking Corpse`
+`Brush up Monster Core monsters (A-B)`
+`Fix source data for several items`
+
+Aim for a short title if possible, these often turn into the changelog entries so it saves work if they are already in a short one line format anyone can understand.
+
+Sometimes a contributor will be given triage privilege here on github. This gives them permission to tag PRs and issues. If you are given this permission here (typically given after many merged PRs), please do not tag code PRs or issues (enhancement, bug, etc). The system leads use those tags to denote that one of them has looked at the issue or PR already, so tagging them before they can means issues may get missed. Data issues and PRs are fine to tag, since data PRs and issues are faster turnaround.
+
+When submitting a PR that closes an issue put `Closes #<number>` in the PR description. This will automatically close the open issue on merge. If the PR does not fully address the issue (because the issue has multiple parts, or requires multiple PRs to fully fix), use `Partially addresses #<number>`.
