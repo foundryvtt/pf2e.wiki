@@ -243,7 +243,7 @@ Consumable items, including consumable weapons like alchemical bombs, should inc
 
 As normal for the line if there is other information to be included in the header then place the line between the header and the beginning of the description.
 
-### Effects
+## Effects
 
 Effect descriptions for player facing content should start with a single line `Granted by @UUID[<source UUID>]` preceding the main description of the effect. Bestiary effects do not need this as there is typically not something to link back to.
 
