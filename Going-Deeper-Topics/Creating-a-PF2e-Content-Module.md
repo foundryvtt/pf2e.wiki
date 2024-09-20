@@ -157,8 +157,6 @@ When you launch Foundry as long as the module.json is properly formatted Foundry
 
 Here I've included examples of packs of several different types. Packs can only contain one type of thing, an `Actor` compendium cannot contain items for example. It is worth noting that in Foundry terms an item is something that goes onto an actor. So equipment, feats, spells, ancestries, classes, effect, etc are all types of "item". This list would add a compendium that contains actors, two different item compendiums (feats and spells), maps, and journal entries. Now that the compendiums are made and linked in the module.json we can verify that the compendiums appear in Foundry (make sure to enable the example module in your world).
 
-In order for the system to list content in the compendium browser it first looks at what kind of item is in that compendium. Since it only checks the first item in the compendium you will want to ensure that feats are in a different compendium than your equipment or spells. Look at the how the PF2e Expansion Pack (https://github.com/TikaelSol/PF2e-Expansion-Pack) and PF2e Wayfinder (https://github.com/TikaelSol/PF2e-Wayfinder) modules have been organized.
-
 ### Setting up Compendium Folders
 
 Foundry v11 added new features that allow for modules to define custom folder structures for modules and systems. It's recommended you take advantage of these to hel keep the compendium tab cleaner. You can even add these module.json changes to a v10 compatible module and it will just serve as additional functionality for users on v11.
