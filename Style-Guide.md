@@ -62,6 +62,25 @@ We can also modify the inline check with more optional parameters:
 
 `overrideTraits` - The roll traits will omit the item traits.
 
+### Inline Actions
+
+The system action macros can also be called inline. Unlike the other inline functions these do not use an `@` notation for technical reasons. Instead, they use a notation similar to the base Foundry inline rolls: `[[/act grapple]]`. You can find the full list of action macros that can be used this way by typing `game.pf2e.actions` into console (F12 for most browsers).
+
+![image](https://github.com/user-attachments/assets/022832c5-ce2d-4efa-b04c-81c392113794)
+
+Some actions have variants, and some actions require a variant to be specified: `[[/act administer-first-aid variant=stop-bleeding]]`
+
+To find all of the variants for an action expand it in console, then expand the variants
+
+![image](https://github.com/user-attachments/assets/7360e18f-1aac-4675-baac-ae3a0998e996)
+
+The property you want out of this is the `slug`.
+
+Like other inlines you can also specify a DC: `[[/act sneak dc=20]]`.
+
+These DCs can also pull from actor data for the target: `[[/act seek dc=thievery]]` would roll a perception check to Seek against the thievery DC of the targeted creature.
+
+You can also swap the statistic used in the inline to another statistic: `[[/act make-an-impression statistic=performance]]`
 
 ### Inline Template Links
 
