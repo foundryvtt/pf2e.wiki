@@ -2071,6 +2071,87 @@ These point to an equipped shield and alter the max HP and hardness properties o
 }
 ```
 
+We can also add to or override the description of an item.
+
+```json
+{
+  "itemType": "spell",
+  "key": "ItemAlteration",
+  "mode": "add",
+  "predicate": [
+    "item:tag:amped",
+    {
+      "not": "alternate-amp"
+    },
+    "item:slug:ghostly-shift"
+  ],
+  "property": "description",
+  "value": [
+    {
+      "text": "PF2E.SpecificRule.Psychic.Amp.GhostlyShift.Base",
+      "title": "PF2E.TraitAmp"
+    },
+    {
+      "text": "PF2E.SpecificRule.Psychic.Amp.GhostlyShift.Heightened",
+      "title": "PF2E.SpecificRule.Psychic.Amp.AmpHeightenedLabel.AmpHeightenedPlusTwo"
+    }
+  ]
+}
+```
+
+This adds a note for the ghostly shift spell when the spell is amped. The value is an array of the alterations to make. Each one is its own paragraph. Description additions cannot use HTML since it is added after the HTML is already sanitized, which means that if you want a second paragraph you need to break them up into different objects in the array. The `title` property is not required, only the `text`. The name of the altering item will be added to the top of the alteration box automatically. If you want to use formatting you need to supply it using markdown instead, with commands like `**bolded text** or *italicized text*`. You can also predicate each entry in the value array.
+
+```
+{
+  "itemType": "weapon",
+  "key": "ItemAlteration",
+  "mode": "add",
+  "predicate": [
+    "item:slug:longsword"
+  ],
+  "property": "description",
+  "value": [
+    {
+      "text": "This longsword is extra **sharp**",
+      "predicate": [
+        {"not": "item:tag:shoddy"}
+      ]
+    },
+    {
+      "text": "Bust out the duct tape, this thing is *falling apart*!",
+      "predicate": [
+        "item:tag:shoddy"
+      ]
+    }
+  ]
+}
+```
+
+A description override replaces the text entirely, and can use HTML. Since this will go through a resolve pass you can use a description alteration to grab values from actor data that are not normally available to inlines, such as this example from Battlezoo Dragons that grabs data set in the actor flags by AE like rule elements on other features.
+
+```json
+{
+    "itemType": "feat",
+    "key": "ItemAlteration",
+    "mode": "override",
+    "predicate": [
+        "deep-breath"
+    ],
+    "property": "description",
+    "value": [{
+        "text": "You breathe in deeply and release the energy stored within you in a powerful exhalation. Your dragon breath is a @Template[type:{actor|flags.pf2e.dragonAncestry.breath.shape}|distance:{actor|flags.pf2e.dragonAncestry.breath.distance}] and deals @Damage[(2*max(,ceil(@actor.level/2))){actor|flags.pf2e.dragonAncestry.breath.dieSize}[@actor.flags.pf2e.dragonAncestry.breath.damageType]] damage. Each creature in the area must attempt a @Check[type:{actor|flags.pf2e.dragonAncestry.breath.saveType}|dc:resolve(@actor.system.attributes.classOrSpellDC.value)|basic:true] saving throw against the higher of your class DC or spell DC. You can't use this ability again for 10 minutes; starting at level 3, you instead can't use the ability again for [[/r 1d4 #Recharge Dragon Breath]] rounds.",
+        "predicate": [{
+            "not": "breath-shape:burst"
+        }]
+    }, {
+        "text": "You breathe in deeply and release the energy stored within you in a powerful exhalation. Your dragon breath is a @Template[type:{actor|flags.pf2e.dragonAncestry.breath.shape}|distance:{actor|flags.pf2e.dragonAncestry.breath.distance}] within 60 feet and deals @Damage[(2*max(2,ceil(@actor.level/2))){actor|flags.pf2e.dragonAncestry.breath.dieSize}[@actor.flags.pf2e.dragonAncestry.breath.damageType]] damage of a type depending on your heritage. Each creature in the area must attempt a @Check[type:{actor|flags.pf2e.dragonAncestry.breath.saveType}|dc:resolve(@actor.system.attributes.classOrSpellDC.value)|basic:true] saving throw against the higher of your class DC or spell DC. You can't use this ability again for 10 minutes; starting at level 3, you instead can't use the ability again for [[/r 1d4 #Recharge Dragon Breath]] rounds.",
+        "predicate": [
+            "breath-shape:burst"
+        ]
+    }]
+}
+```
+
 Right now the valid list of alteration properties is limited to this:
 
 ```json
