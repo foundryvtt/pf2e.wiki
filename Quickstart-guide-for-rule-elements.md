@@ -2135,7 +2135,8 @@ A description override replaces the text entirely, and can use HTML. Since this 
     "key": "ItemAlteration",
     "mode": "override",
     "predicate": [
-        "deep-breath"
+        "deep-breath",
+        "item:slug:dragon-breath"
     ],
     "property": "description",
     "value": [{
