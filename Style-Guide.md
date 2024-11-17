@@ -107,6 +107,34 @@ If you need to make a very specific template the shape can be passed and the tem
 
 `<span data-pf2-effect-area="cone" data-pf2-template-data='{"fillColor": "#15B39D", "distance": 15, "angle": 90}'>15 foot cone</span>`
 
+### Inline Localization
+
+We can insert text from the system localization files inline in an item or journal using `@Localize`. This lets us put text in an ability and have it update and automatically localize for people using a translation module. This is typically used in Bestiary Ability Glossary items. The Buck monster ability, for example, looks like this in Foundry
+
+![image](https://github.com/user-attachments/assets/34e34b84-2674-49d9-b1d9-99f2d94e7c82)
+
+But if you edit the text you see this
+
+![image](https://github.com/user-attachments/assets/40edf142-3a4f-4da1-8a02-74be38568b5e)
+
+The localization call includes the path to the text to localize, and automatically inserts that text when building the HTML that is shown to the user. When using Note rule elements you don't need to include the `@Localize` in the note text as long as the entire text of the note is the localization string. This inline tool is mostly used in common creature abilities like Grab, or in journals to reference things like trait descriptions.
+
+### Inline Embeds
+
+We can embed the text of any item from compendium in another item description or in journals using `@Embed`. This lets us quickly copy the text from another item dynamically. This lets us include auto updating text embedded in another item or journal.
+
+![image](https://github.com/user-attachments/assets/01cf0621-8ee8-4c2c-a1b1-1a48a21a9130)
+
+turns into
+
+![image](https://github.com/user-attachments/assets/4c2f5f32-12b5-47a9-9859-b92b5c8bcc59)
+
+When using embeds you need to specify that the embed is inline, otherwise it will create a title and link to the item as well. `@Embed[Compendium.pf2e.feats-srd.Item.39CqlOzlHjEhh0E4 inline]` you can also remove the horizontal line that separates the prereqs of some feats from the text by adding an additional `hr=false` argument `@Embed[Compendium.pf2e.feats-srd.Item.39CqlOzlHjEhh0E4 inline hr=false]`
+
+![image](https://github.com/user-attachments/assets/1b5586bd-4a91-4f85-998d-35d36f3106b8)
+
+This is most useful in journals, where we list out archetype feats. Suppressing the hr tag allows the prereqs line to be included with other top level items to present them how Paizo does, with prereqs, requirements, access, frequency, and triggers all being separated from the body of the item. Items that have those other entries will already have a hr tag to add the separation, so further separating the prereqs is redundant. 
+
 ## Formatting
 
 Paizo's text is sometimes very compressed, as they have to worry about fitting things onto physical pages of printed text. We don't have that problem, and so extra line breaks and formatting can (and should!) be added to aid readability. For example, look at our version of Animal Form versus the PDF:
