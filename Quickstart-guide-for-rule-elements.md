@@ -1715,22 +1715,6 @@ Regeneration is given by the same rule element, and can have `deactivatedBy` add
 }
 ```
 
-## Fixed Proficiency
-
-This Rule Element can be used for effects that grant a specific proficiency modifier for a roll, as the name suggests it sets the proficiency to the given value. It appears in the game as a modifier to the skill that makes up for the difference.
-
-FixedProficiency
-```json
-{
-    "key": "FixedProficiency",
-    "selector": "athletics",
-    "value": 9
-}
-```
-
-The Fixed Proficiency Rule supports a label and a name if the label is not unique.
-
-
 ## Flat Modifier
 
 FlatModifier allows us to add flat values to checks, damage rolls, or statistics. It has a UI which covers most of the functions of the rule element, but some still require editing the full JSON object.
