@@ -28,7 +28,7 @@ You can make an inline roll links for different checks, including setting a DC t
 
 The link will inherit the traits from the item and actor it is on. For example, placing the above link on a breath weapon for a large dragon and giving the action the poison trait will automatically pass the `origin:trait:dragon`, `action:breath-weapon`, `origin:size:large`, and `poison` roll options. It would also have `damaging-effect` added automatically by being marked as a basic save. For simplicity sake this syntax calls all the roll options `traits` as part of the input, anything can be passed in them and they will enable automation of specific bonuses. For saves against damage that are not basic save, remember to add `damaging-effect` to make Bulwark or other automation work properly. 
 
-Skill rolls can also be made using the following syntax: `@Check[athletics|dc:20|traits:action:long-jump]` as well as Perception rolls: `@Check[perception|dc:20|traits:auditory]` or `@Check[perception|dc:24|traits:action:search,secret]` to have a blind rolled search check. Flat rolls can also be done with this syntax: `@Check[flat|dc:4]`
+Skill rolls can also be made using the following syntax: `@Check[athletics|dc:20|traits:action:long-jump]` as well as Perception rolls: `@Check[perception|dc:20|traits:auditory]` or `@Check[perception|dc:24|traits:secret]` to have a blind rolled search check. Flat rolls can also be done with this syntax: `@Check[flat|dc:4]`
 
 Multiple types can be included in a single inline declaration. This created multiple buttons with a line break between them. `@Check[arcane,occultism|dc:20]` would create two buttons with the same DC. You can also pass an adjustment to each button separately, like so: `@Check[crafting,thievery|dc:20|adjustment:0,-2]`. This would create a button for a DC 20 crafting check and a button for a DC 18 thievery check. Since the system implements inline checks in text directly from Paizo products we should prefer to use a single `@Check` declaration for each button when entering data, rather than stacking them.
 
@@ -48,17 +48,19 @@ We can also modify the inline check with more optional parameters:
 
 `rollerRole` - For use with `against`. This sets the role of the roller and can be either `target` or `origin`. By default `against` uses `target` for any save, and `origin` for any other check. `@Check[perception|against:deception|rollerRole:target]` for example will roll a perception check against the origin's deception DC (ie, the target of the ability is the one expected to roll), while `@Check[perception|against:deception|rollerRole:origin]` will roll a perception check against the target's DC. For the system do not include this parameter unless necessary to change the default behavior.
 
-`basic` -  Only works with save checks. The inline roll label will be `Basic {checkName}` e.g. Basic Reflex.
+`basic` -  Only works with save checks. The inline roll label will be `Basic {checkName}` e.g. Basic Reflex. This automatically includes the `damaging-effect` roll option when used.
 
 `showDC` - Defaults to `owner` visible only. Can be changed to `gm` to only show the GM or `all` to show DCs to all players, or `none` to show the DC to no one.
 
-`adjustment` - Increases or decreases the dc field based on the value. For example `@Check[performance|dc:@self.level|adjustment:2|traits:action:perform]` would be a link to roll a perform check at a hard DC for the roller's level, useful for things like Lingering Composition or One for All. `@Check[reflex|against:kineticist|adjustment:-2]` would use the kineticist class DC - 2.
+`adjustment` - Increases or decreases the dc field based on the value. For example `@Check[performance|dc:@self.level|adjustment:2|options:action:perform]` would be a link to roll a perform check at a hard DC for the roller's level, useful for things like Lingering Composition or One for All. `@Check[reflex|against:kineticist|adjustment:-2]` would use the kineticist class DC - 2.
 
 `immutable` - The DC is static and will not be changed by modifiers like frightened, elite, or weak.
 
 `name` - The name of the check in the rolled chat card. This will default to {itemName} DC if no name parameter is given.
 
 `traits` - Any additional traits that the roll should have. If no traits parameter is given the roll traits will default to the  item traits. The final traits will be a deduplicated list of item traits, actor traits, action name, and parameter traits. Any check with the **secret** trait will be rolled as a blind roll by the system.
+
+`options` - The options parameter is for roll options that are not proper PF2e traits. For example, `@Check[reflex|dc:25|options:damaging-effect]` would create a roll with the `damaging-effect` roll option, which would enable the automation on bulwark. `damaging-effect` is not a trait, because it does not appear on the traits line on any item.
 
 `overrideTraits` - The roll traits will omit the item traits.
 
