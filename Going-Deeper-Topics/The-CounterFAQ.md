@@ -44,7 +44,7 @@ If a GM wishes to allow an archetype skill feat to be taken instead of an archet
 
 ### Why isn't Deadly Simplicity upgrading my simple weapon with the two hand trait?
 
-A weapon with the Two-Hand trait changes its damage die size when held in two hands. For example, a Staff is normally a 1d4 bludgeoning weapon, but when held in two hands it is a 1d8 bludgeoning weapon. This change is effectively an increase, and we treat it as such for the final sentence of the "Increasing Die Size" section of _Pathfinder Player Core_ (pg 406):
+A weapon with the Two-Hand trait changes its damage die size when held in two hands. This change is effectively an increase, and we treat it as such for the final sentence of the "Increasing Die Size" section of _Pathfinder Player Core_ (pg 406):
 
 > When an effect calls on you to increase the size of your weapon damage dice, instead of using its normal weapon damage dice, use the next larger die, as listed below (so if you were using a d4, you’d use a d6, and so on). If you are already using a d12, the size is already at its maximum. **You can’t increase your weapon damage die size more than once.**
 
