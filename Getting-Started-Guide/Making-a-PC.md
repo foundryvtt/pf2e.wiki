@@ -300,7 +300,9 @@ For advice on animal companions see the Companions section.
 
 ## Exemplar
 
-Coming soon!
+When you create an exemplar you will be asked to select your ikons, and in the case of physical ikons like a weapon ikon you can select whether to choose an existing item in your inventory or be given a new item. Once you have finished your selections you can select where your divine spark is between all of your ikons. If you have more than one epithet you can also select the epithet to use. Specific ikons have toggles to enable some of their automation as well.
+
+![image](https://github.com/user-attachments/assets/0faca361-0074-4acd-aea5-e6b79e2d11c3)
 
 ## Fighter
 
@@ -310,7 +312,7 @@ Fighters are very straightforward to build in Foundry. As you level you will be 
 
 ## Gunslinger
 
-Coming soon!
+Similar to Fighter, Gunslinger is straightforward to build in Foundry. The system does not track whether you have reloaded your weapons, and some people prefer to use a module such as PF2e Ranged Combat to track this. Be aware that that module enforces reloading for all ranged weapons which some groups find disruptive.
 
 ## Inventor
 
@@ -318,11 +320,19 @@ Coming soon!
 
 ## Investigator
 
-Coming soon!
+Investigator's Devise a Stratagem is automated in the system by an effect that stores a die roll. When you apply this effect you will be asked to target a creature (It will automatically use your existing target if you have one). Then your next attack roll against that creature this round will use the rolled value. Once you make this strike the effect falls off automatically.
 
 ## Kineticist
 
-Coming soon!
+Kineticist's blasts and impulses are automated in the system, but to use them you must first channel your elements. Hit the use button on Channel Elements and apply the effect. This will add the blasts to your attacks. You can select one or two actions at the top of the actions tab. The first line of the blast is the melee form, and the second line is the ranged form.
+
+![image](https://github.com/user-attachments/assets/989d01c9-74ad-40e9-a818-20ad0e80b244)
+
+Impulses make heavy use of inline automation, meaning the automation is in the text of the action.
+
+![image](https://github.com/user-attachments/assets/9c41bb50-b29a-4ae2-b02f-8d37d8e3b738)
+
+Hitting the chat icon next to the save button sends it to chat for the GM to use to roll automatically, alternative the entire action text can be sent to chat, helpful for new things or when you would need to also provide the GM with a quick link to conditions or effects such as Prone that they can drag onto NPCs. Damage is rolled from the inline buttons and clicking on the inline template buttons lets you place a template on the map (control and shift-scroll lets you rotate the template. Be aware that the system does not enforce proper placement according to the PF2e rules (ie, bursts must be centered on an intersection). Feats such as weapon infusion are automated with effects that prompt for selection when applied.
 
 ## Magus
 
@@ -330,15 +340,36 @@ Coming soon!
 
 ## Monk
 
-Coming soon!
+Monks get a special Fist strike in addition to the generic Unarmed Strike all characters get. You can choose to hide the default Unarmed Strike by clicking on Configure at the top of the actor sheet and unchecking show basic unarmed attack.
+
+![image](https://github.com/user-attachments/assets/eeef2bf9-35a9-4b08-b66e-356444404cdb)
+
+
+Monk stances appear on the actions tab, and using them lets you apply the stance effect. If the stance restricts your strikes to just the stance strikes the system will hide all other strikes while in the stance.
+
+![image](https://github.com/user-attachments/assets/80ef3303-c4e3-46cb-bf39-14d60d228d54)
 
 ## Oracle
 
-Coming soon!
+Oracle is a divine spontaneous caster who uses Charisma as their spellcasting attribute.
+
+![image](https://github.com/user-attachments/assets/7fddd337-7f53-46bb-8438-72d2835ec330)
+
+You will also want a focus entry for your focus spells.
+
+Each oracle mystery is automated by adding the Cursebound conditions to the actor. You can increment the Cursebound value by ight clicking on the condition icon in the effects panel (top right of the screen when you have the token selected), or on the effects tab of your character sheet.
 
 ## Psychic
 
-Coming soon!
+Psychic is a spontaneous occult caster who uses either Intelligence or Charisma as their spellcasting attrbiute (Determined by your choice of Subconscious Mind).
+
+![image](https://github.com/user-attachments/assets/72a8583f-b8a3-4b84-bb97-3fa159a32095)
+
+You do not need special versions of the spells for Psychic (If you are using the old Amps module, uninstall it). The system dynamically modifies the spells when you cast them from the appropriate spellcasting entry. **To amp a cantrip be sure it is in an occult focus entry**. An occult spontaneous entry can also be used, but focus point tracking requires a focus entry. When you have the Amp Psi Cantrips toggle set casting these cantrips will use a focus point and modify the spell, changing the damage, effect, or adding to the description of the spell as needed.
+
+![image](https://github.com/user-attachments/assets/b02729c9-c932-45a5-8140-8870fc637c7e)
+
+Alternative amps similarly have a toggle set on the spellcasting tab of the actor.
 
 ## Ranger
 
