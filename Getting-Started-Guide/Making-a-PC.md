@@ -222,7 +222,28 @@ This tab automatically fills in with the wands and scrolls your character is hol
 
 ## Crafting
 
-Coming soon!
+Navigate to the Crafting tab on the character sheet.
+
+![image](https://github.com/user-attachments/assets/2c79dc83-26b9-43a9-99e5-be91b886c7dc)
+
+Drag any items into the Known Formulas section.
+
+![image](https://github.com/user-attachments/assets/1f8276f8-0953-48b6-838d-32b6b91f1add)
+
+Click the Craft button to prompt a Crafting Check. The results will display in the Chat messages. On a Success, additional prompts will detail the crafting cost and total time needed.
+
+![image](https://github.com/user-attachments/assets/68f11615-d146-4bc5-a667-a08d8cae2576)
+
+Choose an option to confirm. The funds will be deducted, and the items will be placed in your character's inventory.
+
+**Advanced Alchemy**
+The Alchemist class and certain feats grant Advanced Alchemy benefits. Click on *Empty Slot* in the Advanced Alchemy tab to add items.
+
+![image](https://github.com/user-attachments/assets/27407380-7c58-4bff-a020-e1acefcd5d98)
+
+You can add different items or increase the quantity to craft more of the same item. Once all items are added, click on *Perform Daily Crafting*. The crafted items will appear in your character's inventory.
+
+![image](https://github.com/user-attachments/assets/7d947497-7844-4ddb-8c42-b578f1168d67)
 
 # Specific Classes
 
