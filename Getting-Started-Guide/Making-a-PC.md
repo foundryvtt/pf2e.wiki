@@ -370,7 +370,9 @@ Hitting the chat icon next to the save button sends it to chat for the GM to use
 
 ## Magus
 
-Coming soon!
+Magus is a bounded [prepared](#prepared-spellcasters) arcane spellcaster that uses Intelligence as their spellcasting attribute. To enter Arcane Cascade stance click the use button under Arcane Cascade from the actions tab. There is currently no system support for Spellstrike beyond making a strike and casting the spell separately. The [PF2e Workbench](https://foundryvtt.com/packages/xdy-pf2e-workbench) module contains a macro that helps with Spellstrike automation.
+
+![image](https://github.com/user-attachments/assets/3a958283-dc47-4056-aed1-0b3d400c4d60)
 
 ## Monk
 
@@ -406,7 +408,11 @@ Alternative amps similarly have a toggle set on the spellcasting tab of the acto
 
 ## Ranger
 
-Coming soon!
+When you create a Range you will select your Hunter's Edge, which determines the effect of your Hunt Prey action. The system currently uses toggles for Hunt Prey, but we are close to being able to use a proper effect system that would let you mark a token or creature for improved automation.
+
+![image](https://github.com/user-attachments/assets/1a585899-c6df-4839-bbfa-3e978dcf2895)
+
+If you take an Animal Companion see the [companions](#companions) section for how to set them up.
 
 ## Rogue
 
@@ -434,7 +440,13 @@ The system does not have a way to tie two actors together currently, but the [PF
 
 ## Swashbuckler
 
-Coming soon!
+When you select a Swashbuckler Style the system will automatically add the bravado traits to the appropriate actions. When you succeed with an action with the bravado trait you will see a note giving you a link to the panache effect to drag onto the actor. When using actions be sure to use the inline buttons on the action item and have a creature targeted, this ensures the system knows the outcome and can give you the right outcome message.
+
+![image](https://github.com/user-attachments/assets/16f29637-28bf-4c98-81e5-ff911d217ab6)
+
+Your finisher can be selected from the top of the actions tab, and once toggled on it will automate the effects of that finisher. Each finisher you have the feat for is added to the dropdown automatically.
+
+![image](https://github.com/user-attachments/assets/60735f26-1678-425f-bfa4-7d44fe1bd820)
 
 ## Thaumaturge
 
