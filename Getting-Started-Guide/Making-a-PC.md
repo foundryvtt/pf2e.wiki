@@ -254,7 +254,7 @@ Giant Instinct only gets their damage bonus when using an oversized weapon. You 
 
 ## Bard
 
-Bards are spontaneous occult spellcasters who use charisma for their spellcasting attribute.
+Bards are [spontaneous](#spontaneous-casters) occult spellcasters who use charisma for their spellcasting attribute.
 
 ![image](https://github.com/user-attachments/assets/19bc07b1-9b1e-46c8-b51b-d83ed97bf0cd)
 
@@ -272,7 +272,7 @@ Similarly your Champion reaction will have an effect linked in the description t
 
 ## Cleric
 
-Cleric is a prepared divine spellcaster with Wisdom as their casting attribute.
+Cleric is a [prepared](#prepared-casters) divine spellcaster with Wisdom as their casting attribute.
 
 ![image](https://github.com/user-attachments/assets/4ad1aa99-8605-4da5-ae12-12afebba19e4)
 
@@ -288,7 +288,7 @@ Which method you choose is up to you.
 
 ## Druid
 
-Druid is a prepared primal caster who uses Wisdom as their spellcasting attribute.
+Druid is a [prepared](#prepared-casters) primal caster who uses Wisdom as their spellcasting attribute.
 
 ![image](https://github.com/user-attachments/assets/5b5ff292-d355-4f30-b89f-0e8b51e8cb56)
 
@@ -296,7 +296,7 @@ For Untamed Order when you cast the Untamed Form focus spell then drag the spell
 
 ![image](https://github.com/user-attachments/assets/fbc35406-2aea-4604-b569-e2f1fc93b2ec)
 
-For advice on animal companions see the Companions section.
+For advice on animal companions see the [companions](#companions) section.
 
 ## Exemplar
 
@@ -316,8 +316,7 @@ Similar to Fighter, Gunslinger is straightforward to build in Foundry. The syste
 
 ## Inventor
 
-**Selecting Armor or Weapon**
-When you select Armor or Weapon, you'll be prompted to make additional choices:
+When making an inventor you will be prompted to choose your innovation. If you select Armor or Weapon, you'll be prompted to make additional choices:
 
 Armor: Choose between a Power Suit or a Subterfuge Suit.
 Weapon: Select your weapon innovation from the list of available base weapons in the system.
@@ -329,8 +328,7 @@ Once all selections are complete, the item will automatically appear in your cha
 
 ![image](https://github.com/user-attachments/assets/ef47dec5-7a07-4d80-b83e-914f7f36f4ef)
 
-Selecting Construct
-Choosing the Construct innovation does not prompt additional choices. Instead, you'll need to set up a separate character to represent your Construct Companion. See the companions section for how to make a construct companion.
+Choosing the Construct innovation does not prompt additional choices. Instead, you'll need to set up a separate character to represent your Construct Companion. See the [companions](#companions) section for how to make a construct companion.
 
 **Overdrive**
 
@@ -374,14 +372,13 @@ Monks get a special Fist strike in addition to the generic Unarmed Strike all ch
 
 ![image](https://github.com/user-attachments/assets/eeef2bf9-35a9-4b08-b66e-356444404cdb)
 
-
 Monk stances appear on the actions tab, and using them lets you apply the stance effect. If the stance restricts your strikes to just the stance strikes the system will hide all other strikes while in the stance.
 
 ![image](https://github.com/user-attachments/assets/80ef3303-c4e3-46cb-bf39-14d60d228d54)
 
 ## Oracle
 
-Oracle is a divine spontaneous caster who uses Charisma as their spellcasting attribute.
+Oracle is a [spontaneous](#spontaneous-casters) divine caster who uses Charisma as their spellcasting attribute.
 
 ![image](https://github.com/user-attachments/assets/7fddd337-7f53-46bb-8438-72d2835ec330)
 
@@ -391,7 +388,7 @@ Each oracle mystery is automated by adding the Cursebound conditions to the acto
 
 ## Psychic
 
-Psychic is a spontaneous occult caster who uses either Intelligence or Charisma as their spellcasting attrbiute (Determined by your choice of Subconscious Mind).
+Psychic is a [spontaneous](#spontaneous-casters) occult caster who uses either Intelligence or Charisma as their spellcasting attribute (Determined by your choice of Subconscious Mind).
 
 ![image](https://github.com/user-attachments/assets/72a8583f-b8a3-4b84-bb97-3fa159a32095)
 
@@ -435,7 +432,7 @@ Coming soon!
 
 ## Playtest Classes
 
-To play as any class currently in playtest (Starfinder 2e, Commander, Necromancer, etc) install the appropriate playtest moodule (Both are free and made by us system devs!). For Starfinder playtest that is the Starfinder 2e Playtest module and for PF2e playtests that is the PF2e Playtest Data module.
+To play as any class currently in playtest (Starfinder 2e, Commander, Necromancer, etc) install the appropriate playtest moodule (Both are free and made by us system devs!). For Starfinder playtest that is the Starfinder 2e Playtest module and for PF2e playtests that is the PF2e Playtest Data module. This wiki does not have guides for individual playtest classes, and playtest automation methods are subject to change when the full classes are released.
 
 # Companions
 
