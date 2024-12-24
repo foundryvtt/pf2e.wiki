@@ -505,7 +505,27 @@ Your finisher can be selected from the top of the actions tab, and once toggled 
 
 ## Thaumaturge
 
-Coming soon!
+When you select thaumaturge, you will be prompted to choose an implement. This will add an item your inventory, which will be associated with your implement benefits.
+
+![image](https://github.com/user-attachments/assets/e85d3f1e-191f-4208-9565-69ea1d0eef10)
+
+At level 5 and 15, you will choose your second and third implements respectively. At level 7, 11 and 17, you will be prompted for your implement improvements.
+
+![image](https://github.com/user-attachments/assets/114b64b7-8047-4613-a3cf-4f15c2aa0245)
+
+In order to use implement features and abilities, they must be held in hand.
+
+![image](https://github.com/user-attachments/assets/918f1ee0-03b1-4bb8-8c29-f6c1328b9510)
+
+**Weapon Implement** The system presents you with every non-magical weapon from the compendium by default. If you want a specific magic weapon (or a customized weapon) to be your implement, when prompted to choose a weapon, you can instead drag any weapon from the items sidebar or from the compendium to the homebrew item drop zone on the selector prompt.
+
+![image](https://github.com/user-attachments/assets/6ad58fef-863c-43c2-b3a8-cf0a86794857)
+
+The system does not currently support selecting weapons already on the actor as their weapon implements, only from compendium or the item sidebar. Once you select the implement the system will add it to your actor and tag it with the implement information automatically.
+
+![image](https://github.com/user-attachments/assets/721a4071-3993-4356-ba46-b4906e6e8e86)
+
+There is no native support for Exploit Vulnerability. The [PF2e Exploit Vulnerability](https://github.com/mysurvive/pf2e-thaum-vuln/) module contains tools to help with this and other Thaumaturge-related automation.
 
 ## Witch
 
