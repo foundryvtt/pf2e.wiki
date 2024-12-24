@@ -3,7 +3,7 @@ There's a load of modules for PF2e, but the best advice is to start without **an
 
 You may find lists of modules from other people online, but don't install things from lists blindly. It's quite common for people online to use old modules that are no longer compatible, or even to list modules that simply will not work with the PF2e system at all and ones that could potentially cause issues with actors or the game world. Our project manager, TMun, has a [video of modules he uses](https://www.youtube.com/watch?v=4NYuxKx4lyo), and here we have a list of modules that we will update and mark the last update to the list. Remember that the more modules you have the higher chance of an issue arising, and all the system devs run relatively module light for a reason.
 
-(Updated February 8th 2024)
+(Updated December 24th 2024)
 There are modules that lots of people will recommend, add them as you become more comfortable:
 - [PDF to Foundry](https://foundryvtt.com/packages/pdftofoundry) (Takes watermarked official adventure PDFs from Paizo and sets up 90% of them for you.)
 - [Deidril's PDF Importer](https://foundryvtt.com/packages/pf2-pdf-en-import) (PDF to Foundry is no longer having content added to it, this importer works similarly for some newer books)
