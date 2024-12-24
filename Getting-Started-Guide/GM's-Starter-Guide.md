@@ -27,16 +27,7 @@ Content modules with both Paizo and third party material are also available:
 [Official Premium Modules](https://paizo.com/store/gaming/accessories/virtualTableTop/foundryVirtualTabletop):
 - Pathfinder Tokens: Bestiaries (Art and tokens for 1,200+ creatures, automatically maps to the compendiums)
 - Pathfinder Beginner Box (Official Paizo module)
-- Pathfinder Outlaws of Alkenstar (Official Paizo module, available in 3 parts)
-- Pathfinder Adventure Path Abomination Vaults (Official Paizo module)
-- Pathfinder Blood Lords (Official Paizo module, available in six parts)
-- Pathfinder Gatewalkers (Official Paizo module, available in 3 parts)
-- Pathfinder Stolen Fate (Official Paizo module, available in 3 parts)
-- Pathfinder Sky King's Tomb (Official Paizo module, available in 3 parts)
-- Pathfinder Season of Ghosts (Official Paizo module, available in 3 parts)
-- Pathfinder Society Season 5 (Official Paizo module, available in either deluxe or asset only, half or full season)
-- Pathfinder Rusthenge
-- Pathfinder Adventure Path Kingmaker
+- Every adventure path Outlaws of Alkenstar and newer, plus Abomination Vaults, the Beginner Box, PFS scenarios for seasons 5 and 6, and many adventures. New AP volumes are generally released the day of the book release.
 
 Note that with the official modules if you own the appropriate PDF you will be able to purchase the module at a discounted price, see the description of each module for details. Modules with no single associated PDF such as the token pack do not have a discount available, and the premium Abomination Vaults module is associated with the single PDF hardcover release of the adventure path, not the earlier 3 book release.
 
