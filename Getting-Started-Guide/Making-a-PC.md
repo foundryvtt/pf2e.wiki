@@ -234,7 +234,13 @@ Coming soon!
 
 ## Animist
 
-Coming soon!
+Animist is a [prepared](#prepared-casters) divine spellcaster and a [spontaneous](#spontaneous-casters) primal spellcaster that uses Wisdom as their spellcasting attribute modifier. You will need to set up separate spellcasting entries for each of these. There is no native support for apparition attunment. Any spells and lores granted by attuned apparitions need to be added manually. 
+
+The [PF2e Dailies](https://github.com/reonZ/pf2e-dailies) module contains tools to help with managing your apparition spells and lore skills.
+
+![image](https://github.com/user-attachments/assets/8bbccbd9-7f13-4623-aeeb-0366b717bf56)
+
+![image](https://github.com/user-attachments/assets/8d800931-677a-492c-a422-1321ce0ecbea)
 
 ## Barbarian
 
@@ -404,15 +410,27 @@ Coming soon!
 
 ## Rogue
 
-Coming soon!
+After selecting your racket the system will set up all of your features automatically. The system automates flanking and features like Surprise Attack. If you are having trouble with flanking automation the most likely culprit is flanking with non-allies, or using a map without a 5 foot square grid. Make sure the GM has set any allied NPCs as allies in the configuration. Once you reach level 9 your Debilitating Strikes feature will add a toggle to the top of your actions tab. Taking additional feats that add new debilitations will add them as choices to this dropdown.
+
+![image](https://github.com/user-attachments/assets/69431f92-1724-4072-a3ed-337a4f8d0dc2)
 
 ## Sorcerer
 
-Coming soon!
+Sorcerer is a spontaneous caster who uses Charisma as their spellcasting attribute. Your spellcasting tradition is determined by your choice of bloodline.
+
+![image](https://github.com/user-attachments/assets/92cf9b2a-d6c9-401f-b4c6-9e0b4aec2c2d)
+
+Sorcerous Potency is a toggle at the top of the spellcasting tab, this is not automatically on for all spells because the effect does not apply to ongoing damage, only the initial damage for a spell, so you need a way to disable the bonus. Your bloodline's blood magic effects will be added as notes or alterations to your spells automatically. If you take any alternate blood magic feats you can select which blood magic to use with a toggle at the top of the spellcasting tab.
+
+![image](https://github.com/user-attachments/assets/36f31558-dd21-491b-97b3-74583d623153)
 
 ## Summoner
 
-Coming soon!
+Summoner is a bounded [spontaneous](#spontaneous-casters) caster who uses Charisma as their spellcasting attribute. Your spellcasting tradition is determined by your choice of Eidolon. For creating your eidolon see the [companions](#companions) section.
+
+![image](https://github.com/user-attachments/assets/92cf9b2a-d6c9-401f-b4c6-9e0b4aec2c2d)
+
+The system does not have a way to tie two actors together currently, but the [PF2e Toolbelt](https://foundryvtt.com/packages/pf2e-toolbelt) contains some tools for sharing data between an eidolon and their master.
 
 ## Swashbuckler
 
@@ -424,11 +442,15 @@ Coming soon!
 
 ## Witch
 
-Coming soon!
+Wizard is a [prepared](#prepared-casters) caster who uses intelligence as their casting attribute. The tradition you select will depend on your familiar.  See the [familiars](#familiars) section for setting up your familiar. Track your spells on your Witch actor, not the familiar actor. Your hex spells will be modified to note your familiar's ability automatically by the system.
+
+![image](https://github.com/user-attachments/assets/0307a20d-f077-4993-8034-426dcb9fc348)
 
 ## Wizard
 
-Coming soon!
+Wizard is a [prepared](#prepared-casters) arcane caster who uses intelligence as their casting attribute. You will select your arcane school and thesis when making your character. If you choose spellshape feats you will find spellshape toggles at the top of your spellcasting tab.
+
+![image](https://github.com/user-attachments/assets/0307a20d-f077-4993-8034-426dcb9fc348)
 
 ## Playtest Classes
 
