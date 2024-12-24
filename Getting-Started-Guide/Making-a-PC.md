@@ -316,8 +316,6 @@ Similar to Fighter, Gunslinger is straightforward to build in Foundry. The syste
 
 ## Inventor
 
-### Inventor
-
 **Selecting Armor or Weapon**
 When you select Armor or Weapon, you'll be prompted to make additional choices:
 
