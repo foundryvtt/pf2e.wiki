@@ -316,7 +316,39 @@ Similar to Fighter, Gunslinger is straightforward to build in Foundry. The syste
 
 ## Inventor
 
-Coming soon!
+### Inventor
+
+**Selecting Armor or Weapon**
+When you select Armor or Weapon, you'll be prompted to make additional choices:
+
+Armor: Choose between a Power Suit or a Subterfuge Suit.
+Weapon: Select your weapon innovation from the list of available base weapons in the system.
+After making your initial selection, you'll be prompted to choose the innovation's initial modification.
+
+Once all selections are complete, the item will automatically appear in your character’s inventory.
+
+![image](https://github.com/user-attachments/assets/f86ce9f4-b640-43be-89d0-23e4015f6b08)
+
+![image](https://github.com/user-attachments/assets/ef47dec5-7a07-4d80-b83e-914f7f36f4ef)
+
+Selecting Construct
+Choosing the Construct innovation does not prompt additional choices. Instead, you'll need to set up a separate character to represent your Construct Companion. See the companions section for how to make a construct companion.
+
+**Overdrive**
+
+Overdrive is automated as an effect in the system. For features that let you put your overdrive on another actor, such as your construct companion, sending the overdrive to chat then dragging it to another token uses your intelligence modifier rather than theirs, but dragging from your sheet to another actor will not. This is because the act of sending it to chat is what sets the data for the effect to use for other actors.
+
+![image](https://github.com/user-attachments/assets/88be4e1a-a7f0-446f-b08d-05a3b712c562)
+
+**Unstable Action and Failures**
+
+Abilities or actions with the Unstable trait will include a prompt for the flat check. If the check fails, you can apply the Unstable Check Failure effect to your character sheet. This effect will add a note to any abilities or actions involving the Unstable trait.
+
+If you have a feat, action, or ability that allows the use of Unstable Functions, you can enable these via a toggle on the character sheet.
+
+![image](https://github.com/user-attachments/assets/fab73c9a-764a-4376-abf4-289843f08eb5)
+
+![image](https://github.com/user-attachments/assets/50b53224-3d70-45e5-b4a2-de9ba50db410)
 
 ## Investigator
 
