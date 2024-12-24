@@ -230,7 +230,62 @@ Here are guides and advice for using each class in Foundry.
 
 ## Alchemist
 
-Coming soon!
+As an alchemist, you'll need to get comfortable with the Crafting tab. Navigate to it as shown in the screenshot, and start by adding some formulas. Click on the "Browse" button, shown in the screenshot.
+
+![image](https://github.com/user-attachments/assets/59e114e6-cb60-405f-96e6-dcb8988ac06c)
+
+This will open the compendium browser — use the filters on the left side to narrow down which formulas you want to add. For example, here we filter for common 1st-level alchemical items, the formulas of which we obtain from Alchemical Crafting.
+
+![image](https://github.com/user-attachments/assets/9796dcc5-4f86-422e-a757-74c49e922386)
+
+You can expand "Inventory Types" and further filter down to, say, consumable items. When you're ready to add a formula, drag it from the Compendium Browser to the Known Formulas area. They will be added to your list and reverse ordered by level.
+
+![image](https://github.com/user-attachments/assets/f106b8f9-fe0d-4393-ad13-b3f8dcef8299)
+
+Keep in mind that the DC, Cost, Quantity columns, as well as the "Craft" button to the right of the Elixir of Life formula are there for the purposes of the Craft activity that any character can do. In order to perform your alchemist's Advanced Alchemy and Quick Alchemy, you will want to keep reading.
+
+#### Advanced Alchemy
+
+Above your Known Formulas is the Daily Crafting section, where you can find a box for Advanced Alchemy. There are two methods for adding formulas to this box.
+
+- The first is by simply drag and dropping an item from your Known Formulas.
+- The second is by clicking on an Empty Slot in your Advanced Alchemy list. This will pop-up a window with your known formulas, filtered down to only the items you can create with Advanced Alchemy. Notice how the Potency Crystal and Weapon Siphon in our formula list are not shown (see image below).
+  
+You can click on the checkmark to the right of an item to add it to your Advanced Alchemy list. Notice how the checkmark next to Giant Centipede Venom is highlighted? This is to indicate that the formula is already added, and you can click on that checkmark to remove it from the list instead.
+  
+While drag and dropping may seem easier, as your number of formulas grow—both alchemical and non-alchemical—the second method will prove most useful in actual play.
+
+![image](https://github.com/user-attachments/assets/bd71bb17-7265-45f8-8c77-7c3a78315a52)
+
+However you add an item to the Advanced Alchemy list, you can then adjust the number of each of them you want to create with the – and +  buttons. You can also remove formulas from the list here by clicking the trash can icon to the right.
+
+Once you're happy with your Advanced Alchemy list, you can click on the Perform Daily Crafting button and you'll receive the items you wanted in the specified quantities in your inventory tab. They will have information icons on them indicating that they are temporary items, on account of their infused trait.
+
+![image](https://github.com/user-attachments/assets/19c712d5-e1c9-46ac-9800-64fc30fbab2d)
+
+![image](https://github.com/user-attachments/assets/2be70361-65c2-4d3e-a099-8a265c2e533d)
+
+When you Rest for the Night, the items will disappear from your inventory but remain in your Advanced Alchemy list, allowing you to make changes as you wish, without having to do everything all over again.
+
+#### Quick Alchemy
+
+*Note: The **Quick Vial** option of Quick Alchemy is not automate*d at the time of writing. This section is merely about the **Create Consumable** portion.
+
+Navigate to the Actions tab, and you will see the Quick Alchemy action. Click on "Use" and this will open a pop-up similar to the one we saw before. Here you will see your formula list, filtered down to all the items you can make with Quick Alchemy (i.e. alchemical consumables).
+
+![image](https://github.com/user-attachments/assets/80e7bacd-e321-4089-b570-558fb2cfae44)
+
+In order to create an item, simply click on the checkmark to the right of its entry. The item will appear in your inventory, and if it was an alchemical bomb, under your Strikes in the action tab as well. This will also consume a versatile vial, which we will learn more about now.
+
+On the left side of your character sheet you can see a section called "Special Resources", and among them are your Versatile Vials, the number of them you have currently, and the number of them you start with each day.
+
+Your current number of versatile vials in Special Resources is based on the number of physical versatile vials you have in your inventory tab.
+
+![image](https://github.com/user-attachments/assets/4007acd4-e0eb-476e-b876-67da3dd31f4f)
+
+In order to add more, you can either edit the number in the Special Resources field, or add them by clicking the + button to the right of the versatile vials in your inventory tab. You may want to do this to add the versatile vials you recover every 10 minutes during exploration, for example.
+
+When you Rest for the Night, your Versatile Vials are restored automatically.
 
 ## Animist
 
@@ -266,7 +321,7 @@ Bards are [spontaneous](#spontaneous-casters) occult spellcasters who use charis
 
 You will also need to add an occult focus entry for your focus spells: Courageous Anthem, Counter Performance, plus any focus spells from your choice of muse such as Lingering Composition.
 
-The system does not currently have dynamic durations for effects, so spells like Lingering Composition are not automated. The PF2e Workbench module has a macro to handle modifying the effect durations and the bonuses for your composition effects for Lingering Composition and Fortissimo Composition.
+The system does not currently have dynamic durations for effects, so spells like Lingering Composition are not automated. The [PF2e Workbench](https://foundryvtt.com/packages/xdy-pf2e-workbench) module has a macro to handle modifying the effect durations and the bonuses for your composition effects for Lingering Composition and Fortissimo Composition.
 
 ## Champion
 
@@ -318,7 +373,7 @@ Fighters are very straightforward to build in Foundry. As you level you will be 
 
 ## Gunslinger
 
-Similar to Fighter, Gunslinger is straightforward to build in Foundry. The system does not track whether you have reloaded your weapons, and some people prefer to use a module such as PF2e Ranged Combat to track this. Be aware that that module enforces reloading for all ranged weapons which some groups find disruptive.
+Similar to Fighter, Gunslinger is straightforward to build in Foundry. The system does not track whether you have reloaded your weapons, and some people prefer to use a module such as [PF2e Ranged Combat](https://foundryvtt.com/packages/pf2e-ranged-combat) to track this. Be aware that that module enforces reloading for all ranged weapons which some groups find disruptive.
 
 ## Inventor
 
@@ -466,7 +521,7 @@ Wizard is a [prepared](#prepared-casters) arcane caster who uses intelligence as
 
 ## Playtest Classes
 
-To play as any class currently in playtest (Starfinder 2e, Commander, Necromancer, etc) install the appropriate playtest moodule (Both are free and made by us system devs!). For Starfinder playtest that is the Starfinder 2e Playtest module and for PF2e playtests that is the PF2e Playtest Data module. This wiki does not have guides for individual playtest classes, and playtest automation methods are subject to change when the full classes are released.
+To play as any class currently in playtest (Starfinder 2e, Commander, Necromancer, etc) install the appropriate playtest moodule (Both are free and made by us system devs!). For Starfinder playtest that is the [Starfinder 2e Playtest](https://foundryvtt.com/packages/starfinder-field-test-for-pf2e) module and for PF2e playtests that is the [PF2e Playtest Data](https://foundryvtt.com/packages/pf2e-playtest-data) module. This wiki does not have guides for individual playtest classes, and playtest automation methods are subject to change when the full classes are released.
 
 # Companions
 
@@ -491,7 +546,7 @@ You need to do the rest manually:
 * Add feats into your new slots
 
 # Dual Class PCs
-There's a setting the GM can enable to allow for dual class PCs in the PF2e Workbench module, but it only adds extra feat slots. To make it work more smoothly, the easiest way is to use the dual class macro included in the PF2e Workbench module. You can also get the [macro directly from Symon's gitlab repo](https://gitlab.com/symonsch/my-foundryvtt-macros/-/blob/main/PF2e/Dual%20Class.js).
+There's a setting the GM can enable to allow for dual class PCs in the [PF2e Workbench](https://foundryvtt.com/packages/xdy-pf2e-workbench) module, but it only adds extra feat slots. To make it work more smoothly, the easiest way is to use the dual class macro included in the PF2e Workbench module. You can also get the [macro directly from Symon's gitlab repo](https://gitlab.com/symonsch/my-foundryvtt-macros/-/blob/main/PF2e/Dual%20Class.js).
 
 If you do not want to use the macro you should do the following:
 * Import the class you want to use as the base into your world.
