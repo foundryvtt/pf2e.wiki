@@ -64,7 +64,7 @@ Once your attribute modifiers are set you can select the languages your characte
 
 ## Skills and Other Proficiencies
 
-The PF2e system will automatically manage many of your proficiencies, automatically setting your saving throw, defense, weapon, and skill proficiencies you automatically get. The system does not currently track how many skill trainings you get on top of these automatic proficiencies (We do plan to tackle this in the future). To set the proficiency on a skill click on the proficiency level and select the rank.
+The PF2e system will manage many of your proficiencies, setting the saving throw, defense, weapon, and skill proficiencies you automatically get. The system does not currently track how many skill trainings you get on top of these automatic proficiencies (We do plan to tackle this in the future). To set the proficiency on a skill click on the proficiency level and select the rank.
 
 ![image](https://github.com/user-attachments/assets/aa10a495-7594-4340-b5d3-f6f0c9a49945)
 
@@ -72,7 +72,7 @@ The PF2e system also does not currently support automatically adding lore skills
 
 ![image](https://github.com/user-attachments/assets/3265f925-aecd-41a4-9da0-e8f924461d71)
 
-The system will adopt `[Subject] Lore` as the standard format for lore skills (ie, Architecture Lore, Engineering Lore, Undead Lore, etc), but you can enter anything you want in these text fields. Be aware that when the system does convert to automating lores the close you are to the system's standard the less chance the migration to the new structure will fail.
+The system will adopt `[Subject] Lore` as the standard format for lore skills (ie, Architecture Lore, Engineering Lore, Undead Lore, etc), but you can enter anything you want in these text fields. Be aware that when the system does convert to automating lores, the closer you are to the system's standard the less chance the migration to the new structure will fail.
 
 While the system automates weapon proficiencies for you you can add a specific weapon or weapon group as a proficiency. This can be useful for homebrew or if your GM gives you proficiency in a non-standard weapon.
 
@@ -90,7 +90,7 @@ The PF2e system does not and likely never will enforce prerequisites. In the fut
 
 ## Actions
 
-The actions tab automatically populates with actions, strikes, and toggles according to the feats and features you have. We do not automatically add all basic or skill actions to sheets, as there are quite a few of these and not all of them will be relevant to every actor. You can find the full list of these in the compendium tab on the sidebar under Character Building and Actions. Basic Actions and Skill Actions are sorted into folders for easy browsing. The unsorted actions in that compendium are specific actions typically granted by feats, features, or from more specific sources.
+The actions tab will populate with actions, strikes, and toggles according to the feats and features you have. We do not automatically add all basic or skill actions to sheets, as there are quite a few of these and not all of them will be relevant to every actor. You can find the full list of these in the compendium tab on the sidebar under Character Building and Actions. Basic Actions and Skill Actions are sorted into folders for easy browsing. The unsorted actions in that compendium are specific actions typically granted by feats, features, or from more specific sources.
 
 ![image](https://github.com/user-attachments/assets/a8f50c93-d1bc-458f-853b-c835d5f9110e)
 
@@ -116,7 +116,7 @@ Once you have an item in your inventory you need to equip them to their proper u
 
 ![image](https://github.com/user-attachments/assets/6cf32ed2-031e-4b8d-aeda-31f1f0b5f6b5)
 
-For items like armor the system distinguished from equipped as armor and just "worn" (not stowed). The slot an item needs to be in is determined by its usage. Some items also have the invested trait. To invest an item click on the diamond icon next to the equip mode. The system will automatically equip any invested item.
+For items like armor, the system distinguishes from equipped as armor and just "worn" (ie, on your person but not stowed). The slot an item needs to be in is determined by its usage. Some items also have the invested trait. To invest an item click on the diamond icon next to the equip mode. The system will automatically equip any invested item.
 
 ![image](https://github.com/user-attachments/assets/8697f2eb-5c18-4eaa-8333-ed747b48fb59)
 
@@ -126,7 +126,7 @@ When you find runes for weapons, armor, and shields you can set those on the det
 
 The system will calculate the price and level of the item automatically as you add runes and special materials. The specific magic weapon/armor checkboxes lock the level, price, and property runes for the item. Below the runes section is the base weapon damage, you should not need to use these fields. The additional custom damage should also not be needed, and rule elements are the preferred way to add additional damage to weapons on top of what is given by the weapon's base damage and runes.
 
-Currently fundamental runes are automated for weapons, armor, and shields. Weapon property runes are automated, but property runes for armor and shields are not. Improving this is on the near-future roadmap for the system.
+Currently, fundamental runes are automated for weapons, armor, and shields. Weapon property runes are automated, but property runes for armor and shields are not. Improving this is on the near-future roadmap for the system.
 
 ## Spellcasting
 
@@ -136,7 +136,7 @@ To make a spellcasting entry hit the add button then select your spellcasting ty
 
 ![image](https://github.com/user-attachments/assets/aeb99baa-dfad-4546-8c0b-af9fc43088cd)
 
-**The proficiency will nearly always be Spell Attack Modifiers and DCs, not Class DC.** Class DC is used almost exclusively by Thaumaturge for their various abilities.
+**The proficiency will nearly always be Spell Attack Modifiers and DCs, not Class DC.** Class DC is used almost exclusively by Thaumaturge.
 
 The four spellcasting types are Prepared, Spontaneous, Innate, and Focus.
 
@@ -160,7 +160,7 @@ Prepared casters prepare their spells each day and have some form of spellbook. 
 - Sorcerer (Determined by Bloodline choice)
 - Summoner (Determined by Eidolon choice)
 
-The other casting class, Animist, is a more complicated caster. See the Animist specific section for more on setting up an animist.
+The other casting class, Animist, is a more complicated caster with elements of both a prepared spellcaster and a spontaneous spellcaster. See the Animist specific section for more on setting up an animist.
 
 ### Prepared casters
 
@@ -179,6 +179,8 @@ As you cast spells the prepared spell will automatically be expended. You can re
 ![image](https://github.com/user-attachments/assets/6db31d10-9ffd-4053-b7ca-225cfaf88d68)
 
 Resting for the night will automatically re-prepare all of your spells.
+
+When making a prepared spellcaster, you will see an option for flexible spellcaster, this is for character who have taken the flexible spellcaster class archetype.
 
 ### Spontaneous Casters
 
