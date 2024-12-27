@@ -390,9 +390,7 @@ When you create an exemplar you will be asked to select your ikons, and in the c
 
 ## Fighter
 
-Fighters are very straightforward to build in Foundry. As you level you will be asked to select the weapon groups you focus on. At level 9 and 15 you gain the Combat Flexibility and Improved Flexibility features. These grant you temporary feats you can swap out each day. To add these feats drag the effect from the feature to your actor sheet and select the feat from the drop down that comes up. Improved Flexibility grants both feats, so you do not need to keep both effects on you after 15th level.
-
-![image](https://github.com/user-attachments/assets/9cf0c032-e301-48ae-a302-17952a63796e)
+Fighters are very straightforward to build in Foundry. As you level you will be asked to select the weapon groups you focus on. At level 9 and 15 you gain the Combat Flexibility and Improved Flexibility features. These grant you temporary feats you can swap out each day. The system has no support for these semi-permanent choices currently beyond adding the feats as bonus feats. The [PF2e Dailies](https://github.com/reonZ/pf2e-dailies) module has features to help with these choices.
 
 ## Gunslinger
 
