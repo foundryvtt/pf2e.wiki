@@ -1321,6 +1321,26 @@ This is just a call to the localization path for the bow weapon specialization. 
 }
 ```
 
+You can also create damage dice and modifiers instead of text in the critical specialization RE, like this, which would emulate the knife group crit spec.
+```json
+{
+  "alternate": true,
+  "key": "CriticalSpecialization",
+  "predicate": [
+    "item:trait:unarmed"
+  ],
+  "damageDice": {
+    "number": 1,
+    "damageType": "bleed",
+    "faces": 6
+  },
+  "modifier": {
+    "damageType": "bleed",
+    "value": "@weapon.system.runes.potency"
+  }
+}
+```
+
 ## Damage Alteration
 
 The `DamageAlteration` rule element is a new rule element that lets you alter damage modifiers and dice. This is different than DamageDice, which is typically used to add additional dice. The `override` property of DamageDice will eventually be migrated to DamageAlteration rule elements.
