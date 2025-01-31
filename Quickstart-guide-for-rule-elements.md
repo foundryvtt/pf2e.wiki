@@ -2105,7 +2105,7 @@ We can also add to or override the description of an item.
 
 This adds a note for the ghostly shift spell when the spell is amped. The value is an array of the alterations to make. Each one is its own paragraph. Description additions cannot use HTML since it is added after the HTML is already sanitized, which means that if you want a second paragraph you need to break them up into different objects in the array. The `title` property is not required, only the `text`. The name of the altering item will be added to the top of the alteration box automatically. If you want to use formatting you need to supply it using markdown instead, with commands like `**bolded text** or *italicized text*`. You can also predicate each entry in the value array.
 
-```
+```json
 {
   "itemType": "weapon",
   "key": "ItemAlteration",
