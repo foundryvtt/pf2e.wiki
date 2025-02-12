@@ -1571,6 +1571,8 @@ The diceNumber or dieSize properties can be set in a value brackets object or te
 }
 ```
 
+**The following is here for documentation purposes, you should use use DamageAlteration for the following changes** These examples will be removed and the system will eventually discontinue DamageDice orverrides.
+
 The dieSize or damageType of the base strike can also be overridden like so.
 ```json
 {
