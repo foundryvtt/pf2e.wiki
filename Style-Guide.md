@@ -18,6 +18,8 @@ As of PF2e v5.3 we have implemented `@Damage`. This is a more versatile way of h
 
 We can also add special damage categories to a roll: `@Damage[(2d6 + 4 + (2d6[precision]))[slashing]]`. This would deal 2d6+4 slashing plus 2d6 precision slashing damage. Note the inner parentheses for precision damage, which are also necessary for splash (@Damage[(5[splash])[fire]]). Persistent damage can also be added: `@Damage[1d6[persistent,fire]]`. Note the _lack_ of inner parentheses for persistent damage, as well as its inclusion directly alongside the damage type.
 
+`@Damage` picks up the traits of the item it it embedded in, but it also supports manually adding additional roll options just like `@Check` does: `@Damage[2d6[fire]|options:area-damage]` this would enable automation for a swarm's weakness to area damage, for example.
+
 If the number isn't a damage value, use something like `[[/gmr 1d4 #Recharge Breath Weapon]]{1d4 rounds}` or equivalent. In this example of a monster cooldown, we use GM rolls (`/gmr`) to hide the roll message from players.
 
 ### Inline Check Links
