@@ -771,10 +771,11 @@ Note that this combines with the flat modifier on the Bracers of Armor
 
 The AdjustModifer searches for the bonus with the same selector with the same slug and adds 4. This supports `add`, `multiply`, and `override` so you could double a bonus, increase it by 50%, or replace it entirely with a static number as well by changing the mode. 
 
-Modifiers can be suppressed, or referred to by type. Like in this rule that would suppress all circumstance modifiers on any statistic (With no selector it applies to everything).
+Modifiers can be suppressed, or referred to by type. Like in this rule that would suppress all circumstance modifiers on skill checks.
 ```json
 {
     "key": "AdjustModifier",
+    "selector": "skill-check",
     "predicate": [
         "bonus:type:circumstance"
     ],
@@ -1570,6 +1571,40 @@ The diceNumber or dieSize properties can be set in a value brackets object or te
     }
 }
 ```
+
+A common use of DamageDice is implementing the *bane* rune, like this for *dragon bane*:
+
+```json
+{
+    "key": "DamageDice",
+    "selector": "{item|id}-damage",
+    "diceNumber": "1",
+    "dieSize": "d6",
+    "predicate": ["target:trait:dragon"],
+    "label": "Dragon Bane"
+}
+```
+
+Or this for *plant/fungi bane*:
+
+```json
+{
+    "key": "DamageDice",
+    "selector": "{item|id}-damage",
+    "diceNumber": "1",
+    "dieSize": "d6",
+    "predicate": [
+        {
+            "or": [
+                "target:trait:plant",
+                "target:trait:fungus"
+            ]
+        }
+    ],
+    "label": "Plant/Fungi Bane"
+}
+```
+
 
 **The following is here for documentation purposes, you should use use DamageAlteration for the following changes** These examples will be removed and the system will eventually discontinue DamageDice orverrides.
 
