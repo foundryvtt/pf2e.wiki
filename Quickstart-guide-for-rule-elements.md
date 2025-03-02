@@ -3053,6 +3053,39 @@ This can also be used to apply a tint or change the alpha of a token, this could
 
 Here the value points back to the currently set token image for the prototype token. Unfortunately multiple token image rules won't work together, and Foundry will just take the last one applied.
 
+Another property that cannot be edited in the form currently is the transition animation. You can change how the token transitions between images by specifying the animation to use, like so.
+
+```json
+{
+  "key": "TokenImage",
+  "value": "images/wolf.webp",
+  "scale": 2,
+  "animation": {
+    "transition": "hologram"
+  }
+}
+```
+
+The list of possible animations can be found by opening console (F12 in most browsers) and entering `TextureTransitionFilter.TYPES`. As of now the list is
+
+```
+fade
+swirl
+waterDrop
+morph
+crosshatch
+wind
+waves
+whiteNoise
+hologram
+hole
+holeSwirl
+glitch
+dots
+```
+
+More may be added in the future.
+
 ## Token Light
 
 The TokenLight rule element can be used to add light to a token with an effect. It has a full UI that makes adding it and configuring any part of it easy. But the full JSON objects are presented here to show how it works.
