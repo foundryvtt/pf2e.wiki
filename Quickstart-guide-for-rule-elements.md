@@ -2020,6 +2020,52 @@ You can also grant conditions, and set the badge value during the grant, this fo
 
 The `onDeleteActions` object controls the behavior on deletion of the `granter` and `grantee`. `grantee` allows you to set the behavior of the granted item, while `granter` lets you control the behavior of the granting item, in most cases `grantee` will be the property to modify. In this case `restrict` locks the condition in place as long as the effect granting the condition is active. Other options here are `cascade` which will delete both the granted condition and the parent effect if either are removed, `detach` which will leave the condition in place if the parent effect is removed. The default case allows for the deletion of the granted effect without affecting the parent, but removing the parent removes the granted item.
 
+We can also alter the damage of persistent damage, using a slightly more complex syntax than other alterations, like so:
+
+```json
+{
+  "key": "GrantItem",
+  "uuid": "Compendium.pf2e.conditionitems.Item.lDVqvLKA6eF3Df60",
+  "alterations": [
+    {
+      "mode": "override",
+      "property": "persistent-damage",
+      "value": {
+        "damageType": "acid",
+        "formula": "2d4"
+      }
+    }
+  ]
+}
+```
+
+Alterations is an array, so multiple can be used in combination. Combining the above with a `pd-recovery-dc` alteration and an `onDeleteAction` gives us a rule that will grant persistent damage at a custom recovery DC and damage formula, which will remove the parent effect when the actor recovers, meaning you can automate an effect that lasts until the persistent damage is removed.
+
+```json
+{
+  "key": "GrantItem",
+  "uuid": "Compendium.pf2e.conditionitems.Item.lDVqvLKA6eF3Df60",
+  "alterations": [
+    {
+      "mode": "override",
+      "property": "persistent-damage",
+      "value": {
+        "damageType": "acid",
+        "formula": "2d4"
+      }
+    },
+    {
+      "mode": "override",
+      "property": "pd-recovery-dc",
+      "value": 19
+    }
+  ],
+  "onDeleteActions": {
+    "grantee": "cascade"
+  }
+}
+```
+
 You can also grant a condition "in memory", this is useful when doing something that needs re-evaluated on each actor data preparation cycle. The most notable use of this is in the Oracle curse effects.
 
 ```json
