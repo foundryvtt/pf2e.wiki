@@ -1292,6 +1292,17 @@ The CreatureSize rule element lets you change the size of an actor.
 
 The only fields that are necessary is the key and value, but `resizeEquipment` lets you also change the equipment size at the same time, and the override for reach lets you give the actor reach for flanking calculations. Remember than in PF2e reach and size are not inherently linked.
 
+You can also give an increment as the value, for example, to reduce a creature by 1 size category (large -> medium, etc) use a value of `-1`
+
+```json
+{
+  "key": "CreatureSize",
+  "value": -1
+}
+```
+
+You can go up multiple increments this way as well, such as increasing two categories by giving a value of `2`. The system will not reduce a creature below tiny or increase it above gargantuan.
+
 ## Critical Specialization
 
 You can define critical specialization conditions for abilities using the CriticalSpecialization rule element. Set a predicate for the conditions they get critical specialization. Barbarian Brutality for example:
