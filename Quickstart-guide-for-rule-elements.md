@@ -2329,7 +2329,7 @@ example (resist all except force, ghost touch, and vitality)
 }
 ```
 
-You cannot set the type to a damage type or condition that does not exist however, if you added a resistance to "holy" damage the resistance would not appear, but changing the type to "good" would allow it to show up.  Unique resistances, such as resistance 10 to ranged weapons or to strikes from dragons are not automatable at this time.
+You cannot set the type to a damage type or condition that does not exist however, if you added a resistance to "radiation" damage the resistance would not appear until a new homebrew damage type was added for it.
 
 You can also use this rule element to remove an immunity. For example, if you have a creature with the construct trait the system will automatically add immunities tied to that trait to the actor. But this rule element would remove the healing immunity.
 
