@@ -1272,9 +1272,98 @@ Finally, you may have two choice sets that should pick from the same manually co
 }
 ```
 
-## Crafting Entry
+## Crafting Ability
 
-The CraftingEntry rule element is out of scope for this document, due to its inflexibility and rather hardcoded nature. See the alchemist Advanced Alchemy feature for an example of its use.
+The CraftingAbility rule element allows you to define a new crafting entry. Take this from Advanced Alchemy:
+
+```json
+{
+  "craftableItems": [
+    "item:trait:alchemical",
+    "item:trait:consumable"
+  ],
+  "isDailyPrep": true,
+  "key": "CraftingAbility",
+  "label": "Advanced Alchemy",
+  "maxSlots": "4 + @actor.system.abilities.int.mod",
+  "slug": "advanced-alchemy"
+}
+```
+
+We start with the `craftableItems` array, which defines the crafting entry as able to make alchemical consumables. This works like a filter or definition in other rule elements, accepting predicate-like entries. For example, we can set the craftableItems entry with an `or`, like in the Exemplar's Horn of Plenty ikon.
+
+
+```json
+{
+  "craftableItems": [
+    {
+      "or": [
+        "item:trait:elixir",
+        "item:trait:potion"
+      ]
+    }
+  ],
+  "isDailyPrep": true,
+  "key": "CraftingAbility",
+  "maxSlots": "ternary(gte(@actor.level,16),3,ternary(gte(@actor.level,8),2,1))",
+  "slug": "horn-of-plenty"
+}
+```
+
+This would let you craft elixirs or potions. Just like with a predicate, the top level is an implied `and`.
+
+The next line, `isDailyPrep` is telling the rule that it is part of your daily preparations. Currently, in order for the rule to function you must declare one of `isDailyPrep`, `isPrepared`, or `isAlchemical` to be true.
+
+The `maxSlots` property gives us the number of remaining slots for the crafting entry. As seen in the two examples above you can use ternaries or calls to actor data to set the number of slots.
+
+We can also declare a maximum level with `maxItemLevel`. By default this uses the actor level, so in both examples above the max level is omitted which means it will use the actor level instead.
+
+We can also set the batch size, which requires defining what items can be made in what batch sizes.
+
+```json
+{
+  "craftableItems": [
+    {
+      "or": [
+        "item:trait:talisman",
+        "item:trait:alchemical"
+      ]
+    }
+  ],
+  "batchSizes": {
+    "default": 1,
+    "other": [
+      {
+        "definition": [
+          "item:trait:bomb"
+        ],
+        "quantity": 10
+      },
+      {
+        "definition": [
+          "item:trait:talisman"
+        ],
+        "quantity": 2
+      },
+      {
+        "definition": [
+          "item:trait:alchemical"
+        ],
+        "quantity": 5
+      }
+    ]
+  },
+  "isDailyPrep": true,
+  "key": "CraftingAbility",
+  "label": "Talismans and Alchemy (Especially Bombs!)",
+  "maxSlots": 50,
+  "slug": "talisman-go-boom"
+}
+```
+
+This rule creates an entry where the batch size of regular alchemical items is 5, talismans get 2, and bombs get 10.
+
+![image](https://github.com/user-attachments/assets/05c4c2fd-b80b-4a85-891a-07968ec1ee9d)
 
 ## Creature Size
 
@@ -2762,6 +2851,53 @@ A Rule Element for Feats, Spells, and Items that grant additional senses or incr
 ```
 
 For these Rules, the Label is queried from the language database.
+
+## Special Resource
+
+The SpecialResource rule lets you define a special resource on the actor that will be tracked in the sidebar on the actor's sheet.
+
+```json
+{
+  "key": "SpecialResource",
+  "label": "Will Points",
+  "max": "2 * @actor.system.abilities.wis.mod",
+  "slug": "will-points"
+}
+```
+
+![image](https://github.com/user-attachments/assets/52ea3dfe-ba0a-4421-b848-695fbceb2afe)
+
+Here we define a new resource called Will Points that gives the actor a pool of points equal to twice their wisdom modifier. When choosing a slug you have to avoid using the same name as something already in existence on the actor. For example, if you wanted to call these Resolve instead, you cannot use a slug of `resolve` because that already exists on actors for the official stamina variant rule. When you rest for the night, all special resources will be replenished.
+
+You can tie a resource to a physical item, like Alchemist's Versatile Vials
+
+```json
+{
+  "itemUUID": "Compendium.pf2e.equipment-srd.Item.ljT5pe8D7rudJqus",
+  "key": "SpecialResource",
+  "label": "Versatile Vials",
+  "level": "ternary(gte(@actor.level, 18), 18, ternary(gte(@actor.level, 12), 12, ternary(gte(@actor.level, 4), 4, 1)))",
+  "max": "2 + @actor.system.abilities.int.mod",
+  "slug": "versatile-vials"
+}
+```
+
+We tell the system the UUID of the physical item in question, and we can also set the level of those items when they get added to the actor (Because a high level alchemist makes more potent vials).
+
+We can also initialize the rule with less than maximum value by declaring the value.
+
+```json
+{
+  "key": "SpecialResource",
+  "label": "Will Points",
+  "max": "max(1,2 * @actor.system.abilities.wis.mod)",
+  "value": 1,
+  "slug": "will-points"
+}
+```
+
+Here we have set the value to 1, and added a `max()` call to ensure that the maximum number of points is at least 1. This will still refill to max on rest, however. If we want to make it so the resource does not refresh daily by setting `"renew":false`. The only options for the `renew` parameter are `"daily"` (the default) and `false`.
+
 
 ## Special Statistic
 
