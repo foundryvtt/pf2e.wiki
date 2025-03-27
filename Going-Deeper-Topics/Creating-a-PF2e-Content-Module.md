@@ -416,6 +416,7 @@ The full list of registerable traits and items are as follows:
         "baseWeapons",
         "weaponTraits",
         "equipmentTraits",
+        "shieldTraits",
 ]
 ```
 
