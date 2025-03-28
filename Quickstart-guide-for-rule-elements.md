@@ -1600,7 +1600,7 @@ We can also modify the base damage of a weapon. Here we increase the base damage
   ],
   "property": "dice-number",
   "selectors": [
-    shortsword-damage"
+    "shortsword-damage"
   ],
   "value": 2
 }
