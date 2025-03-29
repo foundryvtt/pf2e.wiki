@@ -321,7 +321,7 @@ You can, of course, make your own and include it in your module. These images ar
 
 You can pre-register traits in the system inside your `module.json` by adding a structure for flags.  If you will be heavily relying on custom traits this will prevent you from having to shove multiple traits into the custom field on items, it will also make the items work nicely and give fancy descriptions.
 
-**Be sure to change "pf2e-expansion-pack" to your module name**
+**Be sure to change "pf2e-expansion-pack" to your module name. Trait keys must be in kebab-case. Do not use capital letters in the key.**
 
 ```json
 "flags": {
