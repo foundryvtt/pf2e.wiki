@@ -1183,6 +1183,32 @@ Choice sets can also filter items from compendium for you, for example if you wa
 
 The filter object completely replaces the array that normally is used for the choices, the array for `"filter": []` works just like a predicate does. The system will automatically remove items the actor already has from the filtered choices, so you won't see duplicate feats in the list, unless that feat is marked as being able to be taken multiple times.
 
+When using filters it can also be useful to return the slug of the selected item, instead of the UUID. This can be done using `slugsAsValues` inside the choices object.
+
+```json
+{
+    "adjustName": false,
+    "choices": {
+        "filter": [
+            "item:ranged",
+            {
+                "nor": [
+                    "item:magical",
+                    "item:trait:consumable",
+                    "item:base:composite-shortbow",
+                    "item:base:composite-longbow"
+                ]
+            }
+        ],
+        "itemType": "weapon",
+        "slugsAsValues": true
+    },
+    "key": "ChoiceSet",
+    "flag": "weapon",
+    "prompt": "PF2E.SpecificRule.Prompt.RangedWeapon"
+}
+```
+
 ChoiceSet can also access the system's configuration lists. This rule will automatically build a list of all the skills in the game, including skills registered by modules (Such as the computers skill added in Starfinder 2e).
 ```json
 {
