@@ -2449,6 +2449,19 @@ example (resist all except force, ghost touch, and vitality)
 
 You cannot set the type to a damage type or condition that does not exist however, if you added a resistance to "radiation" damage the resistance would not appear until a new homebrew damage type was added for it.
 
+Similarly, we can define a situation where the resistance is doubled, like so:
+
+```json
+{
+  "doubleVs": [
+    "non-magical"
+  ],
+  "key": "Resistance",
+  "type": "physical",
+  "value": 5
+}
+```
+
 You can also use this rule element to remove an immunity. For example, if you have a creature with the construct trait the system will automatically add immunities tied to that trait to the actor. But this rule element would remove the healing immunity.
 
 ```json
