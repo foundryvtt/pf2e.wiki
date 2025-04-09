@@ -214,7 +214,7 @@ Now that we know what roll options are and how to find them, we can begin to use
 ]
 ```
 
-The `or` here returns true if any of the roll options in it are present in the roll data, and since it's the only object in the top level of the predicate the predicate would be true if the `or` returns true. `or` takes an array as its input, since it needs multiple items to act. This is not the only logic object we have access to. You can use any of the basic logical tests as part of a predicate: `or`, `nor` (not or), `and`, `nand` (not and), `not`, as well as comparisons `lt` (less than), `lte` (less than or equal to), `gt` (greater than), `gte` (greater than or equal to).
+The `or` here returns true if any of the roll options in it are present in the roll data, and since it's the only object in the top level of the predicate the predicate would be true if the `or` returns true. `or` takes an array as its input, since it needs multiple items to act. This is not the only logic object we have access to. You can use any of the basic logical tests as part of a predicate: `or`, `nor` (not or), `and`, `nand` (not and), `not`, as well as comparisons `lt` (less than), `lte` (less than or equal to), `gt` (greater than), `gte` (greater than or equal to), and `eq` (equal to).
 
 If you aren't used to working with formal or programming logic these may take a moment to understand, but the ones that will be the most useful are `or`, `and`, and the numeric comparisons (`gte`, `lte`, etc). Here are some more examples of how to use these.
 
