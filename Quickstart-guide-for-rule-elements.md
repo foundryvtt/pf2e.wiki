@@ -631,7 +631,7 @@ One snag you may encounter when working with ActiveEffectLike rule elements is t
 {
   "key": "ActiveEffectLike",
   "mode": "add",
-  "path": "system.attributes.resolve.max",
+  "path": "system.resources.resolve.max",
   "value": 1
 }
 ```
@@ -642,7 +642,7 @@ will not work. It is saying to add 1 to a value that does not exist yet, and tha
 {
   "key": "ActiveEffectLike",
   "mode": "add",
-  "path": "system.attributes.resolve.max",
+  "path": "system.resources.resolve.max",
   "value": 1,
   "phase": "afterDerived"
 }
