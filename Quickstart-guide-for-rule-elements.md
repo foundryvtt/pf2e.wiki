@@ -3143,6 +3143,8 @@ You can also specify the image to be used for the strike.
 
 You can also specify the `baseType` if the strike should qualify as a base type of existing weapon or strike, such as with `"baseType": "longsword"`
 
+Finally, you can replace all other strikes by adding `"replaceAll": true` or just the basic unarmed attack by adding `"replaceBasicUnarmed": true`
+
 ## Striking
 
 The Striking rule element adds striking runes to a strike. This increases the number of weapon damage dice and handles more automation that simply adding a DamageDice rule element can. Dice added with DamageDice would not increase the damage from Gravity Weapon, or from deadly weapons, while Striking runes do. The values can be `1`, `2`, or `3` for striking, greater striking, and major striking respectively.
