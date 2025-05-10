@@ -2397,6 +2397,21 @@ Right now the valid list of alteration properties and the modes they support is 
 "traits": ["add", "remove", "subtract"],
 ```
 
+For the `frequency-per` property the values are listed below (`PT10M` is `per 10 minutes`, etc):
+
+```
+turn
+round
+PT1M
+PT10M
+PT1H
+PT24H
+day
+P1W
+P1M
+P1Y
+```
+
 ## Immunity, Weakness, Resistance
 
 You can add immunity, weakness, resistance (IWR) to a creature with rule elements.  The automation for application of damage is not complete yet but this rule element lets you easily track your IWR.  Using any of them is quite straightforward.
