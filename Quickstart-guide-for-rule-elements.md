@@ -1653,7 +1653,7 @@ A Damage Dice Rule element adds additional dice to damage or critical damage rol
 }
 ```
 
-`"critical": true` makes the dice only add on a critical hit, there is no way to add dice only to non-critical hits, or add dice that apply to all hits that don't double on a critical. Rules wise anything added only on a critical is not doubled, everything else is doubled.
+`"critical": true` makes the dice only add on a critical hit, or add dice that apply to all hits that don't double on a critical. Rules wise anything added only on a critical is not doubled, everything else is doubled. Setting `"critical": false` makes the dice not be mutiplied on a critical hit.
 
 `dieSize` and `damageType` can be omitted to add additional damage dice of the type and size that the weapon already has to the damage. You can also set the damage category to be `persistent`, `precision`, or `splash`. Note that DamageDice uses `category` rather than `damageCategory` like FlatModifier uses.
 ```json
