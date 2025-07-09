@@ -8,7 +8,7 @@ Example (Unicorn Form)
 	"key": "BattleForm",
 	"overrides": {
 		"armorClass": {
-			"modifier": "19 + @details.level.value"
+			"modifier": "19 + @actor.level"
 		},
 		"resistances": [{
 			"type": "poison",
