@@ -256,7 +256,7 @@ The `nor` and `nand` tests are flipped versions of `or` and `and`, if you are co
 
 The numeric comparisons do something different. They cut off the last subdomain and compare it to some other provided value. Let's say you have a bonus that should become active when your deception reaches master proficiency. In the roll inspector we see `skill:deception:rank:1` in the roll options.
 
-![image](https://github.com/foundryvtt/pf2e/assets/80183198/1d0074be-3b0a-48ce-be87-2a92f6db06b9)
+<img width="317" height="390" alt="image" src="https://github.com/user-attachments/assets/6b6c7bc2-afe5-4df4-a1b3-0deb00837fb1" />
 
 The 1 means the character is trained in deception (0 is untrained, 4 is legendary). We want the rule to apply if the rank is 3 or 4. We could use the `or` test for this, but it's cleaner to use the `gte` test.
 ```json
