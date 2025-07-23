@@ -357,6 +357,44 @@ The same can be done in selectors, most commonly to restrict rules to specific w
 
 The system will automatically resolve the ID of the item for you, keeping this rule from acting on any other item, even other copies of the same item. This also works for strikes granted by BattleForm or Strike rule elements, modifying the granted strikes that came from the same effect. Adding this type of rule to consumable ammunition transfers the effect to the weapon it is loaded in, allowing for special arrows or rounds to automatically work.
 
+### Item Origin and Other Datapaths
+
+You may find that you need to reference things not on the item or actor in question, for example, if you wanted an effect that grants a creature a bonus to damage equal to the originating actor's charisma modifier. To reference this data you can use the `@item.origin` data that gets set when dragging items to actors. Items from the sidebar or compendium do not have origin data. Some examples of this are Marshal's Rallying Charge
+
+```json
+{
+    "key": "TempHP",
+    "value": "@item.origin.abilities.cha.mod"
+}
+```
+
+Or Curse of Inevitable Rot
+
+```json
+{
+    "key": "FlatModifier",
+    "predicate": [
+        {
+            "or": [
+                "action:treat-disease",
+                "action:treat-poison",
+                "action:treat-wounds"
+            ]
+        }
+    ],
+    "selector": "skill-check",
+    "type": "status",
+    "value": "ternary(gte(@item.origin.conditions.cursebound.value,4),-2,-1)"
+}
+```
+
+Not all origin data is available, but a good deal of it is. This is not live updated, so if you apply an effect referring to `@item.origin.level` then increase the origin actor's level it will not update.
+
+There are also paths to refer to the spell or weapon being affected by a rule: `@spell` and `@weapon` respecitvely. In Sorcerous Potency we use `@spell.level` to refer to the rank of the spell being cast (since `@item.level` would ambiguously refer to either the spell or the item the rule it on!). `@weapon` is usually used in context of weapon damage dice with `@weapon.system.damage.dice`, like with the Gravity Weapon spell effect.
+
+A similar set of data is parent item data. This always refers to the item the rule is on, which avoids any ambiguity about what item you are referring to. This is all contained in `parent` domain roll options, rather than being referred to by an `@` call for data. These are used for more complex automation, typically with item tags.
+
+
 ## Advanced Value Fields
 
 Sometimes you will have a modifier that scales with some actor or item data, but doesn't directly use the actor data. For example, if you have a feat that adds one dice at first level and increases to two dice at 11th level, or the scaling is half the level rounded down. To handle these situations we have several tools available to us.
