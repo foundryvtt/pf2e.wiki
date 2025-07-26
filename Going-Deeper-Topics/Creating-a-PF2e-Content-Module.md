@@ -424,58 +424,64 @@ For a full example of how this is used see the module.json of the PF2e Expansion
 
 ### Mapping Compendium Art
 
-If your module contains art to map to the *system* compendiums, such as a pack of top down tokens for monster art, you can use the module.json to tell the system where to find your mapping file, and the mapping file contains the explicit mapping by id and compendium for each creature you want to add art to. This will allow the system to auto map art to those creatures even after system updates wipe the system compendiums. This is how the premium modules map their art since it is a stable system maintained method that requires no additional coding on the part of your module. To do this you will add a new section to the flags of your module (see above for a discussion of using flags to mark homebrew traits).
+If your module contains art to map to the *system* compendiums, such as a pack of top down tokens for monster art, you can use the module.json to tell the system where to find your mapping file, and the mapping file contains the explicit mapping by id and compendium for each creature you want to add art to. This is no longer a PF2e exclusive feature, and uses a core Foundry method that differs from how the system had implemented it.
 
-Note that this is not needed to map art to your own module actors, only system actors.
+In the mdoule.json under flags add a section for your module and what systems it maps to, like in this example from the `pf2e-tokens-bestiaries` premium module.
 
 ```json
-"flags": {
-  "pf2e-example": {
-    "pf2e-art": "modules/pf2e-example/art-mapping.json"
+"compendiumArtMappings": {
+  "pf2e": {
+    "mapping": "modules/pf2e-tokens-bestiaries/map-pf2e.json",
+    "credit": "<em>Portrait, token, and subject artwork from Pathfinder Tokens: Bestiaries.</em>",
+    "priority": 10000000
   }
 }
 ```
 
-This tells the PF2e system where the art mapping file is, namely a file called `art-mapping.json` in your main directory for the module. This art mapping file then has a JSON structure.
+The mapping file itself is then formatted separately in a file (in the above example called `map-pf2e.json` but you can name it anything you want. For each compendium and for each creature in that compendium you provide an object, like so:
 
 ```json
-{
-    "lost-omens-impossible-lands-bestiary": {
-        "jaJxIGaNxmcLZ0jK": {
-            "actor": "modules/pf2e-example/assets/art/critter_1_full_art.webp",
-            "token": "modules/pf2e-example/assets/tokens/critter_1_token.webp"
-        },
-        "VfFt5YAVe7d9fonE": {
-            "actor": "modules/pf2e-example/assets/art/critter_2_full_art.webp",
-            "token": "modules/pf2e-example/assets/tokens/critter_2_token.webp"
+"pf2e.pathfinder-bestiary": {
+  "fgsDAeZHVbHRhSE8": {
+    "actor": "modules/pf2e-tokens-bestiaries/portraits/bestial/mythological/cockatrice.webp",
+    "token": {
+      "randomImg": true,
+      "texture": {
+        "src": "modules/pf2e-tokens-bestiaries/tokens/bestial/mythological/cockatrice.webp",
+        "scaleX": 1.2,
+        "scaleY": 1.2
+      },
+      "ring": {
+        "enabled": true,
+        "subject": {
+          "texture": "modules/pf2e-tokens-bestiaries/subjects/bestial/mythological/cockatrice.webp",
+          "scale": 1.5
         }
+      }
     }
+  },
+  "zUvgAbgeQH5t6DWs": {
+    "actor": "modules/pf2e-tokens-bestiaries/portraits/divine/angel/choral.webp",
+    "token": {
+      "randomImg": true,
+      "texture": {
+        "src": "modules/pf2e-tokens-bestiaries/tokens/divine/angel/choral.webp",
+        "scaleX": 1.2,
+        "scaleY": 1.2
+      },
+      "ring": {
+        "enabled": true,
+        "subject": {
+          "texture": "modules/pf2e-tokens-bestiaries/subjects/divine/angel/choral.webp",
+          "scale": 1.5
+        }
+      }
+    }
+  }
 }
 ```
 
-You can also set wildcard images and the token scale for a token, as demonstrated below.
-
-```json
-
-{
-    "lost-omens-impossible-lands-bestiary": {
-        "jaJxIGaNxmcLZ0jK": {
-            "actor": "modules/pf2e-example/assets/art/critter_1_full_art.webp",
-            "token": {
-                "img": "modules/pf2e-example/assets/tokens/random_art/*critter*.webp",
-                "randomImg": true
-            }
-        },
-        "VfFt5YAVe7d9fonE": {
-            "actor": "modules/pf2e-example/assets/art/critter_2_full_art.webp",
-            "token": {
-                "img": "modules/pf2e-example/assets/tokens/critter_2_token.webp",
-                "scale": 1.5
-            }
-        }
-    }
-}
-```
+As you might expect, this is an object that is difficult and tedious to build by hand. It may help to map the art by hand in Foundry then use a script in console to return the desired object.
 
 ### Customizing journal CSS
 
