@@ -404,6 +404,7 @@ The full list of registerable traits and items are as follows:
 
 ```json
 [
+        "classTraits",
         "creatureTraits",
         "damageTypes",
         "featTraits",
