@@ -1288,6 +1288,74 @@ The predicate here means that the system will return the list of skills the acto
 
 The above would activate if the character is level 14 or above, and list out all the skills that are expert or lower proficiency.
 
+Choices have several special arguments as well, which let you select from the owned items of an actor. You can allow the choice to choose any strike the actor can make (weapon or unarmed) like this
+
+```json
+{
+  "choices": {
+    "attacks": true
+  },
+  "flag": "strike",
+  "key": "ChoiceSet",
+  "prompt": "Select a strike"
+}
+```
+
+You can combine this with a predicate as well. If you have an effect that poisons a piercing or slashing weapon or unarmed attack you could use this
+
+```json
+{
+  "choices": {
+    "attacks": true,
+    "predicate": [
+      {
+        "or": [
+          "item:damage:type:slashing",
+          "item:damage:type:piercing"
+        ]
+      }
+    ]
+  },
+  "flag": "strike",
+  "key": "ChoiceSet",
+  "prompt": "Select a strike"
+}
+```
+
+You may want to instead use just actual weapons, potentially including handwraps of mighty blows, like this rule from Blessed Armament
+
+```json
+{
+  "choices": {
+    "includeHandwraps": true,
+    "ownedItems": true,
+    "types": [
+      "weapon"
+    ]
+  },
+  "flag": "weapon",
+  "key": "ChoiceSet",
+  "prompt": "PF2E.SpecificRule.Prompt.Weapon"
+}
+```
+
+The `ownedItems` param here tells it to select from their owned items, and you can set the type of item in the types array. So this could be used to select an armor, equipment, a spell, etc. This example from Oil of Potency lets you pick an armor or weapon for example
+
+```json
+{
+  "choices": {
+    "ownedItems": true,
+    "types": [
+      "armor",
+      "weapon"
+    ]
+  },
+  "flag": "item",
+  "key": "ChoiceSet",
+  "prompt": "PF2E.SpecificRule.Prompt.Item"
+}
+```
+
 Finally, you may have two choice sets that should pick from the same manually constructed list, such as picking 2 of three options. While you can ask the inverse in that case (choose the one you do not want), it is far more intuitive and extendable to build the list and use predicates to cut down choices on the second ChoiceSet, like so.
 
 ```json
