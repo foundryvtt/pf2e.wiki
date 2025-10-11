@@ -435,28 +435,47 @@ We can also nest ternaries inside each other
 
 Here we have used two nested ternary calls and `gte(@item.level, 7)` to test if the item's level is greater than or equal to 7, and if it is we get 3 as the result. If the item isn't level 7 or higher then another ternary is called, the same one we had in the last example. So now the bonus scales to 2 at level 3 and 3 at level 7.
 
-Ternaries aren't the only way to do this kind of scaling, and while they are easy to write in a proper editor that tracks your parenthesis some people may prefer brackets instead.
-
-Brackets are a way of changing the value based on some actor or item data. By default, brackets use the Level of the actor as their "field" but any actor or item data can be specified. The bracket is built up from multiple smaller objects that tell the value to change at different actor levels. The above rule element adds 2 damage from levels 1-6, then 6 damage at levels 7-14, then 12 damage from level 15 on. To scale off of something different we can specify the `field` as below.
+Ternaries aren't the only way to do this kind of scaling, beginning in version 7.6 of the PF2e system we have several new tools to use, such as `match()`, `when()`, and `btwn()`.
 
 ```json
 {
-    "key": "FlatModifier",
-    "selector": "ac",
-    "type": "status",
-    "value": {
-        "brackets": [{
-            "start": 3,
-            "end": 6,
-            "value":  1
-        }, {
-            "start": 7,
-            "value": 2
-        }],
-        "field": "item|system.level.value"
-    }
+    "key": "Weakness",
+    "type": "fire",
+    "value": "match(when(lte(@actor.level, 6), 1), when(btwn(@actor.level, 7, 16), 2), when(gte(@actor.level, 17), 3))"
 }
 ```
+
+Since this is still a lot let's break it down a bit, first by formatting it for easier reading.
+
+```js
+match(
+    when(lte(@actor.level, 6), 1),
+    when(btwn(@actor.level, 7, 16), 2),
+    when(gte(@actor.level, 17), 3)
+)
+```
+
+`match(parameterOne, parameterTwo, ...)` takes in multiple parameters and returns the first non-null parameter. `when(condition, value)` returns the value when the condition is true, and null when the condition is false. `btwn(value, minimum, maximum)` returns true if the value is between the set minimum and maximum (this is inclusive, so in the above example it would return true on a 7 or 16). There are other, more compact ways to write this same thing, for example:
+
+```js
+match(
+    when(lte(@actor.level, 6), 1),
+    when(lte(@actor.level, 16), 2),
+    3
+)
+```
+
+Here we changed the second parameter to use the simpler `lte()`, since the overlap between the first and second parameter doesn't matter for the `match()` function. We have also replaced the third parameter with the value, since there's no need to perform a logical test for it. This means our example rule should properly be written as
+
+```json
+{
+    "key": "Weakness",
+    "type": "fire",
+    "value": "match(when(lte(@actor.level, 6), 1), when(lte(@actor.level, 16), 2), 3)"
+}
+```
+
+
 
 # Rule Elements
 
@@ -1738,7 +1757,7 @@ We can also modify the base damage of a weapon. Here we increase the base damage
 }
 ```
 
-This differs from simply adding a dice using a DamageDice rule because it increases the weapon's actual damage dice, similar to how a striking rune works. This will increase damage dealt by traits like deadly or fatal, or the damage from spells like gravity weapon. Unlike a striking rune or a Striking rule this will not add the magical trait to the weapon. The system uses this method to increase the damage of versatile vials, as an example.
+This differs from simply adding a dice using a DamageDice rule because it increases the weapon's actual damage dice, similar to how a striking rune works. This will increase damage dealt by traits like deadly or fatal, or the damage from spells like gravity weapon. Unlike a striking rune this will not add the magical trait to the weapon. The system uses this method to increase the damage of versatile vials, as an example.
 
 ## Damage Dice
 
@@ -3258,29 +3277,6 @@ You can also specify the `baseType` if the strike should qualify as a base type 
 
 Finally, you can replace all other strikes by adding `"replaceAll": true` or just the basic unarmed attack by adding `"replaceBasicUnarmed": true`
 
-## Striking
-
-The Striking rule element adds striking runes to a strike. This increases the number of weapon damage dice and handles more automation that simply adding a DamageDice rule element can. Dice added with DamageDice would not increase the damage from Gravity Weapon, or from deadly weapons, while Striking runes do. The values can be `1`, `2`, or `3` for striking, greater striking, and major striking respectively.
-```json
-{
-    "key": "Striking",
-    "selector": "{item|_id}-damage",
-    "value": 1
-}
-```
-
-```json
-{
-    "key": "Striking",
-    "predicate": [
-        "target:trait:plant",
-        "item:group:axe"
-    ],
-    "selector": "damage",
-    "value": 3
-}
-```
-
 ## Substitute Roll
 
 The SubstituteRoll rule element allows you to manually set the result of a roll. This is mostly useful for assurance, but may be expanded to be how the system handles abilities like Devise a Stratagem, or Perfected Form.
@@ -3579,27 +3575,5 @@ TokenName is a simple rule element that overrides a token's name. This is useful
 {
     "key": "TokenName",
     "value": "Guy Incognito"
-}
-```
-
-## Weapon Potency
-
-WeaponPotency adds a potency rune to a strike. This is different than simply adding an item bonus using FlatModifier because certain effects scale based on the currently applied potency rune specifically.
-```json
-{
-    "key": "WeaponPotency",
-    "selector": "{item|_id}-attack",
-    "value": 1
-}
-```
-
-```json
-{
-    "key": "WeaponPotency",
-    "predicate": [
-        "item:group:sword"
-    ],
-    "selector": "attack",
-    "value": 1
 }
 ```
