@@ -1070,7 +1070,7 @@ This rule element cannot be used on consumable items.
 
 You can also use a `"rollOption"` field, to store the choice on the actor as a flag. This adds a prefix to the Choice, so `"rollOption":"prefix"` would create a flag of `"prefix:choice"` on the actor. This is valuable when you wish to store the choice made, for reference on other items.
 
-Canny Acumen uses a Choice Set to pick either one of the three saves, or Perception, and then an AELike to upgrade our proficiency in that choice.
+Canny Acumen uses a Choice Set to pick either one of the three saves, or Perception, and then an ActiveEffectLike to upgrade our proficiency in that choice.
 ```json
 {
     "key":"ChoiceSet",
