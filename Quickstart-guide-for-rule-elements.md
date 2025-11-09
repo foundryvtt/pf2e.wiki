@@ -1068,7 +1068,48 @@ The choices are defined as an array. A label isn't needed if a uuid is supplied,
 
 This rule element cannot be used on consumable items.
 
-You can also use a `"rollOption"` field, to store the choice on the actor as a flag. This adds a prefix to the Choice, so `"rollOption":"prefix"` would create a flag of `"prefix:choice"` on the actor. This is valuable when you wish to store the choice made, for reference on other items.
+You can also use a `"rollOption"` field, to store the choice automatically as a roll option. This adds a prefix to the Choice, so `"rollOption": "prefix"` would create a roll option of `"prefix:choice"` on the actor. Other rules can then predicate on this roll option as normal.
+
+The `actorFlag` parameter automatically sets the choice on the actor flags. For example the Magiphage ancestry feature uses this to store a flag with the magical tradition and skill from a choice under `actor.flags.pf2e.magiphage`. Once this choice is made you can use `{actor|flags.pf2e.magiphage.skill}` to reference the skill, even on other items. This is not necessary to use when the reference is on the same item as the choice, since `{item|flags.pf2e.magiphage.skill}` would resolve without this parameter being set to true.
+
+```json
+{
+    "actorFlag": true,
+    "flag": "magiphage",
+    "choices": [
+        {
+            "label": "PF2E.TraitArcane",
+            "value": {
+                "skill": "arcana",
+                "tradition": "arcane"
+            }
+        },
+        {
+            "label": "PF2E.TraitDivine",
+            "value": {
+                "skill": "religion",
+                "tradition": "divine"
+            }
+        },
+        {
+            "label": "PF2E.TraitOccult",
+            "value": {
+                "skill": "occultism",
+                "tradition": "occult"
+            }
+        },
+        {
+            "label": "PF2E.TraitPrimal",
+            "value": {
+                "skill": "nature",
+                "tradition": "primal"
+            }
+        }
+    ],
+    "key": "ChoiceSet",
+    "prompt": "PF2E.SpecificRule.Prompt.Tradition"
+}
+```
 
 Canny Acumen uses a Choice Set to pick either one of the three saves, or Perception, and then an ActiveEffectLike to upgrade our proficiency in that choice.
 ```json
@@ -1195,7 +1236,7 @@ This is paired with two other rules to add the weakness and resistance, the valu
 }
 ```
 
-If you need access to the choice value on another item you will need to either use the `rollOption` parameter, or use an ActiveEffectLike rule element to write the choice to actor data.
+If you need access to the choice value on another item you will need to either use the `rollOption` parameter, the `actorFlag` parameter, or use an ActiveEffectLike rule element to write the choice to actor data manually.
 
 If a choice should be locked behind some condition we can add a predicate to the choices. For example this is from Battlezoo Ancestries Year of Monsters, on a feat that can be taken twice, each time picking a different unarmed strike
 ```json
