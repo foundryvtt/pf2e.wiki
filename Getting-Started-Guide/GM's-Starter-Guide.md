@@ -17,7 +17,6 @@ There are modules that many people will recommend, add them as you become more c
 - [PF2e Dailies](https://foundryvtt.com/packages/pf2e-dailies) (Helps track daily abilities, or daily tasks list reducing rations, selecting flexible feats, animist apparitions, staves, etc)
 - [PF2e Extempore Effects](https://foundryvtt.com/packages/pf2e-extempore-effects) (Creates quick effects to help track dynamic things not handled by the system on the fly)
 - [PF2e Modifiers Matter](https://foundryvtt.com/packages/pf2e-modifiers-matter) (Highlights the value of teamwork by showing when small situational modifiers changed the outcome of a roll)
-- [PF2e Ranged Combat](https://foundryvtt.com/packages/pf2e-ranged-combat) (Features around ranged combat, including tracking loaded status of weapons)
 - [PF2e Flat Check](https://foundryvtt.com/packages/pf2-flat-check) (Automatic flat checks from conditions on strikes and spell casts)
 - [PF2E Monster Maker](https://foundryvtt.com/packages/pf2e-monster-maker) (Helps create NPCs from scratch using creature builder rules)
 - [PF2e Utility Buttons](https://foundryvtt.com/packages/pf2e-flatcheck-helper) (Miscellaneous features including buttons for flat checks, initiative delay, life link)
