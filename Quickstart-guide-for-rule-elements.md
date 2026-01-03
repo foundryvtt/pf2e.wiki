@@ -1870,7 +1870,7 @@ A common use of DamageDice is implementing the *bane* rune, like this for *drago
 {
     "key": "DamageDice",
     "selector": "{item|id}-damage",
-    "diceNumber": "1",
+    "diceNumber": 1,
     "dieSize": "d6",
     "predicate": ["target:trait:dragon"],
     "label": "Dragon Bane"
@@ -1883,7 +1883,7 @@ Or this for *plant/fungi bane*:
 {
     "key": "DamageDice",
     "selector": "{item|id}-damage",
-    "diceNumber": "1",
+    "diceNumber": 1,
     "dieSize": "d6",
     "predicate": [
         {
