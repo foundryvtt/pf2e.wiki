@@ -97,7 +97,7 @@ The senses override can grant multiple senses at once, and even specify the acui
 Note that this is not an array (simple list) of senses, each one has an object assigned to it. You can see here that `lowLightVision` still needs the trailing braces passing an empty object. Scent and most other senses require an acuity and range to be specified. Low light and darkvision have default `precise` acuity and unlimited range.
 
 ## Size
-Size is astraightforward, you can override the size of a creature. The sizes in the system are `tiny`, `sm`, `med`, `lg`, `huge`, and `grg`.
+Size is as straightforward, you can override the size of a creature. The sizes in the system are `tiny`, `sm`, `med`, `lg`, `huge`, and `grg`.
 ```json
 "size": "grg",
 ```
