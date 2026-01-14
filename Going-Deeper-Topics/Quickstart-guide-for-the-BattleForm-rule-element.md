@@ -107,10 +107,10 @@ Skills can be overridden, most forms will override Athletics but some will grant
 
 ```json
 "skills": {
-	"ath": {
+	"athletics": {
 		"modifier": 18
 	},
-	"acr": {
+	"acrobatics": {
 		"modifier": 18
 	}
 },
