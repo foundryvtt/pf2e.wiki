@@ -46,7 +46,6 @@ There are modules that many people will recommend, add them as you become more c
 - [PF2e Summons Assistant](https://foundryvtt.com/packages/pf2e-summons-assistant) (Automation for summoning tokens from spells and feats)
 - [PF2e Skill Actions](https://foundryvtt.com/packages/pf2e-skill-actions) (Adds skill actions to the sheet)
 - [PF2e Request Rolls](https://foundryvtt.com/packages/pf2e-request-rolls) (Adds ui to generate checks, track checks sent to players, and create inline links to requests)
-- [PF2e Manual Action Tracker](https://foundryvtt.com/packages/pf2e-manual-action-tracker) (Adds floating tracker to mark actions and reactions as used or unused)
 - [PF2E Technicolor Traits](https://foundryvtt.com/packages/pf2e-technicolor-traits) (Color-codes traits based on importance and additional rules)
 - [Sundry](https://foundryvtt.com/packages/sundry) (Collection of smaller optional tweaks)
 - [PF2e Runesmith Assistant](https://foundryvtt.com/packages/pf2e-runesmith-assistant) (Module to help support Runesmith features)
