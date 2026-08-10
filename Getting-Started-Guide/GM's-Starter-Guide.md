@@ -40,9 +40,6 @@ There are modules that many people will recommend, add them as you become more c
 - [Item Piles: PF2e](https://foundryvtt.com/packages/itempiles-pf2e) (Adds support for [Item Piles](https://foundryvtt.com/packages/item-piles) module for advanced loot and merchant functions)
 - [PF2e Ctrl Click Effects](https://foundryvtt.com/packages/pf2e-ctrl-click-effects) (Allows ctrl-clicking (⌘-click for mac) effect or condition links to add them to selected tokens instead of dragging)
 - [PF2e Subsystems](https://foundryvtt.com/packages/pf2e-subsystems) (Adds handling of various subsystems such as influence and chase)
-- [PF2e Item Revitalizer](https://foundryvtt.com/packages/pf2e-item-revitalizer) (Assists in refreshing Items on actors from the system compendiums to update them)
-- [PF2e Proficiency Without Level for NPCs](https://foundryvtt.com/packages/pf2e-flatten) (Extends the Proficiency Without Level rules to NPCs)
-- [PF2e Heroic Crafting Automation](https://foundryvtt.com/packages/pf2e-heroic-crafting-automation) (Adds support for 3rd party Heroic Crafting rules)
 - [Pf2e Damage Estimate](https://foundryvtt.com/packages/pf2e-damage-estimate) (Estimates damage output in the roll dialog)
 - [PF2e Use all module tokens](https://foundryvtt.com/packages/pf2e-all-tokens) (Provides mapping to use all premium module tokens without having those modules active)
 - [PF2e Chances](https://foundryvtt.com/packages/pf2e-chances) (Shows chances of each degree of success for a roll)
@@ -57,7 +54,6 @@ There are modules that many people will recommend, add them as you become more c
 - [PF2e/SF2e Monster Parts](https://foundryvtt.com/packages/pf2e-monster-parts) (Adds support for the Battlezoo Monster Parts subsystem)
 - [PF2e/SF2e Feat Filter](https://foundryvtt.com/packages/pf2e-feat-filter) (Adds pre-requisite filters when searching for feats)
 - [PF2e Level-Up Wizard](https://foundryvtt.com/packages/pf2e-level-up-wizard) (Adds a dialog to leveling up)
-- []()
 
 Compendiums
 - [PF2e Relics](https://foundryvtt.com/packages/pf2e-relics) (A compendium of pre-built relic gifts)
